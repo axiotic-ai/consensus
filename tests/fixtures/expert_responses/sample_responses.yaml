@@ -1,0 +1,37 @@
+# Sample expert responses for testing
+# These are synthetic, anonymised examples
+
+responses:
+  - response_id: "expert_001"
+    claims:
+      - "The proposed intervention has strong evidence of efficacy in similar contexts"
+      - "Cost-effectiveness depends heavily on implementation quality"
+    evidence:
+      - "Smith et al. (2023) showed 40% improvement in outcomes"
+      - "Meta-analysis by Jones (2022) supports this finding"
+    uncertainties:
+      - "Long-term effects beyond 5 years are unknown"
+
+  - response_id: "expert_002"
+    claims:
+      - "Evidence supports efficacy but effect sizes may be overstated"
+      - "Implementation barriers are often underestimated"
+    evidence:
+      - "Replication studies show smaller effect sizes (15-25%)"
+      - "Implementation studies highlight resource constraints"
+    uncertainties:
+      - "Generalisability to UK context needs verification"
+      - "Staff training requirements may limit scalability"
+
+  - response_id: "expert_003"
+    claims:
+      - "The intervention is effective under specific conditions"
+      - "Success requires sustained funding commitment"
+    evidence:
+      - "Longitudinal data from pilot programmes"
+      - "Economic modelling suggests break-even at 3 years"
+    uncertainties:
+      - "Political sustainability of funding is uncertain"
+    suggestions:
+      - "Consider phased rollout to manage risk"
+

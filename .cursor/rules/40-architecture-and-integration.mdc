@@ -6,7 +6,7 @@ alwaysApply: true
 # Layering (keep boundaries crisp)
 - io/: YAML load/save, file handling, CLI surfaces (if any)
 - domain/: typed models, schema versions, validation, error types
-- llm/: provider-agnostic client interface + provider adapters
+- llm/: provider-agnostic client interface + provider adapters. Use OpenRouter for this
 - summarise/: orchestration logic (prepare -> call LLM -> validate -> emit)
 - tests/: unit + golden tests
 
