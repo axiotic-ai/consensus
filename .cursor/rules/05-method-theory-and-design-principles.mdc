@@ -1,0 +1,21 @@
+---
+description: "Method theory & design principles (distributed cognition / high-signal synthesis) — developer context"
+alwaysApply: true
+---
+
+# Conceptual model (developer context)
+- Treat contributors (e.g., SAC members) as nodes in a distributed inference system:
+  each provides partial knowledge via a structured template; the system synthesises a coherent, updateable artefact.
+- Motivation draws on distributed cognition: cognitive work is distributed across people + artefacts, not just individuals.
+  This repo operationalises that by making the artefact (YAML inputs/outputs + versioned synthesis) a first-class component.
+
+# Design principles for this module
+- Preserve useful disagreement: disagreement is diagnostic and must remain visible (not averaged away).
+- Separate "claims" from "evidence" and from "uncertainty" explicitly.
+- Make synthesis iterative and versionable: support repeat rounds and diffing between versions.
+- Treat the LLM as a synthesis layer, not an adjudicator: no new claims; no policy recommendations.
+
+# Engineering implications (must show up in code)
+- Output must include explicit traceability (claim -> source_id -> evidence quote).
+- Validation must fail closed when traceability cannot be established.
+- Data model must support forward evolution toward richer structured templates (confidence, counterarguments, references, expert suggestions).

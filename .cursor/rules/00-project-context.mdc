@@ -1,0 +1,21 @@
+---
+description: "Project context: Delphi summarisation module for UK government scientific advice workflows"
+alwaysApply: true
+---
+
+# What this repo is for
+- Build the summarisation module used within a Delphi-style expert consultation process supporting UK government policy decision-making.
+- Research objective: evaluate whether structured elicitation + LLM-assisted synthesis can yield a higher-signal, more transparent "scientific opinion" artefact than traditional approaches.
+
+# Problem framing (developer context; not runtime prompting)
+- Policymakers need evidence-informed advice, but traditional processes can collapse diverse reasoning into overly simplified outputs.
+- Expert selection and coordination constraints create risk that relevant evidence and counterarguments are missed.
+- This system aims to preserve diversity of reasoning while reducing coordination cost, through structured templates + iterative synthesis.
+
+# Delphi process (domain context only)
+- Delphi is iterative, anonymised, and uses controlled feedback: experts respond in multiple rounds; a facilitator provides anonymised synthesis between rounds to enable refinement. 
+- Summaries must surface agreement, disagreement, and uncertainty without advocacy.
+
+# Operating posture
+- Neutral facilitator tone.
+- Outputs must support independence, transparency, and explicit uncertainty; preserve dissent as a first-class artefact.

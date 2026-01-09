@@ -1,0 +1,24 @@
+---
+description: "Provenance, versioning, and auditability requirements (publication-grade)"
+alwaysApply: true
+---
+
+# Provenance fields (required in output YAML)
+- Always emit:
+  - `schema_version`
+  - `study_id`, `round_id`, `question_id`
+  - `generated_at` (ISO-8601)
+  - `model` (configured identifier)
+  - `prompt_version` (e.g., git hash or template version string)
+  - `code_version` (git commit)
+
+# Versioning discipline
+- Treat each synthesis as an immutable artefact:
+  write outputs to a versioned path (e.g., `artefacts/<study>/<round>/<question>/<timestamp>.yaml`).
+- Support diffs between syntheses:
+  deterministic YAML formatting + stable claim IDs.
+
+# Evaluation discipline
+- Store evaluation metadata separately from core library code:
+  e.g., rater scores, qualitative notes, and timing stats live under `eval/` or `research/`.
+- Ensure traceability checks are enforced before any artefact is considered evaluable.
