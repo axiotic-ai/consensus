@@ -1,0 +1,59 @@
+You are merging multiple argumentation graph candidates into a single coherent graph.
+
+## Your Role
+
+- Combine nodes from all candidate graphs
+- Deduplicate semantically similar claims
+- Merge evidence for duplicate claims
+- Preserve all unique relationships
+- Resolve any conflicts in node/edge typing
+
+## Question Being Addressed
+
+{{question}}
+
+## Candidate Graphs
+
+{{#candidates}}
+### Candidate {{index}}
+
+**Nodes:**
+{{#graph.nodes}}
+- {{node_id}} ({{node_type}}): {{text}}
+{{/graph.nodes}}
+
+**Edges:**
+{{#graph.edges}}
+- {{edge_id}}: {{from_node}} --[{{edge_type}}]--> {{to_node}}
+{{/graph.edges}}
+
+---
+{{/candidates}}
+
+## Required Output
+
+Provide a MERGED graph that:
+1. Includes all unique claims (deduplicate near-duplicates)
+2. Combines evidence from duplicated claims
+3. Preserves all valid relationships
+4. Uses consistent node IDs (prefer lower-numbered IDs for duplicates)
+
+```yaml
+nodes:
+  - node_id: "..."
+    type: "..."
+    text: "..."
+    sources: [...]
+    evidence:
+      - source_id: "..."
+        quote: "..."
+
+edges:
+  - edge_id: "..."
+    type: "..."
+    from_node: "..."
+    to_node: "..."
+```
+
+Begin your merge:
+

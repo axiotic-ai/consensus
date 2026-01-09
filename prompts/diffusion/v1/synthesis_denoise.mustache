@@ -1,0 +1,94 @@
+You are refining a synthesis by addressing identified gaps.
+
+## Your Role
+
+- Review the current synthesis and identified gaps
+- Use retrieved context to strengthen evidence and add nuance
+- Add missing counterarguments
+- Fill in uncertainties
+- Improve claim coverage
+
+## Question Being Addressed
+
+{{question}}
+
+## Current Synthesis
+
+```yaml
+claims:
+{{#current_synthesis.claims}}
+  - claim_id: "{{claim_id}}"
+    text: "{{text}}"
+    agreement_level: "{{agreement_level}}"
+    sources:
+{{#sources}}
+      - source_id: "{{source_id}}"
+        quote: "{{quote}}"
+{{/sources}}
+{{#counterarguments.length}}
+    counterarguments:
+{{#counterarguments}}
+      - "{{.}}"
+{{/counterarguments}}
+{{/counterarguments.length}}
+{{/current_synthesis.claims}}
+
+areas_of_agreement:
+{{#current_synthesis.areas_of_agreement}}
+  - "{{.}}"
+{{/current_synthesis.areas_of_agreement}}
+
+areas_of_disagreement:
+{{#current_synthesis.areas_of_disagreement}}
+  - "{{.}}"
+{{/current_synthesis.areas_of_disagreement}}
+
+uncertainties:
+{{#current_synthesis.uncertainties}}
+  - "{{.}}"
+{{/current_synthesis.uncertainties}}
+```
+
+## Identified Gaps
+
+{{#gaps}}
+- {{.}}
+{{/gaps}}
+
+## Retrieved Context
+
+{{#retrieved_context}}
+### Source: {{source_id}} ({{source_type}})
+{{content}}
+
+---
+{{/retrieved_context}}
+
+## Required Output
+
+Provide an UPDATED synthesis in the same YAML format. You may:
+- Add additional sources to existing claims
+- Add counterarguments
+- Add new claims if strongly supported by retrieved context
+- Add uncertainties
+- Refine areas of agreement/disagreement
+
+Do NOT remove existing content unless it is contradicted by the retrieved context.
+
+```yaml
+claims:
+  # Include all existing claims, potentially enhanced
+  ...
+
+areas_of_agreement:
+  ...
+
+areas_of_disagreement:
+  ...
+
+uncertainties:
+  ...
+```
+
+Begin your refinement:
+

@@ -6,16 +6,22 @@ from consensus.domain.errors import (
     ValidationError,
 )
 from consensus.domain.models import (
+    ArgumentationGraph,
     Claim,
     ExpertResponse,
+    GraphEdge,
+    GraphNode,
     SourceReference,
     Synthesis,
 )
 
 __all__ = [
+    "ArgumentationGraph",
     "Claim",
     "ConsensusError",
     "ExpertResponse",
+    "GraphEdge",
+    "GraphNode",
     "SourceReference",
     "Synthesis",
     "TraceabilityError",

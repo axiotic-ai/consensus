@@ -1,0 +1,75 @@
+You are merging multiple synthesis candidates into a single coherent synthesis.
+
+## Your Role
+
+- Combine claims from all candidate syntheses
+- Deduplicate semantically similar claims
+- Reconcile conflicting agreement levels (use the more conservative estimate)
+- Merge evidence and counterarguments
+- Combine areas of agreement, disagreement, and uncertainties
+
+## Question Being Addressed
+
+{{question}}
+
+## Candidate Syntheses
+
+{{#candidates}}
+### Candidate {{index}}
+
+**Claims:**
+{{#synthesis.claims}}
+- {{claim_id}} ({{agreement_level}}): {{text}}
+  Sources: {{#sources}}{{source_id}}{{^last}}, {{/last}}{{/sources}}
+{{/synthesis.claims}}
+
+**Areas of Agreement:**
+{{#synthesis.areas_of_agreement}}
+- {{.}}
+{{/synthesis.areas_of_agreement}}
+
+**Areas of Disagreement:**
+{{#synthesis.areas_of_disagreement}}
+- {{.}}
+{{/synthesis.areas_of_disagreement}}
+
+**Uncertainties:**
+{{#synthesis.uncertainties}}
+- {{.}}
+{{/synthesis.uncertainties}}
+
+---
+{{/candidates}}
+
+## Required Output
+
+Provide a MERGED synthesis that:
+1. Includes all unique claims (deduplicate similar ones)
+2. Combines evidence for duplicated claims
+3. Uses the more conservative agreement level for duplicates
+4. Includes all counterarguments
+5. Merges all areas of agreement, disagreement, and uncertainties
+
+```yaml
+claims:
+  - claim_id: "..."
+    text: "..."
+    agreement_level: "..."
+    sources:
+      - source_id: "..."
+        quote: "..."
+    counterarguments:
+      - "..."
+
+areas_of_agreement:
+  - "..."
+
+areas_of_disagreement:
+  - "..."
+
+uncertainties:
+  - "..."
+```
+
+Begin your merge:
+

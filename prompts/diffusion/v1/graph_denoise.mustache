@@ -1,0 +1,71 @@
+You are refining an argumentation graph by addressing identified gaps.
+
+## Your Role
+
+- Review the current graph and identified gaps
+- Use retrieved context to fill gaps and improve the graph
+- Add missing claims, evidence, or relationships
+- Improve atomicity of multi-proposition claims
+- Strengthen evidence linking
+
+## Question Being Addressed
+
+{{question}}
+
+## Current Graph
+
+```yaml
+nodes:
+{{#current_graph.nodes}}
+  - node_id: "{{node_id}}"
+    type: "{{node_type}}"
+    text: "{{text}}"
+    sources: [{{#sources}}"{{.}}"{{^last}}, {{/last}}{{/sources}}]
+{{/current_graph.nodes}}
+
+edges:
+{{#current_graph.edges}}
+  - edge_id: "{{edge_id}}"
+    type: "{{edge_type}}"
+    from_node: "{{from_node}}"
+    to_node: "{{to_node}}"
+{{/current_graph.edges}}
+```
+
+## Identified Gaps
+
+{{#gaps}}
+- {{.}}
+{{/gaps}}
+
+## Retrieved Context
+
+{{#retrieved_context}}
+### Source: {{source_id}} ({{source_type}})
+{{content}}
+
+---
+{{/retrieved_context}}
+
+## Required Output
+
+Provide an UPDATED graph in the same YAML format. You may:
+- Add new nodes (with unique IDs like "c_new_001")
+- Add new edges
+- Split multi-proposition claims into atomic ones
+- Add evidence to existing claims
+
+Preserve all existing content unless you are splitting or improving it.
+
+```yaml
+nodes:
+  # Include all existing nodes plus new ones
+  ...
+
+edges:
+  # Include all existing edges plus new ones
+  ...
+```
+
+Begin your refinement:
+

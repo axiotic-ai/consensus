@@ -109,3 +109,85 @@ class Synthesis:
     areas_of_disagreement: tuple[str, ...]
     uncertainties: tuple[str, ...] = field(default_factory=tuple)
 
+
+
+@dataclass(frozen=True)
+class GraphNode:
+    """A node in the argumentation graph.
+
+    Nodes represent atomic units extracted from expert responses:
+    claims, evidence quotes, or counterclaims.
+
+    Attributes:
+        node_id: Stable identifier for the node.
+        node_type: Type of node (claim, evidence_quote, counterclaim).
+        text: The text content of the node.
+        sources: Source response IDs this node was extracted from.
+        evidence: Supporting evidence quotes with provenance.
+    """
+
+    node_id: str
+    node_type: Literal["claim", "evidence_quote", "counterclaim"]
+    text: str
+    sources: tuple[str, ...]
+    evidence: tuple[SourceReference, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class GraphEdge:
+    """An edge in the argumentation graph.
+
+    Edges represent relations between nodes: support, attack,
+    refinement, or dependency relationships.
+
+    Attributes:
+        edge_id: Stable identifier for the edge.
+        edge_type: Type of relation.
+        from_node: Source node ID.
+        to_node: Target node ID.
+        sources: Source response IDs justifying this edge.
+        evidence: Evidence quotes justifying the relation.
+    """
+
+    edge_id: str
+    edge_type: Literal["supports", "attacks", "refines", "about", "depends_on"]
+    from_node: str
+    to_node: str
+    sources: tuple[str, ...]
+    evidence: tuple[SourceReference, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class ArgumentationGraph:
+    """Provenance-preserving argumentation graph.
+
+    Represents the extracted structure of expert responses as a graph
+    of claims, evidence, and their relationships. Used as a retrieval
+    source during synthesis and for traceability validation.
+
+    See Protocol Section 5.2 for design rationale.
+
+    Attributes:
+        schema_version: Version of this schema.
+        study_id: Identifier for the study/consultation.
+        round_id: Delphi round identifier.
+        question_id: Identifier for the question.
+        generated_at: ISO-8601 timestamp.
+        model: LLM model identifier used for extraction.
+        prompt_version: Version of the prompt template used.
+        code_version: Git commit hash of the code.
+        nodes: Graph nodes (claims, evidence, counterclaims).
+        edges: Graph edges (support, attack, refinement relations).
+    """
+
+    schema_version: str
+    study_id: str
+    round_id: str
+    question_id: str
+    generated_at: datetime
+    model: str
+    prompt_version: str
+    code_version: str
+    nodes: tuple[GraphNode, ...]
+    edges: tuple[GraphEdge, ...]
+
