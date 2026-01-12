@@ -223,3 +223,4 @@ class ResponseOnlyRetriever:
         hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
         return hybrid._retrieve_from_responses(query, list(responses))[:top_k]
 
+

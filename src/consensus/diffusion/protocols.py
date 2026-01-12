@@ -101,7 +101,7 @@ class Denoiser(Protocol[T]):
 
     A denoising step:
     1. Identifies gaps/ambiguities in the current draft
-    2. Uses retrieved context to inform refinement
+    2. Uses retrieved context and fitness feedback to inform refinement
     3. Produces a refined draft with reduced "noise"
     """
 
@@ -110,6 +110,7 @@ class Denoiser(Protocol[T]):
         draft: T,
         retrieved_context: list[RetrievalResult],
         step: int,
+        fitness_feedback: str | None = None,
     ) -> T:
         """Perform one denoising step.
 
@@ -117,6 +118,8 @@ class Denoiser(Protocol[T]):
             draft: The current draft artefact.
             retrieved_context: Context retrieved for this step.
             step: Current step number (0-indexed).
+            fitness_feedback: Optional feedback from fitness evaluation
+                identifying weak dimensions and specific improvements.
 
         Returns:
             Refined draft artefact.
@@ -154,4 +157,5 @@ class Merger(Protocol[T]):
             Merged artefact incorporating the best from each candidate.
         """
         ...
+
 

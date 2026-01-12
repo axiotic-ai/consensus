@@ -63,3 +63,4 @@ class OutputConfig:
 
     artefacts_dir: str = "artefacts"
 
+

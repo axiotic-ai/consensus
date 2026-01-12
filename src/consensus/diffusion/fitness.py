@@ -1,0 +1,500 @@
+"""Fitness evaluation for Test-Time Diffusion using LLM-as-judge.
+
+Implements multi-objective fitness scoring with rubric-based LLM evaluation
+and NSGA-II Pareto selection for candidate ranking.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Generic, Protocol, Sequence, TypeVar
+
+if TYPE_CHECKING:
+    from consensus.domain.models import ArgumentationGraph, ExpertResponse, Synthesis
+    from consensus.diffusion.state import DiffusionState
+
+T = TypeVar("T")
+
+
+@dataclass(frozen=True)
+class FitnessScore:
+    """Score for a single fitness dimension.
+
+    Attributes:
+        dimension: Name of the fitness dimension.
+        score: Numeric score (1-5 scale).
+        rationale: Explanation for the score.
+        suggestions: Specific improvement suggestions.
+    """
+
+    dimension: str
+    score: int  # 1-5 scale
+    rationale: str
+    suggestions: tuple[str, ...] = field(default_factory=tuple)
+
+    def is_weak(self, threshold: int = 3) -> bool:
+        """Return True if score is at or below threshold."""
+        return self.score <= threshold
+
+
+@dataclass(frozen=True)
+class FitnessEvaluation:
+    """Complete multi-objective fitness evaluation.
+
+    Each dimension is scored 1-5 with rationale and suggestions.
+    Used for NSGA-II selection and feedback to the denoiser.
+
+    Attributes:
+        groundedness: Every claim has verbatim evidence from sources.
+        coverage: Graph captures substantive content from all responses.
+        atomicity: Each claim is a single, indivisible proposition.
+        non_redundancy: Claims are distinct without duplication.
+        relation_coherence: Support/attack edges have textual justification.
+        dissent_preservation: Conflicting viewpoints are preserved.
+    """
+
+    groundedness: FitnessScore
+    coverage: FitnessScore
+    atomicity: FitnessScore
+    non_redundancy: FitnessScore
+    relation_coherence: FitnessScore
+    dissent_preservation: FitnessScore
+
+    def is_valid(self) -> bool:
+        """Check hard constraint: groundedness must be 5."""
+        return self.groundedness.score == 5
+
+    def all_scores(self) -> tuple[FitnessScore, ...]:
+        """Return all fitness scores as a tuple."""
+        return (
+            self.groundedness,
+            self.coverage,
+            self.atomicity,
+            self.non_redundancy,
+            self.relation_coherence,
+            self.dissent_preservation,
+        )
+
+    def score_vector(self) -> tuple[int, ...]:
+        """Return scores as a numeric vector for Pareto comparison."""
+        return tuple(s.score for s in self.all_scores())
+
+    def weakest_dimensions(self, threshold: int = 3) -> list[FitnessScore]:
+        """Return dimensions scoring at or below threshold."""
+        return [s for s in self.all_scores() if s.is_weak(threshold)]
+
+    def dominates(self, other: FitnessEvaluation) -> bool:
+        """Return True if self Pareto-dominates other.
+
+        Self dominates other if:
+        - Self is >= other on ALL dimensions
+        - Self is > other on AT LEAST ONE dimension
+        """
+        self_scores = self.score_vector()
+        other_scores = other.score_vector()
+
+        at_least_as_good = all(s >= o for s, o in zip(self_scores, other_scores))
+        strictly_better = any(s > o for s, o in zip(self_scores, other_scores))
+
+        return at_least_as_good and strictly_better
+
+    def to_feedback(self) -> str:
+        """Generate evolutionary feedback document for the next generation.
+
+        This feedback is part of an evolutionary optimization process.
+        It communicates fitness assessment results to guide refinement
+        of the draft in the next denoising iteration.
+
+        Returns:
+            Structured markdown feedback document.
+        """
+        lines = [
+            "# Fitness Evaluation for Next Generation",
+            "",
+            "This evaluation was performed as part of an evolutionary optimization process.",
+            "Your task is to address the identified weaknesses while maintaining strengths.",
+            "",
+        ]
+
+        # Overall validity check
+        if not self.is_valid():
+            lines.extend([
+                "## ⚠️  CRITICAL: Validity Failure",
+                "",
+                f"**Groundedness score: {self.groundedness.score}/5** (requires ≥4 for validity)",
+                "",
+                self.groundedness.rationale,
+                "",
+                "**Priority Action**: Fix all groundedness issues before proceeding. This is a hard constraint.",
+                "",
+            ])
+
+        # Summary of scores
+        lines.extend([
+            "## Fitness Score Summary",
+            "",
+            "| Dimension | Score | Status |",
+            "|-----------|-------|--------|",
+        ])
+
+        for score in self.all_scores():
+            status = "✓ Good" if score.score >= 4 else ("⚠️  Needs Work" if score.score == 3 else "❌ Weak")
+            dim_name = score.dimension.replace("_", " ").title()
+            lines.append(f"| {dim_name} | {score.score}/5 | {status} |")
+
+        lines.append("")
+
+        # Detailed feedback for weak dimensions
+        weak = self.weakest_dimensions(threshold=3)
+
+        if weak:
+            lines.extend([
+                "## Priority Improvements (Score ≤ 3)",
+                "",
+                "Focus on these dimensions in the next iteration:",
+                "",
+            ])
+
+            for i, score in enumerate(weak, 1):
+                dim_name = score.dimension.replace("_", " ").title()
+                lines.extend([
+                    f"### {i}. {dim_name} (Score: {score.score}/5)",
+                    "",
+                    f"**Assessment**: {score.rationale}",
+                    "",
+                ])
+
+                if score.suggestions:
+                    lines.append("**Actionable Steps**:")
+                    for suggestion in score.suggestions:
+                        lines.append(f"- {suggestion}")
+                    lines.append("")
+
+        # Strengths to preserve
+        strong = [s for s in self.all_scores() if s.score >= 4]
+        if strong:
+            lines.extend([
+                "## Strengths to Preserve",
+                "",
+                "These dimensions are performing well. Maintain this quality:",
+                "",
+            ])
+            for score in strong:
+                dim_name = score.dimension.replace("_", " ").title()
+                lines.append(f"- **{dim_name}** ({score.score}/5): {score.rationale[:100]}...")
+
+            lines.append("")
+
+        # Evolutionary guidance
+        lines.extend([
+            "---",
+            "",
+            "## Evolutionary Guidance",
+            "",
+            "This feedback represents one generation in an iterative refinement process.",
+            "Use the actionable steps above to evolve this draft toward higher fitness.",
+            "Future evaluations will assess whether these improvements have been made.",
+            "",
+        ])
+
+        return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# NSGA-II Selection
+# ---------------------------------------------------------------------------
+
+
+def compute_pareto_fronts(
+    evaluated: Sequence[tuple[DiffusionState[T], FitnessEvaluation]],
+) -> list[list[tuple[DiffusionState[T], FitnessEvaluation]]]:
+    """Compute Pareto fronts via non-dominated sorting.
+
+    Front 0 contains non-dominated solutions.
+    Front 1 contains solutions dominated only by front 0.
+    And so on.
+
+    Args:
+        evaluated: List of (state, fitness) tuples.
+
+    Returns:
+        List of fronts, each front is a list of (state, fitness) tuples.
+    """
+    if not evaluated:
+        return []
+
+    remaining = list(evaluated)
+    fronts: list[list[tuple[DiffusionState[T], FitnessEvaluation]]] = []
+
+    while remaining:
+        # Find non-dominated solutions in remaining
+        front: list[tuple[DiffusionState[T], FitnessEvaluation]] = []
+
+        for candidate in remaining:
+            _, candidate_fitness = candidate
+            is_dominated = False
+
+            for other in remaining:
+                if other is candidate:
+                    continue
+                _, other_fitness = other
+                if other_fitness.dominates(candidate_fitness):
+                    is_dominated = True
+                    break
+
+            if not is_dominated:
+                front.append(candidate)
+
+        fronts.append(front)
+        remaining = [x for x in remaining if x not in front]
+
+    return fronts
+
+
+def nsga2_select(
+    candidates: Sequence[DiffusionState[T]],
+    evaluations: Sequence[FitnessEvaluation],
+    n_select: int | None = None,
+) -> list[tuple[DiffusionState[T], FitnessEvaluation]]:
+    """Select candidates from Pareto fronts using NSGA-II ranking.
+
+    Args:
+        candidates: Evolved candidate states.
+        evaluations: Corresponding fitness evaluations.
+        n_select: Number to select (default: all from front 0).
+
+    Returns:
+        Selected (state, evaluation) tuples from best fronts.
+    """
+    if len(candidates) != len(evaluations):
+        raise ValueError("Candidates and evaluations must have same length")
+
+    evaluated = list(zip(candidates, evaluations))
+    fronts = compute_pareto_fronts(evaluated)
+
+    if not fronts:
+        return []
+
+    # Select from fronts in order
+    selected: list[tuple[DiffusionState[T], FitnessEvaluation]] = []
+
+    for front in fronts:
+        if n_select is not None and len(selected) >= n_select:
+            break
+        selected.extend(front)
+
+    if n_select is not None:
+        selected = selected[:n_select]
+
+    return selected
+
+
+# ---------------------------------------------------------------------------
+# Fitness Evaluator Protocol
+# ---------------------------------------------------------------------------
+
+
+class FitnessEvaluator(Protocol[T]):
+    """Protocol for fitness evaluation of draft artefacts."""
+
+    def evaluate(
+        self,
+        draft: T,
+        responses: Sequence[ExpertResponse],
+        question: str,
+    ) -> FitnessEvaluation:
+        """Evaluate the draft on all fitness dimensions.
+
+        Args:
+            draft: The draft artefact to evaluate.
+            responses: Original expert responses for context.
+            question: The question being addressed.
+
+        Returns:
+            Complete fitness evaluation with scores and feedback.
+        """
+        ...
+
+
+# ---------------------------------------------------------------------------
+# LLM-as-Judge Evaluator
+# ---------------------------------------------------------------------------
+
+
+import logging
+import yaml
+
+from consensus.llm.client import LLMClient
+from consensus.summarise.prompts import PromptRenderer
+
+logger = logging.getLogger(__name__)
+
+
+class LLMFitnessEvaluator(Generic[T]):
+    """Evaluates draft fitness using LLM-as-judge with per-dimension prompts.
+
+    Each fitness dimension is evaluated by a separate prompt to maintain focus
+    and enable parallelization. Results are assembled into a complete evaluation.
+    """
+
+    # Dimension names in evaluation order
+    DIMENSIONS = [
+        "groundedness",
+        "coverage",
+        "atomicity",
+        "non_redundancy",
+        "relation_coherence",
+        "dissent_preservation",
+    ]
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        dimension_prompt_renderers: dict[str, PromptRenderer],
+    ) -> None:
+        """Initialize the evaluator.
+
+        Args:
+            llm_client: Client for LLM calls.
+            dimension_prompt_renderers: Mapping of dimension name to its prompt renderer.
+                Expected keys: 'groundedness', 'coverage', 'atomicity',
+                'non_redundancy', 'relation_coherence', 'dissent_preservation'.
+        """
+        self._llm_client = llm_client
+        self._dimension_renderers = dimension_prompt_renderers
+
+        # Validate that all required dimensions have renderers
+        missing = set(self.DIMENSIONS) - set(dimension_prompt_renderers.keys())
+        if missing:
+            raise ValueError(f"Missing prompt renderers for dimensions: {missing}")
+
+    def evaluate(
+        self,
+        draft: T,
+        responses: Sequence[ExpertResponse],
+        question: str,
+    ) -> FitnessEvaluation:
+        """Evaluate the draft using LLM judges for each dimension.
+
+        Each dimension is evaluated independently by its own prompt.
+        Results are assembled into a complete fitness evaluation.
+
+        Args:
+            draft: The draft artefact to evaluate.
+            responses: Original expert responses for context.
+            question: The question being addressed.
+
+        Returns:
+            Complete fitness evaluation with scores and feedback.
+        """
+        logger.info("Starting fitness evaluation across %d dimensions", len(self.DIMENSIONS))
+
+        dimension_scores: dict[str, FitnessScore] = {}
+
+        for dimension in self.DIMENSIONS:
+            logger.debug("Evaluating dimension: %s", dimension)
+
+            # Render dimension-specific prompt
+            renderer = self._dimension_renderers[dimension]
+            prompt = renderer.render(
+                question=question,
+                draft=draft,
+                responses=responses,
+            )
+
+            # Call LLM
+            llm_response = self._llm_client.generate(prompt)
+
+            # Parse dimension result
+            score = self._parse_dimension_result(llm_response.content, dimension)
+            dimension_scores[dimension] = score
+
+            logger.debug(
+                "Dimension %s: band=%d, score=%d/5",
+                dimension,
+                getattr(score, "band", 0),
+                score.score,
+            )
+
+        # Assemble into FitnessEvaluation
+        return FitnessEvaluation(
+            groundedness=dimension_scores["groundedness"],
+            coverage=dimension_scores["coverage"],
+            atomicity=dimension_scores["atomicity"],
+            non_redundancy=dimension_scores["non_redundancy"],
+            relation_coherence=dimension_scores["relation_coherence"],
+            dissent_preservation=dimension_scores["dissent_preservation"],
+        )
+
+    def _parse_dimension_result(self, llm_output: str, dimension: str) -> FitnessScore:
+        """Parse LLM YAML output for a single dimension.
+
+        Args:
+            llm_output: Raw LLM response text.
+            dimension: Name of the dimension being evaluated.
+
+        Returns:
+            FitnessScore for the dimension.
+        """
+        yaml_content = self._extract_yaml(llm_output)
+
+        try:
+            data = yaml.safe_load(yaml_content)
+        except yaml.YAMLError as e:
+            logger.warning("Failed to parse %s YAML: %s", dimension, e)
+            return self._default_score(dimension, f"Parse error: {e}")
+
+        if not isinstance(data, dict):
+            return self._default_score(dimension, "Output was not YAML dict")
+
+        # Extract fields with defaults
+        band = data.get("band", 1)
+        score = data.get("score", 1)
+        rationale = data.get("rationale", "No rationale provided")
+        suggestions = data.get("suggestions", [])
+
+        # Ensure suggestions is a list
+        if isinstance(suggestions, str):
+            suggestions = [suggestions]
+        elif not isinstance(suggestions, list):
+            suggestions = []
+
+        return FitnessScore(
+            dimension=dimension,
+            score=int(score),
+            rationale=str(rationale),
+            suggestions=tuple(str(s) for s in suggestions if s),
+        )
+
+    def _extract_yaml(self, text: str) -> str:
+        """Extract YAML block from LLM response."""
+        # Try to find ```yaml block
+        if "```yaml" in text:
+            start = text.find("```yaml") + 7
+            end = text.find("```", start)
+            if end > start:
+                return text[start:end].strip()
+
+        # Try to find ``` block
+        if "```" in text:
+            start = text.find("```") + 3
+            # Skip language identifier if present
+            newline = text.find("\n", start)
+            if newline > start:
+                start = newline + 1
+            end = text.find("```", start)
+            if end > start:
+                return text[start:end].strip()
+
+        # Assume entire response is YAML
+        return text.strip()
+
+    def _default_score(self, dimension: str, reason: str) -> FitnessScore:
+        """Return a default low score for a dimension that failed to parse."""
+        return FitnessScore(
+            dimension=dimension,
+            score=1,
+            rationale=f"Evaluation failed: {reason}",
+            suggestions=tuple(["Check LLM output format and prompt."]),
+        )
+

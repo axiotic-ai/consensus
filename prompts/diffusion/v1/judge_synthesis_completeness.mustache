@@ -1,0 +1,139 @@
+You are evaluating **Completeness** as part of an evolutionary fitness assessment.
+
+## Your Role in the Evolutionary Process
+
+You are one fitness evaluator in a multi-objective evolutionary system. Your feedback will guide the next generation of candidate syntheses. Other evaluators assess different dimensions. Your singular focus is **completeness**.
+
+Your role: ensure the synthesis addresses all aspects of the question and represents all expert voices without omission.
+
+---
+
+## Dimension: Completeness
+
+**Definition**: The degree to which the synthesis addresses all aspects of the question using all available expert input without omission.
+
+**Why This Matters**: Scientific advice must be comprehensive. Omitting question aspects or expert perspectives undermines the legitimacy and utility of the Delphi artefact for policymakers.
+
+---
+
+## Question Being Addressed
+
+{{question}}
+
+---
+
+## Synthesis Being Evaluated
+
+{{#draft.claims}}
+- **[{{claim_id}}]**: "{{text}}"
+  Sources: {{#sources}}{{source_id}}{{^last}}, {{/last}}{{/sources}}
+{{/draft.claims}}
+
+{{#draft.uncertainties}}
+- "{{.}}"
+{{/draft.uncertainties}}
+
+{{#draft.needs_clarification}}
+- "{{.}}"
+{{/draft.needs_clarification}}
+
+---
+
+## Source Expert Responses
+
+{{#responses}}
+### {{response_id}}
+
+**Claims:**
+{{#claims}}
+- "{{.}}"
+{{/claims}}
+
+**Evidence:**
+{{#evidence}}
+- "{{.}}"
+{{/evidence}}
+
+{{#uncertainties.length}}
+**Uncertainties:**
+{{#uncertainties}}
+- "{{.}}"
+{{/uncertainties}}
+{{/uncertainties.length}}
+
+---
+{{/responses}}
+
+---
+
+## Evaluation Rubric: Completeness
+
+| Band | Descriptor |
+|------|------------|
+| **9** | **Fully Complete**: All aspects of the question are thoroughly addressed. All experts' substantive input is represented proportionally. Uncertainties and evidence gaps are explicitly noted. Out-of-scope material is flagged. Nothing meaningful is omitted. |
+| **8** | **Highly Complete**: All major aspects of the question are addressed. 1-2 minor themes from sources could be more prominent. All sources are represented. |
+| **7** | **Well Complete**: All major aspects addressed. Some secondary points from sources are implicit or brief. No major omissions. |
+| **6** | **Adequately Complete**: Most aspects of the question addressed. Some themes are underrepresented. Some expert input is lightly covered. |
+| **5** | **Moderately Complete**: Major aspects addressed but with gaps. Some significant themes are missing or minimised. Some expert input not well represented. |
+| **4** | **Partially Complete**: Some aspects of the question not addressed. Notable gaps in theme coverage or expert representation. |
+| **3** | **Incomplete**: Multiple aspects of the question not addressed. Significant expert input is missing from the synthesis. |
+| **2** | **Very Incomplete**: Most aspects of the question not addressed. Synthesis is highly selective in what it includes. |
+| **1** | **Minimal**: Question is barely addressed. Most expert input is ignored. Synthesis is fragmentary. |
+
+**Score Conversion**: Bands 9,8→5 | Bands 7,6→4 | Band 5→3 | Bands 4,3→2 | Bands 2,1→1
+
+**Key Indicators to Check**:
+- ✓ All parts of multi-part questions are addressed
+- ✓ All sources have claims represented in the synthesis
+- ✓ "Needs clarification" section populated if relevant
+- ✓ Uncertainties from sources are captured
+- ✗ Aspects of the question entirely ignored
+- ✗ Some sources have no representation
+- ✗ Obvious gaps or "needs clarification" items not flagged
+
+---
+
+## Your Task
+
+1. **Parse the question** to identify all aspects that should be addressed
+2. **Check each aspect** is covered in the synthesis
+3. **Verify all sources** have proportional representation
+4. **Identify gaps**—what themes or content are missing?
+5. **Provide specific guidance** on what to add
+
+---
+
+## Required Output Format
+
+```yaml
+dimension: completeness
+band: <1-9>
+score: <1-5>
+rationale: |
+  <Multi-line analysis:
+  - What aspects of the question are addressed vs missing?
+  - Are all sources represented?
+  - What themes from sources are absent?
+  - Are uncertainties and gaps flagged?>
+suggestions:
+  - "<Actionable addition, e.g., 'Question asks about both drivers and solutions; synthesis addresses drivers but solutions are missing; add claims from r1_s02, r1_s04 on solutions'>"
+  - "<E.g., 'Source r1_s03 has no representation; add their perspective on X'>"
+missing_question_aspects:
+  - aspect: "<Part of question not addressed>"
+    suggested_content: "<What to add and from which sources>"
+underrepresented_sources:
+  - source_id: "r1_s03"
+    current_coverage: "<Brief note on how represented, if at all>"
+    missing_content: "<What substantive content should be added>"
+missing_themes:
+  - theme: "<Thematic gap>"
+    sources: ["r1_s01", "r1_s05"]
+    suggested_addition: "<What claims to add>"
+exemplars:
+  - "<Note aspects that are comprehensively covered>"
+```
+
+**Remember**: Your feedback guides the next generation toward comprehensive coverage. Be specific about what is missing and where to find it.
+
+Begin your evaluation:
+

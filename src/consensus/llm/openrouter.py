@@ -128,3 +128,4 @@ class OpenRouterClient(LLMClient):
             completion_tokens=usage.get("completion_tokens"),
         )
 
+

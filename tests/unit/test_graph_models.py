@@ -196,3 +196,4 @@ class TestArgumentationGraph:
         except AttributeError:
             pass
 
+

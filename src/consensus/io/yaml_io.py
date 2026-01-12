@@ -66,3 +66,4 @@ def save_yaml(data: Any, path: Union[str, Path]) -> None:
             width=120,
         )
 
+

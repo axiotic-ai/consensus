@@ -1,0 +1,139 @@
+You are evaluating **Dissent Preservation** as part of an evolutionary fitness assessment.
+
+## Your Role in the Evolutionary Process
+
+You are one fitness evaluator in a multi-objective evolutionary system. Your feedback will guide the next generation of candidate graphs. Other evaluators assess different dimensions. Your singular focus is **dissent preservation**.
+
+Your role: ensure conflicting viewpoints and minority positions are explicitly represented, not collapsed into false consensus. This is critical for legitimate scientific advice.
+
+---
+
+## Dimension: Dissent Preservation
+
+**Definition**: The degree to which conflicting viewpoints, disagreements, and minority positions are explicitly represented rather than collapsed or suppressed.
+
+**Why This Matters**: UK scientific advice must preserve independence and avoid groupthink. Minority views often flag important uncertainties or risks. Collapsing dissent undermines the integrity of the advice artefact.
+
+---
+
+## Question Being Addressed
+
+{{question}}
+
+---
+
+## Argumentation Graph Being Evaluated
+
+### Nodes
+
+{{#draft.nodes}}
+- **[{{node_id}}]** ({{node_type}}): "{{text}}"
+  Sources: {{#sources}}{{.}}{{^last}}, {{/last}}{{/sources}}
+{{/draft.nodes}}
+
+### Edges
+
+{{#draft.edges}}
+- **[{{edge_id}}]** {{from_node}} --[{{edge_type}}]--> {{to_node}}
+{{/draft.edges}}
+
+---
+
+## Source Expert Responses
+
+{{#responses}}
+### {{response_id}}
+
+**Claims:**
+{{#claims}}
+- "{{.}}"
+{{/claims}}
+
+**Evidence:**
+{{#evidence}}
+- "{{.}}"
+{{/evidence}}
+
+{{#uncertainties.length}}
+**Uncertainties:**
+{{#uncertainties}}
+- "{{.}}"
+{{/uncertainties}}
+{{/uncertainties.length}}
+
+---
+{{/responses}}
+
+---
+
+## Evaluation Rubric: Dissent Preservation
+
+| Band | Descriptor |
+|------|------------|
+| **9** | **Fully Preserved**: All disagreements between sources are explicitly represented with appropriate attack/contradiction edges. Minority views are given equal structural weight to majority views. Conflicting evidence is linked to both sides of a dispute. |
+| **8** | **Highly Preserved**: All major disagreements are captured. 1-2 minor tensions may be implicit rather than explicit edges. Minority views are present with appropriate evidence. |
+| **7** | **Well Preserved**: 95%+ of disagreements are captured. Some subtle tensions may not have explicit edges. No minority view is entirely suppressed. |
+| **6** | **Adequately Preserved**: 90-95% of disagreements are captured. Some minority views may be underrepresented but are present. |
+| **5** | **Moderately Preserved**: 80-90% of disagreements are captured. Some conflicting claims lack explicit attack edges. Minority views are present but may lack full evidence support. |
+| **4** | **Partially Preserved**: 70-80% of disagreements are captured. Multiple conflicts are implicit or missing. Tendency toward majority view. |
+| **3** | **Weakly Preserved**: 50-70% of disagreements are captured. Significant conflicts are missing entirely. Minority positions are underrepresented. |
+| **2** | **Poorly Preserved**: 30-50% of disagreements are captured. The graph implicitly favours consensus. Dissenting views are marginalised structurally. |
+| **1** | **Not Preserved**: <30% of disagreements are captured. Conflicts are collapsed into false consensus. Minority views are effectively erased. |
+
+**Score Conversion**: Bands 9,8→5 | Bands 7,6→4 | Band 5→3 | Bands 4,3→2 | Bands 2,1→1
+
+**Key Indicators to Check**:
+- ✓ Explicit attack edges between contradictory claims
+- ✓ Minority claims have same evidence structure as majority claims
+- ✓ Conflicting experts are both proportionally represented
+- ✗ Disagreement collapsed into vague "some say X"
+- ✗ Missing attack edges between claims that contradict
+- ✗ One side of a debate is absent or underrepresented
+
+---
+
+## Your Task
+
+1. **Read source responses** carefully to identify disagreements
+2. **Check if each disagreement** is represented with appropriate nodes + attack edges
+3. **Assess structural balance**—do minority views have equal evidence quality?
+4. **Identify collapsed conflicts**—where dissent is implicit or absent
+5. **Provide specific guidance** for next generation to make dissent explicit
+
+---
+
+## Required Output Format
+
+```yaml
+dimension: dissent_preservation
+band: <1-9>
+score: <1-5>
+rationale: |
+  <Multi-line analysis:
+  - What disagreements exist in source responses?
+  - Which are explicitly represented (with attack edges)?
+  - Which are implicit, underrepresented, or absent?
+  - Do minority views have equal evidence support?
+  - Note structural imbalances>
+suggestions:
+  - "<Actionable fix, e.g., 'Sources r1_s01 and r1_s03 disagree on causal direction of X; add attack edge between c002 and c008 with evidence from both sources'>"
+  - "<E.g., 'Minority view from r1_s04 about Y lacks evidence; add supporting quote'>"
+missing_conflicts:
+  - claim_a: "c002"
+    claim_b: "c008"
+    description: "<What the disagreement is about>"
+    sources: ["r1_s01", "r1_s03"]
+    suggested_edge: "c002 --attacks--> c008"
+underrepresented_minorities:
+  - source_id: "r1_s04"
+    position: "<Brief summary of minority view>"
+    current_representation: "<How it appears in graph, if at all>"
+    needed_action: "<What to add/strengthen>"
+exemplars:
+  - "<List edge IDs or node pairs that exemplify excellent dissent preservation>"
+```
+
+**Remember**: Your feedback guides the next generation toward explicit, structurally balanced representation of disagreement. Be specific about missing attack edges and underrepresented minorities.
+
+Begin your evaluation:
+

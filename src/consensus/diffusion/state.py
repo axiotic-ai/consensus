@@ -8,9 +8,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Generic, TypeVar
+from typing import TYPE_CHECKING, Generic, TypeVar
 
 from consensus.diffusion.protocols import RetrievalResult
+
+if TYPE_CHECKING:
+    from consensus.diffusion.fitness import FitnessEvaluation
 
 # Type variable for the artefact being refined
 T = TypeVar("T")
@@ -20,8 +23,8 @@ T = TypeVar("T")
 class DenoiseStep:
     """Record of a single denoising step for audit trail.
 
-    Captures what gaps were identified, what was retrieved, and
-    what changes were made, supporting reproducibility and debugging.
+    Captures what gaps were identified, what was retrieved, what
+    fitness scores were achieved, and what changes were made.
 
     Attributes:
         step_number: The step index (0-based).
@@ -30,6 +33,7 @@ class DenoiseStep:
         retrieval_queries: Queries sent to the retriever.
         retrieved_items: Items retrieved for this step.
         changes_summary: Human-readable summary of changes made.
+        fitness_evaluation: Optional fitness scores from LLM judge.
     """
 
     step_number: int
@@ -38,6 +42,7 @@ class DenoiseStep:
     retrieval_queries: list[str] = field(default_factory=list)
     retrieved_items: list[RetrievalResult] = field(default_factory=list)
     changes_summary: str = ""
+    fitness_evaluation: FitnessEvaluation | None = None
 
 
 @dataclass
@@ -75,6 +80,7 @@ class DiffusionState(Generic[T]):
         queries: list[str],
         retrieved: list[RetrievalResult],
         changes_summary: str,
+        fitness_evaluation: FitnessEvaluation | None = None,
     ) -> None:
         """Record a completed denoising step.
 
@@ -84,6 +90,7 @@ class DiffusionState(Generic[T]):
             queries: Retrieval queries used.
             retrieved: Items retrieved.
             changes_summary: Summary of changes made.
+            fitness_evaluation: Optional fitness scores from this step.
         """
         step = DenoiseStep(
             step_number=self.current_step,
@@ -92,6 +99,7 @@ class DiffusionState(Generic[T]):
             retrieval_queries=queries,
             retrieved_items=retrieved,
             changes_summary=changes_summary,
+            fitness_evaluation=fitness_evaluation,
         )
         self.steps.append(step)
         self.current_draft = refined_draft
@@ -109,12 +117,41 @@ class DiffusionState(Generic[T]):
         """
         trace: list[dict[str, object]] = []
         for step in self.steps:
-            trace.append({
+            step_trace: dict[str, object] = {
                 "step": step.step_number,
                 "timestamp": step.timestamp.isoformat(),
                 "gaps_count": len(step.gaps_identified),
                 "retrieved_count": len(step.retrieved_items),
                 "changes_summary": step.changes_summary,
-            })
+            }
+
+            # Include fitness scores if available
+            if step.fitness_evaluation is not None:
+                step_trace["fitness"] = {
+                    "groundedness": step.fitness_evaluation.groundedness.score,
+                    "coverage": step.fitness_evaluation.coverage.score,
+                    "atomicity": step.fitness_evaluation.atomicity.score,
+                    "non_redundancy": step.fitness_evaluation.non_redundancy.score,
+                    "relation_coherence": step.fitness_evaluation.relation_coherence.score,
+                    "dissent_preservation": step.fitness_evaluation.dissent_preservation.score,
+                }
+
+            trace.append(step_trace)
         return trace
 
+    def get_fitness_history(self) -> list[dict[str, int]]:
+        """Return fitness scores across all steps.
+
+        Useful for tracking improvement over the evolution.
+
+        Returns:
+            List of fitness score dicts per step.
+        """
+        history: list[dict[str, int]] = []
+        for step in self.steps:
+            if step.fitness_evaluation is not None:
+                history.append({
+                    s.dimension: s.score
+                    for s in step.fitness_evaluation.all_scores()
+                })
+        return history

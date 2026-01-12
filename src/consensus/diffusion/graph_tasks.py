@@ -218,15 +218,17 @@ class GraphDenoiser:
         draft: ArgumentationGraph,
         retrieved_context: list[RetrievalResult],
         step: int,
+        fitness_feedback: str | None = None,
     ) -> ArgumentationGraph:
         """Perform one denoising step on the graph.
 
-        Uses retrieved context to add missing nodes, improve evidence
-        linking, and refine claim atomicity.
+        Uses retrieved context and fitness feedback to add missing nodes,
+        improve evidence linking, and refine claim atomicity.
 
         Args:
             draft: Current graph draft.
             retrieved_context: Context retrieved for this step.
+            fitness_feedback: Optional feedback from fitness evaluation.
             step: Current step number.
 
         Returns:
@@ -362,4 +364,5 @@ class GraphMerger:
             nodes=tuple(all_nodes.values()),
             edges=tuple(all_edges.values()),
         )
+
 

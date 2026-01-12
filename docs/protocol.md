@@ -21,7 +21,7 @@ This supports a "scientific opinion" as a **transparent, versioned artefact** th
 - The system **must not** act as an adjudicator. It must not introduce new claims or policy positions.
 - The system is a facilitation mechanism to reduce coordination cost and preserve traceability.
 
-UK SAC governance emphasises independence and appropriate boundaries of advice; SACs provide advice to inform policy and should not serve to represent external stakeholder positions (CoPSAC).
+UK SAC governance emphasises independence and appropriate boundaries of advice; SACs provide advice to inform policy and should not serve to represent external stakeholder positions.
 
 The "Principles of scientific advice to government" set out rules of engagement for independent advice.
 
@@ -93,7 +93,7 @@ Use a multiobjective EA (e.g., NSGA-II) to avoid overcompressing dissent:
 
 NSGA-II is a standard fast elitist multiobjective evolutionary algorithm suitable for maintaining a diverse Pareto front.
 
-### 5.2 Stage B — Graph construction (argumentation/knowledge graph)
+### 5.2 Stage B — Graph construction (argumentation graph)
 
 **Goal:** produce a traceable relation graph that supports synthesis, surfacing support and conflict.
 
@@ -208,7 +208,7 @@ This preserves Delphi's controlled feedback + iteration while reducing facilitat
 
 ---
 
-## 7. YAML schemas (v1)
+## 7. Example YAML schemas (v1)
 
 ### 7.1 Input YAML (elicitation)
 
@@ -374,11 +374,4 @@ Every generated artefact must record:
 
 ---
 
-## References
-
-- CoPSAC: Code of Practice for Scientific Advisory Committees
-- UK Government Office for Science: Principles of scientific advice to government
-- NSGA-II: Deb et al., "A fast and elitist multiobjective genetic algorithm: NSGA-II"
-- Argumentation Knowledge Graphs: ACL Anthology research on argument mining and knowledge graph construction
-- Test-Time Diffusion: Retrieval-augmented iterative refinement approaches
 

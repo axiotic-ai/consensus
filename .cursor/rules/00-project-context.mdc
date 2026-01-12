@@ -19,3 +19,6 @@ alwaysApply: true
 # Operating posture
 - Neutral facilitator tone.
 - Outputs must support independence, transparency, and explicit uncertainty; preserve dissent as a first-class artefact.
+
+# Protocol
+- “Protocol is defined in `docs/protocol.md`; follow it when generating code, schemas, tests, or artefact formats.”

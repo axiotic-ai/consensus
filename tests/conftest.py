@@ -18,3 +18,4 @@ def prompts_dir() -> Path:
     """Return path to the prompts directory."""
     return Path(__file__).parent.parent / "prompts"
 
+

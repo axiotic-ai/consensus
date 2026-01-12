@@ -234,16 +234,18 @@ class SynthesisDenoiser:
         draft: Synthesis,
         retrieved_context: list[RetrievalResult],
         step: int,
+        fitness_feedback: str | None = None,
     ) -> Synthesis:
         """Perform one denoising step on the synthesis.
 
-        Uses retrieved context to strengthen evidence, add
-        counterarguments, and improve claim coverage.
+        Uses retrieved context and fitness feedback to strengthen evidence,
+        add counterarguments, and improve claim coverage.
 
         Args:
             draft: Current synthesis draft.
             retrieved_context: Context retrieved for this step.
             step: Current step number.
+            fitness_feedback: Optional feedback from fitness evaluation.
 
         Returns:
             Refined synthesis.
@@ -410,4 +412,5 @@ class SynthesisMerger:
             areas_of_disagreement=tuple(all_disagreement),
             uncertainties=tuple(all_uncertainties),
         )
+
 

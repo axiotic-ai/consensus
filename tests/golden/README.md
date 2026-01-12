@@ -35,3 +35,4 @@ When intentionally changing output format:
 3. Update expected files if changes are correct
 4. Commit with explanation of format change
 
+

@@ -55,6 +55,15 @@ uncertainties:
 - {{.}}
 {{/gaps}}
 
+{{#fitness_feedback}}
+## Quality Evaluation Feedback
+
+The current synthesis was evaluated by a quality judge. **Prioritize addressing these issues:**
+
+{{{fitness_feedback}}}
+
+{{/fitness_feedback}}
+
 ## Retrieved Context
 
 {{#retrieved_context}}
@@ -91,4 +100,5 @@ uncertainties:
 ```
 
 Begin your refinement:
+
 

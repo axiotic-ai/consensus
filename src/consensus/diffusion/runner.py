@@ -1,7 +1,8 @@
 """Test-Time Diffusion runner.
 
 Implements the main TTD loop: generate parallel drafts, evolve each
-through denoising steps with retrieval, then merge into final artefact.
+through denoising steps with retrieval and fitness evaluation, then
+merge into final artefact using NSGA-II selection.
 """
 
 from __future__ import annotations
@@ -9,11 +10,14 @@ from __future__ import annotations
 import logging
 import uuid
 from dataclasses import dataclass
-from typing import Generic, Sequence, TypeVar
+from typing import TYPE_CHECKING, Generic, Sequence, TypeVar
 
 from consensus.diffusion.protocols import Denoiser, DraftGenerator, Merger, Retriever
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import ArgumentationGraph, ExpertResponse
+
+if TYPE_CHECKING:
+    from consensus.diffusion.fitness import FitnessEvaluator, FitnessEvaluation
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +34,18 @@ class TTDConfig:
         n_denoise_steps: Number of denoising iterations per candidate.
         retrieval_top_k: Number of items to retrieve per denoising step.
         parallel_execution: Whether to execute trajectories in parallel.
+        use_fitness_feedback: Whether to include fitness feedback in denoising.
+        use_nsga2_selection: Whether to use NSGA-II for candidate selection.
+        fitness_threshold: Minimum score (1-5) to consider a dimension "weak".
     """
 
     n_initial_drafts: int = 3
     n_denoise_steps: int = 2
     retrieval_top_k: int = 5
     parallel_execution: bool = False  # Sequential by default for simplicity
+    use_fitness_feedback: bool = True
+    use_nsga2_selection: bool = True
+    fitness_threshold: int = 3  # Dimensions scoring <= this get feedback
 
 
 class TTDRunner(Generic[T]):
@@ -46,9 +56,9 @@ class TTDRunner(Generic[T]):
     Implements the TTD-DR pattern from "Deep Researcher with Test-Time
     Diffusion" (arxiv.org/abs/2507.16075):
     1. Generate N initial drafts (parallel candidates)
-    2. Each draft undergoes S denoising steps
-    3. Each denoising step uses retrieval to inform refinement
-    4. Final candidates are merged into a single artefact
+    2. Each draft undergoes S denoising steps with fitness evaluation
+    3. Each denoising step uses retrieval + fitness feedback to inform refinement
+    4. Final candidates are ranked via NSGA-II and merged
 
     The class is generic over the artefact type T (ArgumentationGraph
     or Synthesis), with task-specific behavior provided by the
@@ -62,6 +72,7 @@ class TTDRunner(Generic[T]):
         retriever: Retriever,
         merger: Merger[T],
         config: TTDConfig | None = None,
+        fitness_evaluator: FitnessEvaluator[T] | None = None,
     ) -> None:
         """Initialize the TTD runner.
 
@@ -71,12 +82,14 @@ class TTDRunner(Generic[T]):
             retriever: Retrieves context for denoising.
             merger: Merges final candidates.
             config: TTD configuration parameters.
+            fitness_evaluator: Optional LLM-based fitness evaluator.
         """
         self._draft_generator = draft_generator
         self._denoiser = denoiser
         self._retriever = retriever
         self._merger = merger
         self._config = config or TTDConfig()
+        self._fitness_evaluator = fitness_evaluator
 
     @property
     def config(self) -> TTDConfig:
@@ -101,9 +114,10 @@ class TTDRunner(Generic[T]):
             The final merged artefact.
         """
         logger.info(
-            "Starting TTD run: %d drafts, %d steps each",
+            "Starting TTD run: %d drafts, %d steps each, fitness=%s",
             self._config.n_initial_drafts,
             self._config.n_denoise_steps,
+            self._fitness_evaluator is not None,
         )
 
         # Stage 1: Generate initial drafts
@@ -127,9 +141,17 @@ class TTDRunner(Generic[T]):
 
         # Stage 2: Evolve each trajectory through denoising steps
         for state in states:
-            self._evolve_trajectory(state, responses, graph)
+            self._evolve_trajectory(state, question, responses, graph)
 
-        # Stage 3: Merge final candidates
+        # Stage 3: NSGA-II selection (if enabled and fitness evaluator available)
+        if (
+            self._fitness_evaluator is not None
+            and self._config.use_nsga2_selection
+            and len(states) > 1
+        ):
+            states = self._nsga2_select(states, question, responses)
+
+        # Stage 4: Merge final candidates
         logger.info("Merging %d final candidates", len(states))
         final_artefact = self._merger.merge(states)
 
@@ -138,6 +160,7 @@ class TTDRunner(Generic[T]):
     def _evolve_trajectory(
         self,
         state: DiffusionState[T],
+        question: str,
         responses: Sequence[ExpertResponse],
         graph: ArgumentationGraph | None,
     ) -> None:
@@ -145,6 +168,7 @@ class TTDRunner(Generic[T]):
 
         Args:
             state: The trajectory state to evolve.
+            question: The question being addressed.
             responses: Expert responses for retrieval.
             graph: Optional graph for retrieval.
         """
@@ -155,6 +179,26 @@ class TTDRunner(Generic[T]):
         )
 
         for step in range(state.total_steps):
+            # Evaluate fitness before denoising (if evaluator available)
+            fitness_feedback: str | None = None
+            fitness_evaluation: FitnessEvaluation | None = None
+
+            if self._fitness_evaluator is not None and self._config.use_fitness_feedback:
+                fitness_evaluation = self._fitness_evaluator.evaluate(
+                    draft=state.current_draft,
+                    responses=responses,
+                    question=question,
+                )
+                fitness_feedback = fitness_evaluation.to_feedback()
+
+                logger.debug(
+                    "Step %d fitness: groundedness=%d coverage=%d atomicity=%d",
+                    step,
+                    fitness_evaluation.groundedness.score,
+                    fitness_evaluation.coverage.score,
+                    fitness_evaluation.atomicity.score,
+                )
+
             # Identify gaps in current draft
             gaps = self._denoiser.identify_gaps(state.current_draft)
             logger.debug("Step %d: identified %d gaps", step, len(gaps))
@@ -184,12 +228,20 @@ class TTDRunner(Generic[T]):
                 len(unique_retrieved),
             )
 
-            # Denoise the draft
+            # Denoise the draft (with fitness feedback if available)
             refined = self._denoiser.denoise(
                 draft=state.current_draft,
                 retrieved_context=unique_retrieved,
                 step=step,
+                fitness_feedback=fitness_feedback,
             )
+
+            # Build changes summary
+            changes_summary = f"Step {step}: refined based on {len(unique_retrieved)} retrieved items"
+            if fitness_evaluation is not None:
+                weak_dims = [s.dimension for s in fitness_evaluation.weakest_dimensions()]
+                if weak_dims:
+                    changes_summary += f"; addressed weak dimensions: {', '.join(weak_dims)}"
 
             # Record the step
             state.record_step(
@@ -197,10 +249,58 @@ class TTDRunner(Generic[T]):
                 gaps=gaps,
                 queries=gaps[: self._config.retrieval_top_k],
                 retrieved=unique_retrieved,
-                changes_summary=f"Step {step}: refined based on {len(unique_retrieved)} retrieved items",
+                changes_summary=changes_summary,
+                fitness_evaluation=fitness_evaluation,
             )
 
         logger.debug("Trajectory %s evolution complete", state.trajectory_id)
+
+    def _nsga2_select(
+        self,
+        states: list[DiffusionState[T]],
+        question: str,
+        responses: Sequence[ExpertResponse],
+    ) -> list[DiffusionState[T]]:
+        """Select candidates using NSGA-II Pareto ranking.
+
+        Args:
+            states: All evolved trajectory states.
+            question: The question being addressed.
+            responses: Expert responses for evaluation context.
+
+        Returns:
+            Selected states from the Pareto front.
+        """
+        from consensus.diffusion.fitness import nsga2_select
+
+        if self._fitness_evaluator is None:
+            return states
+
+        # Evaluate final fitness for each candidate
+        evaluations: list[FitnessEvaluation] = []
+        for state in states:
+            evaluation = self._fitness_evaluator.evaluate(
+                draft=state.current_draft,
+                responses=responses,
+                question=question,
+            )
+            evaluations.append(evaluation)
+
+        # Use NSGA-II to select from Pareto fronts
+        selected = nsga2_select(
+            candidates=states,
+            evaluations=evaluations,
+            n_select=None,  # Take all from front 0
+        )
+
+        logger.info(
+            "NSGA-II selection: %d candidates -> %d from Pareto front",
+            len(states),
+            len(selected),
+        )
+
+        # Return just the states (not the evaluations)
+        return [s for s, _ in selected]
 
     def run_single_trajectory(
         self,
@@ -234,7 +334,6 @@ class TTDRunner(Generic[T]):
             total_steps=self._config.n_denoise_steps,
         )
 
-        self._evolve_trajectory(state, responses, graph)
+        self._evolve_trajectory(state, question, responses, graph)
 
         return state.current_draft, state
-

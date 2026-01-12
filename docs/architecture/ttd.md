@@ -146,7 +146,7 @@ Query: "Missing evidence for claim about funding"
         │
         └──▶ Raw Responses ──▶ Matching text spans
         
-Results ranked by keyword overlap (production: use embeddings)
+Results ranked by embeddings
 ```
 
 Configurable weights:
@@ -182,16 +182,101 @@ Expert Responses
 ```python
 @dataclass(frozen=True)
 class TTDConfig:
-    n_initial_drafts: int = 3      # Parallel candidates
-    n_denoise_steps: int = 2       # Refinement iterations
-    retrieval_top_k: int = 5       # Items retrieved per step
-    parallel_execution: bool = False  # Future: async execution
+    n_initial_drafts: int = 3           # Parallel candidates
+    n_denoise_steps: int = 2            # Refinement iterations
+    retrieval_top_k: int = 5            # Items retrieved per step
+    parallel_execution: bool = False    # Future: async execution
+    use_fitness_feedback: bool = True   # Include fitness in denoising
+    use_nsga2_selection: bool = True    # Use Pareto selection at merge
+    fitness_threshold: int = 3          # Scores <= this get feedback
 ```
 
 **Tradeoffs**:
 - More drafts → better coverage, higher cost
 - More steps → better refinement, diminishing returns
 - Higher top_k → more context, potential noise
+- Fitness evaluation → better guidance, additional LLM calls
+
+## Fitness Evaluation (LLM-as-Judge)
+
+Each denoising step can optionally evaluate the draft using an LLM judge with explicit rubrics.
+
+### Fitness Dimensions
+
+| Dimension | Description | Hard Constraint |
+|-----------|-------------|-----------------|
+| `groundedness` | Every claim has verbatim evidence | Yes (must be 5) |
+| `coverage` | All major content from sources represented | No |
+| `atomicity` | Each claim is a single proposition | No |
+| `non_redundancy` | Claims are distinct without duplication | No |
+| `relation_coherence` | Edges/agreement levels are justified | No |
+| `dissent_preservation` | Conflicting viewpoints are preserved | No |
+
+### Scoring Rubric (1-5 scale)
+
+Each dimension uses a rubric with clear criteria:
+
+| Score | Meaning |
+|-------|---------|
+| 5 | Perfect — no issues |
+| 4 | Very good — minor gaps |
+| 3 | Moderate — several issues |
+| 2 | Poor — significant problems |
+| 1 | Failing — major deficiencies |
+
+### Feedback Loop
+
+```
+┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│   Draft     │────▶│  LLM Judge       │────▶│ FitnessEvaluation│
+└─────────────┘     │  (rubric prompt) │     │  - scores        │
+                    └──────────────────┘     │  - rationales    │
+                                             │  - suggestions   │
+                                             └────────┬────────┘
+                                                      │
+                                                      ▼
+                                             ┌─────────────────┐
+                                             │ .to_feedback()  │
+                                             │ → weak dims     │
+                                             │ → suggestions   │
+                                             └────────┬────────┘
+                                                      │
+                                                      ▼
+                                             ┌─────────────────┐
+                                             │ Denoiser Prompt │
+                                             │ + fitness_feedback
+                                             └─────────────────┘
+```
+
+The fitness feedback is injected into the denoiser prompt, providing specific guidance:
+
+```
+## Quality Evaluation Feedback
+
+### Groundedness (Score: 3/5)
+**Issue**: Some claims lack verbatim evidence quotes.
+**Suggested improvements**:
+- Add evidence for node c003
+- Link evidence e005 to claim c002
+```
+
+### NSGA-II Selection
+
+After all trajectories complete, NSGA-II ranks candidates by Pareto dominance:
+
+```python
+# Pareto dominance: A dominates B if
+# - A >= B on ALL dimensions
+# - A > B on AT LEAST ONE dimension
+
+Candidate A: (5, 5, 4, 4, 5, 4)  ←─┐
+Candidate B: (5, 4, 4, 4, 5, 4)    │ A dominates B
+                                   │
+Front 0: [A, C]  ← Non-dominated (neither dominates the other)
+Front 1: [B]     ← Dominated by front 0
+```
+
+Selection takes candidates from front 0 for merging, discarding dominated candidates.
 
 ## Prompt Templates
 
@@ -200,11 +285,13 @@ Located in `prompts/diffusion/v1/`:
 | Template | Purpose |
 |----------|---------|
 | `graph_draft.mustache` | Initial extraction prompt |
-| `graph_denoise.mustache` | Graph refinement with gaps/context |
+| `graph_denoise.mustache` | Graph refinement with gaps/context/fitness |
 | `graph_merge.mustache` | Multi-graph merging |
 | `synthesis_draft.mustache` | Initial synthesis prompt |
 | `synthesis_denoise.mustache` | Synthesis refinement |
 | `synthesis_merge.mustache` | Multi-synthesis merging |
+| `judge_graph.mustache` | Rubric-based graph evaluation |
+| `judge_synthesis.mustache` | Rubric-based synthesis evaluation |
 
 ## Audit Trail
 
@@ -217,14 +304,30 @@ Every run produces a trace via `DiffusionState.get_trace()`:
         "timestamp": "2026-01-09T10:30:00Z",
         "gaps_count": 3,
         "retrieved_count": 8,
-        "changes_summary": "Added 2 nodes, linked 3 evidence quotes"
+        "changes_summary": "Step 0: refined; addressed weak dimensions: coverage, atomicity",
+        "fitness": {
+            "groundedness": 4,
+            "coverage": 3,
+            "atomicity": 3,
+            "non_redundancy": 4,
+            "relation_coherence": 4,
+            "dissent_preservation": 4
+        }
     },
     {
         "step": 1,
         "timestamp": "2026-01-09T10:30:15Z",
         "gaps_count": 1,
         "retrieved_count": 4,
-        "changes_summary": "Added counterargument, refined claim atomicity"
+        "changes_summary": "Step 1: refined; addressed weak dimensions: groundedness",
+        "fitness": {
+            "groundedness": 5,
+            "coverage": 4,
+            "atomicity": 4,
+            "non_redundancy": 4,
+            "relation_coherence": 5,
+            "dissent_preservation": 4
+        }
     }
 ]
 ```
@@ -233,13 +336,13 @@ Every run produces a trace via `DiffusionState.get_trace()`:
 
 1. **Embedding-based retrieval**: Replace keyword overlap with semantic search
 2. **Async parallel execution**: Run trajectories concurrently
-3. **Adaptive step count**: Early-stop when gaps fall below threshold
-4. **Fitness scoring**: NSGA-II for multi-objective optimisation (per protocol)
-5. **LLM-as-judge**: Evaluate drafts during evolution to guide selection
+3. **Adaptive step count**: Early-stop when fitness scores plateau
+4. **Crowding distance**: Full NSGA-II with diversity preservation
 
 ## References
 
 - Han et al., "Deep Researcher with Test-Time Diffusion" (2025) — [arxiv.org/abs/2507.16075](https://arxiv.org/abs/2507.16075)
 - Protocol Section 5.4: Test-Time Diffusion-inspired denoising
 - Protocol Section 5.5: Evolutionary synthesis optimisation
+
 
