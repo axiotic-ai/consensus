@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Generic, TypeVar
 from consensus.diffusion.protocols import RetrievalResult
 
 if TYPE_CHECKING:
+    from consensus.config import SamplingConfig
     from consensus.diffusion.fitness import FitnessEvaluation
 
 # Type variable for the artefact being refined
@@ -59,6 +60,9 @@ class DiffusionState(Generic[T]):
         steps: History of denoising steps applied.
         total_steps: Total number of denoising steps to run.
         is_complete: Whether all denoising steps have been applied.
+        sampling_config: LLM sampling parameters for this trajectory.
+            Each trajectory can have different sampling params for
+            evolutionary diversity (as per TTD-DR paper).
     """
 
     trajectory_id: str
@@ -67,6 +71,7 @@ class DiffusionState(Generic[T]):
     steps: list[DenoiseStep] = field(default_factory=list)
     total_steps: int = 0
     is_complete: bool = False
+    sampling_config: SamplingConfig | None = None
 
     @property
     def current_step(self) -> int:
@@ -106,6 +111,20 @@ class DiffusionState(Generic[T]):
 
         if self.current_step >= self.total_steps:
             self.is_complete = True
+
+    def get_sampling_info(self) -> dict[str, float | int] | None:
+        """Return sampling config as a dict if set.
+
+        Returns:
+            Dict with temperature, top_p, top_k or None if no config.
+        """
+        if self.sampling_config is None:
+            return None
+        return {
+            "temperature": self.sampling_config.temperature,
+            "top_p": self.sampling_config.top_p,
+            "top_k": self.sampling_config.top_k,
+        }
 
     def get_trace(self) -> list[dict[str, object]]:
         """Return a serializable trace of the evolution.

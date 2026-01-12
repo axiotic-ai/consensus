@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, Sequence, TypeVar
 
 if TYPE_CHECKING:
+    from consensus.config import SamplingConfig
     from consensus.domain.models import ArgumentationGraph, ExpertResponse
     from consensus.diffusion.state import DiffusionState
 
@@ -133,6 +134,7 @@ class GapIdentifier(Protocol[T]):
         self,
         draft: T,
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> list[IdentifiedGap]:
         """Identify gaps and generate retrieval queries.
 
@@ -140,6 +142,7 @@ class GapIdentifier(Protocol[T]):
             draft: The current draft artefact.
             fitness_feedback: Optional feedback from fitness evaluation
                 highlighting weak dimensions and specific issues.
+            sampling: Optional sampling parameters for evolutionary diversity.
 
         Returns:
             List of identified gaps, each with a description and query.
@@ -161,6 +164,7 @@ class GapResolver(Protocol[T]):
         gaps: list[IdentifiedGap],
         retrieved: list[RetrievalResult],
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> T:
         """Synthesize retrieved content to fill gaps and refine draft.
 
@@ -169,6 +173,7 @@ class GapResolver(Protocol[T]):
             gaps: Identified gaps with their retrieval queries.
             retrieved: Content retrieved for the gap queries.
             fitness_feedback: Optional feedback from fitness evaluation.
+            sampling: Optional sampling parameters for evolutionary diversity.
 
         Returns:
             Refined draft artefact with gaps resolved.

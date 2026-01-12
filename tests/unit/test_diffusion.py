@@ -7,6 +7,7 @@ from typing import Sequence
 
 import pytest
 
+from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import RetrievalResult
 from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever
 from consensus.diffusion.runner import TTDRunner, TTDConfig
@@ -209,6 +210,65 @@ class TestDiffusionState:
         assert trace[0]["retrieved_count"] == 1
 
 
+class TestDiffusionStateSampling:
+    """Tests for DiffusionState sampling config."""
+
+    def test_state_with_sampling_config(self) -> None:
+        """State can hold a sampling config."""
+        sampling = SamplingConfig(temperature=0.7, top_p=0.9, top_k=40)
+        state: DiffusionState[str] = DiffusionState(
+            trajectory_id="test",
+            current_draft="draft",
+            initial_draft="draft",
+            total_steps=2,
+            sampling_config=sampling,
+        )
+
+        assert state.sampling_config is not None
+        assert state.sampling_config.temperature == 0.7
+        assert state.sampling_config.top_p == 0.9
+        assert state.sampling_config.top_k == 40
+
+    def test_state_without_sampling_config(self) -> None:
+        """State can be created without sampling config."""
+        state: DiffusionState[str] = DiffusionState(
+            trajectory_id="test",
+            current_draft="draft",
+            initial_draft="draft",
+            total_steps=2,
+        )
+
+        assert state.sampling_config is None
+
+    def test_get_sampling_info(self) -> None:
+        """get_sampling_info returns dict when sampling is set."""
+        sampling = SamplingConfig(temperature=0.8, top_p=0.95, top_k=20)
+        state: DiffusionState[str] = DiffusionState(
+            trajectory_id="test",
+            current_draft="draft",
+            initial_draft="draft",
+            total_steps=1,
+            sampling_config=sampling,
+        )
+
+        info = state.get_sampling_info()
+        assert info is not None
+        assert info["temperature"] == 0.8
+        assert info["top_p"] == 0.95
+        assert info["top_k"] == 20
+
+    def test_get_sampling_info_none(self) -> None:
+        """get_sampling_info returns None when no sampling config."""
+        state: DiffusionState[str] = DiffusionState(
+            trajectory_id="test",
+            current_draft="draft",
+            initial_draft="draft",
+            total_steps=1,
+        )
+
+        assert state.get_sampling_info() is None
+
+
 # ---------------------------------------------------------------------------
 # HybridRetriever tests
 # ---------------------------------------------------------------------------
@@ -329,4 +389,41 @@ class TestDenoiseStep:
         assert step.step_number == 0
         assert len(step.gaps_identified) == 2
         assert step.changes_summary == "Initial refinement"
+
+
+# ---------------------------------------------------------------------------
+# TTDConfig sampling tests
+# ---------------------------------------------------------------------------
+
+
+class TestTTDConfigSampling:
+    """Tests for TTDConfig sampling parameters."""
+
+    def test_default_sampling_config(self) -> None:
+        """Default config enables sampling randomization."""
+        config = TTDConfig()
+        assert config.randomize_sampling is True
+        assert config.temp_range == (0.5, 1.2)
+        assert config.top_p_range == (0.8, 1.0)
+        assert config.top_k_choices == (0, 20, 40, 100)
+
+    def test_disable_sampling_randomization(self) -> None:
+        """Can disable sampling randomization."""
+        config = TTDConfig(randomize_sampling=False)
+        assert config.randomize_sampling is False
+
+    def test_custom_temp_range(self) -> None:
+        """Can customize temperature range."""
+        config = TTDConfig(temp_range=(0.1, 0.5))
+        assert config.temp_range == (0.1, 0.5)
+
+    def test_custom_top_p_range(self) -> None:
+        """Can customize top_p range."""
+        config = TTDConfig(top_p_range=(0.9, 0.99))
+        assert config.top_p_range == (0.9, 0.99)
+
+    def test_custom_top_k_choices(self) -> None:
+        """Can customize top_k choices."""
+        config = TTDConfig(top_k_choices=(10, 50))
+        assert config.top_k_choices == (10, 50)
 

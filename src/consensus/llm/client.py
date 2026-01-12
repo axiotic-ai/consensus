@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
+
+if TYPE_CHECKING:
+    from consensus.config import SamplingConfig
 
 
 @dataclass(frozen=True)
@@ -28,15 +31,21 @@ class LLMClient(ABC):
     """Abstract base class for LLM clients.
 
     Implementations must provide a `generate` method that takes a prompt
-    and returns the generated text.
+    and returns the generated text, optionally with sampling parameters.
     """
 
     @abstractmethod
-    def generate(self, prompt: str) -> LLMResponse:
+    def generate(
+        self,
+        prompt: str,
+        sampling: SamplingConfig | None = None,
+    ) -> LLMResponse:
         """Generate a response for the given prompt.
 
         Args:
             prompt: The input prompt.
+            sampling: Optional sampling parameters (temperature, top_p, top_k).
+                If None, uses provider defaults.
 
         Returns:
             LLMResponse containing the generated content.
@@ -45,5 +54,3 @@ class LLMClient(ABC):
             ConsensusError: If the request fails after retries.
         """
         ...
-
-

@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.request
 import urllib.error
+import urllib.request
 from typing import Any
 
-from consensus.config import LLMConfig
+from consensus.config import LLMConfig, SamplingConfig
 from consensus.domain.errors import ConsensusError
 from consensus.llm.client import LLMClient, LLMResponse
 
@@ -29,7 +29,8 @@ class OpenRouterClient(LLMClient):
     """OpenRouter LLM client.
 
     Uses the OpenRouter API to access multiple LLM providers through
-    a single interface.
+    a single interface. Supports optional sampling parameters for
+    evolutionary diversity.
     """
 
     API_URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -48,13 +49,19 @@ class OpenRouterClient(LLMClient):
 
         self._config = config
 
-    def generate(self, prompt: str) -> LLMResponse:
+    def generate(
+        self,
+        prompt: str,
+        sampling: SamplingConfig | None = None,
+    ) -> LLMResponse:
         """Generate a response using OpenRouter.
 
         Implements retry logic with exponential backoff.
 
         Args:
             prompt: The input prompt.
+            sampling: Optional sampling parameters (temperature, top_p, top_k).
+                If None, uses provider defaults.
 
         Returns:
             LLMResponse containing the generated content.
@@ -66,7 +73,7 @@ class OpenRouterClient(LLMClient):
 
         for attempt in range(self._config.max_retries):
             try:
-                return self._make_request(prompt)
+                return self._make_request(prompt, sampling)
             except OpenRouterError as e:
                 last_error = e
                 # Don't retry on client errors (4xx)
@@ -80,13 +87,33 @@ class OpenRouterClient(LLMClient):
             f"Request failed after {self._config.max_retries} attempts: {last_error}"
         )
 
-    def _make_request(self, prompt: str) -> LLMResponse:
-        """Make a single request to OpenRouter."""
-        payload = {
+    def _make_request(
+        self,
+        prompt: str,
+        sampling: SamplingConfig | None = None,
+    ) -> LLMResponse:
+        """Make a single request to OpenRouter.
+
+        Args:
+            prompt: The input prompt.
+            sampling: Optional sampling parameters.
+
+        Returns:
+            LLMResponse containing the generated content.
+        """
+        payload: dict[str, Any] = {
             "model": self._config.model,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": self._config.max_tokens,
         }
+
+        # Add sampling parameters if provided
+        if sampling is not None:
+            payload["temperature"] = sampling.temperature
+            payload["top_p"] = sampling.top_p
+            # top_k is only added if non-zero (0 means disabled)
+            if sampling.top_k > 0:
+                payload["top_k"] = sampling.top_k
 
         headers = {
             "Authorization": f"Bearer {self._config.openrouter_api_key}",
@@ -127,5 +154,3 @@ class OpenRouterClient(LLMClient):
             prompt_tokens=usage.get("prompt_tokens"),
             completion_tokens=usage.get("completion_tokens"),
         )
-
-

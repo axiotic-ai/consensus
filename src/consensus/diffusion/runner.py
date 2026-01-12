@@ -18,6 +18,7 @@ import uuid
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Generic, Sequence, TypeVar
 
+from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import (
     DraftGenerator,
     GapIdentifier,
@@ -50,6 +51,10 @@ class TTDConfig:
         use_fitness_feedback: Whether to include fitness feedback in denoising.
         use_nsga2_selection: Whether to use NSGA-II for candidate selection.
         fitness_threshold: Minimum score (1-5) to consider a dimension "weak".
+        randomize_sampling: Whether to use random sampling params per trajectory.
+        temp_range: (min, max) temperature for random sampling.
+        top_p_range: (min, max) top_p for random sampling.
+        top_k_choices: Discrete top_k values to choose from.
     """
 
     n_initial_drafts: int = 3
@@ -59,6 +64,11 @@ class TTDConfig:
     use_fitness_feedback: bool = True
     use_nsga2_selection: bool = True
     fitness_threshold: int = 3  # Dimensions scoring <= this get feedback
+    # Sampling parameter randomization (as per TTD-DR paper)
+    randomize_sampling: bool = True
+    temp_range: tuple[float, float] = (0.5, 1.2)
+    top_p_range: tuple[float, float] = (0.8, 1.0)
+    top_k_choices: tuple[int, ...] = (0, 20, 40, 100)
 
 
 class TTDRunner(Generic[T]):
@@ -147,17 +157,38 @@ class TTDRunner(Generic[T]):
             n_drafts=self._config.n_initial_drafts,
         )
 
-        # Initialize state for each trajectory
+        # Initialize state for each trajectory with random sampling configs
         states: list[DiffusionState[T]] = []
         for i, draft in enumerate(initial_drafts):
+            # Generate random sampling config for evolutionary diversity
+            sampling: SamplingConfig | None = None
+            if self._config.randomize_sampling:
+                sampling = SamplingConfig.random(
+                    temp_range=self._config.temp_range,
+                    top_p_range=self._config.top_p_range,
+                    top_k_choices=self._config.top_k_choices,
+                )
+
             state: DiffusionState[T] = DiffusionState(
                 trajectory_id=f"traj_{uuid.uuid4().hex[:8]}",
                 current_draft=draft,
                 initial_draft=draft,
                 total_steps=self._config.n_denoise_steps,
+                sampling_config=sampling,
             )
             states.append(state)
-            logger.debug("Initialized trajectory %d: %s", i, state.trajectory_id)
+
+            if sampling:
+                logger.debug(
+                    "Initialized trajectory %d: %s (temp=%.2f, top_p=%.2f, top_k=%d)",
+                    i,
+                    state.trajectory_id,
+                    sampling.temperature,
+                    sampling.top_p,
+                    sampling.top_k,
+                )
+            else:
+                logger.debug("Initialized trajectory %d: %s", i, state.trajectory_id)
 
         # Stage 2: Evolve each trajectory through denoising steps
         for state in states:
@@ -226,9 +257,11 @@ class TTDRunner(Generic[T]):
                 )
 
             # Step 2: Identify gaps + generate queries (single LLM call)
+            # Use trajectory's sampling config for evolutionary diversity
             identified_gaps = self._gap_identifier.identify(
                 draft=state.current_draft,
                 fitness_feedback=fitness_feedback,
+                sampling=state.sampling_config,
             )
             logger.debug("Step %d: identified %d gaps", step, len(identified_gaps))
 
@@ -258,11 +291,13 @@ class TTDRunner(Generic[T]):
             )
 
             # Step 4: Resolve gaps (LLM call to synthesize content)
+            # Use trajectory's sampling config for evolutionary diversity
             refined = self._gap_resolver.resolve(
                 draft=state.current_draft,
                 gaps=identified_gaps,
                 retrieved=unique_retrieved,
                 fitness_feedback=fitness_feedback,
+                sampling=state.sampling_config,
             )
 
             # Build changes summary

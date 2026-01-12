@@ -7,7 +7,7 @@ protocols for the agentic denoising pipeline.
 from __future__ import annotations
 
 import logging
-from typing import Callable, Generic, TypeVar
+from typing import TYPE_CHECKING, Callable, Generic, TypeVar
 
 import yaml
 
@@ -17,6 +17,9 @@ from consensus.diffusion.protocols import (
 )
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
+
+if TYPE_CHECKING:
+    from consensus.config import SamplingConfig
 
 logger = logging.getLogger(__name__)
 
@@ -54,12 +57,14 @@ class LLMGapIdentifier(Generic[T]):
         self,
         draft: T,
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> list[IdentifiedGap]:
         """Identify gaps and generate retrieval queries.
 
         Args:
             draft: The current draft artefact.
             fitness_feedback: Optional feedback from fitness evaluation.
+            sampling: Optional sampling parameters for evolutionary diversity.
 
         Returns:
             List of identified gaps with descriptions and queries.
@@ -70,8 +75,8 @@ class LLMGapIdentifier(Generic[T]):
             fitness_feedback=fitness_feedback,
         )
 
-        # Call LLM
-        response = self._llm_client.generate(prompt)
+        # Call LLM with optional sampling config
+        response = self._llm_client.generate(prompt, sampling=sampling)
 
         # Parse the response
         return self._parse_gaps(response.content)
@@ -139,10 +144,11 @@ class PassthroughGapIdentifier(Generic[T]):
         self,
         draft: T,
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> list[IdentifiedGap]:
         """Identify gaps using the delegate function.
 
-        Note: fitness_feedback is ignored in this passthrough implementation.
+        Note: fitness_feedback and sampling are ignored in this passthrough.
         """
         gap_strings = self._identify_fn(draft)
         return [
@@ -186,6 +192,7 @@ class LLMGapResolver(Generic[T]):
         gaps: list[IdentifiedGap],
         retrieved: list[RetrievalResult],
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> T:
         """Synthesize retrieved content to fill gaps and refine draft.
 
@@ -194,6 +201,7 @@ class LLMGapResolver(Generic[T]):
             gaps: Identified gaps with their retrieval queries.
             retrieved: Content retrieved for the gap queries.
             fitness_feedback: Optional feedback from fitness evaluation.
+            sampling: Optional sampling parameters for evolutionary diversity.
 
         Returns:
             Refined draft artefact with gaps resolved.
@@ -225,8 +233,8 @@ class LLMGapResolver(Generic[T]):
             fitness_feedback=fitness_feedback,
         )
 
-        # Call LLM
-        response = self._llm_client.generate(prompt)
+        # Call LLM with optional sampling config
+        response = self._llm_client.generate(prompt, sampling=sampling)
 
         # Parse the output into the artefact type
         try:
@@ -260,10 +268,12 @@ class PassthroughGapResolver(Generic[T]):
         gaps: list[IdentifiedGap],
         retrieved: list[RetrievalResult],
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> T:
         """Resolve gaps using the delegate denoise function.
 
-        Note: gaps parameter is ignored; retrieved content is passed directly.
+        Note: gaps and sampling parameters are ignored; retrieved content is
+        passed directly.
         """
         return self._denoise_fn(
             draft=draft,
