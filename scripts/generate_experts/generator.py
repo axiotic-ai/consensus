@@ -103,7 +103,7 @@ Generate a coherent expert profile. Output as YAML with these exact fields:
 name: "Full Name with Title"
 title: "Professional Title"
 institution: "Institution Name"
-years_experience: 18
+years_experience: "Number of years of experience"
 field: "Primary Field of Expertise"
 formative_experiences:
   - "First key career moment that shaped their views"
@@ -113,11 +113,33 @@ persona: |
   Personality traits and communication style. How they interact
   in professional settings. Intellectual tendencies and quirks.
 perspective: |
-  2-3 sentence summary of how this expert approaches AI in education,
+  5-10 sentence summary of how this expert approaches AI in education,
   informed by the tarot cards. What they focus on, what they might miss.
 ```
 
-Create a diverse, realistic expert. The persona should feel like a real academic or professional you might encounter at a conference."""
+CRITICAL REQUIREMENTS:
+1. The name MUST be completely different from these already-used names: {used_names}
+2. Use a DIFFERENT first name AND last name - be CREATIVE with names!
+3. Vary cultural background (consider: East Asian, South Asian, European, Latin American, 
+   Middle Eastern, African, Pacific Islander, Indigenous, mixed heritage, etc.)
+4. Vary gender identity
+5. Vary institution types (R1 universities, liberal arts colleges, international universities,
+   community colleges, think tanks, EdTech companies, K-12 districts, NGOs, government)
+6. Vary career stages (early career, mid-career, senior, emeritus, industry-to-academia)
+
+BANNED NAMES (do NOT use these or any variation):
+- Amara Okonkwo
+- Elena Vasquez  
+- Marcus Chen
+- Sarah/Sara Johnson/Williams
+- Any name already in the used names list above
+
+Example diverse names to inspire you (but create your OWN unique names):
+- Hiroshi Takeda, Priya Sharma, Oluwaseun Adeyemi, Ingrid Svensson, Rafael Morales,
+- Fatima Al-Hassan, Mei-Lin Wu, Kofi Mensah, Anastasia Volkov, Tariq Patel,
+- Kenji Nakamura, Aisha Rahman, Giovanni Rossi, Yuki Tanaka, Esperanza Cruz
+
+The persona should feel like a real, unique individual you might encounter at a conference."""
 
 RESPONSE_PROMPT = """You are {name}, {title} at {institution}. You have {years_experience} years of experience in {field}.
 
@@ -151,27 +173,37 @@ class ExpertGenerator:
         self,
         llm_config: LLMConfig | None = None,
         sampling: SamplingConfig | None = None,
+        persona_sampling: SamplingConfig | None = None,
     ) -> None:
         """Initialize the generator.
 
         Args:
             llm_config: LLM configuration. If None, loads from environment.
-            sampling: Sampling parameters for generation.
+            sampling: Sampling parameters for response generation.
+            persona_sampling: Sampling parameters for persona generation.
+                Higher temperature for more diversity.
         """
         self._config = llm_config or LLMConfig.from_env()
         self._client = OpenRouterClient(self._config)
+        # Higher temperature for response generation
         self._sampling = sampling or SamplingConfig(temperature=0.9, top_p=0.95)
+        # Even higher temperature for persona diversity
+        self._persona_sampling = persona_sampling or SamplingConfig(
+            temperature=1.2, top_p=0.95, top_k=100
+        )
 
     def generate_persona(
         self,
         expert_id: str,
         spread: TarotSpread | None = None,
+        used_names: set[str] | None = None,
     ) -> ExpertPersona:
         """Generate a single expert persona from a tarot spread.
 
         Args:
             expert_id: Unique identifier for this expert.
             spread: Tarot spread to use. If None, draws a new spread.
+            used_names: Set of names already used (to avoid duplicates).
 
         Returns:
             Generated ExpertPersona.
@@ -179,21 +211,33 @@ class ExpertGenerator:
         if spread is None:
             spread = draw_three()
 
+        # Format used names for the prompt
+        if used_names:
+            names_str = ", ".join(sorted(used_names))
+        else:
+            names_str = "(none yet - you are creating the first expert)"
+
         cards_str = str(spread)
-        prompt = PERSONA_PROMPT.format(cards=cards_str)
+        prompt = PERSONA_PROMPT.format(cards=cards_str, used_names=names_str)
 
         logger.info("Generating persona %s from cards: %s", expert_id, cards_str)
-        response = self._client.generate(prompt, sampling=self._sampling)
+        # Use higher temperature for persona diversity
+        response = self._client.generate(prompt, sampling=self._persona_sampling)
 
         # Parse the YAML from the response
         persona_data = self._parse_yaml_response(response.content)
+
+        # Extract years of experience (handle "18", "18 years", etc.)
+        years_exp = self._parse_years_experience(
+            persona_data.get("years_experience", 10)
+        )
 
         return ExpertPersona(
             expert_id=expert_id,
             name=persona_data.get("name", "Unknown Expert"),
             title=persona_data.get("title", "Researcher"),
             institution=persona_data.get("institution", "University"),
-            years_experience=int(persona_data.get("years_experience", 10)),
+            years_experience=years_exp,
             field=persona_data.get("field", "Education"),
             tarot_draw=spread.to_list(),
             formative_experiences=persona_data.get("formative_experiences", []),
@@ -204,28 +248,55 @@ class ExpertGenerator:
     def generate_personas(
         self,
         config: GenerationConfig,
+        max_retries: int = 3,
     ) -> list[ExpertPersona]:
-        """Generate multiple expert personas.
+        """Generate multiple expert personas with duplicate name detection.
 
         Args:
             config: Generation configuration.
+            max_retries: Max attempts to avoid duplicate names per persona.
 
         Returns:
             List of generated personas.
         """
         personas: list[ExpertPersona] = []
+        seen_names: set[str] = set()
 
         for i in range(config.num_experts):
             expert_id = f"expert_{i + 1:02d}"
-            spread = draw_three(allow_reversed=config.allow_reversed)
-            persona = self.generate_persona(expert_id, spread)
-            personas.append(persona)
-            logger.info(
-                "Generated persona %d/%d: %s",
-                i + 1,
-                config.num_experts,
-                persona.name,
-            )
+            
+            # Try to generate a unique persona
+            for attempt in range(max_retries):
+                spread = draw_three(allow_reversed=config.allow_reversed)
+                # Pass used names to help LLM avoid duplicates
+                persona = self.generate_persona(expert_id, spread, used_names=seen_names)
+                
+                # Check for duplicate name
+                if persona.name not in seen_names:
+                    personas.append(persona)
+                    seen_names.add(persona.name)
+                    logger.info(
+                        "Generated persona %d/%d: %s",
+                        i + 1,
+                        config.num_experts,
+                        persona.name,
+                    )
+                    break
+                else:
+                    logger.warning(
+                        "Duplicate name '%s' (attempt %d/%d), regenerating...",
+                        persona.name,
+                        attempt + 1,
+                        max_retries,
+                    )
+                    if attempt == max_retries - 1:
+                        # Last attempt - keep it anyway but log warning
+                        logger.error(
+                            "Failed to generate unique name after %d attempts, keeping '%s'",
+                            max_retries,
+                            persona.name,
+                        )
+                        personas.append(persona)
 
         return personas
 
@@ -333,6 +404,32 @@ class ExpertGenerator:
             logger.warning("Failed to parse YAML: %s", e)
 
         return {}
+
+    def _parse_years_experience(self, value: Any) -> int:
+        """Parse years_experience field which may be int, string, or text.
+
+        Args:
+            value: The years_experience value from YAML.
+
+        Returns:
+            Integer number of years.
+        """
+        # If already an int, return it
+        if isinstance(value, int):
+            return value
+
+        # Convert to string and extract number
+        text = str(value)
+        
+        # Try to extract first number from string
+        import re
+        match = re.search(r'\d+', text)
+        if match:
+            return int(match.group())
+        
+        # Fallback to default
+        logger.warning("Could not parse years_experience '%s', using default 10", value)
+        return 10
 
 
 # ---------------------------------------------------------------------------

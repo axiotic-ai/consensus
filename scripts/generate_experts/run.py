@@ -264,7 +264,14 @@ def main() -> int:
 
     # Create generator and config
     try:
-        generator = ExpertGenerator()
+        # Use higher temperature for persona generation to increase diversity
+        from consensus.config import SamplingConfig
+        persona_sampling = SamplingConfig(
+            temperature=1.2,  # High diversity for varied personas
+            top_p=0.95,
+            top_k=100,
+        )
+        generator = ExpertGenerator(persona_sampling=persona_sampling)
     except ValueError as e:
         logger.error("Failed to initialize generator: %s", e)
         logger.error("Make sure OPENROUTER_API_KEY and CONSENSUS_MODEL are set")
