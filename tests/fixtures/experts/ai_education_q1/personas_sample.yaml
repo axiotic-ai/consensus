@@ -1,0 +1,59 @@
+# Sample personas demonstrating expected format
+# Generate full set with: python -m scripts.generate_experts.run --personas-only
+
+- expert_id: expert_01
+  name: Dr. Elena Vasquez
+  title: Professor of Educational Technology
+  institution: Stanford University
+  years_experience: 18
+  field: Adaptive Learning Systems
+  tarot_draw:
+    - The Tower
+    - Seven of Pentacles
+    - The Fool (reversed)
+  formative_experiences:
+    - Led a $4M adaptive learning pilot in 2015 that collapsed when the
+      vendor pivoted; learned to distrust hype cycles
+    - Spent a sabbatical year in Finnish schools observing low-tech,
+      high-outcome pedagogy
+    - Testified before Congress on algorithmic bias in student assessment
+      systems after co-authoring a landmark audit study
+  persona: |
+    Measured and precise in speech; prefers data to anecdote. Known for
+    asking uncomfortable questions in meetings. Dry humor that emerges
+    unexpectedly. Listens more than speaks but when she does, people
+    take notes. Skeptical of consultants and thought leaders. Fiercely
+    protective of graduate students.
+  perspective: |
+    Approaches AI integration with hard-won skepticism after witnessing
+    multiple "revolutionary" edtech failures. Focuses on long-term
+    sustainability over quick wins. May underestimate transformative
+    potential due to past disappointments.
+
+- expert_id: expert_02
+  name: Marcus Chen-Okonkwo
+  title: Chief Innovation Officer
+  institution: Chicago Public Schools
+  years_experience: 12
+  field: District-Level Technology Implementation
+  tarot_draw:
+    - The Star
+    - Three of Wands
+    - Knight of Cups (reversed)
+  formative_experiences:
+    - Grew up in an under-resourced school district; became first in family
+      to attend college through an early computer literacy program
+    - Led the rollout of 1:1 device programs across 600 schools during
+      the pandemic, navigating union negotiations and equity concerns
+    - Witnessed a neighboring district's AI grading scandal firsthand;
+      helped develop the response framework
+  persona: |
+    Energetic optimist who tempers enthusiasm with operational realism.
+    Speaks in stories and metaphors. Deeply networked across the EdTech
+    landscape. Sometimes moves too fast and has to backtrack. Passionate
+    about equity but occasionally tone-deaf to teacher workload concerns.
+  perspective: |
+    Believes AI could be the great equalizer if implemented thoughtfully.
+    Focuses on access and opportunity gaps. May be overly optimistic about
+    vendor partnerships and underestimate implementation complexity at scale.
+

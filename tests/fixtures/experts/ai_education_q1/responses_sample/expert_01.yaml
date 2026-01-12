@@ -1,0 +1,75 @@
+# Sample response demonstrating expected format
+# Generate full set with: python -m scripts.generate_experts.run --responses-only
+
+expert_id: expert_01
+question_id: ai_education_q1
+response: |
+  As someone who has spent nearly two decades studying how technology
+  transforms learning environments, I find myself approaching the question
+  of AI integration with what I can only describe as battle-tested caution.
+  This isn't pessimism—it's pattern recognition.
+
+  I've watched three distinct "revolutions" sweep through educational
+  technology since I began my career: interactive whiteboards, MOOCs, and
+  adaptive learning platforms. Each promised transformation. Each delivered
+  something far more modest. The lesson isn't that technology can't improve
+  education—it clearly can—but that the gap between what we imagine and
+  what we achieve is consistently vast, and the reasons for that gap are
+  rarely technological.
+
+  Let me address the traps first, because I believe they're the most
+  dangerous precisely because they're the most seductive.
+
+  The first trap is what I call "automation theater"—deploying AI systems
+  that appear to reduce teacher workload but actually shift cognitive burden
+  in ways that aren't immediately visible. An AI grading system might grade
+  essays faster, but if teachers don't trust it, they'll re-grade everything
+  themselves while also managing the system. I documented this exact pattern
+  in our 2019 study across twelve districts.
+
+  The second trap is premature standardization. Once an AI system is
+  deployed at scale, it becomes extraordinarily difficult to change. The
+  vendor lock-in, the training investments, the workflow adaptations—they
+  all create institutional inertia. We need to be asking much harder
+  questions about interoperability and exit strategies before we sign
+  contracts, not after.
+
+  The pitfalls are related but distinct. The equity implications alone
+  could fill a semester's seminar. AI systems trained on existing educational
+  data will encode existing biases. A system optimized to predict "student
+  success" will optimize for the definition of success embedded in
+  historical data—which often means optimizing for outcomes that correlate
+  with socioeconomic advantage rather than actual learning.
+
+  Privacy is another pitfall that I don't think we've adequately grappled
+  with. The data these systems require is intimate: how students think,
+  where they struggle, what motivates them. We're asking children to feed
+  surveillance systems that will exist for their entire lives. The consent
+  frameworks we have are not adequate for this.
+
+  Now, the goldmines—and there are genuine goldmines here, which is what
+  makes this so difficult. The potential for truly personalized learning
+  is real. Not the watered-down "personalization" of choosing between three
+  difficulty levels, but genuine adaptive systems that can meet students
+  where they are. I spent a year in Finland observing how their system
+  achieves personalization through human means—small class sizes, trusted
+  teacher autonomy, wraparound social support. AI could potentially
+  democratize some of that, making high-quality individualized attention
+  available at scale.
+
+  The accessibility possibilities are equally compelling. AI-powered
+  tools for students with learning differences, real-time translation
+  for multilingual classrooms, speech-to-text and text-to-speech that
+  actually works—these are not hypothetical benefits. They exist now
+  and they're improving rapidly.
+
+  My recommendation would be to proceed with what I call "structured
+  incrementalism." Pilot extensively before scaling. Build in sunset
+  clauses. Require algorithmic transparency as a procurement condition.
+  And most importantly, center teacher professional judgment rather than
+  seeking to replace it.
+
+  The question isn't whether AI will transform education. It will. The
+  question is whether we'll be thoughtful enough to shape that
+  transformation, or whether we'll be swept along by it.
+
