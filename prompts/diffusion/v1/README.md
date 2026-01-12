@@ -79,6 +79,41 @@ This framing helps the LLM understand:
 
 ---
 
+## Using PromptRenderer
+
+Templates are rendered using `PromptRenderer` with the chevron library (full Mustache spec support):
+
+```python
+from pathlib import Path
+from consensus.summarise.prompts import PromptRenderer
+from consensus.summarise.template_utils import (
+    format_expert_responses,
+    format_graph_for_template,
+)
+
+# Create renderer for a specific template
+renderer = PromptRenderer.from_template_name(
+    Path("prompts/diffusion/v1/graph"),
+    "gap_identify.mustache",
+)
+
+# Render with context - domain objects must be formatted to dicts
+prompt = renderer.render(
+    question="What is the impact?",
+    responses=format_expert_responses(expert_responses),
+    draft=format_graph_for_template(current_graph),
+    fitness_feedback=feedback_doc,
+)
+```
+
+**Key points:**
+- Use `format_*` helpers from `template_utils` to convert domain objects to dicts
+- Templates use full Mustache syntax: `{{var}}`, `{{#section}}`, `{{^inverted}}`, `{{>partial}}`
+- Partials are auto-loaded from `partials/` subdirectory if it exists
+- HTML special chars are escaped by default; use `{{{var}}}` for unescaped content
+
+---
+
 ## Template Variables
 
 ### Common Variables
@@ -232,7 +267,13 @@ This feedback represents one generation in an iterative refinement process...
 
 ## Version History
 
-- **v1.3** (current): Agentic pipeline with separated gap identification and resolution
+- **v1.4** (current): Chevron-based rendering with flexible context
+  - PromptRenderer now uses chevron for full Mustache spec support
+  - Flexible `**context` API - no fixed parameters
+  - Added template_utils.py with `format_*` helpers for domain objects
+  - Added template variable extraction and validation
+
+- **v1.3**: Agentic pipeline with separated gap identification and resolution
   - Added `gap_identify_graph.mustache` and `gap_identify_synthesis.mustache`
   - Added `gap_resolve_graph.mustache` and `gap_resolve_synthesis.mustache`
   - GapIdentifier now generates both gap descriptions AND retrieval queries

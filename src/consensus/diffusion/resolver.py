@@ -7,16 +7,14 @@ protocols for the agentic denoising pipeline.
 from __future__ import annotations
 
 import logging
-from typing import Generic, Sequence, TypeVar
+from typing import Callable, Generic, TypeVar
 
 import yaml
 
 from consensus.diffusion.protocols import (
-    GapResolver,
     IdentifiedGap,
     RetrievalResult,
 )
-from consensus.domain.models import ExpertResponse
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
 
@@ -128,7 +126,7 @@ class PassthroughGapIdentifier(Generic[T]):
 
     def __init__(
         self,
-        identify_fn: callable,
+        identify_fn: Callable[[T], list[str]],
     ) -> None:
         """Initialize with a function that identifies gaps.
 
@@ -169,7 +167,7 @@ class LLMGapResolver(Generic[T]):
         self,
         llm_client: LLMClient,
         prompt_renderer: PromptRenderer,
-        output_parser: callable,
+        output_parser: Callable[[str], T],
     ) -> None:
         """Initialize the gap resolver.
 
@@ -247,7 +245,7 @@ class PassthroughGapResolver(Generic[T]):
 
     def __init__(
         self,
-        denoise_fn: callable,
+        denoise_fn: Callable[..., T],
     ) -> None:
         """Initialize with a denoise function.
 

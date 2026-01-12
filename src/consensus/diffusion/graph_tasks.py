@@ -24,6 +24,7 @@ from consensus.domain.models import (
 )
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
+from consensus.summarise.template_utils import format_expert_responses
 
 
 class GraphDraftGenerator:
@@ -76,7 +77,8 @@ class GraphDraftGenerator:
             # Generate extraction via LLM
             prompt = self._prompt_renderer.render(
                 question=question,
-                responses=responses,
+                responses=format_expert_responses(list(responses)),
+                response_count=len(responses),
             )
 
             llm_response = self._llm_client.generate(prompt)

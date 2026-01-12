@@ -1,94 +1,246 @@
-"""Prompt rendering using Mustache templates."""
+"""Prompt rendering using Mustache templates via chevron.
+
+Provides flexible template rendering for all prompt types in the pipeline.
+Templates use Mustache syntax and are rendered using the chevron library.
+
+Example usage:
+    >>> from pathlib import Path
+    >>> renderer = PromptRenderer.from_template_name(
+    ...     Path("prompts/diffusion/v1/graph"),
+    ...     "gap_identify.mustache",
+    ... )
+    >>> prompt = renderer.render(draft=my_graph, fitness_feedback="...")
+"""
 
 from __future__ import annotations
 
+import logging
+import re
 from pathlib import Path
-from typing import Sequence
+from typing import Any
 
-from consensus.domain.models import ExpertResponse
+import chevron
+
+__all__ = ["PromptRenderer"]
+
+logger = logging.getLogger(__name__)
 
 
 class PromptRenderer:
-    """Renders prompts from versioned Mustache templates.
+    """Renders prompts from Mustache templates using chevron.
 
-    Templates are loaded from the prompts/ directory with explicit
-    version paths (e.g., prompts/summarise/v1/main.mustache).
+    This class provides flexible template rendering with support for:
+    - Full Mustache spec: sections, iteration, conditionals, partials
+    - Arbitrary context variables via **kwargs
+    - Optional partials directory for shared template snippets
+    - Template variable validation
+
+    Attributes:
+        version: Extracted version string from the template path.
+
+    Example:
+        >>> renderer = PromptRenderer(
+        ...     Path("prompts/diffusion/v1/graph/gap_identify.mustache")
+        ... )
+        >>> prompt = renderer.render(
+        ...     draft={"nodes": [...], "edges": [...]},
+        ...     fitness_feedback="Coverage is weak...",
+        ... )
     """
 
-    def __init__(self, template_dir: Path, version: str) -> None:
-        """Initialize the renderer.
+    def __init__(
+        self,
+        template_path: Path,
+        partials_dir: Path | None = None,
+    ) -> None:
+        """Initialize the renderer with a specific template.
 
         Args:
-            template_dir: Base directory for templates (e.g., prompts/summarise).
-            version: Version string (e.g., "v1").
+            template_path: Full path to the .mustache template file.
+            partials_dir: Optional directory containing partial templates.
+                Partials can be referenced in templates as {{> partial_name}}.
+
+        Raises:
+            FileNotFoundError: If template_path does not exist.
         """
-        self._template_dir = template_dir
-        self._version = version
-        self._version_dir = template_dir / version
+        self._template_path = Path(template_path)
+        self._partials_dir = Path(partials_dir) if partials_dir else None
+        self._version = self._extract_version(self._template_path)
+
+        # Validate template exists at init time (fail fast)
+        if not self._template_path.exists():
+            raise FileNotFoundError(f"Template not found: {self._template_path}")
+
+        # Cache template content
+        self._template_content: str | None = None
+
+    @classmethod
+    def from_template_name(
+        cls,
+        base_dir: Path,
+        template_name: str,
+    ) -> PromptRenderer:
+        """Create a renderer for a template in a directory.
+
+        This factory method simplifies creation when you have a base directory
+        and template name. It automatically looks for a 'partials' subdirectory.
+
+        Args:
+            base_dir: Directory containing the template (e.g., prompts/diffusion/v1/graph).
+            template_name: Template filename (e.g., "gap_identify.mustache").
+
+        Returns:
+            Configured PromptRenderer instance.
+
+        Example:
+            >>> renderer = PromptRenderer.from_template_name(
+            ...     Path("prompts/diffusion/v1/graph"),
+            ...     "draft.mustache",
+            ... )
+        """
+        template_path = Path(base_dir) / template_name
+        partials_dir = Path(base_dir) / "partials"
+
+        return cls(
+            template_path=template_path,
+            partials_dir=partials_dir if partials_dir.exists() else None,
+        )
 
     @property
     def version(self) -> str:
-        """Return the prompt version string."""
+        """Return the prompt version string extracted from the path.
+
+        The version is extracted from the path by looking for a segment
+        matching the pattern 'v' followed by digits (e.g., 'v1', 'v2').
+
+        Returns:
+            Version string like 'v1', or 'unknown' if not found.
+        """
         return self._version
 
-    def render(
-        self,
-        question: str,
-        responses: Sequence[ExpertResponse],
-    ) -> str:
-        """Render the synthesis prompt.
+    @property
+    def template_path(self) -> Path:
+        """Return the path to the template file."""
+        return self._template_path
+
+    def render(self, **context: Any) -> str:
+        """Render the template with the given context.
+
+        Uses chevron for full Mustache spec support including:
+        - Variable interpolation: {{variable}}
+        - Sections: {{#section}}...{{/section}}
+        - Inverted sections: {{^section}}...{{/section}}
+        - Iteration: {{#items}}{{.}}{{/items}}
+        - Partials: {{> partial_name}}
+        - Comments: {{! comment }}
 
         Args:
-            question: The question being synthesised.
-            responses: Expert responses to include.
+            **context: Template context variables. These are passed directly
+                to the Mustache renderer. Complex objects should be converted
+                to dicts before passing.
 
         Returns:
             The rendered prompt string.
+
+        Example:
+            >>> prompt = renderer.render(
+            ...     question="What is the impact?",
+            ...     responses=[
+            ...         {"id": "r1", "claims": ["claim1", "claim2"]},
+            ...     ],
+            ... )
         """
-        # Load template
-        template_path = self._version_dir / "main.mustache"
-        template = self._load_template(template_path)
+        template = self._get_template()
 
-        # Build context for rendering
-        context = {
-            "question": question,
-            "responses": [self._format_response(r) for r in responses],
-            "response_count": len(responses),
-        }
+        # Render with chevron
+        if self._partials_dir and self._partials_dir.exists():
+            return chevron.render(
+                template,
+                context,
+                partials_path=str(self._partials_dir),
+            )
 
-        # Render using simple substitution
-        # TODO: Use proper mustache library (chevron) for full features
-        return self._simple_render(template, context)
+        return chevron.render(template, context)
 
-    def _load_template(self, path: Path) -> str:
-        """Load a template file."""
-        with open(path, "r", encoding="utf-8") as f:
-            return f.read()
+    def get_template_variables(self) -> set[str]:
+        """Extract variable names referenced in the template.
 
-    def _format_response(self, response: ExpertResponse) -> dict[str, str | list[str]]:
-        """Format a response for template context."""
-        return {
-            "id": response.response_id,
-            "claims": list(response.claims),
-            "evidence": list(response.evidence),
-            "uncertainties": list(response.uncertainties),
-        }
+        Parses the template to find all {{variable}} references.
+        This is useful for validation and documentation.
 
-    def _simple_render(self, template: str, context: dict) -> str:
-        """Simple mustache-like rendering for basic variable substitution.
+        Returns:
+            Set of variable names used in the template.
 
-        This is a minimal implementation. For production use with partials,
-        sections, and iteration, install the 'chevron' package.
+        Note:
+            This is a simple regex-based extraction and may not capture
+            all variables in complex templates (e.g., nested sections).
         """
-        result = template
+        template = self._get_template()
 
-        # Simple variable substitution: {{variable}}
-        for key, value in context.items():
-            if isinstance(value, str):
-                result = result.replace(f"{{{{{key}}}}}", value)
-            elif isinstance(value, int):
-                result = result.replace(f"{{{{{key}}}}}", str(value))
+        # Match {{variable}} but not {{#section}}, {{/section}}, {{>partial}}, {{!comment}}
+        pattern = r"\{\{\s*([a-zA-Z_][a-zA-Z0-9_.]*)\s*\}\}"
+        matches = re.findall(pattern, template)
 
-        return result
+        # Also match section variables {{#variable}} and {{^variable}}
+        section_pattern = r"\{\{[#^]\s*([a-zA-Z_][a-zA-Z0-9_.]*)\s*\}\}"
+        section_matches = re.findall(section_pattern, template)
 
+        return set(matches) | set(section_matches)
 
+    def validate_context(
+        self,
+        context: dict[str, Any],
+        required: set[str] | None = None,
+    ) -> list[str]:
+        """Validate that context provides required variables.
+
+        Args:
+            context: The context dictionary to validate.
+            required: Optional set of required variable names.
+                If not provided, uses variables extracted from template.
+
+        Returns:
+            List of warning messages for missing or unused variables.
+        """
+        warnings: list[str] = []
+
+        if required is None:
+            # Extract top-level variables from template
+            template_vars = self.get_template_variables()
+            # Only consider top-level (no dots)
+            required = {v.split(".")[0] for v in template_vars}
+
+        provided = set(context.keys())
+
+        missing = required - provided
+        if missing:
+            warnings.append(f"Missing context variables: {sorted(missing)}")
+
+        return warnings
+
+    def _get_template(self) -> str:
+        """Load and cache template content."""
+        if self._template_content is None:
+            with open(self._template_path, encoding="utf-8") as f:
+                self._template_content = f.read()
+        return self._template_content
+
+    def _extract_version(self, path: Path) -> str:
+        """Extract version string from template path.
+
+        Looks for path segments matching 'v' followed by digits.
+
+        Args:
+            path: The template file path.
+
+        Returns:
+            Version string like 'v1', or 'unknown' if not found.
+        """
+        for part in path.parts:
+            if re.match(r"^v\d+", part):
+                return part
+        return "unknown"
+
+    def __repr__(self) -> str:
+        """Return string representation."""
+        return f"PromptRenderer({self._template_path!s}, version={self._version!r})"

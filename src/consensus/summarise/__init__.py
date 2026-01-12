@@ -18,11 +18,34 @@ from consensus.summarise.pipeline import (
     SimplePipeline,
     SynthesisPipeline,
 )
+from consensus.summarise.prompts import PromptRenderer
+from consensus.summarise.template_utils import (
+    format_claim,
+    format_expert_response,
+    format_expert_responses,
+    format_graph_edge,
+    format_graph_for_template,
+    format_graph_node,
+    format_source_reference,
+    format_synthesis_for_template,
+)
 
 __all__ = [
+    # Pipeline
     "PipelineContext",
     "PipelineResult",
     "SimplePipeline",
     "SynthesisPipeline",
+    # Prompt rendering
+    "PromptRenderer",
+    # Template utilities
+    "format_claim",
+    "format_expert_response",
+    "format_expert_responses",
+    "format_graph_edge",
+    "format_graph_for_template",
+    "format_graph_node",
+    "format_source_reference",
+    "format_synthesis_for_template",
 ]
 

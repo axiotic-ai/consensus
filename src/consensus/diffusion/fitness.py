@@ -322,10 +322,12 @@ class FitnessEvaluator(Protocol[T]):
 
 
 import logging
+
 import yaml
 
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
+from consensus.summarise.template_utils import format_expert_responses
 
 logger = logging.getLogger(__name__)
 
@@ -395,11 +397,12 @@ class LLMFitnessEvaluator(Generic[T]):
             logger.debug("Evaluating dimension: %s", dimension)
 
             # Render dimension-specific prompt
+            # Note: caller must format draft appropriately for their artefact type
             renderer = self._dimension_renderers[dimension]
             prompt = renderer.render(
                 question=question,
                 draft=draft,
-                responses=responses,
+                responses=format_expert_responses(list(responses)),
             )
 
             # Call LLM
