@@ -1,12 +1,13 @@
 """Diffusion layer: Test-Time Diffusion for iterative refinement.
 
 Implements the TTD-DR pattern from "Deep Researcher with Test-Time Diffusion"
-(arxiv.org/abs/2507.16075) adapted for Delphi synthesis:
+(arxiv.org/abs/2507.16075) adapted for Delphi synthesis.
 
-- Generate N initial drafts (parallel candidates)
-- Each undergoes S denoising steps with retrieval + fitness evaluation
-- NSGA-II selection from Pareto front
-- Merge into final artefact
+Uses an agentic pipeline:
+1. FitnessEvaluator - score draft on 6 dimensions
+2. GapIdentifier - identify gaps and generate queries
+3. Retriever - execute queries
+4. GapResolver - synthesize retrieved content into draft
 
 The module is generic over artefact type (ArgumentationGraph or Synthesis).
 """
@@ -20,28 +21,49 @@ from consensus.diffusion.fitness import (
     nsga2_select,
 )
 from consensus.diffusion.protocols import (
-    Denoiser,
+    Denoiser,  # Deprecated - use GapIdentifier + GapResolver
     DraftGenerator,
+    GapIdentifier,
+    GapResolver,
+    IdentifiedGap,
     Merger,
     Retriever,
 )
-from consensus.diffusion.runner import TTDRunner, TTDConfig
+from consensus.diffusion.resolver import (
+    LLMGapIdentifier,
+    LLMGapResolver,
+    PassthroughGapIdentifier,
+    PassthroughGapResolver,
+)
+from consensus.diffusion.runner import TTDConfig, TTDRunner
 from consensus.diffusion.state import DenoiseStep, DiffusionState
 
 __all__ = [
-    "compute_pareto_fronts",
-    "Denoiser",
+    # Protocols
+    "Denoiser",  # Deprecated
+    "DraftGenerator",
+    "FitnessEvaluator",
+    "GapIdentifier",
+    "GapResolver",
+    "Merger",
+    "Retriever",
+    # Data classes
     "DenoiseStep",
     "DiffusionState",
-    "DraftGenerator",
     "FitnessEvaluation",
-    "FitnessEvaluator",
     "FitnessScore",
+    "IdentifiedGap",
+    # Implementations
     "LLMFitnessEvaluator",
-    "Merger",
-    "nsga2_select",
-    "Retriever",
+    "LLMGapIdentifier",
+    "LLMGapResolver",
+    "PassthroughGapIdentifier",
+    "PassthroughGapResolver",
+    # Runner
     "TTDConfig",
     "TTDRunner",
+    # NSGA-II
+    "compute_pareto_fronts",
+    "nsga2_select",
 ]
 

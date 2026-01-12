@@ -90,8 +90,21 @@ Use a multiobjective EA (e.g., NSGA-II) to avoid overcompressing dissent:
 - **Atomicity:** penalise multi-idea claims; prefer one proposition per claim.
 - **Non-redundancy:** penalise near-duplicate claims (semantic similarity).
 - **Relation coherence:** penalise support/attack edges lacking textual justification.
+- **Dissent preservation:** preserve explicit representation of conflicts and minority views.
 
 NSGA-II is a standard fast elitist multiobjective evolutionary algorithm suitable for maintaining a diverse Pareto front.
+
+##### Fitness Evaluation Implementation
+
+Fitness evaluation uses **dimension-specific LLM-as-judge prompts** with evolutionary framing:
+
+- Each dimension is evaluated **independently** by a dedicated prompt
+- Prompts frame evaluation as "communicating with future generations"
+- Each dimension returns: band (1-9), score (1-5), rationale, and actionable suggestions
+- Results are assembled into a unified **evolutionary feedback document**
+- Feedback is injected into the next denoising iteration to guide refinement
+
+This approach provides focused evaluation per dimension and enables parallel LLM calls for efficiency.
 
 ### 5.2 Stage B — Graph construction (argumentation graph)
 
@@ -116,36 +129,49 @@ Draft content (v1, no ratings):
 
 ### 5.4 Stage D — Iterative refinement (Test-Time Diffusion-inspired denoising)
 
-**Goal:** treat the synthesis as an updatable draft refined over steps, each step guided by targeted retrieval from the graph.
+**Goal:** treat the synthesis as an updatable draft refined over steps, each step guided by targeted retrieval from the graph and fitness-based feedback.
 
 A denoising step:
 
-1. Identify gaps/ambiguities in the current draft
-2. Retrieve targeted supporting/counter evidence from the graph
-3. Revise draft to remove "noise" (imprecision, incompleteness) while keeping strict grounding
+1. **Evaluate** the current draft on all fitness dimensions (optional but recommended)
+2. **Generate feedback** document highlighting weaknesses and actionable improvements
+3. **Identify** gaps/ambiguities in the current draft
+4. **Retrieve** targeted supporting/counter evidence from the graph
+5. **Revise** draft to remove "noise" (imprecision, incompleteness) while keeping strict grounding
 
-This aligns with the Test-Time Diffusion framing: start from a preliminary draft and iteratively refine ("denoise") using retrieval-informed deltas.
+This aligns with the Test-Time Diffusion framing: start from a preliminary draft and iteratively refine ("denoise") using retrieval-informed deltas **and fitness-guided improvements**.
 
 ### 5.5 Stage E — Evolutionary synthesis optimisation (Round artefact)
 
-**Goal:** generate an "optimal" synthesis artefact given constraints.
+**Goal:** generate an "optimal" synthesis artefact given constraints through parallel evolution and multi-objective selection.
 
-#### Synthesis genotype
+#### Self-Evolution Process
 
-An ordered structure over graph content:
-
-- selection of claim clusters,
-- ordering of sections,
-- selection of representative evidence quotes,
-- selection of counterevidence and uncertainties.
+1. Generate **N parallel candidates** from initial drafts
+2. Evolve each independently through **S denoising steps** with fitness evaluation
+3. Apply **NSGA-II selection** to identify Pareto-optimal candidates
+4. **Merge** selected candidates into final artefact
 
 #### Synthesis fitness (multi-objective)
 
 - **Faithfulness (hard constraint):** every output claim maps to graph claim nodes with provenance.
-- **Dissent preservation:** ensure major dissent clusters are included (avoid winner-take-all).
-- **Clarity / parsimony:** minimise redundancy while maintaining coverage.
-- **Stability:** penalise high variance across resampling (for reproducibility).
-- **Policy-suitability:** neutral tone; no recommendations unless explicitly asked by the protocol.
+- **Structural clarity:** logical organisation into coherent sections.
+- **Dissent visibility:** disagreements prominently and fairly represented (not collapsed).
+- **Neutrality:** no evaluative language, advocacy, or recommendations.
+- **Traceability:** every statement cites specific source_ids for auditability.
+- **Completeness:** all question aspects and expert sources covered.
+
+#### Evolutionary Feedback
+
+After each fitness evaluation, an **evolutionary feedback document** is generated:
+
+- **Validity check**: flags hard constraint failures (faithfulness, groundedness)
+- **Score summary**: table of all dimension scores and status
+- **Priority improvements**: detailed guidance for weak dimensions (score ≤ 3)
+- **Strengths to preserve**: what's working well
+- **Evolutionary guidance**: context on the iterative refinement process
+
+This feedback is passed to the next denoising step, enabling the system to "learn" and improve iteratively.
 
 ---
 
@@ -373,5 +399,6 @@ Every generated artefact must record:
 - The **iterative refinement procedure** is compatible with Delphi controlled feedback, and is conceptually aligned with "draft → retrieval-informed denoising" test-time diffusion.
 
 ---
+
 
 

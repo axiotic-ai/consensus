@@ -3,6 +3,12 @@
 Implements the main TTD loop: generate parallel drafts, evolve each
 through denoising steps with retrieval and fitness evaluation, then
 merge into final artefact using NSGA-II selection.
+
+Uses the agentic pipeline:
+1. FitnessEvaluator - score draft on 6 dimensions
+2. GapIdentifier - identify gaps and generate queries
+3. Retriever - execute queries
+4. GapResolver - synthesize retrieved content into draft
 """
 
 from __future__ import annotations
@@ -12,7 +18,14 @@ import uuid
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Generic, Sequence, TypeVar
 
-from consensus.diffusion.protocols import Denoiser, DraftGenerator, Merger, Retriever
+from consensus.diffusion.protocols import (
+    DraftGenerator,
+    GapIdentifier,
+    GapResolver,
+    IdentifiedGap,
+    Merger,
+    Retriever,
+)
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import ArgumentationGraph, ExpertResponse
 
@@ -54,11 +67,15 @@ class TTDRunner(Generic[T]):
     Named TTDRunner (not TestTimeDiffusion) to avoid pytest collection.
 
     Implements the TTD-DR pattern from "Deep Researcher with Test-Time
-    Diffusion" (arxiv.org/abs/2507.16075):
+    Diffusion" (arxiv.org/abs/2507.16075) using an agentic pipeline:
+
     1. Generate N initial drafts (parallel candidates)
-    2. Each draft undergoes S denoising steps with fitness evaluation
-    3. Each denoising step uses retrieval + fitness feedback to inform refinement
-    4. Final candidates are ranked via NSGA-II and merged
+    2. Each draft undergoes S refinement steps:
+       a. FitnessEvaluator scores the draft (optional)
+       b. GapIdentifier finds gaps and generates queries
+       c. Retriever executes queries
+       d. GapResolver synthesizes content into draft
+    3. Final candidates are ranked via NSGA-II and merged
 
     The class is generic over the artefact type T (ArgumentationGraph
     or Synthesis), with task-specific behavior provided by the
@@ -68,8 +85,9 @@ class TTDRunner(Generic[T]):
     def __init__(
         self,
         draft_generator: DraftGenerator[T],
-        denoiser: Denoiser[T],
+        gap_identifier: GapIdentifier[T],
         retriever: Retriever,
+        gap_resolver: GapResolver[T],
         merger: Merger[T],
         config: TTDConfig | None = None,
         fitness_evaluator: FitnessEvaluator[T] | None = None,
@@ -78,15 +96,17 @@ class TTDRunner(Generic[T]):
 
         Args:
             draft_generator: Generates initial draft candidates.
-            denoiser: Performs denoising steps.
-            retriever: Retrieves context for denoising.
+            gap_identifier: Identifies gaps and generates retrieval queries.
+            retriever: Retrieves context for gap resolution.
+            gap_resolver: Synthesizes retrieved content to fill gaps.
             merger: Merges final candidates.
             config: TTD configuration parameters.
             fitness_evaluator: Optional LLM-based fitness evaluator.
         """
         self._draft_generator = draft_generator
-        self._denoiser = denoiser
+        self._gap_identifier = gap_identifier
         self._retriever = retriever
+        self._gap_resolver = gap_resolver
         self._merger = merger
         self._config = config or TTDConfig()
         self._fitness_evaluator = fitness_evaluator
@@ -164,7 +184,13 @@ class TTDRunner(Generic[T]):
         responses: Sequence[ExpertResponse],
         graph: ArgumentationGraph | None,
     ) -> None:
-        """Evolve a single trajectory through all denoising steps.
+        """Evolve a single trajectory through all refinement steps.
+
+        Uses the agentic pipeline:
+        1. FitnessEvaluator (optional) - score and generate feedback
+        2. GapIdentifier - find gaps and generate queries
+        3. Retriever - execute queries
+        4. GapResolver - synthesize content into draft
 
         Args:
             state: The trajectory state to evolve.
@@ -179,7 +205,7 @@ class TTDRunner(Generic[T]):
         )
 
         for step in range(state.total_steps):
-            # Evaluate fitness before denoising (if evaluator available)
+            # Step 1: Evaluate fitness (optional)
             fitness_feedback: str | None = None
             fitness_evaluation: FitnessEvaluation | None = None
 
@@ -199,15 +225,18 @@ class TTDRunner(Generic[T]):
                     fitness_evaluation.atomicity.score,
                 )
 
-            # Identify gaps in current draft
-            gaps = self._denoiser.identify_gaps(state.current_draft)
-            logger.debug("Step %d: identified %d gaps", step, len(gaps))
+            # Step 2: Identify gaps + generate queries (single LLM call)
+            identified_gaps = self._gap_identifier.identify(
+                draft=state.current_draft,
+                fitness_feedback=fitness_feedback,
+            )
+            logger.debug("Step %d: identified %d gaps", step, len(identified_gaps))
 
-            # Retrieve context for each gap
+            # Step 3: Retrieve content for each query
             all_retrieved = []
-            for gap in gaps[: self._config.retrieval_top_k]:  # Limit queries
+            for gap in identified_gaps[: self._config.retrieval_top_k]:  # Limit queries
                 retrieved = self._retriever.retrieve(
-                    query=gap,
+                    query=gap.query,
                     top_k=self._config.retrieval_top_k,
                     graph=graph,
                     responses=responses,
@@ -228,26 +257,29 @@ class TTDRunner(Generic[T]):
                 len(unique_retrieved),
             )
 
-            # Denoise the draft (with fitness feedback if available)
-            refined = self._denoiser.denoise(
+            # Step 4: Resolve gaps (LLM call to synthesize content)
+            refined = self._gap_resolver.resolve(
                 draft=state.current_draft,
-                retrieved_context=unique_retrieved,
-                step=step,
+                gaps=identified_gaps,
+                retrieved=unique_retrieved,
                 fitness_feedback=fitness_feedback,
             )
 
             # Build changes summary
-            changes_summary = f"Step {step}: refined based on {len(unique_retrieved)} retrieved items"
+            changes_summary = f"Step {step}: resolved {len(identified_gaps)} gaps using {len(unique_retrieved)} retrieved items"
             if fitness_evaluation is not None:
                 weak_dims = [s.dimension for s in fitness_evaluation.weakest_dimensions()]
                 if weak_dims:
                     changes_summary += f"; addressed weak dimensions: {', '.join(weak_dims)}"
 
-            # Record the step
+            # Record the step (convert IdentifiedGap to strings for audit trail)
+            gap_descriptions = [g.description for g in identified_gaps]
+            queries = [g.query for g in identified_gaps[: self._config.retrieval_top_k]]
+
             state.record_step(
                 refined_draft=refined,
-                gaps=gaps,
-                queries=gaps[: self._config.retrieval_top_k],
+                gaps=gap_descriptions,
+                queries=queries,
                 retrieved=unique_retrieved,
                 changes_summary=changes_summary,
                 fitness_evaluation=fitness_evaluation,

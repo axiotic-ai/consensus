@@ -1,0 +1,276 @@
+"""Gap identification and resolution implementations.
+
+Provides LLM-based implementations of the GapIdentifier and GapResolver
+protocols for the agentic denoising pipeline.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Generic, Sequence, TypeVar
+
+import yaml
+
+from consensus.diffusion.protocols import (
+    GapResolver,
+    IdentifiedGap,
+    RetrievalResult,
+)
+from consensus.domain.models import ExpertResponse
+from consensus.llm.client import LLMClient
+from consensus.summarise.prompts import PromptRenderer
+
+logger = logging.getLogger(__name__)
+
+T = TypeVar("T")
+
+
+# ---------------------------------------------------------------------------
+# Gap Identifier
+# ---------------------------------------------------------------------------
+
+
+class LLMGapIdentifier(Generic[T]):
+    """Identifies gaps in drafts using an LLM.
+
+    Analyzes the current draft and optional fitness feedback to identify
+    what is missing or weak, and generates targeted retrieval queries
+    to find relevant content.
+    """
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompt_renderer: PromptRenderer,
+    ) -> None:
+        """Initialize the gap identifier.
+
+        Args:
+            llm_client: Client for LLM calls.
+            prompt_renderer: Renderer for the gap identification prompt.
+        """
+        self._llm_client = llm_client
+        self._prompt_renderer = prompt_renderer
+
+    def identify(
+        self,
+        draft: T,
+        fitness_feedback: str | None = None,
+    ) -> list[IdentifiedGap]:
+        """Identify gaps and generate retrieval queries.
+
+        Args:
+            draft: The current draft artefact.
+            fitness_feedback: Optional feedback from fitness evaluation.
+
+        Returns:
+            List of identified gaps with descriptions and queries.
+        """
+        # Render the prompt
+        prompt = self._prompt_renderer.render(
+            draft=draft,
+            fitness_feedback=fitness_feedback,
+        )
+
+        # Call LLM
+        response = self._llm_client.generate(prompt)
+
+        # Parse the response
+        return self._parse_gaps(response.content)
+
+    def _parse_gaps(self, llm_output: str) -> list[IdentifiedGap]:
+        """Parse LLM output into list of IdentifiedGap."""
+        yaml_content = self._extract_yaml(llm_output)
+
+        try:
+            data = yaml.safe_load(yaml_content)
+        except yaml.YAMLError as e:
+            logger.warning("Failed to parse gap identification YAML: %s", e)
+            return []
+
+        if not isinstance(data, dict):
+            logger.warning("Gap identification output was not a dict")
+            return []
+
+        gaps_data = data.get("gaps", [])
+        if not isinstance(gaps_data, list):
+            logger.warning("gaps field was not a list")
+            return []
+
+        gaps: list[IdentifiedGap] = []
+        for item in gaps_data:
+            if isinstance(item, dict):
+                description = str(item.get("description", ""))
+                query = str(item.get("query", ""))
+                if description and query:
+                    gaps.append(IdentifiedGap(description=description, query=query))
+
+        logger.debug("Identified %d gaps", len(gaps))
+        return gaps
+
+    def _extract_yaml(self, text: str) -> str:
+        """Extract YAML block from LLM response."""
+        if "```yaml" in text:
+            start = text.find("```yaml") + 7
+            end = text.find("```", start)
+            if end > start:
+                return text[start:end].strip()
+        return text.strip()
+
+
+class PassthroughGapIdentifier(Generic[T]):
+    """Gap identifier that uses a delegate to identify gaps as strings.
+
+    This adapter allows using existing Denoiser implementations during
+    migration. It converts gap strings to IdentifiedGap objects where
+    the description and query are the same.
+    """
+
+    def __init__(
+        self,
+        identify_fn: callable,
+    ) -> None:
+        """Initialize with a function that identifies gaps.
+
+        Args:
+            identify_fn: Function that takes a draft and returns gap strings.
+        """
+        self._identify_fn = identify_fn
+
+    def identify(
+        self,
+        draft: T,
+        fitness_feedback: str | None = None,
+    ) -> list[IdentifiedGap]:
+        """Identify gaps using the delegate function.
+
+        Note: fitness_feedback is ignored in this passthrough implementation.
+        """
+        gap_strings = self._identify_fn(draft)
+        return [
+            IdentifiedGap(description=gap, query=gap)
+            for gap in gap_strings
+        ]
+
+
+# ---------------------------------------------------------------------------
+# Gap Resolver
+# ---------------------------------------------------------------------------
+
+
+class LLMGapResolver(Generic[T]):
+    """Resolves gaps by synthesizing retrieved content using an LLM.
+
+    Takes the current draft, identified gaps, retrieved content, and
+    fitness feedback, then produces a refined draft with gaps filled.
+    """
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompt_renderer: PromptRenderer,
+        output_parser: callable,
+    ) -> None:
+        """Initialize the gap resolver.
+
+        Args:
+            llm_client: Client for LLM calls.
+            prompt_renderer: Renderer for the gap resolution prompt.
+            output_parser: Function to parse LLM output into artefact type T.
+        """
+        self._llm_client = llm_client
+        self._prompt_renderer = prompt_renderer
+        self._output_parser = output_parser
+
+    def resolve(
+        self,
+        draft: T,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
+        fitness_feedback: str | None = None,
+    ) -> T:
+        """Synthesize retrieved content to fill gaps and refine draft.
+
+        Args:
+            draft: The current draft artefact.
+            gaps: Identified gaps with their retrieval queries.
+            retrieved: Content retrieved for the gap queries.
+            fitness_feedback: Optional feedback from fitness evaluation.
+
+        Returns:
+            Refined draft artefact with gaps resolved.
+        """
+        # Prepare retrieved content for the prompt
+        retrieved_items = [
+            {
+                "content": r.content,
+                "source_id": r.source_id,
+                "source_type": r.source_type,
+            }
+            for r in retrieved
+        ]
+
+        # Prepare gaps for the prompt
+        gap_items = [
+            {
+                "description": g.description,
+                "query": g.query,
+            }
+            for g in gaps
+        ]
+
+        # Render the prompt
+        prompt = self._prompt_renderer.render(
+            draft=draft,
+            gaps=gap_items,
+            retrieved=retrieved_items,
+            fitness_feedback=fitness_feedback,
+        )
+
+        # Call LLM
+        response = self._llm_client.generate(prompt)
+
+        # Parse the output into the artefact type
+        try:
+            return self._output_parser(response.content)
+        except Exception as e:
+            logger.error("Failed to parse gap resolution output: %s", e)
+            # Return the original draft on failure
+            return draft
+
+
+class PassthroughGapResolver(Generic[T]):
+    """Gap resolver adapter for existing Denoiser implementations.
+
+    This allows using existing Denoiser.denoise() during migration.
+    """
+
+    def __init__(
+        self,
+        denoise_fn: callable,
+    ) -> None:
+        """Initialize with a denoise function.
+
+        Args:
+            denoise_fn: Function matching Denoiser.denoise signature.
+        """
+        self._denoise_fn = denoise_fn
+
+    def resolve(
+        self,
+        draft: T,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
+        fitness_feedback: str | None = None,
+    ) -> T:
+        """Resolve gaps using the delegate denoise function.
+
+        Note: gaps parameter is ignored; retrieved content is passed directly.
+        """
+        return self._denoise_fn(
+            draft=draft,
+            retrieved_context=retrieved,
+            step=0,  # Step not meaningful in new pipeline
+            fitness_feedback=fitness_feedback,
+        )
+

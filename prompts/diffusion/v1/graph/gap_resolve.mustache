@@ -1,0 +1,98 @@
+You are resolving gaps in an argumentation graph by integrating retrieved content.
+
+## Your Role in the Agentic Pipeline
+
+You are part of an iterative refinement process. Previous steps have:
+1. Identified gaps in the graph
+2. Generated queries to find relevant content
+3. Retrieved content from expert responses
+
+Your task is to synthesize the retrieved content into the graph, filling the identified gaps while maintaining strict grounding and provenance.
+
+---
+
+## Current Argumentation Graph
+
+### Nodes
+
+{{#draft.nodes}}
+- **[{{node_id}}]** ({{node_type}}): "{{text}}"
+  Sources: {{#sources}}{{.}}{{^last}}, {{/last}}{{/sources}}
+  {{#evidence}}
+  Evidence: "{{quote}}" (from {{source_id}})
+  {{/evidence}}
+
+{{/draft.nodes}}
+
+### Edges
+
+{{#draft.edges}}
+- **[{{edge_id}}]** {{from_node}} --[{{edge_type}}]--> {{to_node}}
+{{/draft.edges}}
+
+---
+
+## Identified Gaps
+
+{{#gaps}}
+### Gap: {{description}}
+**Query used**: "{{query}}"
+
+{{/gaps}}
+
+---
+
+## Retrieved Content
+
+{{#retrieved}}
+- **[{{source_id}}]** ({{source_type}}): "{{content}}"
+{{/retrieved}}
+
+---
+
+{{#fitness_feedback}}
+## Fitness Evaluation Feedback
+
+{{{fitness_feedback}}}
+
+Address these issues in your refinement.
+{{/fitness_feedback}}
+
+---
+
+## Your Task
+
+Produce a refined argumentation graph that:
+1. **Fills the identified gaps** using the retrieved content
+2. **Maintains strict grounding** - every claim must have verbatim evidence
+3. **Preserves provenance** - cite source_ids for all content
+4. **Keeps existing valid content** - only add/modify what's needed
+
+---
+
+## Required Output Format
+
+Output the complete refined graph in YAML:
+
+```yaml
+nodes:
+  - node_id: "<unique_id>"
+    node_type: "claim"  # or "evidence_quote" or "counterclaim"
+    text: "<claim text>"
+    sources: ["<source_id>"]
+    evidence:
+      - source_id: "<source_id>"
+        quote: "<verbatim quote>"
+
+edges:
+  - edge_id: "<unique_id>"
+    edge_type: "supports"  # or "attacks" or "refines" or "about" or "depends_on"
+    from_node: "<node_id>"
+    to_node: "<node_id>"
+    sources: ["<source_id>"]
+```
+
+Include ALL nodes and edges (existing + new). Use consistent IDs.
+
+Begin your refinement:
+

@@ -4,7 +4,7 @@
 
 The Test-Time Diffusion (TTD) module implements iterative refinement for generating argumentation graphs and syntheses. It is inspired by the TTD-DR framework from Google's "Deep Researcher with Test-Time Diffusion" ([arxiv.org/abs/2507.16075](https://arxiv.org/abs/2507.16075)).
 
-**Key insight**: Rather than generating artefacts in a single LLM call, TTD treats generation as an iterative "denoising" process — starting from a rough draft and progressively refining it using targeted retrieval.
+**Key insight**: Rather than generating artefacts in a single LLM call, TTD treats generation as an iterative (agentic) "denoising" process — starting from a rough draft and progressively refining it using targeted retrieval.
 
 ## Core Concepts
 
@@ -28,51 +28,84 @@ TTD generates **N parallel candidates**, each evolving independently through **S
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        TTDRunner[T]                                 │
-│                                                                     │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐          │
-│  │   Draft 1    │    │   Draft 2    │    │   Draft N    │          │
-│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘          │
-│         │                   │                   │                   │
-│         ▼                   ▼                   ▼                   │
-│  ┌──────────────────────────────────────────────────────┐          │
-│  │              Denoising Loop (S steps)                │          │
-│  │                                                      │          │
-│  │   ┌─────────────┐     ┌─────────────┐               │          │
-│  │   │ identify    │ ──▶ │  retrieve   │               │          │
-│  │   │ gaps        │     │  context    │               │          │
-│  │   └─────────────┘     └──────┬──────┘               │          │
-│  │                              │                       │          │
-│  │                              ▼                       │          │
-│  │                       ┌─────────────┐               │          │
-│  │                       │   denoise   │               │          │
-│  │                       │   draft     │               │          │
-│  │                       └─────────────┘               │          │
-│  └──────────────────────────────────────────────────────┘          │
-│         │                   │                   │                   │
-│         ▼                   ▼                   ▼                   │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐          │
-│  │  Refined 1   │    │  Refined 2   │    │  Refined N   │          │
-│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘          │
-│         │                   │                   │                   │
-│         └───────────────────┼───────────────────┘                   │
-│                             ▼                                       │
-│                      ┌─────────────┐                                │
-│                      │   Merger    │                                │
-│                      └──────┬──────┘                                │
-│                             │                                       │
-│                             ▼                                       │
-│                     Final Artefact                                  │
-└─────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           TTDRunner[T]                                  │
+│                                                                         │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐              │
+│  │   Draft 1    │    │   Draft 2    │    │   Draft N    │              │
+│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘              │
+│         │                   │                   │                       │
+│         ▼                   ▼                   ▼                       │
+│  ┌──────────────────────────────────────────────────────────┐          │
+│  │              Agentic Pipeline (S steps)                  │          │
+│  │                                                           │          │
+│  │   ┌─────────────────────────────────────────┐            │          │
+│  │   │  FitnessEvaluator (6 parallel judges)   │            │          │
+│  │   │  ┌──────┐ ┌──────┐ ┌──────┐             │            │          │
+│  │   │  │Judge1│ │Judge2│ │ ... │             │            │          │
+│  │   │  └──┬───┘ └──┬───┘ └──┬──┘             │            │          │
+│  │   │     └────────┴────────┘                 │            │          │
+│  │   │              │                           │            │          │
+│  │   │              ▼                           │            │          │
+│  │   │     ┌─────────────────┐                 │            │          │
+│  │   │     │  Assemble       │                 │            │          │
+│  │   │     │  Feedback Doc   │                 │            │          │
+│  │   │     └─────────────────┘                 │            │          │
+│  │   └─────────────────────────────────────────┘            │          │
+│  │                  │                                        │          │
+│  │                  ▼                                        │          │
+│  │         ┌─────────────────┐                              │          │
+│  │         │  GapIdentifier  │  ← identifies gaps AND       │          │
+│  │         │  (LLM call)     │    generates queries         │          │
+│  │         └────────┬────────┘                              │          │
+│  │                  │                                        │          │
+│  │                  ▼                                        │          │
+│  │         ┌─────────────────┐                              │          │
+│  │         │   Retriever     │  ← executes queries against  │          │
+│  │         │                 │    graph/responses           │          │
+│  │         └────────┬────────┘                              │          │
+│  │                  │                                        │          │
+│  │                  ▼                                        │          │
+│  │         ┌─────────────────┐                              │          │
+│  │         │  GapResolver    │  ← synthesizes retrieved     │          │
+│  │         │  (LLM call)     │    content into draft        │          │
+│  │         └─────────────────┘                              │          │
+│  │                                                           │          │
+│  └──────────────────────────────────────────────────────────┘          │
+│         │                   │                   │                       │
+│         ▼                   ▼                   ▼                       │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐              │
+│  │  Refined 1   │    │  Refined 2   │    │  Refined N   │              │
+│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘              │
+│         │                   │                   │                       │
+│         │                   ▼                   │                       │
+│         │            ┌─────────────┐            │                       │
+│         │            │  NSGA-II    │            │                       │
+│         └───────────▶│  Selection  │◀───────────┘                       │
+│                      │ (Pareto)    │                                    │
+│                      └──────┬──────┘                                    │
+│                             │                                           │
+│                             ▼                                           │
+│                      ┌─────────────┐                                    │
+│                      │   Merger    │                                    │
+│                      └──────┬──────┘                                    │
+│                             │                                           │
+│                             ▼                                           │
+│                     Final Artefact                                      │
+└─────────────────────────────────────────────────────────────────────────┘
 
-              ┌─────────────────────────────────┐
-              │         Retriever               │
-              │  ┌───────────┐ ┌─────────────┐  │
-              │  │   Graph   │ │ Raw         │  │
-              │  │   Nodes   │ │ Responses   │  │
-              │  └───────────┘ └─────────────┘  │
-              └─────────────────────────────────┘
+              ┌──────────────────────────────────────┐
+              │         Retriever                    │
+              │  ┌───────────┐ ┌─────────────┐       │
+              │  │   Graph   │ │ Raw         │       │
+              │  │   Nodes   │ │ Responses   │       │
+              │  └───────────┘ └─────────────┘       │
+              └──────────────────────────────────────┘
+
+              ┌──────────────────────────────────────┐
+              │    Fitness Evaluator                 │
+              │  (6 dimension-specific judges)       │
+              └──────────────────────────────────────┘
 ```
 
 ## Components
@@ -84,22 +117,35 @@ The main orchestrator. Generic over artefact type `T` (either `ArgumentationGrap
 ```python
 ttd: TTDRunner[Synthesis] = TTDRunner(
     draft_generator=SynthesisDraftGenerator(...),
-    denoiser=SynthesisDenoiser(...),
+    gap_identifier=LLMGapIdentifier(...),
     retriever=HybridRetriever(),
+    gap_resolver=LLMGapResolver(...),
     merger=SynthesisMerger(),
     config=TTDConfig(n_initial_drafts=3, n_denoise_steps=2),
+    fitness_evaluator=LLMFitnessEvaluator(...),  # Optional
 )
 result = ttd.run(question, responses, graph=existing_graph)
 ```
 
-### Protocols
+### Protocols (Agentic Pipeline)
 
-| Protocol | Responsibility |
-|----------|----------------|
-| `DraftGenerator[T]` | Generate N initial drafts from expert responses |
-| `Denoiser[T]` | Identify gaps and refine a draft using retrieved context |
-| `Retriever` | Fetch relevant content from graph and/or raw responses |
-| `Merger[T]` | Combine N refined candidates into a single artefact |
+| Protocol | Responsibility | LLM Call? |
+|----------|----------------|-----------|
+| `FitnessEvaluator[T]` | Score draft on 6 dimensions, generate feedback | Yes (6 parallel) |
+| `GapIdentifier[T]` | Identify gaps AND generate retrieval queries | Yes |
+| `Retriever` | Execute queries against graph/responses | No |
+| `GapResolver[T]` | Synthesize retrieved content into draft | Yes |
+| `DraftGenerator[T]` | Generate N initial drafts from expert responses | Yes |
+| `Merger[T]` | Combine N refined candidates into a single artefact | Yes |
+
+### Data Classes
+
+| Class | Purpose |
+|-------|---------|
+| `IdentifiedGap` | Gap description + retrieval query pair |
+| `RetrievalResult` | Content + source_id + relevance score |
+| `FitnessEvaluation` | 6 dimension scores + feedback generation |
+| `FitnessScore` | Score + rationale + suggestions for one dimension |
 
 ### State Tracking
 
@@ -112,10 +158,11 @@ result = ttd.run(question, responses, graph=existing_graph)
 
 `DenoiseStep` records what happened at each step:
 
-- Gaps identified
+- Gaps identified (descriptions)
 - Retrieval queries issued
 - Items retrieved
 - Changes summary
+- Fitness evaluation (if enabled)
 
 ## Task Implementations
 
@@ -199,66 +246,145 @@ class TTDConfig:
 
 ## Fitness Evaluation (LLM-as-Judge)
 
-Each denoising step can optionally evaluate the draft using an LLM judge with explicit rubrics.
+Each denoising step can optionally evaluate the draft using **dimension-specific LLM judges** with explicit rubrics.
+
+### Multi-Prompt Architecture
+
+Instead of a single monolithic judge, fitness evaluation uses **6 separate prompts** (one per dimension):
+
+**Benefits**:
+- Focused evaluation with less cognitive load per LLM call
+- Enables **parallel evaluation** of all dimensions (6 concurrent calls)
+- Clearer prompts with evolutionary framing
+- Easier to iterate and improve individual dimension rubrics
+- More actionable, dimension-specific feedback
 
 ### Fitness Dimensions
 
 | Dimension | Description | Hard Constraint |
 |-----------|-------------|-----------------|
-| `groundedness` | Every claim has verbatim evidence | Yes (must be 5) |
+| `groundedness` | Every claim has verbatim evidence | Yes (must score ≥4) |
 | `coverage` | All major content from sources represented | No |
 | `atomicity` | Each claim is a single proposition | No |
 | `non_redundancy` | Claims are distinct without duplication | No |
 | `relation_coherence` | Edges/agreement levels are justified | No |
 | `dissent_preservation` | Conflicting viewpoints are preserved | No |
 
-### Scoring Rubric (1-5 scale)
+### Rubric Structure (9-band → 1-5 scale)
 
-Each dimension uses a rubric with clear criteria:
+Each dimension uses a **criterion-referenced 9-band rubric** (inspired by IELTS academic writing assessment):
 
-| Score | Meaning |
-|-------|---------|
-| 5 | Perfect — no issues |
-| 4 | Very good — minor gaps |
-| 3 | Moderate — several issues |
-| 2 | Poor — significant problems |
-| 1 | Failing — major deficiencies |
+| Band Range | Output Score | Quality Level |
+|------------|--------------|---------------|
+| 9, 8 | 5 | Exceptional |
+| 7, 6 | 4 | Good |
+| 5 | 3 | Acceptable |
+| 4, 3 | 2 | Below Standard |
+| 2, 1 | 1 | Inadequate |
 
-### Feedback Loop
+Each band has **detailed descriptors** with specific indicators to check.
 
-```
-┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   Draft     │────▶│  LLM Judge       │────▶│ FitnessEvaluation│
-└─────────────┘     │  (rubric prompt) │     │  - scores        │
-                    └──────────────────┘     │  - rationales    │
-                                             │  - suggestions   │
-                                             └────────┬────────┘
-                                                      │
-                                                      ▼
-                                             ┌─────────────────┐
-                                             │ .to_feedback()  │
-                                             │ → weak dims     │
-                                             │ → suggestions   │
-                                             └────────┬────────┘
-                                                      │
-                                                      ▼
-                                             ┌─────────────────┐
-                                             │ Denoiser Prompt │
-                                             │ + fitness_feedback
-                                             └─────────────────┘
-```
-
-The fitness feedback is injected into the denoiser prompt, providing specific guidance:
+### Evolutionary Feedback Loop
 
 ```
-## Quality Evaluation Feedback
-
-### Groundedness (Score: 3/5)
-**Issue**: Some claims lack verbatim evidence quotes.
-**Suggested improvements**:
-- Add evidence for node c003
-- Link evidence e005 to claim c002
+┌─────────────┐
+│   Draft     │
+└──────┬──────┘
+       │
+       ├──────▶ Judge: Groundedness ──┐
+       ├──────▶ Judge: Coverage ───────┤
+       ├──────▶ Judge: Atomicity ──────┤ 6 parallel LLM calls
+       ├──────▶ Judge: Non-Redundancy ─┤ (one per dimension)
+       ├──────▶ Judge: Relation ───────┤
+       └──────▶ Judge: Dissent ────────┘
+                      │
+                      ▼
+              ┌──────────────────┐
+              │ FitnessEvaluation│
+              │  - 6 dimension   │
+              │    scores        │
+              │  - rationales    │
+              │  - suggestions   │
+              └────────┬─────────┘
+                       │
+                       ▼
+              ┌─────────────────────┐
+              │  .to_feedback()     │
+              │  → Evolutionary     │
+              │    Feedback Doc     │
+              └────────┬────────────┘
+                       │
+                       ▼
+              ┌─────────────────────┐
+              │ Denoiser Prompt     │
+              │ + fitness_feedback  │
+              └─────────────────────┘
 ```
+
+### Evolutionary Framing
+
+Each dimension-specific prompt includes **evolutionary framing**:
+
+> "You are one fitness evaluator in a multi-objective evolutionary system.
+> Your feedback will guide the next generation of candidate [graphs/syntheses].
+> Think of this as communicating with future iterations..."
+
+This helps the LLM understand:
+- Its role is to provide **actionable feedback** for the next iteration
+- The draft will **evolve** based on this feedback
+- It's part of a **multi-objective optimization** (other dimensions assessed separately)
+- Feedback should be **specific and constructive**
+
+### Assembled Feedback Document
+
+After all 6 dimensions are evaluated, results are assembled into a comprehensive **Evolutionary Feedback Document**:
+
+```markdown
+# Fitness Evaluation for Next Generation
+
+This evaluation was performed as part of an evolutionary optimization process.
+Your task is to address the identified weaknesses while maintaining strengths.
+
+## ⚠️ CRITICAL: Validity Failure (if applicable)
+**Groundedness score: 3/5** (requires ≥4 for validity)
+[Detailed rationale and priority actions]
+
+## Fitness Score Summary
+
+| Dimension | Score | Status |
+|-----------|-------|--------|
+| Groundedness | 3/5 | ❌ Weak |
+| Coverage | 4/5 | ✓ Good |
+| Atomicity | 3/5 | ⚠️ Needs Work |
+...
+
+## Priority Improvements (Score ≤ 3)
+
+### 1. Groundedness (Score: 3/5)
+
+**Assessment**: [Detailed rationale from LLM judge]
+
+**Actionable Steps**:
+- [Specific suggestion 1]
+- [Specific suggestion 2]
+
+### 2. Atomicity (Score: 3/5)
+...
+
+## Strengths to Preserve
+
+- **Coverage** (4/5): [Brief rationale]...
+
+---
+
+## Evolutionary Guidance
+
+This feedback represents one generation in an iterative refinement process.
+Use the actionable steps above to evolve this draft toward higher fitness.
+Future evaluations will assess whether these improvements have been made.
+```
+
+This document is injected into the denoiser prompt as `{{fitness_feedback}}`.
 
 ### NSGA-II Selection
 
@@ -282,16 +408,38 @@ Selection takes candidates from front 0 for merging, discarding dominated candid
 
 Located in `prompts/diffusion/v1/`:
 
+### Generation & Refinement
+
 | Template | Purpose |
 |----------|---------|
 | `graph_draft.mustache` | Initial extraction prompt |
-| `graph_denoise.mustache` | Graph refinement with gaps/context/fitness |
+| `graph_denoise.mustache` | Graph refinement with gaps/context/fitness feedback |
 | `graph_merge.mustache` | Multi-graph merging |
 | `synthesis_draft.mustache` | Initial synthesis prompt |
-| `synthesis_denoise.mustache` | Synthesis refinement |
+| `synthesis_denoise.mustache` | Synthesis refinement with fitness feedback |
 | `synthesis_merge.mustache` | Multi-synthesis merging |
-| `judge_graph.mustache` | Rubric-based graph evaluation |
-| `judge_synthesis.mustache` | Rubric-based synthesis evaluation |
+
+### Fitness Evaluation (Graph)
+
+| Template | Dimension |
+|----------|-----------|
+| `judge_graph_groundedness.mustache` | Claim-to-evidence anchoring (hard constraint) |
+| `judge_graph_coverage.mustache` | Proportional source representation |
+| `judge_graph_atomicity.mustache` | Single-proposition claims |
+| `judge_graph_non_redundancy.mustache` | Semantic distinctness |
+| `judge_graph_relation_coherence.mustache` | Edge justification and typing |
+| `judge_graph_dissent_preservation.mustache` | Explicit conflict representation |
+
+### Fitness Evaluation (Synthesis)
+
+| Template | Dimension |
+|----------|-----------|
+| `judge_synthesis_faithfulness.mustache` | Source accuracy (hard constraint) |
+| `judge_synthesis_structural_clarity.mustache` | Logical organization |
+| `judge_synthesis_dissent_visibility.mustache` | Disagreement prominence |
+| `judge_synthesis_neutrality.mustache` | Absence of advocacy |
+| `judge_synthesis_traceability.mustache` | Citation completeness |
+| `judge_synthesis_completeness.mustache` | Question/source coverage |
 
 ## Audit Trail
 
@@ -332,12 +480,21 @@ Every run produces a trace via `DiffusionState.get_trace()`:
 ]
 ```
 
+## Implemented Features
+
+- ✅ **Multi-prompt fitness evaluation**: Each dimension evaluated independently
+- ✅ **Evolutionary framing**: Prompts frame evaluation as communication with future generations
+- ✅ **NSGA-II selection**: Pareto-optimal candidate selection
+- ✅ **Comprehensive feedback**: Rich evolutionary feedback documents
+- ✅ **Audit trail**: Complete trace of denoising steps with fitness scores
+
 ## Future Extensions
 
-1. **Embedding-based retrieval**: Replace keyword overlap with semantic search
-2. **Async parallel execution**: Run trajectories concurrently
-3. **Adaptive step count**: Early-stop when fitness scores plateau
-4. **Crowding distance**: Full NSGA-II with diversity preservation
+1. **Parallel fitness evaluation**: Concurrent LLM calls for all 6 dimensions
+2. **Embedding-based retrieval**: Replace keyword overlap with semantic search
+3. **Async trajectory execution**: Run parallel candidates concurrently
+4. **Adaptive step count**: Early-stop when fitness scores plateau
+5. **Crowding distance**: Full NSGA-II with diversity preservation within fronts
 
 ## References
 

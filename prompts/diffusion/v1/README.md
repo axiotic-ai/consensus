@@ -1,13 +1,14 @@
 # Diffusion Prompts v1
 
-Version: `v1.2` (Multi-Prompt Fitness Evaluation)
+Version: `v1.3` (Agentic Pipeline)
 
 ## Purpose
 
 Prompt templates for the Test-Time Diffusion (TTD) pipeline. These templates
-guide the LLM through iterative extraction and refinement of argumentation
-graphs and syntheses, with **dimension-specific fitness evaluation prompts**
-for focused LLM-as-judge assessment.
+implement an **agentic pipeline** with dedicated prompts for each step:
+1. **Fitness Evaluation** - dimension-specific LLM-as-judge assessment
+2. **Gap Identification** - identify gaps AND generate retrieval queries
+3. **Gap Resolution** - synthesize retrieved content into draft
 
 ## Architecture: Multi-Prompt Fitness Evaluation
 
@@ -29,33 +30,36 @@ Fitness evaluation uses **separate prompts for each dimension** rather than a si
 
 ---
 
-## Files
+## File Structure
 
-### Graph Generation
-- `graph_draft.mustache` - Initial extraction of claims/evidence/relations
-- `graph_denoise.mustache` - Identify gaps and refine graph structure
-- `graph_merge.mustache` - Merge multiple graph candidates
-
-### Synthesis Generation
-- `synthesis_draft.mustache` - Initial synthesis from graph/responses
-- `synthesis_denoise.mustache` - Identify ambiguities and refine synthesis
-- `synthesis_merge.mustache` - Merge multiple synthesis candidates
-
-### Graph Fitness Evaluation (6 separate prompts)
-- `judge_graph_groundedness.mustache` - Evaluate claim-to-evidence anchoring (HARD CONSTRAINT)
-- `judge_graph_coverage.mustache` - Evaluate proportional source representation
-- `judge_graph_atomicity.mustache` - Evaluate single-proposition claims
-- `judge_graph_non_redundancy.mustache` - Evaluate semantic distinctness
-- `judge_graph_relation_coherence.mustache` - Evaluate edge justification and typing
-- `judge_graph_dissent_preservation.mustache` - Evaluate explicit conflict representation
-
-### Synthesis Fitness Evaluation (6 separate prompts)
-- `judge_synthesis_faithfulness.mustache` - Evaluate source accuracy (HARD CONSTRAINT)
-- `judge_synthesis_structural_clarity.mustache` - Evaluate logical organization
-- `judge_synthesis_dissent_visibility.mustache` - Evaluate disagreement prominence
-- `judge_synthesis_neutrality.mustache` - Evaluate absence of advocacy
-- `judge_synthesis_traceability.mustache` - Evaluate citation completeness
-- `judge_synthesis_completeness.mustache` - Evaluate question/source coverage
+```
+prompts/diffusion/v1/
+├── graph/
+│   ├── draft.mustache              # Initial extraction of claims/evidence/relations
+│   ├── gap_identify.mustache       # Identify gaps and generate queries
+│   ├── gap_resolve.mustache        # Synthesize retrieved content into graph
+│   ├── merge.mustache              # Merge multiple graph candidates
+│   └── fitness_evaluation/
+│       ├── groundedness.mustache   # Claim-to-evidence anchoring (HARD CONSTRAINT)
+│       ├── coverage.mustache       # Proportional source representation
+│       ├── atomicity.mustache      # Single-proposition claims
+│       ├── non_redundancy.mustache # Semantic distinctness
+│       ├── relation_coherence.mustache # Edge justification and typing
+│       └── dissent_preservation.mustache # Explicit conflict representation
+│
+└── synthesis/
+    ├── draft.mustache              # Initial synthesis from graph/responses
+    ├── gap_identify.mustache       # Identify gaps and generate queries
+    ├── gap_resolve.mustache        # Synthesize retrieved content into synthesis
+    ├── merge.mustache              # Merge multiple synthesis candidates
+    └── fitness_evaluation/
+        ├── faithfulness.mustache   # Source accuracy (HARD CONSTRAINT)
+        ├── structural_clarity.mustache # Logical organization
+        ├── dissent_visibility.mustache # Disagreement prominence
+        ├── neutrality.mustache     # Absence of advocacy
+        ├── traceability.mustache   # Citation completeness
+        └── completeness.mustache   # Question/source coverage
+```
 
 ---
 
@@ -95,10 +99,32 @@ This framing helps the LLM understand:
 | Variable | Type | Description |
 |----------|------|-------------|
 | `graph` | object | Argumentation graph to synthesise from |
-| `current_synthesis` | object | Current synthesis state (for denoising) |
+| `current_synthesis` | object | Current synthesis state |
 | `graph_nodes` | array | Graph nodes (for reference during evaluation) |
 | `graph_edges` | array | Graph edges (for reference during evaluation) |
 | `fitness_feedback` | string | Assembled feedback from fitness evaluation |
+
+### Gap Identification Variables
+| Variable | Type | Description |
+|----------|------|-------------|
+| `draft` | object | Current graph or synthesis being analyzed |
+| `draft.nodes` | array | Graph nodes (for gap_identify_graph) |
+| `draft.edges` | array | Graph edges (for gap_identify_graph) |
+| `draft.claims` | array | Synthesis claims (for gap_identify_synthesis) |
+| `fitness_feedback` | string | Feedback from fitness evaluation (optional) |
+
+### Gap Resolution Variables
+| Variable | Type | Description |
+|----------|------|-------------|
+| `draft` | object | Current graph or synthesis to refine |
+| `gaps` | array | Identified gaps with descriptions and queries |
+| `gaps[].description` | string | What is missing or weak |
+| `gaps[].query` | string | Query that was used to retrieve content |
+| `retrieved` | array | Retrieved content for gap resolution |
+| `retrieved[].content` | string | Text content retrieved |
+| `retrieved[].source_id` | string | Source identifier |
+| `retrieved[].source_type` | string | "graph" or "response" |
+| `fitness_feedback` | string | Feedback from fitness evaluation (optional) |
 
 ### Judge-Specific Variables
 | Variable | Type | Description |
@@ -206,7 +232,14 @@ This feedback represents one generation in an iterative refinement process...
 
 ## Version History
 
-- **v1.2** (current): Multi-prompt architecture with evolutionary framing
+- **v1.3** (current): Agentic pipeline with separated gap identification and resolution
+  - Added `gap_identify_graph.mustache` and `gap_identify_synthesis.mustache`
+  - Added `gap_resolve_graph.mustache` and `gap_resolve_synthesis.mustache`
+  - GapIdentifier now generates both gap descriptions AND retrieval queries
+  - GapResolver synthesizes retrieved content with gap context
+  - Deprecated combined `*_denoise.mustache` templates
+
+- **v1.2**: Multi-prompt architecture with evolutionary framing
   - Separated each dimension into its own prompt
   - Added evolutionary framing for better LLM guidance
   - Enhanced feedback assembly into unified document

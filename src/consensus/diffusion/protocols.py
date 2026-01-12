@@ -7,6 +7,8 @@ synthesis generation) implement these protocols.
 
 from __future__ import annotations
 
+import warnings
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, Sequence, TypeVar
 
 if TYPE_CHECKING:
@@ -15,6 +17,24 @@ if TYPE_CHECKING:
 
 # Type variable for the artefact being refined (ArgumentationGraph or Synthesis)
 T = TypeVar("T")
+
+
+# ---------------------------------------------------------------------------
+# Gap Identification
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class IdentifiedGap:
+    """A gap in the draft with its corresponding retrieval query.
+
+    Attributes:
+        description: What is missing or weak in the draft.
+        query: Search query to find relevant content to fill the gap.
+    """
+
+    description: str
+    query: str
 
 
 class DraftGenerator(Protocol[T]):
@@ -96,8 +116,78 @@ class Retriever(Protocol):
         ...
 
 
+# ---------------------------------------------------------------------------
+# Gap Identifier and Resolver (Agentic Pipeline)
+# ---------------------------------------------------------------------------
+
+
+class GapIdentifier(Protocol[T]):
+    """Identifies gaps in a draft and generates queries to resolve them.
+
+    This is part of the agentic denoising pipeline. A single LLM call
+    analyzes the draft (and optional fitness feedback) to identify what
+    is missing or weak, and generates targeted retrieval queries.
+    """
+
+    def identify(
+        self,
+        draft: T,
+        fitness_feedback: str | None = None,
+    ) -> list[IdentifiedGap]:
+        """Identify gaps and generate retrieval queries.
+
+        Args:
+            draft: The current draft artefact.
+            fitness_feedback: Optional feedback from fitness evaluation
+                highlighting weak dimensions and specific issues.
+
+        Returns:
+            List of identified gaps, each with a description and query.
+        """
+        ...
+
+
+class GapResolver(Protocol[T]):
+    """Resolves gaps by synthesizing retrieved content into the draft.
+
+    This is the second part of the agentic denoising pipeline. It receives
+    the draft, identified gaps, retrieved content, and fitness feedback,
+    then produces a refined draft with gaps filled.
+    """
+
+    def resolve(
+        self,
+        draft: T,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
+        fitness_feedback: str | None = None,
+    ) -> T:
+        """Synthesize retrieved content to fill gaps and refine draft.
+
+        Args:
+            draft: The current draft artefact.
+            gaps: Identified gaps with their retrieval queries.
+            retrieved: Content retrieved for the gap queries.
+            fitness_feedback: Optional feedback from fitness evaluation.
+
+        Returns:
+            Refined draft artefact with gaps resolved.
+        """
+        ...
+
+
+# ---------------------------------------------------------------------------
+# Denoiser (DEPRECATED - use GapIdentifier + GapResolver instead)
+# ---------------------------------------------------------------------------
+
+
 class Denoiser(Protocol[T]):
     """Performs one denoising step on a draft artefact.
+
+    .. deprecated::
+        Use `GapIdentifier` and `GapResolver` instead. The Denoiser protocol
+        combines gap identification and resolution, which are now separate
+        concerns in the agentic pipeline.
 
     A denoising step:
     1. Identifies gaps/ambiguities in the current draft

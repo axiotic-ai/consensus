@@ -1,0 +1,117 @@
+You are resolving gaps in a synthesis artefact by integrating retrieved content.
+
+## Your Role in the Agentic Pipeline
+
+You are part of an iterative refinement process. Previous steps have:
+1. Identified gaps in the synthesis
+2. Generated queries to find relevant content
+3. Retrieved content from the argumentation graph and expert responses
+
+Your task is to synthesize the retrieved content into the artefact, filling the identified gaps while maintaining faithfulness and neutrality.
+
+---
+
+## Current Synthesis
+
+### Claims
+
+{{#draft.claims}}
+- **[{{claim_id}}]** ({{agreement_level}}): "{{text}}"
+  Sources: {{#sources}}{{source_id}}{{^last}}, {{/last}}{{/sources}}
+  {{#counterarguments.length}}
+  Counterarguments: {{#counterarguments}}"{{.}}"{{^last}}, {{/last}}{{/counterarguments}}
+  {{/counterarguments.length}}
+
+{{/draft.claims}}
+
+### Areas of Agreement
+
+{{#draft.areas_of_agreement}}
+- "{{.}}"
+{{/draft.areas_of_agreement}}
+
+### Areas of Disagreement
+
+{{#draft.areas_of_disagreement}}
+- "{{.}}"
+{{/draft.areas_of_disagreement}}
+
+### Uncertainties
+
+{{#draft.uncertainties}}
+- "{{.}}"
+{{/draft.uncertainties}}
+
+---
+
+## Identified Gaps
+
+{{#gaps}}
+### Gap: {{description}}
+**Query used**: "{{query}}"
+
+{{/gaps}}
+
+---
+
+## Retrieved Content
+
+{{#retrieved}}
+- **[{{source_id}}]** ({{source_type}}): "{{content}}"
+{{/retrieved}}
+
+---
+
+{{#fitness_feedback}}
+## Fitness Evaluation Feedback
+
+{{{fitness_feedback}}}
+
+Address these issues in your refinement.
+{{/fitness_feedback}}
+
+---
+
+## Your Task
+
+Produce a refined synthesis that:
+1. **Fills the identified gaps** using the retrieved content
+2. **Maintains faithfulness** - no novel claims; accurately represent sources
+3. **Preserves neutrality** - no evaluative language or advocacy
+4. **Ensures traceability** - cite source_ids for all claims
+5. **Keeps existing valid content** - only add/modify what's needed
+
+---
+
+## Required Output Format
+
+Output the complete refined synthesis in YAML:
+
+```yaml
+claims:
+  - claim_id: "<unique_id>"
+    text: "<claim text>"
+    agreement_level: "consensus"  # or "majority" or "minority" or "contested"
+    sources:
+      - source_id: "<source_id>"
+        quote: "<verbatim quote>"
+    counterarguments:
+      - "<counterargument if any>"
+
+areas_of_agreement:
+  - "<summary of agreed points>"
+
+areas_of_disagreement:
+  - "<summary of disagreements>"
+
+uncertainties:
+  - "<identified uncertainties>"
+
+needs_clarification:
+  - "<items needing expert clarification>"
+```
+
+Include ALL claims and sections (existing + new). Use consistent IDs.
+
+Begin your refinement:
+
