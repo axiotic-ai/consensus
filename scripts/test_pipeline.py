@@ -8,22 +8,15 @@ Usage:
     PYTHONPATH=src python scripts/test_pipeline.py \
         --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
         --question tests/fixtures/experts/ai_education_q1/question.yaml \
-        --output tests/fixtures/outputs/ai_education_test
+        --output tests/fixtures/outputs/ai_education_test \
+        --method diffusion
 
-    # Graph extraction only
+    # Single Prompt Method
     PYTHONPATH=src python scripts/test_pipeline.py \
         --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
         --question tests/fixtures/experts/ai_education_q1/question.yaml \
         --output tests/fixtures/outputs/ai_education_test \
-        --graph-only
-
-    # Synthesis only (requires existing graph)
-    PYTHONPATH=src python scripts/test_pipeline.py \
-        --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
-        --question tests/fixtures/experts/ai_education_q1/question.yaml \
-        --graph tests/fixtures/outputs/ai_education_test/graph.yaml \
-        --output tests/fixtures/outputs/ai_education_test \
-        --synthesis-only
+        --method single_prompt
 """
 
 from __future__ import annotations
@@ -172,7 +165,7 @@ def _dataclass_to_dict(obj: Any) -> Any:
 def main() -> int:
     """Main entry point."""
     parser = argparse.ArgumentParser(
-        description="Test TTD pipeline with prose expert responses",
+        description="Test synthesis pipeline with prose expert responses",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
@@ -193,18 +186,24 @@ def main() -> int:
     )
 
     parser.add_argument(
+        "--method", "-m", type=str, default="diffusion",
+        choices=["diffusion", "single_prompt", "committee"],
+        help="Synthesis strategy to use (default: diffusion)",
+    )
+
+    parser.add_argument(
         "--graph", "-g", type=Path,
-        help="Path to existing graph.yaml (for synthesis-only mode)",
+        help="Path to existing graph.yaml (for synthesis-only mode, only applies to diffusion)",
     )
 
     parser.add_argument(
         "--graph-only", action="store_true",
-        help="Only run graph extraction, skip synthesis",
+        help="Only run graph extraction, skip synthesis (only applies to diffusion)",
     )
 
     parser.add_argument(
         "--synthesis-only", action="store_true",
-        help="Only run synthesis (requires --graph)",
+        help="Only run synthesis (requires --graph) (only applies to diffusion)",
     )
 
     parser.add_argument(
@@ -223,6 +222,9 @@ def main() -> int:
     if args.synthesis_only and not args.graph:
         logger.error("--synthesis-only requires --graph path")
         return 1
+
+    if args.method != "diffusion" and (args.graph_only or args.synthesis_only):
+        logger.warning("Graph-only and synthesis-only flags are ignored for non-diffusion methods")
 
     # Load data
     try:
@@ -251,12 +253,12 @@ def main() -> int:
     )
 
     # Initialize Pipeline
-    # Note: prompts_dir defaults to prompts/diffusion/v1 which is correct
     pipeline = SynthesisPipeline(
         llm_client=client,
         llm_config=config,
         output_config=OutputConfig(artefacts_dir=str(args.output)),
         ttd_config=ttd_config,
+        method=args.method,
     )
 
     context = PipelineContext(
@@ -268,53 +270,66 @@ def main() -> int:
         force_restart=args.force_restart,
     )
 
-    # Initialize CheckpointManager for partial runs
-    checkpoint_manager = CheckpointManager(
-        base_dir=Path(args.output) / ".checkpoints",
-        context=context,
-        force_restart=args.force_restart,
-    )
-
     # Run pipeline
     graph = None
     synthesis = None
 
-    if args.synthesis_only:
-        # Load existing graph (not implemented in pipeline helpers yet, manual load)
+    if args.method == "diffusion" and args.graph_only:
+        # We need to access the strategy directly for partial runs, which is a bit leaky but fine for testing
+        logger.info("Running Graph Extraction (TTD)...")
+        # Initialize checkpointer manually for this specific access pattern
+        checkpoint_manager = CheckpointManager(
+            base_dir=Path(args.output) / ".checkpoints",
+            context=context,
+            force_restart=args.force_restart,
+        )
+        graph = pipeline._strategy._extract_graph(context, responses, checkpoint_manager) # type: ignore
+        save_yaml(graph, args.output / "graph.yaml")
+    
+    elif args.method == "diffusion" and args.synthesis_only:
         logger.error("Loading graph from file not fully implemented in this script version.")
         return 1
-    
-    if args.graph_only:
-        logger.info("Running Graph Extraction (TTD)...")
-        # Pass checkpoint_manager to ensure equivalent behavior to prod pipeline
-        graph = pipeline._extract_graph(context, responses, checkpoint_manager) # type: ignore
-        save_yaml(graph, args.output / "graph.yaml")
-    
-    elif not args.synthesis_only:
+        
+    else:
         # Run Full Pipeline
-        # Note: run_full initializes its own CheckpointManager internally
-        logger.info("Running Full Pipeline (TTD)...")
-        result = pipeline.run_full(context, responses) # type: ignore
-        graph = result.graph
-        synthesis = result.synthesis
-        save_yaml(graph, args.output / "graph.yaml")
-        save_yaml(synthesis, args.output / "synthesis.yaml")
+        logger.info("Running Full Pipeline (%s)...", args.method)
+        try:
+            result = pipeline.run_full(context, responses) # type: ignore
+            graph = result.graph
+            synthesis = result.synthesis
+            
+            # Save outputs
+            if graph and len(graph.nodes) > 0:
+                save_yaml(graph, args.output / "graph.yaml")
+            
+            save_yaml(synthesis, args.output / "synthesis.yaml")
+            
+        except NotImplementedError as e:
+            logger.error(str(e))
+            return 1
+        except Exception as e:
+            logger.exception("Pipeline failed: %s", e)
+            return 1
 
     # Save metadata
     metadata = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "method": args.method,
         "question_id": question.question_id,
         "num_responses": len(responses),
         "model": config.model,
         "temperature": args.temperature,
-        "graph_nodes": len(graph.nodes) if graph else None,
-        "graph_edges": len(graph.edges) if graph else None,
-        "synthesis_claims": len(synthesis.claims) if synthesis else None,
-        "ttd_config": {
+        "graph_nodes": len(graph.nodes) if graph else 0,
+        "graph_edges": len(graph.edges) if graph else 0,
+        "synthesis_claims": len(synthesis.claims) if synthesis else 0,
+    }
+    
+    if args.method == "diffusion":
+        metadata["ttd_config"] = {
             "n_initial_drafts": ttd_config.n_initial_drafts,
             "n_denoise_steps": ttd_config.n_denoise_steps,
         }
-    }
+        
     save_yaml(metadata, args.output / "metadata.yaml")
 
     logger.info("=== Pipeline Complete ===")

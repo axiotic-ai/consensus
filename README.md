@@ -11,14 +11,22 @@ This repo is intentionally **library-first**: structured inputs in, structured Y
 - **Traceability-first**: every synthesised claim must be traceable to `source_id` + evidence quote.
 - **Versionable outputs**: outputs are immutable artefacts written to a versioned path for diffing across Delphi rounds.
 
+## Strategies
+
+The synthesis pipeline supports multiple strategies, allowing comparison of different summarisation approaches:
+
+1.  **Diffusion (Default)**: Uses Test-Time Diffusion (TTD) to iteratively extract an argumentation graph and refine the synthesis. Best for high-stakes, audit-heavy outputs.
+2.  **Single Prompt**: A baseline one-shot approach using a structured prompt. Faster and cheaper, but may lack depth and traceability robustness.
+3.  **Committee (Planned)**: A multi-agent debate approach (coming soon).
+
 ## Repo layout (high level)
 
 - **`src/consensus/`**: core library (import-safe `src/` layout)
   - **`io/`**: YAML load/save with deterministic formatting
   - **`domain/`**: typed models, schema version, error types
   - **`llm/`**: provider-agnostic interface + OpenRouter adapter
-  - **`summarise/`**: orchestration pipeline + prompt rendering
-- **`prompts/`**: versioned prompt templates (Mustache), e.g. `prompts/summarise/v1/`
+  - **`summarise/`**: orchestration pipeline + strategy implementations
+- **`prompts/`**: versioned prompt templates (Mustache)
 - **`artefacts/`**: synthesis outputs (gitignored by default)
 - **`tests/`**: unit + golden scaffolding + fixtures
 - **`schemas/`**, **`eval/`**, **`research/`**, **`docs/`**: contracts, evaluation metadata, exploratory work, documentation
@@ -37,6 +45,30 @@ If you don’t want editable installs, you can run tests via:
 
 ```bash
 PYTHONPATH=src pytest -v
+```
+
+## Running the Pipeline
+
+You can run the synthesis pipeline on test data using the provided script.
+
+### 1. Diffusion Strategy (TTD)
+
+```bash
+PYTHONPATH=src python scripts/test_pipeline.py \
+    --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+    --question tests/fixtures/experts/ai_education_q1/question.yaml \
+    --output artefacts/test_run_diffusion \
+    --method diffusion
+```
+
+### 2. Single Prompt Strategy
+
+```bash
+PYTHONPATH=src python scripts/test_pipeline.py \
+    --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+    --question tests/fixtures/experts/ai_education_q1/question.yaml \
+    --output artefacts/test_run_single \
+    --method single_prompt
 ```
 
 ## Configuration

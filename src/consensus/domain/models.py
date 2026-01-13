@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 from typing import Literal, Optional
 
 
@@ -192,3 +193,22 @@ class ArgumentationGraph:
     nodes: tuple[GraphNode, ...]
     edges: tuple[GraphEdge, ...]
 
+
+@dataclass(frozen=True)
+class PipelineResult:
+    """Result from a full pipeline run.
+
+    Contains both the argumentation graph and final synthesis,
+    supporting audit and traceability requirements.
+
+    Attributes:
+        graph: The extracted argumentation graph.
+        synthesis: The final synthesis artefact.
+        graph_path: Path where graph was saved (if emitted).
+        synthesis_path: Path where synthesis was saved (if emitted).
+    """
+
+    graph: ArgumentationGraph
+    synthesis: Synthesis
+    graph_path: Path | None = None
+    synthesis_path: Path | None = None

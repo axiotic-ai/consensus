@@ -1,0 +1,500 @@
+"""Synthesis strategies implementing different summarisation approaches.
+
+This module implements the Strategy pattern for synthesis, allowing runtime selection
+of different approaches:
+1. SinglePromptStrategy: Direct one-shot synthesis (baseline)
+2. DiffusionStrategy: Iterative refinement using Test-Time Diffusion (TTD)
+3. CommitteeStrategy: Multi-agent consensus (future work)
+"""
+
+from __future__ import annotations
+
+import logging
+from abc import abstractmethod
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Literal, Protocol, Sequence, runtime_checkable
+
+from consensus.config import LLMConfig
+from consensus.diffusion.graph_tasks import (
+    GraphDenoiser,
+    GraphDraftGenerator,
+    GraphMerger,
+)
+from consensus.diffusion.narrative_tasks import (
+    NarrativeDenoiser,
+    NarrativeDraftGenerator,
+    NarrativeMerger,
+)
+from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever
+from consensus.diffusion.runner import TTDConfig, TTDRunner
+from consensus.diffusion.synthesis_tasks import (
+    SynthesisDenoiser,
+    SynthesisDraftGenerator,
+    SynthesisMerger,
+)
+from consensus.domain.models import (
+    ArgumentationGraph,
+    ExpertResponse,
+    GraphEdge,
+    GraphNode,
+    PipelineResult,
+    SCHEMA_VERSION,
+    Synthesis,
+    Claim,
+    SourceReference,
+)
+from consensus.io.checkpoints import CheckpointManager
+from consensus.io.xml_io import extract_xml_block, parse_xml
+from consensus.llm.client import LLMClient
+from consensus.summarise.prompts import PromptRenderer
+from consensus.summarise.template_utils import format_expert_responses
+
+logger = logging.getLogger(__name__)
+
+
+@runtime_checkable
+class SynthesisContext(Protocol):
+    """Protocol matching PipelineContext attributes needed by strategies."""
+    study_id: str
+    round_id: str
+    question_id: str
+    question_text: str
+    code_version: str
+    force_restart: bool
+
+
+@runtime_checkable
+class SynthesisStrategy(Protocol):
+    """Protocol for synthesis strategies."""
+
+    def run(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> PipelineResult:
+        """Run the synthesis strategy.
+
+        Args:
+            context: Context with study/question info.
+            responses: Expert responses to synthesise.
+
+        Returns:
+            PipelineResult containing synthesis and optionally a graph.
+        """
+        ...
+
+
+class DiffusionStrategy:
+    """The standard Test-Time Diffusion (TTD) strategy.
+    
+    Orchestrates the full synthesis process:
+    1. Graph extraction: Use TTD to extract argumentation graph
+    2. Synthesis generation: Use TTD to generate synthesis from graph
+    3. Narrative generation: Use TTD to generate narrative
+    """
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompts_dir: Path,
+        ttd_config: TTDConfig,
+        artefacts_dir: Path,
+    ) -> None:
+        self._llm_client = llm_client
+        self._prompts_dir = prompts_dir
+        self._ttd_config = ttd_config
+        self._artefacts_dir = artefacts_dir
+
+    def run(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> PipelineResult:
+        logger.info(
+            "Starting DiffusionStrategy run. Study=%s, Round=%s, Question=%s",
+            context.study_id,
+            context.round_id,
+            context.question_id,
+        )
+
+        # Initialize checkpoint manager
+        checkpoint_manager = CheckpointManager(
+            base_dir=self._artefacts_dir / ".checkpoints",
+            context=context, # type: ignore[arg-type] # Protocol vs Concrete
+            force_restart=context.force_restart,
+        )
+
+        # Stage 1: Extract argumentation graph via TTD
+        logger.info("Stage 1: Argumentation graph extraction")
+        graph = self._extract_graph(context, responses, checkpoint_manager)
+        logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
+
+        # Fill in context fields
+        graph = ArgumentationGraph(
+            schema_version=graph.schema_version,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=graph.generated_at,
+            model=graph.model,
+            prompt_version=graph.prompt_version,
+            code_version=context.code_version,
+            nodes=graph.nodes,
+            edges=graph.edges,
+        )
+
+        # Stage 2: Generate synthesis via TTD (using graph for retrieval)
+        logger.info("Stage 2: Generating synthesis from graph")
+        synthesis = self._generate_synthesis(context, responses, graph, checkpoint_manager)
+        logger.info(
+            "Synthesis generation complete. Claims=%d, Agreements=%d, Disagreements=%d",
+            len(synthesis.claims),
+            len(synthesis.areas_of_agreement),
+            len(synthesis.areas_of_disagreement),
+        )
+
+        # Stage 3: Generate narrative via TTD
+        logger.info("Stage 3: Generating narrative from synthesis")
+        narrative = self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
+        logger.info("Narrative generation complete. Length=%d", len(narrative))
+
+        # Fill in context fields and narrative
+        synthesis = Synthesis(
+            schema_version=synthesis.schema_version,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=synthesis.generated_at,
+            model=synthesis.model,
+            prompt_version=synthesis.prompt_version,
+            code_version=context.code_version,
+            claims=synthesis.claims,
+            areas_of_agreement=synthesis.areas_of_agreement,
+            areas_of_disagreement=synthesis.areas_of_disagreement,
+            uncertainties=synthesis.uncertainties,
+            narrative=narrative,
+        )
+
+        return PipelineResult(graph=graph, synthesis=synthesis)
+
+    def _extract_graph(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+        checkpoint_manager: CheckpointManager | None = None,
+    ) -> ArgumentationGraph:
+        """Extract argumentation graph using TTD."""
+        graph_renderer = PromptRenderer(self._prompts_dir / "graph" / "draft_prose.mustache")
+        
+        draft_generator = GraphDraftGenerator(
+            llm_client=self._llm_client,
+            prompt_renderer=graph_renderer,
+            code_version=context.code_version,
+        )
+        denoiser = GraphDenoiser(
+            llm_client=self._llm_client,
+            prompt_renderer=graph_renderer,
+        )
+        retriever = ResponseOnlyRetriever()
+        merger = GraphMerger()
+
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, GraphFitnessEvaluation
+        
+        dimensions = [
+            "groundedness", "coverage", "atomicity", 
+            "non_redundancy", "relation_coherence", "dissent_preservation"
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "graph" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=GraphFitnessEvaluation,
+        )
+
+        ttd: TTDRunner[ArgumentationGraph] = TTDRunner(
+            draft_generator=draft_generator,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
+            retriever=retriever,
+            merger=merger,
+            config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
+        )
+
+        return ttd.run(
+            question=context.question_text,
+            responses=responses,
+            graph=None,
+            checkpoint_manager=checkpoint_manager,
+            stage="graph_extraction",
+            artefact_type="graph",
+        )
+
+    def _generate_synthesis(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+        graph: ArgumentationGraph,
+        checkpoint_manager: CheckpointManager | None = None,
+    ) -> Synthesis:
+        """Generate synthesis using TTD with graph for retrieval."""
+        synthesis_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "draft_prose.mustache")
+
+        draft_generator = SynthesisDraftGenerator(
+            llm_client=self._llm_client,
+            prompt_renderer=synthesis_renderer,
+            code_version=context.code_version,
+        )
+        denoiser = SynthesisDenoiser(
+            llm_client=self._llm_client,
+            prompt_renderer=synthesis_renderer,
+        )
+        retriever = HybridRetriever()
+        merger = SynthesisMerger()
+
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
+        
+        dimensions = [
+            "completeness", "dissent_visibility", "faithfulness",
+            "neutrality", "structural_clarity", "traceability"
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "synthesis" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=SynthesisFitnessEvaluation,
+        )
+
+        ttd: TTDRunner[Synthesis] = TTDRunner(
+            draft_generator=draft_generator,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
+            retriever=retriever,
+            merger=merger,
+            config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
+        )
+
+        return ttd.run(
+            question=context.question_text,
+            responses=responses,
+            graph=graph,
+            checkpoint_manager=checkpoint_manager,
+            stage="synthesis_generation",
+            artefact_type="synthesis",
+        )
+
+    def _generate_narrative_ttd(
+        self,
+        context: SynthesisContext,
+        synthesis: Synthesis,
+        checkpoint_manager: CheckpointManager | None = None,
+    ) -> str:
+        """Generate narrative using TTD with synthesis as context."""
+        narrative_renderer = PromptRenderer(self._prompts_dir / "narrative" / "draft.mustache")
+
+        draft_generator = NarrativeDraftGenerator(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+        )
+        denoiser = NarrativeDenoiser(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+            context_synthesis=synthesis,
+        )
+        retriever = ResponseOnlyRetriever()
+        
+        merger = NarrativeMerger(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+        )
+
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
+        
+        dimensions = [
+            "completeness", "dissent_visibility", "faithfulness",
+            "neutrality", "structural_clarity", "traceability"
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "narrative" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=SynthesisFitnessEvaluation,
+        )
+
+        ttd: TTDRunner[str] = TTDRunner(
+            draft_generator=draft_generator,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
+            retriever=retriever,
+            merger=merger,
+            config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
+        )
+
+        return ttd.run(
+            question=context.question_text,
+            responses=[synthesis], # type: ignore[list-item]
+            graph=None,
+            checkpoint_manager=checkpoint_manager,
+            stage="narrative_generation",
+            artefact_type="narrative",
+        )
+
+
+class SinglePromptStrategy:
+    """Baseline strategy using a single LLM prompt."""
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompts_dir: Path,
+    ) -> None:
+        self._llm_client = llm_client
+        # Use summarise/v1/main.mustache - adjust path relative to prompts root
+        # If prompts_dir is "prompts/diffusion/v1" (default in pipeline), we need to go up.
+        # However, caller should pass the correct root or we adapt.
+        # pipeline.py defaults prompts_dir to "prompts/diffusion/v1".
+        # We should probably pass the *root* prompts dir or specific dir.
+        # Let's assume prompts_dir passed here is the ROOT "prompts/" or we handle it.
+        # In pipeline.py: prompts_dir = Path("prompts/diffusion/v1").
+        # This is bad for SinglePromptStrategy which needs "prompts/summarise/v1".
+        # We'll fix this in the pipeline integration.
+        self._renderer = PromptRenderer(prompts_dir / "summarise" / "v1" / "main.mustache")
+
+    def run(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> PipelineResult:
+        logger.info("Running SinglePromptStrategy")
+        
+        prompt = self._renderer.render(
+            question=context.question_text,
+            responses=format_expert_responses(list(responses)),
+            response_count=len(responses),
+        )
+
+        llm_response = self._llm_client.generate(prompt)
+        
+        try:
+            xml_content = extract_xml_block(llm_response.content)
+            root = parse_xml(xml_content)
+            
+            synthesis = self._parse_synthesis_xml(root, context, llm_response.model)
+            graph = self._create_empty_graph(context, llm_response.model)
+            
+            return PipelineResult(graph=graph, synthesis=synthesis)
+            
+        except Exception as e:
+            logger.error("Failed to parse single prompt response: %s", e)
+            logger.debug("Raw response: %s", llm_response.content)
+            raise ValueError(f"Single prompt strategy failed to produce valid output: {e}") from e
+
+    def _create_empty_graph(self, context: SynthesisContext, model: str) -> ArgumentationGraph:
+        now = datetime.now(timezone.utc)
+        return ArgumentationGraph(
+            schema_version=SCHEMA_VERSION,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=now,
+            model=model,
+            prompt_version=self._renderer.version,
+            code_version=context.code_version,
+            nodes=(),
+            edges=(),
+        )
+
+    def _parse_synthesis_xml(self, root: Any, context: SynthesisContext, model: str) -> Synthesis:
+        def get_text(elem: Any, default: str = "") -> str:
+            if elem is not None and elem.text:
+                return elem.text.strip()
+            return default
+
+        narrative = get_text(root.find("narrative"))
+        
+        claims = []
+        for claim_elem in root.findall(".//claim"):
+            sources = []
+            for src in claim_elem.findall(".//source"):
+                sources.append(SourceReference(
+                    source_id=src.get("id", "unknown"),
+                    quote=get_text(src)
+                ))
+            
+            counterarguments = []
+            for ca in claim_elem.findall(".//counterargument"):
+                counterarguments.append(get_text(ca))
+
+            claims.append(Claim(
+                claim_id=claim_elem.get("id", "unknown"),
+                text=get_text(claim_elem.find("text")),
+                sources=tuple(sources),
+                agreement_level=get_text(claim_elem.find("agreement_level"), "divided"), # type: ignore
+                counterarguments=tuple(counterarguments)
+            ))
+
+        areas_agreement = [get_text(a) for a in root.findall(".//areas_of_agreement/area")]
+        areas_disagreement = [get_text(a) for a in root.findall(".//areas_of_disagreement/area")]
+        uncertainties = [get_text(u) for u in root.findall(".//uncertainties/uncertainty")]
+
+        return Synthesis(
+            schema_version=SCHEMA_VERSION,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=model,
+            prompt_version=self._renderer.version,
+            code_version=context.code_version,
+            claims=tuple(claims),
+            areas_of_agreement=tuple(areas_agreement),
+            areas_of_disagreement=tuple(areas_disagreement),
+            uncertainties=tuple(uncertainties),
+            narrative=narrative,
+        )
+
+
+class CommitteeStrategy:
+    """Placeholder for Committee of Experts strategy.
+    
+    This strategy will eventually implement a multi-agent debate/consensus process.
+    Integration points:
+    1. Spawn multiple LLM agents with distinct personas.
+    2. Round 1: Agents generate independent critiques/claims.
+    3. Round 2: Agents review others' claims and vote/refine.
+    4. Aggregator: Synthesises the final agreed points.
+    """
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        pass
+
+    def run(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> PipelineResult:
+        raise NotImplementedError(
+            "Committee strategy is not yet implemented. "
+            "Requires multi-agent debate protocol."
+        )

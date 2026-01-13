@@ -15,7 +15,6 @@ The LLM acts as a synthesis layer, not an adjudicator:
 from consensus.summarise.pipeline import (
     PipelineContext,
     PipelineResult,
-    SimplePipeline,
     SynthesisPipeline,
 )
 from consensus.summarise.prompts import PromptRenderer
@@ -34,7 +33,6 @@ __all__ = [
     # Pipeline
     "PipelineContext",
     "PipelineResult",
-    "SimplePipeline",
     "SynthesisPipeline",
     # Prompt rendering
     "PromptRenderer",

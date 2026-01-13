@@ -1,4 +1,6 @@
-# Test-Time Diffusion Architecture
+# Test-Time Diffusion (TTD) Strategy
+
+**Note**: This document specifically details the **Diffusion Strategy**. The consensus engine now supports multiple strategies (including Single Prompt and Committee), but TTD remains the core reference implementation for high-quality, traceable synthesis.
 
 ## Overview
 
@@ -202,7 +204,7 @@ Configurable weights:
 
 ## Integration with Pipeline
 
-`SynthesisPipeline.run_full()` executes two TTD runs in sequence:
+The `DiffusionStrategy` executes two TTD runs in sequence:
 
 ```
 Expert Responses
@@ -501,5 +503,3 @@ Every run produces a trace via `DiffusionState.get_trace()`:
 - Han et al., "Deep Researcher with Test-Time Diffusion" (2025) — [arxiv.org/abs/2507.16075](https://arxiv.org/abs/2507.16075)
 - Protocol Section 5.4: Test-Time Diffusion-inspired denoising
 - Protocol Section 5.5: Evolutionary synthesis optimisation
-
-
