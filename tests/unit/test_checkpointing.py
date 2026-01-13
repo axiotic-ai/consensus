@@ -107,6 +107,49 @@ class TestCheckpointing(unittest.TestCase):
         self.assertEqual(restored.steps[0].gaps_identified, ["gap1"])
         self.assertEqual(restored.steps[0].retrieved_items[0].content, "c")
 
+    def test_narrative_serialization(self):
+        """Test that narrative (str) drafts can be serialized and deserialized."""
+        from consensus.diffusion.state_io import serialize_artefact, deserialize_artefact
+
+        narrative = "This is a test narrative summary of the expert consultation."
+
+        # Serialize
+        data = serialize_artefact(narrative)
+        self.assertEqual(data["type"], "narrative")
+        self.assertEqual(data["text"], narrative)
+
+        # Deserialize
+        restored = deserialize_artefact(data, "narrative")
+        self.assertEqual(restored, narrative)
+
+    def test_narrative_state_serialization(self):
+        """Test that DiffusionState with narrative drafts serializes correctly."""
+        narrative = "Initial narrative draft."
+
+        state = DiffusionState(
+            trajectory_id="traj_narr_1",
+            current_draft=narrative,
+            initial_draft=narrative,
+            total_steps=2
+        )
+
+        result = RetrievalResult("content", "src", "type")
+        state.record_step(
+            refined_draft="Refined narrative draft.",
+            gaps=["gap1"],
+            queries=["query1"],
+            retrieved=[result],
+            changes_summary="refined"
+        )
+
+        data = state.to_dict()
+        restored = DiffusionState.from_dict(data, "narrative")
+
+        self.assertEqual(restored.trajectory_id, "traj_narr_1")
+        self.assertEqual(restored.initial_draft, narrative)
+        self.assertEqual(restored.current_draft, "Refined narrative draft.")
+        self.assertEqual(len(restored.steps), 1)
+
     def test_checkpoint_manager_drafts(self):
         manager = CheckpointManager(self.test_dir, self.context)
         

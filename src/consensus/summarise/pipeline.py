@@ -30,23 +30,6 @@ from consensus.summarise.strategies import (
     PipelineResult,  # Re-export from strategies or domain
 )
 
-# Note: PipelineResult is defined in domain.models, but was defined in pipeline.py before.
-# To avoid breaking imports for users of PipelineResult from this module, we should re-export it.
-# However, in my strategies.py write, I imported it from domain.models.
-# Let's check where it really is.
-# In the previous file read of pipeline.py, PipelineResult was defined inside pipeline.py.
-# So I should keep defining it here, or move it to models.py.
-# The strategies.py import `from consensus.domain.models import PipelineResult` suggests I expected it there.
-# But it wasn't there in the file read of models.py!
-# This is a problem. I imported PipelineResult in strategies.py assuming it was in models.py.
-# I need to fix strategies.py or define PipelineResult in models.py.
-# Given I already wrote strategies.py with that import, I should MOVE PipelineResult to models.py.
-# BUT, users might import it from pipeline.py.
-# Strategy:
-# 1. Define PipelineResult in pipeline.py (as before).
-# 2. Fix strategies.py to import PipelineResult from pipeline.py (circular dependency risk).
-# 3. BETTER: Move PipelineResult to domain/models.py and re-export here.
-
 logger = logging.getLogger(__name__)
 
 
@@ -69,14 +52,6 @@ class PipelineContext:
     code_version: str
     force_restart: bool = False
 
-
-# Re-export PipelineResult if we move it, or define it here.
-# I will define it here to match the file I read, and then I will have to fix strategies.py.
-# Or I can update models.py.
-# Updating models.py is cleaner for the architecture. PipelineResult is a domain object.
-# I will update models.py first to include PipelineResult.
-# Then I will update strategies.py to import it correctly (it already does).
-# Then I will update pipeline.py to import it from models.py and re-export.
 
 class SynthesisPipeline:
     """Orchestrates the full synthesis process using a selected strategy.

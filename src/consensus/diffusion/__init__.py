@@ -21,7 +21,6 @@ from consensus.diffusion.fitness import (
     nsga2_select,
 )
 from consensus.diffusion.protocols import (
-    Denoiser,  # Deprecated - use GapIdentifier + GapResolver
     DraftGenerator,
     GapIdentifier,
     GapResolver,
@@ -40,7 +39,6 @@ from consensus.diffusion.state import DenoiseStep, DiffusionState
 
 __all__ = [
     # Protocols
-    "Denoiser",  # Deprecated
     "DraftGenerator",
     "FitnessEvaluator",
     "GapIdentifier",

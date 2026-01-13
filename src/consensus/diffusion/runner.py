@@ -59,7 +59,7 @@ class TTDConfig:
     """
 
     n_initial_drafts: int = 3
-    n_denoise_steps: int = 2
+    n_denoise_steps: int = 5
     retrieval_top_k: int = 5
     parallel_execution: bool = False  # Sequential by default for simplicity
     use_fitness_feedback: bool = True
@@ -347,7 +347,12 @@ class TTDRunner(Generic[T]):
             # Build changes summary
             changes_summary = f"Step {step}: resolved {len(identified_gaps)} gaps using {len(unique_retrieved)} retrieved items"
             if fitness_evaluation is not None:
-                weak_dims = [s.dimension for s in fitness_evaluation.weakest_dimensions()]
+                weak_dims = [
+                    s.dimension
+                    for s in fitness_evaluation.weakest_dimensions(
+                        threshold=self._config.fitness_threshold
+                    )
+                ]
                 if weak_dims:
                     changes_summary += f"; addressed weak dimensions: {', '.join(weak_dims)}"
 

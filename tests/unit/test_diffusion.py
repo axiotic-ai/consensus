@@ -108,7 +108,7 @@ class TestTTDConfig:
         """Default config has sensible values."""
         config = TTDConfig()
         assert config.n_initial_drafts == 3
-        assert config.n_denoise_steps == 2
+        assert config.n_denoise_steps == 5
         assert config.retrieval_top_k == 5
         assert config.parallel_execution is False
 

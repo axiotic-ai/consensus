@@ -120,7 +120,7 @@ class TestFitnessEvaluation:
 
     def test_to_feedback_with_weak_dimensions(self) -> None:
         """Feedback includes weak dimensions."""
-        evaluation = FitnessEvaluation(
+        evaluation = GraphFitnessEvaluation(
             groundedness=FitnessScore("groundedness", 3, "Missing evidence"),
             coverage=FitnessScore("coverage", 4, "Good"),
             atomicity=FitnessScore("atomicity", 4, "Good"),

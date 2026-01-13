@@ -75,8 +75,8 @@ class TestSamplingConfigRandom:
     def test_random_generates_valid_config(self) -> None:
         """random() should produce a valid config within bounds."""
         config = SamplingConfig.random()
-        # Check defaults: temp [0.5, 1.2], top_p [0.8, 1.0]
-        assert 0.5 <= config.temperature <= 1.2
+        # Check defaults: temp [0.8, 1.6], top_p [0.8, 1.0]
+        assert 0.8 <= config.temperature <= 1.6
         assert 0.8 <= config.top_p <= 1.0
         assert config.top_k in (0, 20, 40, 100)
 
@@ -113,9 +113,9 @@ class TestSamplingConfigRandom:
         top_ps = [c.top_p for c in configs]
         top_ks = [c.top_k for c in configs]
 
-        # Temperature should span most of [0.5, 1.2]
-        assert min(temps) < 0.6, "Expected some low temperatures"
-        assert max(temps) > 1.1, "Expected some high temperatures"
+        # Temperature should span most of [0.8, 1.6] (the default range)
+        assert min(temps) < 0.9, "Expected some low temperatures"
+        assert max(temps) > 1.5, "Expected some high temperatures"
 
         # top_p should span most of [0.8, 1.0]
         assert min(top_ps) < 0.85, "Expected some low top_p values"
