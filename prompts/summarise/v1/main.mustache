@@ -17,6 +17,10 @@ You are a neutral facilitator synthesising expert responses for a Delphi-style c
 {{#responses}}
 ### Expert {{id}}
 
+{{#response}}
+{{.}}
+{{/response}}
+{{^response}}
 **Claims:**
 {{#claims}}
 - {{.}}
@@ -26,13 +30,7 @@ You are a neutral facilitator synthesising expert responses for a Delphi-style c
 {{#evidence}}
 - {{.}}
 {{/evidence}}
-
-{{#uncertainties.length}}
-**Uncertainties:**
-{{#uncertainties}}
-- {{.}}
-{{/uncertainties}}
-{{/uncertainties.length}}
+{{/response}}
 
 ---
 {{/responses}}
@@ -49,6 +47,13 @@ Provide your synthesis in the following XML format:
     smoothly integrating the themes, agreement, and disagreement 
     without relying on bulleted lists.
   </narrative>
+
+  <!-- 
+  TODO: Future 2-shot version: 
+  1. Extract claims graph first
+  2. Synthesise from graph (current step)
+  For now, we one-shot the synthesis directly from responses.
+  -->
 
   <claims>
     <claim id="claim_1">
