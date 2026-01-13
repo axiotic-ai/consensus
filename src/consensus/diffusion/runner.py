@@ -16,7 +16,7 @@ from __future__ import annotations
 import logging
 import uuid
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Generic, Sequence, TypeVar
+from typing import TYPE_CHECKING, Generic, Sequence, TypeVar, Any
 
 from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import (
@@ -32,6 +32,7 @@ from consensus.domain.models import ArgumentationGraph, ExpertResponse
 
 if TYPE_CHECKING:
     from consensus.diffusion.fitness import FitnessEvaluator, FitnessEvaluation
+    from consensus.io.checkpoints import CheckpointManager
 
 logger = logging.getLogger(__name__)
 
@@ -131,14 +132,19 @@ class TTDRunner(Generic[T]):
         question: str,
         responses: Sequence[ExpertResponse],
         graph: ArgumentationGraph | None = None,
+        checkpoint_manager: CheckpointManager | None = None,
+        stage: str | None = None,
+        artefact_type: str | None = None,
     ) -> T:
         """Execute the full TTD loop.
 
         Args:
             question: The question being addressed.
             responses: Expert responses to process.
-            graph: Optional argumentation graph for retrieval (used when
-                   generating synthesis from an existing graph).
+            graph: Optional argumentation graph for retrieval.
+            checkpoint_manager: Optional manager for persistence.
+            stage: Stage identifier for checkpointing.
+            artefact_type: "graph" or "synthesis" for checkpointing.
 
         Returns:
             The final merged artefact.
@@ -150,16 +156,35 @@ class TTDRunner(Generic[T]):
             self._fitness_evaluator is not None,
         )
 
-        # Stage 1: Generate initial drafts
-        initial_drafts = self._draft_generator.generate(
-            question=question,
-            responses=responses,
-            n_drafts=self._config.n_initial_drafts,
-        )
+        # Stage 1: Generate or load initial drafts
+        initial_drafts: list[T] = []
+        if checkpoint_manager and stage and artefact_type:
+            loaded_drafts = checkpoint_manager.load_initial_drafts(stage, artefact_type)
+            if loaded_drafts:
+                initial_drafts = loaded_drafts
+        
+        if not initial_drafts:
+            initial_drafts = self._draft_generator.generate(
+                question=question,
+                responses=responses,
+                n_drafts=self._config.n_initial_drafts,
+            )
+            if checkpoint_manager and stage:
+                checkpoint_manager.save_initial_drafts(stage, initial_drafts)
 
-        # Initialize state for each trajectory with random sampling configs
+        # Initialize state for each trajectory
         states: list[DiffusionState[T]] = []
         for i, draft in enumerate(initial_drafts):
+            trajectory_id = f"traj_{i+1:02d}"  # Deterministic ID for checkpointing
+            
+            # Check for existing trajectory checkpoint
+            if checkpoint_manager and stage and artefact_type:
+                loaded_state = checkpoint_manager.load_trajectory(stage, trajectory_id, artefact_type)
+                if loaded_state:
+                    states.append(loaded_state)
+                    logger.info("Resumed trajectory %s from checkpoint at step %d", trajectory_id, loaded_state.current_step)
+                    continue
+
             # Generate random sampling config for evolutionary diversity
             sampling: SamplingConfig | None = None
             if self._config.randomize_sampling:
@@ -170,7 +195,7 @@ class TTDRunner(Generic[T]):
                 )
 
             state: DiffusionState[T] = DiffusionState(
-                trajectory_id=f"traj_{uuid.uuid4().hex[:8]}",
+                trajectory_id=trajectory_id,
                 current_draft=draft,
                 initial_draft=draft,
                 total_steps=self._config.n_denoise_steps,
@@ -192,7 +217,15 @@ class TTDRunner(Generic[T]):
 
         # Stage 2: Evolve each trajectory through denoising steps
         for state in states:
-            self._evolve_trajectory(state, question, responses, graph)
+            if not state.is_complete:
+                self._evolve_trajectory(
+                    state=state,
+                    question=question,
+                    responses=responses,
+                    graph=graph,
+                    checkpoint_manager=checkpoint_manager,
+                    stage=stage,
+                )
 
         # Stage 3: NSGA-II selection (if enabled and fitness evaluator available)
         if (
@@ -214,6 +247,8 @@ class TTDRunner(Generic[T]):
         question: str,
         responses: Sequence[ExpertResponse],
         graph: ArgumentationGraph | None,
+        checkpoint_manager: CheckpointManager | None = None,
+        stage: str | None = None,
     ) -> None:
         """Evolve a single trajectory through all refinement steps.
 
@@ -228,14 +263,18 @@ class TTDRunner(Generic[T]):
             question: The question being addressed.
             responses: Expert responses for retrieval.
             graph: Optional graph for retrieval.
+            checkpoint_manager: Optional manager for persistence.
+            stage: Stage identifier for checkpointing.
         """
         logger.debug(
-            "Evolving trajectory %s through %d steps",
+            "Evolving trajectory %s from step %d to %d",
             state.trajectory_id,
+            state.current_step,
             state.total_steps,
         )
 
-        for step in range(state.total_steps):
+        # Resume from current step
+        for step in range(state.current_step, state.total_steps):
             # Step 1: Evaluate fitness (optional)
             fitness_feedback: str | None = None
             fitness_evaluation: FitnessEvaluation | None = None
@@ -324,6 +363,10 @@ class TTDRunner(Generic[T]):
                 changes_summary=changes_summary,
                 fitness_evaluation=fitness_evaluation,
             )
+
+            # Save checkpoint after each step
+            if checkpoint_manager and stage:
+                checkpoint_manager.save_trajectory(stage, state)
 
         logger.debug("Trajectory %s evolution complete", state.trajectory_id)
 

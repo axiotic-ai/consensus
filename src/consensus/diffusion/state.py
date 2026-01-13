@@ -45,6 +45,42 @@ class DenoiseStep:
     changes_summary: str = ""
     fitness_evaluation: FitnessEvaluation | None = None
 
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        return {
+            "step_number": self.step_number,
+            "timestamp": self.timestamp.isoformat(),
+            "gaps_identified": self.gaps_identified,
+            "retrieval_queries": self.retrieval_queries,
+            "retrieved_items": [r.to_dict() for r in self.retrieved_items],
+            "changes_summary": self.changes_summary,
+            "fitness_evaluation": self.fitness_evaluation.to_dict() if self.fitness_evaluation else None,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> DenoiseStep:
+        """Create from dictionary."""
+        from consensus.diffusion.fitness import GraphFitnessEvaluation, SynthesisFitnessEvaluation
+
+        fe_data = data.get("fitness_evaluation")
+        fitness_evaluation: FitnessEvaluation | None = None
+        if fe_data and isinstance(fe_data, dict):
+            fe_type = fe_data.get("type")
+            if fe_type == "graph":
+                fitness_evaluation = GraphFitnessEvaluation.from_dict(fe_data)
+            elif fe_type == "synthesis":
+                fitness_evaluation = SynthesisFitnessEvaluation.from_dict(fe_data)
+
+        return cls(
+            step_number=int(data["step_number"]),  # type: ignore
+            timestamp=datetime.fromisoformat(str(data["timestamp"])),
+            gaps_identified=list(data.get("gaps_identified", [])),  # type: ignore
+            retrieval_queries=list(data.get("retrieval_queries", [])),  # type: ignore
+            retrieved_items=[RetrievalResult.from_dict(r) for r in data.get("retrieved_items", [])],  # type: ignore
+            changes_summary=str(data.get("changes_summary", "")),
+            fitness_evaluation=fitness_evaluation,
+        )
+
 
 @dataclass
 class DiffusionState(Generic[T]):
@@ -170,3 +206,51 @@ class DiffusionState(Generic[T]):
                     for s in step.fitness_evaluation.all_scores()
                 })
         return history
+
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        from consensus.diffusion.state_io import serialize_artefact
+        return {
+            "trajectory_id": self.trajectory_id,
+            "current_draft": serialize_artefact(self.current_draft),
+            "initial_draft": serialize_artefact(self.initial_draft),
+            "steps": [s.to_dict() for s in self.steps],
+            "total_steps": self.total_steps,
+            "is_complete": self.is_complete,
+            "sampling_config": {
+                "temperature": self.sampling_config.temperature,
+                "top_p": self.sampling_config.top_p,
+                "top_k": self.sampling_config.top_k,
+            } if self.sampling_config else None,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object], artefact_type: str) -> DiffusionState[T]:
+        """Create from dictionary.
+
+        Args:
+            data: Dictionary containing serialized state.
+            artefact_type: "graph" or "synthesis" to determine how to deserialize drafts.
+        """
+        from consensus.diffusion.state_io import deserialize_artefact
+        from consensus.config import SamplingConfig
+
+        sampling_data = data.get("sampling_config")
+        sampling_config: SamplingConfig | None = None
+        if sampling_data and isinstance(sampling_data, dict):
+            sampling_config = SamplingConfig(
+                temperature=float(sampling_data["temperature"]),
+                top_p=float(sampling_data["top_p"]),
+                top_k=int(sampling_data["top_k"]),
+            )
+
+        state = cls(
+            trajectory_id=str(data["trajectory_id"]),
+            current_draft=deserialize_artefact(data["current_draft"], artefact_type),  # type: ignore
+            initial_draft=deserialize_artefact(data["initial_draft"], artefact_type),  # type: ignore
+            total_steps=int(data["total_steps"]),  # type: ignore
+            sampling_config=sampling_config,
+        )
+        state.steps = [DenoiseStep.from_dict(s) for s in data.get("steps", [])]  # type: ignore
+        state.is_complete = bool(data.get("is_complete", False))
+        return state

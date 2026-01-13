@@ -38,6 +38,8 @@ from consensus.domain.models import (
     Synthesis,
     SCHEMA_VERSION,
 )
+from consensus.io.checkpoints import CheckpointManager
+from consensus.io.yaml_io import load_yaml
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
@@ -62,6 +64,7 @@ class PipelineContext:
     question_id: str
     question_text: str
     code_version: str
+    force_restart: bool = False
 
 
 @dataclass
@@ -156,15 +159,23 @@ class SynthesisPipeline:
             PipelineResult with graph and synthesis.
         """
         logger.info(
-            "Starting synthesis pipeline run. Study=%s, Round=%s, Question=%s",
+            "Starting synthesis pipeline run. Study=%s, Round=%s, Question=%s, ForceRestart=%s",
             context.study_id,
             context.round_id,
             context.question_id,
+            context.force_restart,
+        )
+
+        # Initialize checkpoint manager
+        checkpoint_manager = CheckpointManager(
+            base_dir=Path(self._output_config.artefacts_dir) / ".checkpoints",
+            context=context,
+            force_restart=context.force_restart,
         )
 
         # Stage 1: Extract argumentation graph via TTD
-        logger.info("Stage 1: Extracting argumentation graph from %d responses", len(responses))
-        graph = self._extract_graph(context, responses)
+        logger.info("Stage 1: Argumentation graph extraction")
+        graph = self._extract_graph(context, responses, checkpoint_manager)
         logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
 
         # Fill in context fields
@@ -183,7 +194,7 @@ class SynthesisPipeline:
 
         # Stage 2: Generate synthesis via TTD (using graph for retrieval)
         logger.info("Stage 2: Generating synthesis from graph")
-        synthesis = self._generate_synthesis(context, responses, graph)
+        synthesis = self._generate_synthesis(context, responses, graph, checkpoint_manager)
         logger.info(
             "Synthesis generation complete. Claims=%d, Agreements=%d, Disagreements=%d",
             len(synthesis.claims),
@@ -193,7 +204,7 @@ class SynthesisPipeline:
 
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
-        narrative = self._generate_narrative_ttd(context, synthesis)
+        narrative = self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
         logger.info("Narrative generation complete. Length=%d", len(narrative))
 
         # Fill in context fields and narrative
@@ -221,6 +232,7 @@ class SynthesisPipeline:
         self,
         context: PipelineContext,
         responses: Sequence[ExpertResponse],
+        checkpoint_manager: CheckpointManager | None = None,
     ) -> ArgumentationGraph:
         """Extract argumentation graph using TTD."""
         # Create graph-specific TTD components
@@ -278,6 +290,9 @@ class SynthesisPipeline:
             question=context.question_text,
             responses=responses,
             graph=None,
+            checkpoint_manager=checkpoint_manager,
+            stage="graph_extraction",
+            artefact_type="graph",
         )
 
     def _generate_synthesis(
@@ -285,6 +300,7 @@ class SynthesisPipeline:
         context: PipelineContext,
         responses: Sequence[ExpertResponse],
         graph: ArgumentationGraph,
+        checkpoint_manager: CheckpointManager | None = None,
     ) -> Synthesis:
         """Generate synthesis using TTD with graph for retrieval."""
         # Create synthesis-specific TTD components
@@ -342,12 +358,16 @@ class SynthesisPipeline:
             question=context.question_text,
             responses=responses,
             graph=graph,
+            checkpoint_manager=checkpoint_manager,
+            stage="synthesis_generation",
+            artefact_type="synthesis",
         )
 
     def _generate_narrative_ttd(
         self,
         context: PipelineContext,
         synthesis: Synthesis,
+        checkpoint_manager: CheckpointManager | None = None,
     ) -> str:
         """Generate narrative using TTD with synthesis as context."""
         # Use narrative/draft.mustache
@@ -411,6 +431,9 @@ class SynthesisPipeline:
             question=context.question_text,
             responses=[synthesis],  # Treated as input data
             graph=None,
+            checkpoint_manager=checkpoint_manager,
+            stage="narrative_generation",
+            artefact_type="narrative",
         )
 
     def output_path(self, context: PipelineContext, artefact_type: str = "synthesis") -> Path:

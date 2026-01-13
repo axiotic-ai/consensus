@@ -47,6 +47,7 @@ from consensus.domain.models import ArgumentationGraph, Synthesis
 from consensus.llm.openrouter import OpenRouterClient
 from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
 from consensus.diffusion.runner import TTDConfig
+from consensus.io.checkpoints import CheckpointManager
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -211,6 +212,11 @@ def main() -> int:
         help="Sampling temperature (default: 0.7)",
     )
 
+    parser.add_argument(
+        "--force-restart", action="store_true",
+        help="Force restart by clearing existing checkpoints",
+    )
+
     args = parser.parse_args()
 
     # Validate arguments
@@ -259,6 +265,14 @@ def main() -> int:
         question_id=question.question_id,
         question_text=question.question_text,
         code_version="test_script",
+        force_restart=args.force_restart,
+    )
+
+    # Initialize CheckpointManager for partial runs
+    checkpoint_manager = CheckpointManager(
+        base_dir=Path(args.output) / ".checkpoints",
+        context=context,
+        force_restart=args.force_restart,
     )
 
     # Run pipeline
@@ -272,11 +286,13 @@ def main() -> int:
     
     if args.graph_only:
         logger.info("Running Graph Extraction (TTD)...")
-        graph = pipeline._extract_graph(context, responses) # type: ignore
+        # Pass checkpoint_manager to ensure equivalent behavior to prod pipeline
+        graph = pipeline._extract_graph(context, responses, checkpoint_manager) # type: ignore
         save_yaml(graph, args.output / "graph.yaml")
     
     elif not args.synthesis_only:
         # Run Full Pipeline
+        # Note: run_full initializes its own CheckpointManager internally
         logger.info("Running Full Pipeline (TTD)...")
         result = pipeline.run_full(context, responses) # type: ignore
         graph = result.graph

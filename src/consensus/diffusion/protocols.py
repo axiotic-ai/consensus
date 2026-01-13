@@ -88,6 +88,25 @@ class RetrievalResult:
         self.source_type = source_type
         self.relevance_score = relevance_score
 
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        return {
+            "content": self.content,
+            "source_id": self.source_id,
+            "source_type": self.source_type,
+            "relevance_score": self.relevance_score,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> RetrievalResult:
+        """Create from dictionary."""
+        return cls(
+            content=str(data["content"]),
+            source_id=str(data["source_id"]),
+            source_type=str(data["source_type"]),
+            relevance_score=data.get("relevance_score") if data.get("relevance_score") is not None else None,
+        )
+
 
 class Retriever(Protocol):
     """Retrieves relevant context for denoising steps.

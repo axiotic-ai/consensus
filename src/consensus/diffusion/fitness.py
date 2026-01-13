@@ -38,6 +38,25 @@ class FitnessScore:
         """Return True if score is at or below threshold."""
         return self.score <= threshold
 
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        return {
+            "dimension": self.dimension,
+            "score": self.score,
+            "rationale": self.rationale,
+            "suggestions": list(self.suggestions),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> FitnessScore:
+        """Create from dictionary."""
+        return cls(
+            dimension=str(data["dimension"]),
+            score=int(data["score"]),
+            rationale=str(data["rationale"]),
+            suggestions=tuple(str(s) for s in data.get("suggestions", [])),
+        )
+
 
 @dataclass(frozen=True)
 class GraphFitnessEvaluation:
@@ -99,6 +118,30 @@ class GraphFitnessEvaluation:
         """Generate evolutionary feedback document."""
         return _generate_feedback(self)
 
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        return {
+            "type": "graph",
+            "groundedness": self.groundedness.to_dict(),
+            "coverage": self.coverage.to_dict(),
+            "atomicity": self.atomicity.to_dict(),
+            "non_redundancy": self.non_redundancy.to_dict(),
+            "relation_coherence": self.relation_coherence.to_dict(),
+            "dissent_preservation": self.dissent_preservation.to_dict(),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> GraphFitnessEvaluation:
+        """Create from dictionary."""
+        return cls(
+            groundedness=FitnessScore.from_dict(data["groundedness"]),  # type: ignore
+            coverage=FitnessScore.from_dict(data["coverage"]),  # type: ignore
+            atomicity=FitnessScore.from_dict(data["atomicity"]),  # type: ignore
+            non_redundancy=FitnessScore.from_dict(data["non_redundancy"]),  # type: ignore
+            relation_coherence=FitnessScore.from_dict(data["relation_coherence"]),  # type: ignore
+            dissent_preservation=FitnessScore.from_dict(data["dissent_preservation"]),  # type: ignore
+        )
+
 
 @dataclass(frozen=True)
 class SynthesisFitnessEvaluation:
@@ -156,6 +199,30 @@ class SynthesisFitnessEvaluation:
     def to_feedback(self) -> str:
         """Generate evolutionary feedback document."""
         return _generate_feedback(self)
+
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        return {
+            "type": "synthesis",
+            "completeness": self.completeness.to_dict(),
+            "dissent_visibility": self.dissent_visibility.to_dict(),
+            "faithfulness": self.faithfulness.to_dict(),
+            "neutrality": self.neutrality.to_dict(),
+            "structural_clarity": self.structural_clarity.to_dict(),
+            "traceability": self.traceability.to_dict(),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> SynthesisFitnessEvaluation:
+        """Create from dictionary."""
+        return cls(
+            completeness=FitnessScore.from_dict(data["completeness"]),  # type: ignore
+            dissent_visibility=FitnessScore.from_dict(data["dissent_visibility"]),  # type: ignore
+            faithfulness=FitnessScore.from_dict(data["faithfulness"]),  # type: ignore
+            neutrality=FitnessScore.from_dict(data["neutrality"]),  # type: ignore
+            structural_clarity=FitnessScore.from_dict(data["structural_clarity"]),  # type: ignore
+            traceability=FitnessScore.from_dict(data["traceability"]),  # type: ignore
+        )
 
 
 def _generate_feedback(evaluation: Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]) -> str:
