@@ -370,15 +370,8 @@ class SinglePromptStrategy:
         prompts_dir: Path,
     ) -> None:
         self._llm_client = llm_client
-        # Use summarise/v1/main.mustache - adjust path relative to prompts root
-        # If prompts_dir is "prompts/diffusion/v1" (default in pipeline), we need to go up.
-        # However, caller should pass the correct root or we adapt.
-        # pipeline.py defaults prompts_dir to "prompts/diffusion/v1".
-        # We should probably pass the *root* prompts dir or specific dir.
-        # Let's assume prompts_dir passed here is the ROOT "prompts/" or we handle it.
-        # In pipeline.py: prompts_dir = Path("prompts/diffusion/v1").
-        # This is bad for SinglePromptStrategy which needs "prompts/summarise/v1".
-        # We'll fix this in the pipeline integration.
+        # The caller (pipeline.py) should ensure prompts_dir is the root or correct base.
+        # For SinglePrompt, we expect prompts_dir to allow reaching summarise/v1/main.mustache.
         self._renderer = PromptRenderer(prompts_dir / "summarise" / "v1" / "main.mustache")
 
     def run(
