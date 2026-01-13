@@ -147,12 +147,8 @@ class DiffusionState(Generic[T]):
             # Include fitness scores if available
             if step.fitness_evaluation is not None:
                 step_trace["fitness"] = {
-                    "groundedness": step.fitness_evaluation.groundedness.score,
-                    "coverage": step.fitness_evaluation.coverage.score,
-                    "atomicity": step.fitness_evaluation.atomicity.score,
-                    "non_redundancy": step.fitness_evaluation.non_redundancy.score,
-                    "relation_coherence": step.fitness_evaluation.relation_coherence.score,
-                    "dissent_preservation": step.fitness_evaluation.dissent_preservation.score,
+                    score.dimension: score.score
+                    for score in step.fitness_evaluation.all_scores()
                 }
 
             trace.append(step_trace)

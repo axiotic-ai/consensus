@@ -47,15 +47,23 @@ Your role: ensure the synthesis accurately represents source material without in
 {{#responses}}
 ### {{response_id}}
 
+{{#claims.length}}
 **Claims:**
 {{#claims}}
 - "{{.}}"
 {{/claims}}
+{{/claims.length}}
+{{^claims.length}}
+**Response:**
+{{response}}
+{{/claims.length}}
 
+{{#evidence.length}}
 **Evidence:**
 {{#evidence}}
 - "{{.}}"
 {{/evidence}}
+{{/evidence.length}}
 
 ---
 {{/responses}}

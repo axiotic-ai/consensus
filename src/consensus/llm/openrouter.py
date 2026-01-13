@@ -7,6 +7,7 @@ OpenRouter provides a unified gateway to multiple LLM providers
 from __future__ import annotations
 
 import json
+import logging
 import time
 import urllib.error
 import urllib.request
@@ -15,6 +16,8 @@ from typing import Any
 from consensus.config import LLMConfig, SamplingConfig
 from consensus.domain.errors import ConsensusError
 from consensus.llm.client import LLMClient, LLMResponse
+
+logger = logging.getLogger(__name__)
 
 
 class OpenRouterError(ConsensusError):
@@ -49,12 +52,12 @@ class OpenRouterClient(LLMClient):
 
         self._config = config
 
-    def generate(
+    async def a_generate(
         self,
         prompt: str,
         sampling: SamplingConfig | None = None,
     ) -> LLMResponse:
-        """Generate a response using OpenRouter.
+        """Asynchronously generate a response using OpenRouter.
 
         Implements retry logic with exponential backoff.
 
@@ -69,11 +72,14 @@ class OpenRouterClient(LLMClient):
         Raises:
             OpenRouterError: If the request fails after all retries.
         """
+        import asyncio
+
         last_error: Exception | None = None
 
         for attempt in range(self._config.max_retries):
             try:
-                return self._make_request(prompt, sampling)
+                # Use to_thread for the blocking urllib call
+                return await asyncio.to_thread(self._make_request, prompt, sampling)
             except OpenRouterError as e:
                 last_error = e
                 # Don't retry on client errors (4xx)
@@ -81,11 +87,21 @@ class OpenRouterClient(LLMClient):
                     raise
                 # Exponential backoff for retryable errors
                 if attempt < self._config.max_retries - 1:
-                    time.sleep(2**attempt)
+                    await asyncio.sleep(2**attempt)
 
         raise OpenRouterError(
             f"Request failed after {self._config.max_retries} attempts: {last_error}"
         )
+
+    def generate(
+        self,
+        prompt: str,
+        sampling: SamplingConfig | None = None,
+    ) -> LLMResponse:
+        """Generate a response using OpenRouter (synchronous wrapper)."""
+        import asyncio
+
+        return asyncio.run(self.a_generate(prompt, sampling))
 
     def _make_request(
         self,
@@ -115,6 +131,16 @@ class OpenRouterClient(LLMClient):
             if sampling.top_k > 0:
                 payload["top_k"] = sampling.top_k
 
+        logger.debug(
+            "LLM Request: model=%s, max_tokens=%d, temp=%s, top_p=%s, top_k=%s",
+            self._config.model,
+            self._config.max_tokens,
+            payload.get("temperature"),
+            payload.get("top_p"),
+            payload.get("top_k"),
+        )
+        logger.debug("LLM Prompt:\n%s", prompt)
+
         headers = {
             "Authorization": f"Bearer {self._config.openrouter_api_key}",
             "Content-Type": "application/json",
@@ -128,29 +154,45 @@ class OpenRouterClient(LLMClient):
             method="POST",
         )
 
+        start_time = time.perf_counter()
         try:
             with urllib.request.urlopen(
                 request, timeout=self._config.timeout_seconds
             ) as response:
                 data: dict[str, Any] = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            logger.error("LLM Request failed: %s", e)
             raise OpenRouterError(
                 f"HTTP {e.code}: {e.reason}", status_code=e.code
             ) from e
         except urllib.error.URLError as e:
+            logger.error("LLM Network error: %s", e)
             raise OpenRouterError(f"Network error: {e.reason}") from e
+
+        duration = time.perf_counter() - start_time
 
         # Parse response
         choices = data.get("choices", [])
         if not choices:
+            logger.error("LLM Empty response: %s", data)
             raise OpenRouterError("No choices in response")
 
         content = choices[0].get("message", {}).get("content", "")
         usage = data.get("usage", {})
+        model_used = data.get("model", self._config.model)
+
+        logger.debug(
+            "LLM Response: model=%s, duration=%.2fs, prompt_tokens=%s, completion_tokens=%s",
+            model_used,
+            duration,
+            usage.get("prompt_tokens"),
+            usage.get("completion_tokens"),
+        )
+        logger.debug("LLM Content:\n%s", content)
 
         return LLMResponse(
             content=content,
-            model=data.get("model", self._config.model),
+            model=model_used,
             prompt_tokens=usage.get("prompt_tokens"),
             completion_tokens=usage.get("completion_tokens"),
         )

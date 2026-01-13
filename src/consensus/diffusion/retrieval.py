@@ -68,12 +68,79 @@ class HybridRetriever:
             results.extend(graph_results)
 
         # Retrieve from raw responses
-        if responses is not None:
-            response_results = self._retrieve_from_responses(query, responses)
-            for r in response_results:
-                if r.relevance_score is not None:
-                    r.relevance_score *= self._response_weight
-            results.extend(response_results)
+        if responses is not None and responses:
+            # Check if we have Synthesis objects (from Narrative stage)
+            if hasattr(responses[0], "claims") and hasattr(responses[0], "areas_of_agreement"):
+                # Handle Synthesis objects (treat claims as searchable text)
+                response_results = []
+                query_terms = set(query.lower().split())
+                for synthesis in responses:
+                    # Search claims
+                    for i, claim in enumerate(synthesis.claims): # type: ignore
+                        text = claim.text
+                        score = self._compute_overlap_score(query_terms, text)
+                        if score > 0:
+                            response_results.append(
+                                RetrievalResult(
+                                    content=text,
+                                    source_id=f"synthesis:claim_{i}",
+                                    source_type="synthesis_claim",
+                                    relevance_score=score,
+                                )
+                            )
+                    # Search areas of agreement
+                    for i, area in enumerate(synthesis.areas_of_agreement): # type: ignore
+                        score = self._compute_overlap_score(query_terms, area)
+                        if score > 0:
+                            response_results.append(
+                                RetrievalResult(
+                                    content=area,
+                                    source_id=f"synthesis:agreement_{i}",
+                                    source_type="synthesis_agreement",
+                                    relevance_score=score,
+                                )
+                            )
+                    # Search areas of disagreement
+                    for i, area in enumerate(synthesis.areas_of_disagreement): # type: ignore
+                        score = self._compute_overlap_score(query_terms, area)
+                        if score > 0:
+                            response_results.append(
+                                RetrievalResult(
+                                    content=area,
+                                    source_id=f"synthesis:disagreement_{i}",
+                                    source_type="synthesis_disagreement",
+                                    relevance_score=score,
+                                )
+                            )
+                results.extend(response_results)
+
+            # Check if we have ProseResponse-like objects (duck typing)
+            elif hasattr(responses[0], "response") and not hasattr(responses[0], "claims"):
+                # Handle ProseResponse objects
+                response_results = []
+                query_terms = set(query.lower().split())
+                for response in responses:
+                    # Simple chunking or full text search
+                    # For now, treat the whole response as one chunk
+                    text = response.response # type: ignore
+                    score = self._compute_overlap_score(query_terms, text)
+                    if score > 0:
+                        response_results.append(
+                            RetrievalResult(
+                                content=text[:500] + "...", # Truncate for display/context
+                                source_id=response.expert_id, # type: ignore
+                                source_type="prose_response",
+                                relevance_score=score,
+                            )
+                        )
+                results.extend(response_results)
+            else:
+                # Handle structured ExpertResponse objects
+                response_results = self._retrieve_from_responses(query, responses)
+                for r in response_results:
+                    if r.relevance_score is not None:
+                        r.relevance_score *= self._response_weight
+                results.extend(response_results)
 
         # Sort by relevance and return top_k
         results.sort(
@@ -219,6 +286,19 @@ class ResponseOnlyRetriever:
         """Retrieve from responses only."""
         if responses is None:
             return []
+
+        # Check for ProseResponse-like objects (duck typing)
+        if responses and hasattr(responses[0], "response") and not hasattr(responses[0], "claims"):
+            # Use HybridRetriever logic for prose responses directly
+            # since _retrieve_from_responses expects structured ExpertResponse
+            hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
+            return hybrid.retrieve(query, top_k, graph=None, responses=responses)
+
+        # Check for Synthesis objects (duck typing or isinstance check)
+        # Synthesis has claims but they are Claim objects, not strings
+        if responses and hasattr(responses[0], "claims") and hasattr(responses[0], "areas_of_agreement"):
+            hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
+            return hybrid.retrieve(query, top_k, graph=None, responses=responses)
 
         hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
         return hybrid._retrieve_from_responses(query, list(responses))[:top_k]

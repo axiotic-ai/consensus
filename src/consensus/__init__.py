@@ -1,5 +1,6 @@
-"""Consensus: Delphi-style expert consultation synthesis library."""
+"""Consensus generation module."""
 
-__version__ = "0.1.0"
+from consensus.logging_utils import configure_logging
 
+__all__ = ["configure_logging"]
 

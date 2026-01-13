@@ -36,52 +36,99 @@ Read all expert responses carefully and create a synthesis that:
 
 ## Required Output Structure
 
-Provide your synthesis in the following YAML format:
+Provide your synthesis in the following XML format:
 
-```yaml
-claims:
-  - claim_id: "C1"
-    text: "The synthesised claim statement"
-    agreement_level: "consensus|majority|divided|minority"
-    sources:
-      - source_id: "expert_01"
-        quote: "Direct quote from the response supporting this claim"
-      - source_id: "expert_03"
-        quote: "Another supporting quote"
-    counterarguments:
-      - "Any dissenting view on this claim, with source reference"
+```xml
+<synthesis>
+  <narrative>
+    A coherent, high-quality prose summary of the expert consultation. 
+    This should read like a "scientific opinion" or executive summary, 
+    smoothly integrating the themes, agreement, and disagreement 
+    without relying on bulleted lists.
+  </narrative>
 
-  - claim_id: "C2"
-    text: "Another synthesised claim"
-    agreement_level: "divided"
-    sources:
-      - source_id: "expert_02"
-        quote: "Supporting quote"
-    counterarguments:
-      - "expert_04 argues that..."
+  <claims>
+    <claim id="C1">
+      <text>The synthesised claim statement</text>
+      <agreement_level>consensus|majority|divided|minority</agreement_level>
+      <sources>
+        <source id="expert_01">Direct quote from the response supporting this claim</source>
+        <source id="expert_03">Another supporting quote</source>
+      </sources>
+      <counterarguments>
+        <counterargument source="expert_04">Any dissenting view on this claim, with source reference</counterargument>
+      </counterarguments>
+    </claim>
 
-areas_of_agreement:
-  - theme: "Topic where experts agree"
-    summary: "Brief description of the shared view"
-    supporting_experts: ["expert_01", "expert_02", "expert_05"]
+    <claim id="C2">
+      <text>Another synthesised claim</text>
+      <agreement_level>divided</agreement_level>
+      <sources>
+        <source id="expert_02">Supporting quote</source>
+      </sources>
+      <counterarguments>
+        <counterargument source="expert_04">expert_04 argues that...</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
 
-areas_of_disagreement:
-  - theme: "Topic where experts disagree"
-    summary: "Brief description of the disagreement"
-    positions:
-      - view: "One perspective"
-        supporters: ["expert_01", "expert_03"]
-      - view: "Opposing perspective"
-        supporters: ["expert_02", "expert_04"]
+  <areas_of_agreement>
+    <area>
+      <theme>Topic where experts agree</theme>
+      <summary>Brief description of the shared view</summary>
+      <supporting_experts>
+        <expert>expert_01</expert>
+        <expert>expert_02</expert>
+        <expert>expert_05</expert>
+      </supporting_experts>
+    </area>
+  </areas_of_agreement>
 
-uncertainties:
-  - text: "Explicit uncertainty surfaced by experts"
-    sources: ["expert_01", "expert_06"]
+  <areas_of_disagreement>
+    <area>
+      <theme>Topic where experts disagree</theme>
+      <summary>Brief description of the disagreement</summary>
+      <positions>
+        <position>
+          <view>One perspective</view>
+          <supporters>
+            <expert>expert_01</expert>
+            <expert>expert_03</expert>
+          </supporters>
+        </position>
+        <position>
+          <view>Opposing perspective</view>
+          <supporters>
+            <expert>expert_02</expert>
+            <expert>expert_04</expert>
+          </supporters>
+        </position>
+      </positions>
+    </area>
+  </areas_of_disagreement>
 
-recommendations:
-  - text: "Recommendation or suggestion made by experts"
-    agreement_level: "majority"
-    sources: ["expert_02", "expert_03", "expert_05"]
+  <uncertainties>
+    <uncertainty>
+      <text>Explicit uncertainty surfaced by experts</text>
+      <sources>
+        <expert>expert_01</expert>
+        <expert>expert_06</expert>
+      </sources>
+    </uncertainty>
+  </uncertainties>
+
+  <recommendations>
+    <recommendation>
+      <text>Recommendation or suggestion made by experts</text>
+      <agreement_level>majority</agreement_level>
+      <sources>
+        <expert>expert_02</expert>
+        <expert>expert_03</expert>
+        <expert>expert_05</expert>
+      </sources>
+    </recommendation>
+  </recommendations>
+</synthesis>
 ```
 
 ## Guidelines
@@ -107,5 +154,3 @@ recommendations:
 - The synthesis should be useful for decision-makers seeking to understand the expert landscape
 
 Begin your synthesis:
-
-

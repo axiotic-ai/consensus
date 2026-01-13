@@ -39,27 +39,42 @@ You are a neutral facilitator synthesising expert responses for a Delphi-style c
 
 ## Required Output Structure
 
-Provide your synthesis in the following YAML format:
+Provide your synthesis in the following XML format:
 
-```yaml
-claims:
-  - claim_id: "C1"
-    text: "The synthesised claim statement"
-    agreement_level: "consensus|majority|divided|minority"
-    sources:
-      - source_id: "response_id"
-        quote: "Direct quote or close paraphrase supporting this claim"
-    counterarguments:
-      - "Any dissenting view on this claim"
+```xml
+<synthesis>
+  <narrative>
+    A coherent, high-quality prose summary of the expert consultation. 
+    This should read like a "scientific opinion" or executive summary, 
+    smoothly integrating the themes, agreement, and disagreement 
+    without relying on bulleted lists.
+  </narrative>
 
-areas_of_agreement:
-  - "Summary of area where experts agree"
-
-areas_of_disagreement:
-  - "Summary of area where experts disagree"
-
-uncertainties:
-  - "Explicit uncertainty surfaced by experts"
+  <claims>
+    <claim id="C1">
+      <text>The synthesised claim statement</text>
+      <agreement_level>consensus|majority|divided|minority</agreement_level>
+      <sources>
+        <source id="response_id">Direct quote or close paraphrase supporting this claim</source>
+      </sources>
+      <counterarguments>
+        <counterargument>Any dissenting view on this claim</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
+  
+  <areas_of_agreement>
+    <area>Summary of area where experts agree</area>
+  </areas_of_agreement>
+  
+  <areas_of_disagreement>
+    <area>Summary of area where experts disagree</area>
+  </areas_of_disagreement>
+  
+  <uncertainties>
+    <uncertainty>Explicit uncertainty surfaced by experts</uncertainty>
+  </uncertainties>
+</synthesis>
 ```
 
 ## Guidelines
@@ -75,5 +90,3 @@ uncertainties:
 5. **Explicit uncertainty**: Surface any uncertainties experts expressed
 
 Begin your synthesis:
-
-

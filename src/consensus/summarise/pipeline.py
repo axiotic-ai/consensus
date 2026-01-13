@@ -1,12 +1,14 @@
 """Synthesis pipeline: orchestrates graph extraction and synthesis via TTD.
 
-The pipeline now uses Test-Time Diffusion (TTD) for both stages:
+The pipeline now uses Test-Time Diffusion (TTD) for all stages:
 1. Graph extraction: TTD extracts argumentation graph from responses
 2. Synthesis generation: TTD generates synthesis from graph + responses
+3. Narrative generation: TTD generates cohesive narrative from synthesis
 """
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,6 +19,11 @@ from consensus.diffusion.graph_tasks import (
     GraphDenoiser,
     GraphDraftGenerator,
     GraphMerger,
+)
+from consensus.diffusion.narrative_tasks import (
+    NarrativeDenoiser,
+    NarrativeDraftGenerator,
+    NarrativeMerger,
 )
 from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever
 from consensus.diffusion.runner import TTDRunner, TTDConfig
@@ -34,6 +41,8 @@ from consensus.domain.models import (
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -81,7 +90,7 @@ class SynthesisPipeline:
     Pipeline stages:
     1. Graph extraction: Use TTD to extract argumentation graph
     2. Synthesis generation: Use TTD to generate synthesis from graph
-    3. Validate: Check traceability and structure
+    3. Narrative generation: Use TTD to generate narrative
     4. Emit: Write immutable artefacts to versioned paths
     """
 
@@ -89,7 +98,7 @@ class SynthesisPipeline:
         self,
         llm_client: LLMClient,
         llm_config: LLMConfig,
-        prompt_renderer: PromptRenderer,
+        prompts_dir: Path | None = None,
         output_config: OutputConfig | None = None,
         ttd_config: TTDConfig | None = None,
     ) -> None:
@@ -98,13 +107,13 @@ class SynthesisPipeline:
         Args:
             llm_client: Client for LLM calls.
             llm_config: LLM configuration.
-            prompt_renderer: Renderer for prompt templates.
+            prompts_dir: Base directory for prompts (default: prompts/diffusion/v1).
             output_config: Output path configuration.
             ttd_config: Configuration for TTD (drafts, steps, retrieval).
         """
         self._llm_client = llm_client
         self._llm_config = llm_config
-        self._prompt_renderer = prompt_renderer
+        self._prompts_dir = prompts_dir or Path("prompts/diffusion/v1")
         self._output_config = output_config or OutputConfig()
         self._ttd_config = ttd_config or TTDConfig()
 
@@ -146,8 +155,17 @@ class SynthesisPipeline:
         Returns:
             PipelineResult with graph and synthesis.
         """
+        logger.info(
+            "Starting synthesis pipeline run. Study=%s, Round=%s, Question=%s",
+            context.study_id,
+            context.round_id,
+            context.question_id,
+        )
+
         # Stage 1: Extract argumentation graph via TTD
+        logger.info("Stage 1: Extracting argumentation graph from %d responses", len(responses))
         graph = self._extract_graph(context, responses)
+        logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
 
         # Fill in context fields
         graph = ArgumentationGraph(
@@ -164,9 +182,21 @@ class SynthesisPipeline:
         )
 
         # Stage 2: Generate synthesis via TTD (using graph for retrieval)
+        logger.info("Stage 2: Generating synthesis from graph")
         synthesis = self._generate_synthesis(context, responses, graph)
+        logger.info(
+            "Synthesis generation complete. Claims=%d, Agreements=%d, Disagreements=%d",
+            len(synthesis.claims),
+            len(synthesis.areas_of_agreement),
+            len(synthesis.areas_of_disagreement),
+        )
 
-        # Fill in context fields
+        # Stage 3: Generate narrative via TTD
+        logger.info("Stage 3: Generating narrative from synthesis")
+        narrative = self._generate_narrative_ttd(context, synthesis)
+        logger.info("Narrative generation complete. Length=%d", len(narrative))
+
+        # Fill in context fields and narrative
         synthesis = Synthesis(
             schema_version=synthesis.schema_version,
             study_id=context.study_id,
@@ -180,9 +210,10 @@ class SynthesisPipeline:
             areas_of_agreement=synthesis.areas_of_agreement,
             areas_of_disagreement=synthesis.areas_of_disagreement,
             uncertainties=synthesis.uncertainties,
+            narrative=narrative,
         )
 
-        # TODO: Stage 3: Validate traceability
+        # TODO: Stage 4: Validate traceability
 
         return PipelineResult(graph=graph, synthesis=synthesis)
 
@@ -193,25 +224,54 @@ class SynthesisPipeline:
     ) -> ArgumentationGraph:
         """Extract argumentation graph using TTD."""
         # Create graph-specific TTD components
+        # Use graph/draft_prose.mustache as anchor
+        graph_renderer = PromptRenderer(self._prompts_dir / "graph" / "draft_prose.mustache")
+        
         draft_generator = GraphDraftGenerator(
             llm_client=self._llm_client,
-            prompt_renderer=self._prompt_renderer,
+            prompt_renderer=graph_renderer,
             code_version=context.code_version,
         )
         denoiser = GraphDenoiser(
             llm_client=self._llm_client,
-            prompt_renderer=self._prompt_renderer,
+            prompt_renderer=graph_renderer,
         )
         retriever = ResponseOnlyRetriever()  # No graph yet, use responses only
         merger = GraphMerger()
 
+        # Setup fitness evaluator for graph extraction
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, GraphFitnessEvaluation
+        
+        dimensions = [
+            "groundedness",
+            "coverage",
+            "atomicity",
+            "non_redundancy",
+            "relation_coherence",
+            "dissent_preservation",
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "graph" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=GraphFitnessEvaluation,
+        )
+
         # Create and run TTD
         ttd: TTDRunner[ArgumentationGraph] = TTDRunner(
             draft_generator=draft_generator,
-            denoiser=denoiser,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
             retriever=retriever,
             merger=merger,
             config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
         )
 
         return ttd.run(
@@ -228,31 +288,129 @@ class SynthesisPipeline:
     ) -> Synthesis:
         """Generate synthesis using TTD with graph for retrieval."""
         # Create synthesis-specific TTD components
+        # Use synthesis/draft_prose.mustache
+        synthesis_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "draft_prose.mustache")
+
         draft_generator = SynthesisDraftGenerator(
             llm_client=self._llm_client,
-            prompt_renderer=self._prompt_renderer,
+            prompt_renderer=synthesis_renderer,
             code_version=context.code_version,
         )
         denoiser = SynthesisDenoiser(
             llm_client=self._llm_client,
-            prompt_renderer=self._prompt_renderer,
+            prompt_renderer=synthesis_renderer,
         )
         retriever = HybridRetriever()  # Use both graph and responses
-        merger = SynthesisMerger()
+        merger = SynthesisMerger()  # No longer needs args
+
+        # Setup fitness evaluator for synthesis
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
+        
+        dimensions = [
+            "completeness",
+            "dissent_visibility",
+            "faithfulness",
+            "neutrality",
+            "structural_clarity",
+            "traceability",
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "synthesis" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=SynthesisFitnessEvaluation,
+        )
 
         # Create and run TTD
         ttd: TTDRunner[Synthesis] = TTDRunner(
             draft_generator=draft_generator,
-            denoiser=denoiser,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
             retriever=retriever,
             merger=merger,
             config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
         )
 
         return ttd.run(
             question=context.question_text,
             responses=responses,
             graph=graph,
+        )
+
+    def _generate_narrative_ttd(
+        self,
+        context: PipelineContext,
+        synthesis: Synthesis,
+    ) -> str:
+        """Generate narrative using TTD with synthesis as context."""
+        # Use narrative/draft.mustache
+        narrative_renderer = PromptRenderer(self._prompts_dir / "narrative" / "draft.mustache")
+
+        draft_generator = NarrativeDraftGenerator(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+        )
+        denoiser = NarrativeDenoiser(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+            context_synthesis=synthesis,
+        )
+        # Narrative generation doesn't need external retrieval, it runs on the synthesis context.
+        retriever = ResponseOnlyRetriever()
+        
+        merger = NarrativeMerger(
+            llm_client=self._llm_client,
+            prompt_renderer=narrative_renderer,
+        )
+
+        # Setup fitness evaluator for narrative
+        from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
+        
+        dimensions = [
+            "completeness",
+            "dissent_visibility",
+            "faithfulness",
+            "neutrality",
+            "structural_clarity",
+            "traceability",
+        ]
+        
+        fitness_renderers = {
+            dim: PromptRenderer(self._prompts_dir / "narrative" / "fitness_evaluation" / f"{dim}.mustache")
+            for dim in dimensions
+        }
+        
+        fitness_evaluator = LLMFitnessEvaluator(
+            llm_client=self._llm_client,
+            dimension_prompt_renderers=fitness_renderers,
+            dimensions=dimensions,
+            evaluation_class=SynthesisFitnessEvaluation,
+        )
+
+        # Create and run TTD
+        ttd: TTDRunner[str] = TTDRunner(
+            draft_generator=draft_generator,
+            gap_identifier=denoiser,
+            gap_resolver=denoiser,
+            retriever=retriever,
+            merger=merger,
+            config=self._ttd_config,
+            fitness_evaluator=fitness_evaluator,
+        )
+
+        # We pass [synthesis] as "responses" because NarrativeDraftGenerator expects a sequence
+        # and we implemented it to take the synthesis as the first element of that sequence.
+        return ttd.run(
+            question=context.question_text,
+            responses=[synthesis],  # Treated as input data
+            graph=None,
         )
 
     def output_path(self, context: PipelineContext, artefact_type: str = "synthesis") -> Path:
@@ -336,4 +494,5 @@ class SimplePipeline:
             areas_of_agreement=(),
             areas_of_disagreement=(),
             uncertainties=(),
+            narrative="",
         )

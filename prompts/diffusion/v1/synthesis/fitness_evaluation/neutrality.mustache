@@ -38,6 +38,27 @@ Your role: ensure the synthesis maintains strict neutrality—no evaluative lang
 
 ---
 
+## Source Expert Responses
+
+{{#responses}}
+### {{response_id}}
+
+{{#claims.length}}
+**Claims:**
+{{#claims}}
+- "{{.}}"
+{{/claims}}
+{{/claims.length}}
+{{^claims.length}}
+**Response:**
+{{response}}
+{{/claims.length}}
+
+---
+{{/responses}}
+
+---
+
 ## Evaluation Rubric: Neutrality
 
 | Band | Descriptor |

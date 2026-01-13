@@ -248,12 +248,14 @@ class TTDRunner(Generic[T]):
                 )
                 fitness_feedback = fitness_evaluation.to_feedback()
 
+                scores_str = ", ".join(
+                    f"{s.dimension}={s.score}" 
+                    for s in fitness_evaluation.all_scores()[:3]
+                )
                 logger.debug(
-                    "Step %d fitness: groundedness=%d coverage=%d atomicity=%d",
+                    "Step %d fitness: %s",
                     step,
-                    fitness_evaluation.groundedness.score,
-                    fitness_evaluation.coverage.score,
-                    fitness_evaluation.atomicity.score,
+                    scores_str,
                 )
 
             # Step 2: Identify gaps + generate queries (single LLM call)
@@ -264,6 +266,8 @@ class TTDRunner(Generic[T]):
                 sampling=state.sampling_config,
             )
             logger.debug("Step %d: identified %d gaps", step, len(identified_gaps))
+            for gap in identified_gaps:
+                logger.debug("  Gap: %s | Query: %s", gap.description, gap.query)
 
             # Step 3: Retrieve content for each query
             all_retrieved = []
@@ -285,9 +289,10 @@ class TTDRunner(Generic[T]):
                     unique_retrieved.append(item)
 
             logger.debug(
-                "Step %d: retrieved %d unique items",
+                "Step %d: retrieved %d unique items from sources: %s",
                 step,
                 len(unique_retrieved),
+                sorted(list(seen_sources)),
             )
 
             # Step 4: Resolve gaps (LLM call to synthesize content)
@@ -365,6 +370,8 @@ class TTDRunner(Generic[T]):
             len(states),
             len(selected),
         )
+        for s, _ in selected:
+            logger.debug("  Selected trajectory: %s", s.trajectory_id)
 
         # Return just the states (not the evaluations)
         return [s for s, _ in selected]

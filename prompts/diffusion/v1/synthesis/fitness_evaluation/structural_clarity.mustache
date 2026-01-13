@@ -52,6 +52,27 @@ Your role: ensure the synthesis is logically organized to facilitate expert comp
 
 ## Evaluation Rubric: Structural Clarity
 
+{{#responses}}
+### {{response_id}}
+
+{{#claims.length}}
+**Claims:**
+{{#claims}}
+- "{{.}}"
+{{/claims}}
+{{/claims.length}}
+{{^claims.length}}
+**Response:**
+{{response}}
+{{/claims.length}}
+
+---
+{{/responses}}
+
+---
+
+## Evaluation Rubric: Structural Clarity
+
 | Band | Descriptor |
 |------|------------|
 | **9** | **Exemplary Structure**: Clear, logical hierarchy. Sections are meaningfully distinct with no overlap. Progression aids comprehension. Groupings reflect genuine thematic clusters from the graph. No orphan claims. |

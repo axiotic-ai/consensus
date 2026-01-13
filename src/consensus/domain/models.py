@@ -108,6 +108,7 @@ class Synthesis:
     areas_of_agreement: tuple[str, ...]
     areas_of_disagreement: tuple[str, ...]
     uncertainties: tuple[str, ...] = field(default_factory=tuple)
+    narrative: str = ""
 
 
 

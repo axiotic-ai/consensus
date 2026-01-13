@@ -60,22 +60,33 @@ def format_source_reference(ref: SourceReference) -> dict[str, Any]:
     return result
 
 
-def format_expert_response(response: ExpertResponse) -> dict[str, Any]:
-    """Format an ExpertResponse for template context.
+def format_expert_response(response: ExpertResponse | Any) -> dict[str, Any]:
+    """Format an ExpertResponse (or ProseResponse) for template context.
 
     Args:
         response: The expert response to format.
 
     Returns:
-        Dict suitable for Mustache template rendering with:
-        - id: Response identifier
-        - claims: List of claim strings
-        - evidence: List of evidence strings
-        - uncertainties: List of uncertainty strings
-        - suggestions: List of suggestion strings
+        Dict suitable for Mustache template rendering.
     """
+    # Handle ProseResponse (duck typing)
+    if hasattr(response, "response") and hasattr(response, "expert_id"):
+        return {
+            "expert_id": response.expert_id,
+            "response": response.response,
+            # Add these to satisfy structured templates if needed (empty defaults)
+            "id": response.expert_id,
+            "response_id": response.expert_id,  # Some templates use response_id
+            "claims": [],
+            "evidence": [],
+            "uncertainties": [],
+            "suggestions": [],
+        }
+
+    # Handle structured ExpertResponse
     return {
         "id": response.response_id,
+        "response_id": response.response_id,
         "claims": list(response.claims),
         "evidence": list(response.evidence),
         "uncertainties": list(response.uncertainties),
@@ -84,7 +95,7 @@ def format_expert_response(response: ExpertResponse) -> dict[str, Any]:
 
 
 def format_expert_responses(
-    responses: list[ExpertResponse] | tuple[ExpertResponse, ...],
+    responses: list[ExpertResponse] | tuple[ExpertResponse, ...] | list[Any],
 ) -> list[dict[str, Any]]:
     """Format multiple expert responses for template context.
 

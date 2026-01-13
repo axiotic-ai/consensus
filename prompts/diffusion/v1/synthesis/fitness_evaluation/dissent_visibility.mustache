@@ -50,10 +50,16 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 {{#responses}}
 ### {{response_id}}
 
+{{#claims.length}}
 **Claims:**
 {{#claims}}
 - "{{.}}"
 {{/claims}}
+{{/claims.length}}
+{{^claims.length}}
+**Response:**
+{{response}}
+{{/claims.length}}
 
 ---
 {{/responses}}

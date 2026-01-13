@@ -35,12 +35,12 @@ class LLMClient(ABC):
     """
 
     @abstractmethod
-    def generate(
+    async def a_generate(
         self,
         prompt: str,
         sampling: SamplingConfig | None = None,
     ) -> LLMResponse:
-        """Generate a response for the given prompt.
+        """Asynchronously generate a response for the given prompt.
 
         Args:
             prompt: The input prompt.
@@ -54,3 +54,13 @@ class LLMClient(ABC):
             ConsensusError: If the request fails after retries.
         """
         ...
+
+    def generate(
+        self,
+        prompt: str,
+        sampling: SamplingConfig | None = None,
+    ) -> LLMResponse:
+        """Generate a response for the given prompt (synchronous wrapper)."""
+        import asyncio
+
+        return asyncio.run(self.a_generate(prompt, sampling))

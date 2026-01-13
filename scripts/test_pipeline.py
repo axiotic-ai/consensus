@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Test script for the TTD pipeline with prose expert responses.
+
+Runs the full graph extraction and synthesis pipeline using the
+prose-aware prompts and generated expert opinions.
+
+Usage:
+    PYTHONPATH=src python scripts/test_pipeline.py \
+        --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+        --question tests/fixtures/experts/ai_education_q1/question.yaml \
+        --output tests/fixtures/outputs/ai_education_test
+
+    # Graph extraction only
+    PYTHONPATH=src python scripts/test_pipeline.py \
+        --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+        --question tests/fixtures/experts/ai_education_q1/question.yaml \
+        --output tests/fixtures/outputs/ai_education_test \
+        --graph-only
+
+    # Synthesis only (requires existing graph)
+    PYTHONPATH=src python scripts/test_pipeline.py \
+        --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+        --question tests/fixtures/experts/ai_education_q1/question.yaml \
+        --graph tests/fixtures/outputs/ai_education_test/graph.yaml \
+        --output tests/fixtures/outputs/ai_education_test \
+        --synthesis-only
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+# Add src to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+
+from consensus import configure_logging
+from consensus.config import LLMConfig, SamplingConfig, OutputConfig
+from consensus.domain.models import ArgumentationGraph, Synthesis
+from consensus.llm.openrouter import OpenRouterClient
+from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
+from consensus.diffusion.runner import TTDConfig
+
+configure_logging()
+logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------------------------
+# Data classes for prose responses
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class ProseResponse:
+    """A long-form prose response from an expert.
+
+    Attributes:
+        expert_id: Identifier for the expert.
+        question_id: The question being answered.
+        response: The full prose response.
+    """
+
+    expert_id: str
+    question_id: str
+    response: str
+
+
+@dataclass
+class QuestionContext:
+    """Context for the question being addressed.
+    
+    Attributes:
+        question_id: Identifier for the question.
+        question_text: The full question text.
+    """
+
+    question_id: str
+    question_text: str
+
+
+# ---------------------------------------------------------------------------
+# Loaders
+# ---------------------------------------------------------------------------
+
+
+def load_prose_responses(path: Path) -> list[ProseResponse]:
+    """Load prose responses from YAML file."""
+    with open(path) as f:
+        data = yaml.safe_load(f)
+
+    responses = []
+    for item in data:
+        responses.append(
+            ProseResponse(
+                expert_id=item["expert_id"],
+                question_id=item["question_id"],
+                response=item["response"],
+            )
+        )
+
+    logger.info("Loaded %d prose responses from %s", len(responses), path)
+    return responses
+
+
+def load_question(path: Path) -> QuestionContext:
+    """Load question context from YAML file."""
+    with open(path) as f:
+        data = yaml.safe_load(f)
+
+    return QuestionContext(
+        question_id=data["question_id"],
+        question_text=data["question"],
+    )
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def save_yaml(data: Any, path: Path) -> None:
+    """Save data to YAML file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Convert dataclasses to dicts for serialization
+    if hasattr(data, "__dataclass_fields__"):
+        data = _dataclass_to_dict(data)
+
+    with open(path, "w") as f:
+        yaml.dump(
+            data,
+            f,
+            default_flow_style=False,
+            allow_unicode=True,
+            sort_keys=False,
+            width=100,
+        )
+    logger.info("Saved: %s", path)
+
+
+def _dataclass_to_dict(obj: Any) -> Any:
+    """Recursively convert dataclass to dict."""
+    if hasattr(obj, "__dataclass_fields__"):
+        result = {}
+        for field_name in obj.__dataclass_fields__:
+            value = getattr(obj, field_name)
+            result[field_name] = _dataclass_to_dict(value)
+        return result
+    elif isinstance(obj, (list, tuple)):
+        return [_dataclass_to_dict(item) for item in obj]
+    elif isinstance(obj, dict):
+        return {k: _dataclass_to_dict(v) for k, v in obj.items()}
+    elif isinstance(obj, datetime):
+        return obj.isoformat()
+    else:
+        return obj
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def main() -> int:
+    """Main entry point."""
+    parser = argparse.ArgumentParser(
+        description="Test TTD pipeline with prose expert responses",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=__doc__,
+    )
+
+    parser.add_argument(
+        "--responses", "-r", type=Path, required=True,
+        help="Path to all_responses.yaml with prose responses",
+    )
+
+    parser.add_argument(
+        "--question", "-q", type=Path, required=True,
+        help="Path to question.yaml",
+    )
+
+    parser.add_argument(
+        "--output", "-o", type=Path, default=Path("tests/fixtures/outputs/test"),
+        help="Output directory for results",
+    )
+
+    parser.add_argument(
+        "--graph", "-g", type=Path,
+        help="Path to existing graph.yaml (for synthesis-only mode)",
+    )
+
+    parser.add_argument(
+        "--graph-only", action="store_true",
+        help="Only run graph extraction, skip synthesis",
+    )
+
+    parser.add_argument(
+        "--synthesis-only", action="store_true",
+        help="Only run synthesis (requires --graph)",
+    )
+
+    parser.add_argument(
+        "--temperature", "-t", type=float, default=0.7,
+        help="Sampling temperature (default: 0.7)",
+    )
+
+    args = parser.parse_args()
+
+    # Validate arguments
+    if args.synthesis_only and not args.graph:
+        logger.error("--synthesis-only requires --graph path")
+        return 1
+
+    # Load data
+    try:
+        responses = load_prose_responses(args.responses)
+        question = load_question(args.question)
+    except Exception as e:
+        logger.error("Failed to load input files: %s", e)
+        return 1
+
+    # Initialize LLM client
+    try:
+        config = LLMConfig.from_env()
+        client = OpenRouterClient(config)
+    except Exception as e:
+        logger.error("Failed to initialize LLM client: %s", e)
+        logger.error("Make sure OPENROUTER_API_KEY and CONSENSUS_MODEL are set")
+        return 1
+
+    # Configure TTD
+    ttd_config = TTDConfig(
+        n_initial_drafts=2,  # Generate 2 parallel drafts
+        n_denoise_steps=1,   # Run 1 denoising step
+        retrieval_top_k=3,
+        temp_range=(args.temperature, args.temperature + 0.2),
+        parallel_execution=False,
+    )
+
+    # Initialize Pipeline
+    # Note: prompts_dir defaults to prompts/diffusion/v1 which is correct
+    pipeline = SynthesisPipeline(
+        llm_client=client,
+        llm_config=config,
+        output_config=OutputConfig(artefacts_dir=str(args.output)),
+        ttd_config=ttd_config,
+    )
+
+    context = PipelineContext(
+        study_id="test",
+        round_id="1",
+        question_id=question.question_id,
+        question_text=question.question_text,
+        code_version="test_script",
+    )
+
+    # Run pipeline
+    graph = None
+    synthesis = None
+
+    if args.synthesis_only:
+        # Load existing graph (not implemented in pipeline helpers yet, manual load)
+        logger.error("Loading graph from file not fully implemented in this script version.")
+        return 1
+    
+    if args.graph_only:
+        logger.info("Running Graph Extraction (TTD)...")
+        graph = pipeline._extract_graph(context, responses) # type: ignore
+        save_yaml(graph, args.output / "graph.yaml")
+    
+    elif not args.synthesis_only:
+        # Run Full Pipeline
+        logger.info("Running Full Pipeline (TTD)...")
+        result = pipeline.run_full(context, responses) # type: ignore
+        graph = result.graph
+        synthesis = result.synthesis
+        save_yaml(graph, args.output / "graph.yaml")
+        save_yaml(synthesis, args.output / "synthesis.yaml")
+
+    # Save metadata
+    metadata = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "question_id": question.question_id,
+        "num_responses": len(responses),
+        "model": config.model,
+        "temperature": args.temperature,
+        "graph_nodes": len(graph.nodes) if graph else None,
+        "graph_edges": len(graph.edges) if graph else None,
+        "synthesis_claims": len(synthesis.claims) if synthesis else None,
+        "ttd_config": {
+            "n_initial_drafts": ttd_config.n_initial_drafts,
+            "n_denoise_steps": ttd_config.n_denoise_steps,
+        }
+    }
+    save_yaml(metadata, args.output / "metadata.yaml")
+
+    logger.info("=== Pipeline Complete ===")
+    logger.info("Output saved to: %s", args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

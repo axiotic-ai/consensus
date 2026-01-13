@@ -7,12 +7,14 @@ expert responses.
 
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Sequence
+from typing import Sequence, Literal, Any
 import uuid
 
-from consensus.diffusion.protocols import RetrievalResult
+from consensus.config import SamplingConfig
+from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import (
     ArgumentationGraph,
@@ -22,16 +24,21 @@ from consensus.domain.models import (
     SourceReference,
     SCHEMA_VERSION,
 )
+from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
+
+logger = logging.getLogger(__name__)
 
 
 class GraphDraftGenerator:
     """Generates initial ArgumentationGraph drafts from expert responses.
 
-    Uses an LLM to extract atomic claims, evidence, and relationships
-    from the raw expert responses.
+    Uses a map-reduce strategy:
+    1. Extract atomic graphs from each expert individually (Map).
+    2. Merge them into a unified graph.
+    3. Resolve cross-expert relationships (Reduce/Refine).
     """
 
     def __init__(
@@ -59,9 +66,12 @@ class GraphDraftGenerator:
     ) -> list[ArgumentationGraph]:
         """Generate N initial graph extractions.
 
-        Each draft represents a different extraction attempt, which may
-        vary in granularity or focus. Variation is achieved through
-        temperature or prompt variations.
+        Each draft represents a complete extraction pass.
+        
+        Process:
+        1. For each response: extract single-expert graph (parallelized)
+        2. Merge all single-expert graphs
+        3. Run resolution pass to find cross-expert edges
 
         Args:
             question: The question being addressed.
@@ -71,85 +81,357 @@ class GraphDraftGenerator:
         Returns:
             List of initial ArgumentationGraph drafts.
         """
+        import asyncio
+
         drafts: list[ArgumentationGraph] = []
 
         for i in range(n_drafts):
-            # Generate extraction via LLM
-            prompt = self._prompt_renderer.render(
-                question=question,
-                responses=format_expert_responses(list(responses)),
-                response_count=len(responses),
-            )
+            logger.info("Generating graph extraction draft %d/%d", i + 1, n_drafts)
+            
+            # Phase 1: Map (Extract from each expert in parallel)
+            async def extract_all_responses():
+                tasks = []
+                for j, response in enumerate(responses):
+                    expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
+                    logger.info("  [%d/%d] Queueing extraction for %s", j + 1, len(responses), expert_id)
+                    tasks.append(self._a_extract_single_expert(question, response, i))
+                return await asyncio.gather(*tasks)
 
-            llm_response = self._llm_client.generate(prompt)
+            # Run parallel extraction
+            expert_graphs = asyncio.run(extract_all_responses())
+            
+            # Log results
+            for j, graph in enumerate(expert_graphs):
+                expert_id = getattr(responses[j], "expert_id", getattr(responses[j], "response_id", f"expert_{j+1}"))
+                logger.debug("    Extracted %d nodes and %d edges for %s", len(graph.nodes), len(graph.edges), expert_id)
 
-            # Parse LLM output into graph structure
-            # For now, create a minimal placeholder graph
-            # TODO: Implement proper YAML parsing of LLM output
-            graph = self._parse_extraction(
-                llm_output=llm_response.content,
-                responses=responses,
-                model=llm_response.model,
-                draft_index=i,
-            )
-            drafts.append(graph)
+            # Phase 2: Merge
+            logger.info("Merging %d individual graphs", len(expert_graphs))
+            merged_graph = self._merge_graphs(expert_graphs)
+            logger.debug("  Merged graph has %d nodes and %d edges", len(merged_graph.nodes), len(merged_graph.edges))
+
+            # Phase 3: Resolve (Find cross-expert relationships)
+            # Only resolve if we have multiple experts
+            if len(responses) > 1:
+                logger.info("Resolving cross-expert relationships...")
+                final_graph = self._resolve_relationships(question, merged_graph)
+                logger.info("  Resolution complete: %d nodes, %d edges", len(final_graph.nodes), len(final_graph.edges))
+            else:
+                final_graph = merged_graph
+
+            drafts.append(final_graph)
 
         return drafts
+
+    async def _a_extract_single_expert(
+        self,
+        question: str,
+        response: ExpertResponse,
+        draft_index: int,
+    ) -> ArgumentationGraph:
+        """Asynchronously extract graph from a single expert response."""
+        template_path = self._prompt_renderer.template_path.parent / "extraction_single.mustache"
+        renderer = PromptRenderer(template_path)
+
+        response_text = ""
+        if hasattr(response, "response"): # ProseResponse
+            response_text = response.response # type: ignore
+        else:
+            # Reconstruct text from structured response as fallback
+            response_text = "\n".join(list(response.claims) + list(response.evidence))
+
+        expert_id = getattr(response, "expert_id", getattr(response, "response_id", "unknown"))
+
+        prompt = renderer.render(
+            question=question,
+            expert_id=expert_id,
+            response=response_text
+        )
+
+        llm_response = await self._llm_client.a_generate(prompt)
+
+        return self._parse_extraction(
+            llm_output=llm_response.content,
+            model=llm_response.model,
+            draft_index=draft_index,
+            expert_id=expert_id
+        )
+
+    def _extract_single_expert(
+        self,
+        question: str,
+        response: ExpertResponse,
+        draft_index: int,
+    ) -> ArgumentationGraph:
+        """Extract graph from a single expert response (synchronous wrapper)."""
+        import asyncio
+        return asyncio.run(self._a_extract_single_expert(question, response, draft_index))
 
     def _parse_extraction(
         self,
         llm_output: str,
-        responses: Sequence[ExpertResponse],
         model: str,
         draft_index: int,
+        expert_id: str,
     ) -> ArgumentationGraph:
-        """Parse LLM extraction output into ArgumentationGraph.
+        """Parse LLM extraction output into ArgumentationGraph."""
+        try:
+            xml_content = extract_xml_block(llm_output)
+            root = parse_xml(xml_content)
+        except Exception:
+            # Return empty graph on failure
+            return ArgumentationGraph(
+                schema_version=SCHEMA_VERSION,
+                study_id="", round_id="", question_id="",
+                generated_at=datetime.now(timezone.utc),
+                model=model, prompt_version="v1/single", code_version=self._code_version,
+                nodes=(), edges=()
+            )
 
-        This is a placeholder implementation. Production code should
-        parse structured YAML output from the LLM.
-        """
-        # Create placeholder nodes from response claims
         nodes: list[GraphNode] = []
-        for resp in responses:
-            for j, claim_text in enumerate(resp.claims):
-                node = GraphNode(
-                    node_id=f"c_{resp.response_id}_{j}_{draft_index}",
-                    node_type="claim",
-                    text=claim_text,
-                    sources=(resp.response_id,),
-                    evidence=(
-                        SourceReference(
-                            source_id=resp.response_id,
-                            quote=claim_text[:100],  # Truncated quote
-                        ),
-                    ),
-                )
-                nodes.append(node)
+        edges: list[GraphEdge] = []
 
-            for j, evidence_text in enumerate(resp.evidence):
-                node = GraphNode(
-                    node_id=f"e_{resp.response_id}_{j}_{draft_index}",
-                    node_type="evidence_quote",
-                    text=evidence_text,
-                    sources=(resp.response_id,),
-                )
-                nodes.append(node)
+        # Parse Nodes
+        nodes_elem = root.find("nodes")
+        if nodes_elem is not None:
+            for node_elem in nodes_elem.findall("node"):
+                node_id = node_elem.get("id") or f"n_{uuid.uuid4().hex[:6]}"
+                # Namespace node ID with expert to avoid collisions before merge
+                node_id = f"{expert_id}_{node_id}" 
+                
+                node_type = node_elem.get("type", "claim")
+                text_elem = node_elem.find("text")
+                text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
 
-        # Placeholder: no edges in initial extraction
-        # Real implementation would extract support/attack relations
-        edges: tuple[GraphEdge, ...] = ()
+                # Sources should be strictly the expert
+                sources = (expert_id,)
+
+                evidence: list[SourceReference] = []
+                evidence_elem = node_elem.find("evidence")
+                if evidence_elem is not None:
+                    for qt in evidence_elem.findall("quote"):
+                        quote_text = (qt.text or "").strip()
+                        if quote_text:
+                            evidence.append(SourceReference(source_id=expert_id, quote=quote_text))
+
+                nodes.append(GraphNode(
+                    node_id=node_id,
+                    node_type=node_type, # type: ignore
+                    text=text,
+                    sources=sources,
+                    evidence=tuple(evidence)
+                ))
+
+        # Parse Edges
+        edges_elem = root.find("edges")
+        if edges_elem is not None:
+            for edge_elem in edges_elem.findall("edge"):
+                edge_id = edge_elem.get("id") or f"e_{uuid.uuid4().hex[:6]}"
+                edge_type = edge_elem.get("type", "supports")
+                from_node = edge_elem.get("from", "").strip()
+                to_node = edge_elem.get("to", "").strip()
+                
+                if from_node and to_node:
+                    # Apply namespacing
+                    from_node = f"{expert_id}_{from_node}"
+                    to_node = f"{expert_id}_{to_node}"
+                    
+                    evidence: list[SourceReference] = []
+                    evidence_elem = edge_elem.find("evidence")
+                    if evidence_elem is not None:
+                        for qt in evidence_elem.findall("quote"):
+                            quote_text = (qt.text or "").strip()
+                            if quote_text:
+                                evidence.append(SourceReference(source_id=expert_id, quote=quote_text))
+
+                    edges.append(GraphEdge(
+                        edge_id=edge_id,
+                        edge_type=edge_type, # type: ignore
+                        from_node=from_node,
+                        to_node=to_node,
+                        sources=(expert_id,),
+                        evidence=tuple(evidence)
+                    ))
 
         return ArgumentationGraph(
             schema_version=SCHEMA_VERSION,
-            study_id="",  # Filled by pipeline
-            round_id="",
-            question_id="",
+            study_id="", round_id="", question_id="",
             generated_at=datetime.now(timezone.utc),
             model=model,
-            prompt_version=self._prompt_renderer.version,
+            prompt_version="v1/single",
             code_version=self._code_version,
             nodes=tuple(nodes),
-            edges=edges,
+            edges=tuple(edges),
+        )
+
+    def _merge_graphs(self, graphs: list[ArgumentationGraph]) -> ArgumentationGraph:
+        """Merge multiple graphs into one (concatenation)."""
+        all_nodes = []
+        all_edges = []
+        for g in graphs:
+            all_nodes.extend(g.nodes)
+            all_edges.extend(g.edges)
+        
+        # Basic container
+        if not graphs:
+            return ArgumentationGraph(
+                schema_version=SCHEMA_VERSION,
+                study_id="", round_id="", question_id="",
+                generated_at=datetime.now(timezone.utc),
+                model="merged", prompt_version="", code_version=self._code_version,
+                nodes=(), edges=()
+            )
+            
+        template = graphs[0]
+        return ArgumentationGraph(
+            schema_version=template.schema_version,
+            study_id=template.study_id,
+            round_id=template.round_id,
+            question_id=template.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=template.model,
+            prompt_version=template.prompt_version,
+            code_version=self._code_version,
+            nodes=tuple(all_nodes),
+            edges=tuple(all_edges),
+        )
+
+    def _resolve_relationships(
+        self,
+        question: str,
+        graph: ArgumentationGraph,
+    ) -> ArgumentationGraph:
+        """Identify cross-expert relationships and merge identical claims."""
+        template_path = self._prompt_renderer.template_path.parent / "resolution.mustache"
+        renderer = PromptRenderer(template_path)
+
+        # Prepare claims context
+        claims_data = [
+            {"node_id": n.node_id, "text": n.text, "sources": list(n.sources)}
+            for n in graph.nodes if n.node_type == "claim"
+        ]
+
+        prompt = renderer.render(
+            question=question,
+            claims=claims_data
+        )
+
+        llm_response = self._llm_client.generate(prompt)
+        
+        return self._apply_resolution(graph, llm_response.content)
+
+    def _apply_resolution(self, graph: ArgumentationGraph, llm_output: str) -> ArgumentationGraph:
+        """Apply the resolution edges and merges to the graph."""
+        try:
+            xml_content = extract_xml_block(llm_output)
+            root = parse_xml(xml_content)
+        except Exception as e:
+            logger.error("Failed to parse resolution XML: %s", e)
+            return graph # Fail safe, return original
+
+        new_edges = list(graph.edges)
+        
+        # 1. Parse Edges (Cross-expert)
+        edges_elem = root.find("edges")
+        if edges_elem is not None:
+            added_edges = 0
+            for edge_elem in edges_elem.findall("edge"):
+                from_id = edge_elem.get("from", "").strip()
+                to_id = edge_elem.get("to", "").strip()
+                etype = edge_elem.get("type", "supports")
+                reasoning = ""
+                reason_elem = edge_elem.find("reasoning")
+                if reason_elem is not None and reason_elem.text:
+                    reasoning = reason_elem.text.strip()
+
+                if from_id and to_id:
+                    new_edges.append(GraphEdge(
+                        edge_id=f"res_{uuid.uuid4().hex[:6]}",
+                        edge_type=etype, # type: ignore
+                        from_node=from_id,
+                        to_node=to_id,
+                        sources=("system_resolution",),
+                        evidence=(SourceReference(source_id="system", quote=reasoning),)
+                    ))
+                    added_edges += 1
+            logger.info("  Added %d cross-expert edges", added_edges)
+
+        # 2. Handle Merges
+        merges_elem = root.find("merges")
+        node_map = {n.node_id: n for n in graph.nodes}
+        remap = {} # old_id -> new_id
+
+        if merges_elem is not None:
+            merge_count = 0
+            for merge_elem in merges_elem.findall("merge"):
+                canonical_id = ""
+                cid_elem = merge_elem.find("canonical_id")
+                if cid_elem is not None and cid_elem.text:
+                    canonical_id = cid_elem.text.strip()
+                
+                if not canonical_id or canonical_id not in node_map:
+                    continue
+
+                merge_ids = []
+                mids_elem = merge_elem.find("merge_ids")
+                if mids_elem is not None:
+                    for id_elem in mids_elem.findall("id"):
+                        if id_elem.text:
+                            merge_ids.append(id_elem.text.strip())
+
+                canonical_node = node_map[canonical_id]
+                
+                for mid in merge_ids:
+                    if mid in node_map and mid != canonical_id:
+                        target = node_map[mid]
+                        logger.debug("  Merging node %s into %s", mid, canonical_id)
+                        # Merge metadata into canonical
+                        new_sources = tuple(set(canonical_node.sources + target.sources))
+                        new_evidence = canonical_node.evidence + target.evidence
+                        
+                        canonical_node = GraphNode(
+                            node_id=canonical_node.node_id,
+                            node_type=canonical_node.node_type,
+                            text=canonical_node.text,
+                            sources=new_sources,
+                            evidence=new_evidence
+                        )
+                        node_map[canonical_id] = canonical_node
+                        remap[mid] = canonical_id
+                        if mid in node_map:
+                            del node_map[mid]
+                        merge_count += 1
+            logger.info("  Merged %d duplicate claims", merge_count)
+
+        # Rebuild graph with remapped edges
+        final_nodes = list(node_map.values())
+        final_edges = []
+        
+        for edge in new_edges:
+            u = remap.get(edge.from_node, edge.from_node)
+            v = remap.get(edge.to_node, edge.to_node)
+            
+            if u != v and u in node_map and v in node_map:
+                final_edges.append(GraphEdge(
+                    edge_id=edge.edge_id,
+                    edge_type=edge.edge_type,
+                    from_node=u,
+                    to_node=v,
+                    sources=edge.sources,
+                    evidence=edge.evidence
+                ))
+
+        return ArgumentationGraph(
+            schema_version=graph.schema_version,
+            study_id=graph.study_id,
+            round_id=graph.round_id,
+            question_id=graph.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=graph.model,
+            prompt_version=graph.prompt_version,
+            code_version=graph.code_version,
+            nodes=tuple(final_nodes),
+            edges=tuple(final_edges),
         )
 
 
@@ -174,7 +456,12 @@ class GraphDenoiser:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def identify_gaps(self, draft: ArgumentationGraph) -> list[str]:
+    def identify(
+        self,
+        draft: ArgumentationGraph,
+        fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
+    ) -> list[IdentifiedGap]:
         """Identify gaps in the current graph.
 
         Gaps include:
@@ -185,9 +472,11 @@ class GraphDenoiser:
 
         Args:
             draft: Current graph draft.
+            fitness_feedback: Optional feedback (unused in heuristic identifier).
+            sampling: Optional sampling (unused in heuristic identifier).
 
         Returns:
-            List of gap descriptions (used as retrieval queries).
+            List of identified gaps with queries.
         """
         gaps: list[str] = []
 
@@ -213,25 +502,28 @@ class GraphDenoiser:
         # Add general coverage check
         gaps.append("Check for claims in source material not yet extracted")
 
-        return gaps
+        # Wrap as IdentifiedGap objects (using description as query for now)
+        return [IdentifiedGap(description=g, query=g) for g in gaps]
 
-    def denoise(
+    def resolve(
         self,
         draft: ArgumentationGraph,
-        retrieved_context: list[RetrievalResult],
-        step: int,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> ArgumentationGraph:
         """Perform one denoising step on the graph.
 
-        Uses retrieved context and fitness feedback to add missing nodes,
-        improve evidence linking, and refine claim atomicity.
+        Uses retrieved context to add missing nodes, improve evidence linking,
+        and refine claim atomicity.
 
         Args:
             draft: Current graph draft.
-            retrieved_context: Context retrieved for this step.
-            fitness_feedback: Optional feedback from fitness evaluation.
-            step: Current step number.
+            gaps: Identified gaps (unused in heuristic resolver).
+            retrieved: Context retrieved for this step.
+            fitness_feedback: Optional feedback (unused).
+            sampling: Optional sampling (unused).
 
         Returns:
             Refined graph.
@@ -242,34 +534,37 @@ class GraphDenoiser:
 
         existing_texts = {n.text.lower() for n in draft.nodes}
 
-        for retrieved in retrieved_context:
+        # Step used to namespace new nodes to avoid collisions
+        step_prefix = f"r_{uuid.uuid4().hex[:4]}"
+
+        for i, result in enumerate(retrieved):
             # Add new content as nodes if not already present
-            if retrieved.content.lower() not in existing_texts:
-                node_id = f"r_{step}_{uuid.uuid4().hex[:6]}"
+            if result.content.lower() not in existing_texts:
+                node_id = f"{step_prefix}_{i}"
 
                 # Determine node type based on source
-                if "claim" in retrieved.source_type:
+                if "claim" in result.source_type:
                     node_type = "claim"
                 else:
                     node_type = "evidence_quote"
 
                 # Extract source_id from compound ID
-                source_id = retrieved.source_id.split(":")[0]
+                source_id = result.source_id.split(":")[0]
 
                 new_node = GraphNode(
                     node_id=node_id,
-                    node_type=node_type,
-                    text=retrieved.content,
+                    node_type=node_type, # type: ignore
+                    text=result.content,
                     sources=(source_id,),
                     evidence=(
                         SourceReference(
                             source_id=source_id,
-                            quote=retrieved.content[:100],
+                            quote=result.content[:100],
                         ),
                     ) if node_type == "claim" else (),
                 )
                 new_nodes.append(new_node)
-                existing_texts.add(retrieved.content.lower())
+                existing_texts.add(result.content.lower())
 
         return ArgumentationGraph(
             schema_version=draft.schema_version,
@@ -366,5 +661,4 @@ class GraphMerger:
             nodes=tuple(all_nodes.values()),
             edges=tuple(all_edges.values()),
         )
-
 

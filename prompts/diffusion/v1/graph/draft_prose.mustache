@@ -47,43 +47,56 @@ From the prose responses above, extract:
 
 ## Required Output Structure
 
-Provide your extraction in the following YAML format:
+Provide your extraction in the following XML format:
 
-```yaml
-nodes:
-  - node_id: "c001"
-    type: "claim"  # claim | evidence_quote | counterclaim | uncertainty
-    text: "Atomic claim statement extracted from the response"
-    sources: ["expert_01"]
-    evidence:
-      - source_id: "expert_01"
-        quote: "Verbatim excerpt from the response supporting this claim"
+```xml
+<graph>
+  <nodes>
+    <!-- Node types: claim | evidence_quote | counterclaim | uncertainty -->
+    <node id="c001" type="claim">
+      <text>Atomic claim statement extracted from the response</text>
+      <sources>
+        <source>expert_01</source>
+      </sources>
+      <evidence>
+        <quote source="expert_01">Verbatim excerpt from the response supporting this claim</quote>
+      </evidence>
+    </node>
 
-  - node_id: "e001"
-    type: "evidence_quote"
-    text: "Verbatim evidence or example from response"
-    sources: ["expert_02"]
+    <node id="e001" type="evidence_quote">
+      <text>Verbatim evidence or example from response</text>
+      <sources>
+        <source>expert_02</source>
+      </sources>
+    </node>
 
-  - node_id: "u001"
-    type: "uncertainty"
-    text: "Explicit uncertainty or limitation acknowledged by expert"
-    sources: ["expert_03"]
+    <node id="u001" type="uncertainty">
+      <text>Explicit uncertainty or limitation acknowledged by expert</text>
+      <sources>
+        <source>expert_03</source>
+      </sources>
+    </node>
+  </nodes>
 
-edges:
-  - edge_id: "x001"
-    type: "supports"  # supports | attacks | refines | about | depends_on
-    from_node: "e001"
-    to_node: "c001"
-    sources: ["expert_01"]
-    evidence:
-      - source_id: "expert_01"
-        quote: "Text from response justifying this relationship"
+  <edges>
+    <!-- Edge types: supports | attacks | refines | about | depends_on -->
+    <edge id="x001" type="supports" from="e001" to="c001">
+      <sources>
+        <source>expert_01</source>
+      </sources>
+      <evidence>
+        <quote source="expert_01">Text from response justifying this relationship</quote>
+      </evidence>
+    </edge>
 
-  - edge_id: "x002"
-    type: "attacks"
-    from_node: "c002"
-    to_node: "c001"
-    sources: ["expert_02", "expert_03"]
+    <edge id="x002" type="attacks" from="c002" to="c001">
+      <sources>
+        <source>expert_02</source>
+        <source>expert_03</source>
+      </sources>
+    </edge>
+  </edges>
+</graph>
 ```
 
 ## Guidelines
@@ -103,5 +116,3 @@ edges:
 - Counterclaims: cc001, cc002...
 
 Begin your extraction:
-
-

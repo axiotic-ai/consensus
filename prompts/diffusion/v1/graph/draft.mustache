@@ -38,32 +38,42 @@ You are extracting an argumentation graph from expert responses for a Delphi-sty
 
 ## Required Output Structure
 
-Provide your extraction in the following YAML format:
+Provide your extraction in the following XML format:
 
-```yaml
-nodes:
-  - node_id: "c001"
-    type: "claim"  # claim | evidence_quote | counterclaim
-    text: "Atomic claim statement"
-    sources: ["response_id_1"]
-    evidence:
-      - source_id: "response_id_1"
-        quote: "Verbatim excerpt supporting this claim"
+```xml
+<graph>
+  <nodes>
+    <!-- Node types: claim | evidence_quote | counterclaim -->
+    <node id="c001" type="claim">
+      <text>Atomic claim statement</text>
+      <sources>
+        <source>response_id_1</source>
+      </sources>
+      <evidence>
+        <quote source="response_id_1">Verbatim excerpt supporting this claim</quote>
+      </evidence>
+    </node>
 
-  - node_id: "e001"
-    type: "evidence_quote"
-    text: "Verbatim evidence from response"
-    sources: ["response_id_1"]
-
-edges:
-  - edge_id: "x001"
-    type: "supports"  # supports | attacks | refines | about | depends_on
-    from_node: "e001"
-    to_node: "c001"
-    sources: ["response_id_1"]
-    evidence:
-      - source_id: "response_id_1"
-        quote: "Text justifying this relationship"
+    <node id="e001" type="evidence_quote">
+      <text>Verbatim evidence from response</text>
+      <sources>
+        <source>response_id_1</source>
+      </sources>
+    </node>
+  </nodes>
+  
+  <edges>
+    <!-- Edge types: supports | attacks | refines | about | depends_on -->
+    <edge id="x001" type="supports" from="e001" to="c001">
+      <sources>
+        <source>response_id_1</source>
+      </sources>
+      <evidence>
+        <quote source="response_id_1">Text justifying this relationship</quote>
+      </evidence>
+    </edge>
+  </edges>
+</graph>
 ```
 
 ## Guidelines
@@ -75,5 +85,3 @@ edges:
 5. **Neutrality**: Do not evaluate or judge claims, just extract them
 
 Begin your extraction:
-
-

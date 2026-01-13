@@ -7,10 +7,12 @@ and NSGA-II Pareto selection for candidate ranking.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Generic, Protocol, Sequence, TypeVar
+from typing import TYPE_CHECKING, Any, Generic, Protocol, Sequence, TypeVar, Union
+
+from consensus.domain.models import Synthesis
 
 if TYPE_CHECKING:
-    from consensus.domain.models import ArgumentationGraph, ExpertResponse, Synthesis
+    from consensus.domain.models import ArgumentationGraph, ExpertResponse
     from consensus.diffusion.state import DiffusionState
 
 T = TypeVar("T")
@@ -38,8 +40,8 @@ class FitnessScore:
 
 
 @dataclass(frozen=True)
-class FitnessEvaluation:
-    """Complete multi-objective fitness evaluation.
+class GraphFitnessEvaluation:
+    """Complete multi-objective fitness evaluation for argumentation graphs.
 
     Each dimension is scored 1-5 with rationale and suggestions.
     Used for NSGA-II selection and feedback to the denoiser.
@@ -83,13 +85,8 @@ class FitnessEvaluation:
         """Return dimensions scoring at or below threshold."""
         return [s for s in self.all_scores() if s.is_weak(threshold)]
 
-    def dominates(self, other: FitnessEvaluation) -> bool:
-        """Return True if self Pareto-dominates other.
-
-        Self dominates other if:
-        - Self is >= other on ALL dimensions
-        - Self is > other on AT LEAST ONE dimension
-        """
+    def dominates(self, other: GraphFitnessEvaluation) -> bool:
+        """Return True if self Pareto-dominates other."""
         self_scores = self.score_vector()
         other_scores = other.score_vector()
 
@@ -99,105 +96,171 @@ class FitnessEvaluation:
         return at_least_as_good and strictly_better
 
     def to_feedback(self) -> str:
-        """Generate evolutionary feedback document for the next generation.
+        """Generate evolutionary feedback document."""
+        return _generate_feedback(self)
 
-        This feedback is part of an evolutionary optimization process.
-        It communicates fitness assessment results to guide refinement
-        of the draft in the next denoising iteration.
 
-        Returns:
-            Structured markdown feedback document.
-        """
-        lines = [
-            "# Fitness Evaluation for Next Generation",
+@dataclass(frozen=True)
+class SynthesisFitnessEvaluation:
+    """Complete multi-objective fitness evaluation for syntheses and narratives.
+
+    Attributes:
+        completeness: Addresses all aspects of the question and source material.
+        dissent_visibility: Preserves and highlights conflicting viewpoints.
+        faithfulness: Accurately represents sources without novel claims.
+        neutrality: Absence of evaluative language or advocacy.
+        structural_clarity: Logical organization and flow.
+        traceability: Every claim traces to specific sources via citations.
+    """
+
+    completeness: FitnessScore
+    dissent_visibility: FitnessScore
+    faithfulness: FitnessScore
+    neutrality: FitnessScore
+    structural_clarity: FitnessScore
+    traceability: FitnessScore
+
+    def is_valid(self) -> bool:
+        """Check hard constraint: faithfulness must be high."""
+        return self.faithfulness.score >= 4
+
+    def all_scores(self) -> tuple[FitnessScore, ...]:
+        """Return all fitness scores as a tuple."""
+        return (
+            self.completeness,
+            self.dissent_visibility,
+            self.faithfulness,
+            self.neutrality,
+            self.structural_clarity,
+            self.traceability,
+        )
+
+    def score_vector(self) -> tuple[int, ...]:
+        """Return scores as a numeric vector for Pareto comparison."""
+        return tuple(s.score for s in self.all_scores())
+
+    def weakest_dimensions(self, threshold: int = 3) -> list[FitnessScore]:
+        """Return dimensions scoring at or below threshold."""
+        return [s for s in self.all_scores() if s.is_weak(threshold)]
+
+    def dominates(self, other: SynthesisFitnessEvaluation) -> bool:
+        """Return True if self Pareto-dominates other."""
+        self_scores = self.score_vector()
+        other_scores = other.score_vector()
+
+        at_least_as_good = all(s >= o for s, o in zip(self_scores, other_scores))
+        strictly_better = any(s > o for s, o in zip(self_scores, other_scores))
+
+        return at_least_as_good and strictly_better
+
+    def to_feedback(self) -> str:
+        """Generate evolutionary feedback document."""
+        return _generate_feedback(self)
+
+
+def _generate_feedback(evaluation: Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]) -> str:
+    """Shared feedback generation logic."""
+    lines = [
+        "# Fitness Evaluation for Next Generation",
+        "",
+        "This evaluation was performed as part of an evolutionary optimization process.",
+        "Your task is to address the identified weaknesses while maintaining strengths.",
+        "",
+    ]
+
+    # Overall validity check
+    if not evaluation.is_valid():
+        if isinstance(evaluation, GraphFitnessEvaluation):
+            validity_score = evaluation.groundedness.score
+            validity_dim = "Groundedness"
+        elif isinstance(evaluation, SynthesisFitnessEvaluation):
+            validity_score = evaluation.faithfulness.score
+            validity_dim = "Faithfulness"
+        else:
+            raise TypeError(f"Unknown evaluation type: {type(evaluation)}")
+
+        lines.extend([
+            "## ⚠️  CRITICAL: Validity Failure",
             "",
-            "This evaluation was performed as part of an evolutionary optimization process.",
-            "Your task is to address the identified weaknesses while maintaining strengths.",
+            f"**{validity_dim} score: {validity_score}/5** (requires ≥4 for validity)",
             "",
-        ]
+            "**Priority Action**: Fix all validity issues before proceeding. This is a hard constraint.",
+            "",
+        ])
 
-        # Overall validity check
-        if not self.is_valid():
+    # Summary of scores
+    lines.extend([
+        "## Fitness Score Summary",
+        "",
+        "| Dimension | Score | Status |",
+        "|-----------|-------|--------|",
+    ])
+
+    for score in evaluation.all_scores():
+        status = "✓ Good" if score.score >= 4 else ("⚠️  Needs Work" if score.score == 3 else "❌ Weak")
+        dim_name = score.dimension.replace("_", " ").title()
+        lines.append(f"| {dim_name} | {score.score}/5 | {status} |")
+
+    lines.append("")
+
+    # Detailed feedback for weak dimensions
+    weak = evaluation.weakest_dimensions(threshold=3)
+
+    if weak:
+        lines.extend([
+            "## Priority Improvements (Score ≤ 3)",
+            "",
+            "Focus on these dimensions in the next iteration:",
+            "",
+        ])
+
+        for i, score in enumerate(weak, 1):
+            dim_name = score.dimension.replace("_", " ").title()
             lines.extend([
-                "## ⚠️  CRITICAL: Validity Failure",
+                f"### {i}. {dim_name} (Score: {score.score}/5)",
                 "",
-                f"**Groundedness score: {self.groundedness.score}/5** (requires ≥4 for validity)",
-                "",
-                self.groundedness.rationale,
-                "",
-                "**Priority Action**: Fix all groundedness issues before proceeding. This is a hard constraint.",
+                f"**Assessment**: {score.rationale}",
                 "",
             ])
 
-        # Summary of scores
-        lines.extend([
-            "## Fitness Score Summary",
-            "",
-            "| Dimension | Score | Status |",
-            "|-----------|-------|--------|",
-        ])
+            if score.suggestions:
+                lines.append("**Actionable Steps**:")
+                for suggestion in score.suggestions:
+                    lines.append(f"- {suggestion}")
+                lines.append("")
 
-        for score in self.all_scores():
-            status = "✓ Good" if score.score >= 4 else ("⚠️  Needs Work" if score.score == 3 else "❌ Weak")
+    # Strengths to preserve
+    strong = [s for s in evaluation.all_scores() if s.score >= 4]
+    if strong:
+        lines.extend([
+            "## Strengths to Preserve",
+            "",
+            "These dimensions are performing well. Maintain this quality:",
+            "",
+        ])
+        for score in strong:
             dim_name = score.dimension.replace("_", " ").title()
-            lines.append(f"| {dim_name} | {score.score}/5 | {status} |")
+            lines.append(f"- **{dim_name}** ({score.score}/5): {score.rationale[:100]}...")
 
         lines.append("")
 
-        # Detailed feedback for weak dimensions
-        weak = self.weakest_dimensions(threshold=3)
+    # Evolutionary guidance
+    lines.extend([
+        "---",
+        "",
+        "## Evolutionary Guidance",
+        "",
+        "This feedback represents one generation in an iterative refinement process.",
+        "Use the actionable steps above to evolve this draft toward higher fitness.",
+        "Future evaluations will assess whether these improvements have been made.",
+        "",
+    ])
 
-        if weak:
-            lines.extend([
-                "## Priority Improvements (Score ≤ 3)",
-                "",
-                "Focus on these dimensions in the next iteration:",
-                "",
-            ])
+    return "\n".join(lines)
 
-            for i, score in enumerate(weak, 1):
-                dim_name = score.dimension.replace("_", " ").title()
-                lines.extend([
-                    f"### {i}. {dim_name} (Score: {score.score}/5)",
-                    "",
-                    f"**Assessment**: {score.rationale}",
-                    "",
-                ])
 
-                if score.suggestions:
-                    lines.append("**Actionable Steps**:")
-                    for suggestion in score.suggestions:
-                        lines.append(f"- {suggestion}")
-                    lines.append("")
-
-        # Strengths to preserve
-        strong = [s for s in self.all_scores() if s.score >= 4]
-        if strong:
-            lines.extend([
-                "## Strengths to Preserve",
-                "",
-                "These dimensions are performing well. Maintain this quality:",
-                "",
-            ])
-            for score in strong:
-                dim_name = score.dimension.replace("_", " ").title()
-                lines.append(f"- **{dim_name}** ({score.score}/5): {score.rationale[:100]}...")
-
-            lines.append("")
-
-        # Evolutionary guidance
-        lines.extend([
-            "---",
-            "",
-            "## Evolutionary Guidance",
-            "",
-            "This feedback represents one generation in an iterative refinement process.",
-            "Use the actionable steps above to evolve this draft toward higher fitness.",
-            "Future evaluations will assess whether these improvements have been made.",
-            "",
-        ])
-
-        return "\n".join(lines)
+# Type alias for backward compatibility or generic use
+FitnessEvaluation = Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]
 
 
 # ---------------------------------------------------------------------------
@@ -321,13 +384,14 @@ class FitnessEvaluator(Protocol[T]):
 # ---------------------------------------------------------------------------
 
 
+import asyncio
 import logging
 
 import yaml
 
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
-from consensus.summarise.template_utils import format_expert_responses
+from consensus.summarise.template_utils import format_expert_responses, format_synthesis_for_template
 
 logger = logging.getLogger(__name__)
 
@@ -339,95 +403,111 @@ class LLMFitnessEvaluator(Generic[T]):
     and enable parallelization. Results are assembled into a complete evaluation.
     """
 
-    # Dimension names in evaluation order
-    DIMENSIONS = [
-        "groundedness",
-        "coverage",
-        "atomicity",
-        "non_redundancy",
-        "relation_coherence",
-        "dissent_preservation",
-    ]
-
     def __init__(
         self,
         llm_client: LLMClient,
         dimension_prompt_renderers: dict[str, PromptRenderer],
+        dimensions: list[str],
+        evaluation_class: type[Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]],
     ) -> None:
         """Initialize the evaluator.
 
         Args:
             llm_client: Client for LLM calls.
             dimension_prompt_renderers: Mapping of dimension name to its prompt renderer.
-                Expected keys: 'groundedness', 'coverage', 'atomicity',
-                'non_redundancy', 'relation_coherence', 'dissent_preservation'.
+            dimensions: List of dimension names in order.
+            evaluation_class: Class to instantiate with results.
         """
         self._llm_client = llm_client
         self._dimension_renderers = dimension_prompt_renderers
+        self._dimensions = dimensions
+        self._evaluation_class = evaluation_class
 
         # Validate that all required dimensions have renderers
-        missing = set(self.DIMENSIONS) - set(dimension_prompt_renderers.keys())
+        missing = set(self._dimensions) - set(dimension_prompt_renderers.keys())
         if missing:
             raise ValueError(f"Missing prompt renderers for dimensions: {missing}")
 
     def evaluate(
         self,
         draft: T,
-        responses: Sequence[ExpertResponse],
+        responses: Union[Sequence[ExpertResponse], Sequence[Synthesis]],
         question: str,
-    ) -> FitnessEvaluation:
+    ) -> Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]:
         """Evaluate the draft using LLM judges for each dimension.
 
         Each dimension is evaluated independently by its own prompt.
         Results are assembled into a complete fitness evaluation.
 
+        Note: This method is synchronous but executes dimension evaluations
+        in parallel using a temporary asyncio event loop.
+
         Args:
             draft: The draft artefact to evaluate.
-            responses: Original expert responses for context.
+            responses: Original expert responses or Synthesis for context.
             question: The question being addressed.
 
         Returns:
             Complete fitness evaluation with scores and feedback.
         """
-        logger.info("Starting fitness evaluation across %d dimensions", len(self.DIMENSIONS))
+        logger.info("Starting fitness evaluation across %d dimensions", len(self._dimensions))
 
-        dimension_scores: dict[str, FitnessScore] = {}
+        # Format responses once for all dimensions
+        if responses and isinstance(responses[0], Synthesis):
+            formatted_responses = [format_synthesis_for_template(r) for r in responses]  # type: ignore
+        else:
+            formatted_responses = format_expert_responses(list(responses))
 
-        for dimension in self.DIMENSIONS:
-            logger.debug("Evaluating dimension: %s", dimension)
+        async def _evaluate_all() -> dict[str, FitnessScore]:
+            tasks = []
+            for dimension in self._dimensions:
+                tasks.append(
+                    self._evaluate_single_dimension(
+                        dimension=dimension,
+                        draft=draft,
+                        formatted_responses=formatted_responses,
+                        question=question,
+                    )
+                )
 
-            # Render dimension-specific prompt
-            # Note: caller must format draft appropriately for their artefact type
-            renderer = self._dimension_renderers[dimension]
-            prompt = renderer.render(
-                question=question,
-                draft=draft,
-                responses=format_expert_responses(list(responses)),
-            )
+            results = await asyncio.gather(*tasks)
+            return dict(zip(self._dimensions, results))
 
-            # Call LLM
-            llm_response = self._llm_client.generate(prompt)
+        dimension_scores = asyncio.run(_evaluate_all())
 
-            # Parse dimension result
-            score = self._parse_dimension_result(llm_response.content, dimension)
-            dimension_scores[dimension] = score
+        # Assemble into specified evaluation class
+        return self._evaluation_class(**dimension_scores)  # type: ignore
 
-            logger.debug(
-                "Dimension %s: band=%d, score=%d/5",
-                dimension,
-                getattr(score, "band", 0),
-                score.score,
-            )
+    async def _evaluate_single_dimension(
+        self,
+        dimension: str,
+        draft: T,
+        formatted_responses: Any,
+        question: str,
+    ) -> FitnessScore:
+        """Evaluate a single dimension asynchronously."""
+        logger.debug("Evaluating dimension: %s", dimension)
 
-        # Assemble into FitnessEvaluation
-        return FitnessEvaluation(
-            groundedness=dimension_scores["groundedness"],
-            coverage=dimension_scores["coverage"],
-            atomicity=dimension_scores["atomicity"],
-            non_redundancy=dimension_scores["non_redundancy"],
-            relation_coherence=dimension_scores["relation_coherence"],
-            dissent_preservation=dimension_scores["dissent_preservation"],
+        renderer = self._dimension_renderers[dimension]
+
+        prompt = renderer.render(
+            question=question,
+            draft=draft,
+            responses=formatted_responses,
         )
+
+        # Call LLM asynchronously
+        llm_response = await self._llm_client.a_generate(prompt)
+
+        # Parse dimension result
+        score = self._parse_dimension_result(llm_response.content, dimension)
+
+        logger.debug(
+            "Dimension %s: score=%d/5",
+            dimension,
+            score.score,
+        )
+        return score
 
     def _parse_dimension_result(self, llm_output: str, dimension: str) -> FitnessScore:
         """Parse LLM YAML output for a single dimension.
@@ -500,4 +580,3 @@ class LLMFitnessEvaluator(Generic[T]):
             rationale=f"Evaluation failed: {reason}",
             suggestions=tuple(["Check LLM output format and prompt."]),
         )
-

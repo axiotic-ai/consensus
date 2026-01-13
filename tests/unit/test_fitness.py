@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from consensus.diffusion.fitness import (
-    FitnessEvaluation,
+    GraphFitnessEvaluation,
     FitnessScore,
     compute_pareto_fronts,
     nsga2_select,
@@ -63,9 +63,9 @@ def make_evaluation(
     non_redundancy: int = 4,
     relation_coherence: int = 4,
     dissent_preservation: int = 4,
-) -> FitnessEvaluation:
-    """Helper to create a FitnessEvaluation with specified scores."""
-    return FitnessEvaluation(
+) -> GraphFitnessEvaluation:
+    """Helper to create a GraphFitnessEvaluation with specified scores."""
+    return GraphFitnessEvaluation(
         groundedness=FitnessScore("groundedness", groundedness, "test"),
         coverage=FitnessScore("coverage", coverage, "test"),
         atomicity=FitnessScore("atomicity", atomicity, "test"),

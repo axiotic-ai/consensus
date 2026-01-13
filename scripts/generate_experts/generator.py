@@ -93,7 +93,7 @@ class GenerationConfig:
 # Prompts
 # ---------------------------------------------------------------------------
 
-PERSONA_PROMPT = """You are creating a fictional expert persona for a Delphi consultation on AI in education. Use these three tarot cards to shape their worldview, concerns, and blind spots:
+PERSONA_PROMPT = """You are creating a fictional expert persona for a Delphi consultation on {question}. Use these three tarot cards to shape their worldview, concerns, and blind spots:
 
 Cards: {cards}
 
@@ -113,7 +113,7 @@ persona: |
   Personality traits and communication style. How they interact
   in professional settings. Intellectual tendencies and quirks.
 perspective: |
-  5-10 sentence summary of how this expert approaches AI in education,
+  5-10 sentence summary of how this expert approaches {question},
   informed by the tarot cards. What they focus on, what they might miss.
 ```
 
@@ -197,6 +197,7 @@ class ExpertGenerator:
         expert_id: str,
         spread: TarotSpread | None = None,
         used_names: set[str] | None = None,
+        question: str = "the consultation topic",
     ) -> ExpertPersona:
         """Generate a single expert persona from a tarot spread.
 
@@ -204,6 +205,7 @@ class ExpertGenerator:
             expert_id: Unique identifier for this expert.
             spread: Tarot spread to use. If None, draws a new spread.
             used_names: Set of names already used (to avoid duplicates).
+            question: The consultation question to frame the persona.
 
         Returns:
             Generated ExpertPersona.
@@ -218,7 +220,7 @@ class ExpertGenerator:
             names_str = "(none yet - you are creating the first expert)"
 
         cards_str = str(spread)
-        prompt = PERSONA_PROMPT.format(cards=cards_str, used_names=names_str)
+        prompt = PERSONA_PROMPT.format(cards=cards_str, used_names=names_str, question=question)
 
         logger.info("Generating persona %s from cards: %s", expert_id, cards_str)
         # Use higher temperature for persona diversity
@@ -269,7 +271,7 @@ class ExpertGenerator:
             for attempt in range(max_retries):
                 spread = draw_three(allow_reversed=config.allow_reversed)
                 # Pass used names to help LLM avoid duplicates
-                persona = self.generate_persona(expert_id, spread, used_names=seen_names)
+                persona = self.generate_persona(expert_id, spread, used_names=seen_names, question=config.question)
                 
                 # Check for duplicate name
                 if persona.name not in seen_names:

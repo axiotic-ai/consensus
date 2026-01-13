@@ -27,7 +27,7 @@ class LLMConfig:
     model: str
     timeout_seconds: int = 60
     max_retries: int = 3
-    max_tokens: int = 4096
+    max_tokens: int = 120000
     openrouter_api_key: Optional[str] = None
 
     @classmethod
@@ -49,7 +49,7 @@ class LLMConfig:
             model=model,
             timeout_seconds=int(os.environ.get("CONSENSUS_TIMEOUT", "60")),
             max_retries=int(os.environ.get("CONSENSUS_MAX_RETRIES", "3")),
-            max_tokens=int(os.environ.get("CONSENSUS_MAX_TOKENS", "4096")),
+            max_tokens=int(os.environ.get("CONSENSUS_MAX_TOKENS", "128000")),
             openrouter_api_key=os.environ.get("OPENROUTER_API_KEY"),
         )
 
@@ -95,7 +95,7 @@ class SamplingConfig:
     @classmethod
     def random(
         cls,
-        temp_range: tuple[float, float] = (0.5, 1.2),
+        temp_range: tuple[float, float] = (0.8, 1.6),
         top_p_range: tuple[float, float] = (0.8, 1.0),
         top_k_choices: tuple[int, ...] = (0, 20, 40, 100),
     ) -> SamplingConfig:
@@ -119,5 +119,25 @@ class SamplingConfig:
     def deterministic(cls) -> SamplingConfig:
         """Create a deterministic config (temperature=0, greedy decoding)."""
         return cls(temperature=0.0, top_p=1.0, top_k=0)
+
+
+@dataclass(frozen=True)
+class LoggingConfig:
+    """Configuration for application logging.
+
+    Attributes:
+        level: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL).
+    """
+
+    level: str = "INFO"
+
+    @classmethod
+    def from_env(cls) -> LoggingConfig:
+        """Load logging configuration from environment variables.
+
+        Environment variables:
+            LOG_LEVEL: Logging level (default: INFO).
+        """
+        return cls(level=os.environ.get("LOG_LEVEL", "INFO").upper())
 
 

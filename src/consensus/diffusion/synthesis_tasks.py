@@ -8,10 +8,11 @@ argumentation graph.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Sequence
+from typing import Sequence, Literal
 import uuid
 
-from consensus.diffusion.protocols import RetrievalResult
+from consensus.config import SamplingConfig
+from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import (
     ArgumentationGraph,
@@ -21,9 +22,10 @@ from consensus.domain.models import (
     Synthesis,
     SCHEMA_VERSION,
 )
+from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
-from consensus.summarise.template_utils import format_expert_responses
+from consensus.summarise.template_utils import format_expert_responses, format_synthesis_for_template
 
 
 class SynthesisDraftGenerator:
@@ -56,7 +58,7 @@ class SynthesisDraftGenerator:
         responses: Sequence[ExpertResponse],
         n_drafts: int,
     ) -> list[Synthesis]:
-        """Generate N initial synthesis drafts.
+        """Generate N initial synthesis drafts (parallelized).
 
         Each draft represents a different synthesis attempt, varying
         in how claims are clustered and presented.
@@ -69,9 +71,11 @@ class SynthesisDraftGenerator:
         Returns:
             List of initial Synthesis drafts.
         """
+        import asyncio
+
         drafts: list[Synthesis] = []
 
-        for i in range(n_drafts):
+        async def generate_single_draft(i: int):
             # Generate synthesis via LLM
             prompt = self._prompt_renderer.render(
                 question=question,
@@ -79,16 +83,26 @@ class SynthesisDraftGenerator:
                 response_count=len(responses),
             )
 
-            llm_response = self._llm_client.generate(prompt)
+            llm_response = await self._llm_client.a_generate(prompt)
 
             # Parse LLM output into synthesis structure
-            synthesis = self._parse_synthesis(
+            return self._parse_synthesis(
                 llm_output=llm_response.content,
                 responses=responses,
                 model=llm_response.model,
                 draft_index=i,
             )
-            drafts.append(synthesis)
+
+        async def run_parallel_generation():
+            tasks = [generate_single_draft(i) for i in range(n_drafts)]
+            return await asyncio.gather(*tasks)
+
+        try:
+            drafts = asyncio.run(run_parallel_generation())
+        except Exception:
+            # In production, we might log this and continue, or fail.
+            # For now, let's allow it to fail the pipeline if a draft fails.
+            raise
 
         return drafts
 
@@ -101,59 +115,101 @@ class SynthesisDraftGenerator:
     ) -> Synthesis:
         """Parse LLM synthesis output into Synthesis.
 
-        This is a placeholder implementation. Production code should
-        parse structured YAML output from the LLM.
+        Uses XML parsing to extract structured content.
         """
-        # Create placeholder claims from response claims
+        xml_content = extract_xml_block(llm_output)
+        root = parse_xml(xml_content)
+
+        # Parse Narrative
+        narrative = ""
+        narr_elem = root.find("narrative")
+        if narr_elem is not None and narr_elem.text:
+            narrative = narr_elem.text.strip()
+
+        # Parse Claims
         claims: list[Claim] = []
+        claims_elem = root.find("claims")
+        if claims_elem is not None:
+            for i, claim_elem in enumerate(claims_elem.findall("claim")):
+                claim_id = claim_elem.get("id") or f"C{i}_{draft_index}"
+                
+                text_elem = claim_elem.find("text")
+                text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+                
+                level_elem = claim_elem.find("agreement_level")
+                agreement_level = level_elem.text.strip() if level_elem is not None and level_elem.text else "divided"
 
-        # Group claims by frequency (placeholder logic)
-        claim_counts: dict[str, list[str]] = {}  # text -> source_ids
-        for resp in responses:
-            for claim_text in resp.claims:
-                key = claim_text.lower().strip()[:100]
-                if key not in claim_counts:
-                    claim_counts[key] = []
-                claim_counts[key].append(resp.response_id)
+                # Normalize agreement level
+                if agreement_level not in ("consensus", "majority", "divided", "minority"):
+                    agreement_level = "divided"
 
-        # Convert to Claim objects
-        for i, (claim_text, sources) in enumerate(claim_counts.items()):
-            # Determine agreement level based on source count
-            n_sources = len(sources)
-            total = len(responses)
-            if n_sources == total:
-                level = "consensus"
-            elif n_sources > total // 2:
-                level = "majority"
-            elif n_sources > 1:
-                level = "divided"
-            else:
-                level = "minority"
+                sources: list[SourceReference] = []
+                sources_elem = claim_elem.find("sources")
+                if sources_elem is not None:
+                    for src in sources_elem.findall("source"):
+                        sid = src.get("id", "").strip()
+                        quote = (src.text or "").strip()
+                        if sid:
+                            sources.append(SourceReference(source_id=sid, quote=quote))
 
-            claim = Claim(
-                claim_id=f"C{i+1}_{draft_index}",
-                text=claim_text,
-                sources=tuple(
-                    SourceReference(source_id=s, quote=claim_text[:50])
-                    for s in sources
-                ),
-                agreement_level=level,
-            )
-            claims.append(claim)
+                counterarguments: list[str] = []
+                counters_elem = claim_elem.find("counterarguments")
+                if counters_elem is not None:
+                    for ca in counters_elem.findall("counterargument"):
+                        if ca.text and ca.text.strip():
+                            counterarguments.append(ca.text.strip())
 
-        # Identify areas of agreement/disagreement (placeholder)
-        areas_of_agreement = tuple(
-            c.text for c in claims if c.agreement_level in ("consensus", "majority")
-        )[:3]
+                claims.append(
+                    Claim(
+                        claim_id=claim_id,
+                        text=text,
+                        sources=tuple(sources),
+                        agreement_level=agreement_level,  # type: ignore
+                        counterarguments=tuple(counterarguments),
+                    )
+                )
 
-        areas_of_disagreement = tuple(
-            c.text for c in claims if c.agreement_level in ("divided", "minority")
-        )[:3]
+        # Areas of Agreement
+        areas_of_agreement: list[str] = []
+        ag_elem = root.find("areas_of_agreement")
+        if ag_elem is not None:
+            for area in ag_elem.findall("area"):
+                # Handle both structured (theme+summary) and unstructured output
+                theme_elem = area.find("theme")
+                summary_elem = area.find("summary")
+                
+                if theme_elem is not None and summary_elem is not None:
+                    theme = theme_elem.text.strip() if theme_elem.text else ""
+                    summary = summary_elem.text.strip() if summary_elem.text else ""
+                    if theme or summary:
+                        areas_of_agreement.append(f"{theme}: {summary}")
+                elif area.text and area.text.strip():
+                    areas_of_agreement.append(area.text.strip())
 
-        # Collect uncertainties from responses
+        # Areas of Disagreement
+        areas_of_disagreement: list[str] = []
+        dis_elem = root.find("areas_of_disagreement")
+        if dis_elem is not None:
+            for area in dis_elem.findall("area"):
+                # Handle both structured (theme+summary) and unstructured output
+                theme_elem = area.find("theme")
+                summary_elem = area.find("summary")
+                
+                if theme_elem is not None and summary_elem is not None:
+                    theme = theme_elem.text.strip() if theme_elem.text else ""
+                    summary = summary_elem.text.strip() if summary_elem.text else ""
+                    if theme or summary:
+                        areas_of_disagreement.append(f"{theme}: {summary}")
+                elif area.text and area.text.strip():
+                    areas_of_disagreement.append(area.text.strip())
+
+        # Uncertainties
         uncertainties: list[str] = []
-        for resp in responses:
-            uncertainties.extend(resp.uncertainties)
+        unc_elem = root.find("uncertainties")
+        if unc_elem is not None:
+            for unc in unc_elem.findall("uncertainty"):
+                if unc.text and unc.text.strip():
+                    uncertainties.append(unc.text.strip())
 
         return Synthesis(
             schema_version=SCHEMA_VERSION,
@@ -165,9 +221,10 @@ class SynthesisDraftGenerator:
             prompt_version=self._prompt_renderer.version,
             code_version=self._code_version,
             claims=tuple(claims),
-            areas_of_agreement=areas_of_agreement,
-            areas_of_disagreement=areas_of_disagreement,
-            uncertainties=tuple(set(uncertainties)),
+            areas_of_agreement=tuple(areas_of_agreement),
+            areas_of_disagreement=tuple(areas_of_disagreement),
+            uncertainties=tuple(uncertainties),
+            narrative=narrative,
         )
 
 
@@ -192,7 +249,12 @@ class SynthesisDenoiser:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def identify_gaps(self, draft: Synthesis) -> list[str]:
+    def identify(
+        self,
+        draft: Synthesis,
+        fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
+    ) -> list[IdentifiedGap]:
         """Identify gaps in the current synthesis.
 
         Gaps include:
@@ -203,9 +265,11 @@ class SynthesisDenoiser:
 
         Args:
             draft: Current synthesis draft.
+            fitness_feedback: Optional feedback (unused).
+            sampling: Optional sampling (unused).
 
         Returns:
-            List of gap descriptions (used as retrieval queries).
+            List of identified gaps with queries.
         """
         gaps: list[str] = []
 
@@ -229,14 +293,16 @@ class SynthesisDenoiser:
         if not draft.uncertainties:
             gaps.append("Identify uncertainties in the expert responses")
 
-        return gaps
+        # Wrap as IdentifiedGap objects (using description as query for now)
+        return [IdentifiedGap(description=g, query=g) for g in gaps]
 
-    def denoise(
+    def resolve(
         self,
         draft: Synthesis,
-        retrieved_context: list[RetrievalResult],
-        step: int,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
         fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
     ) -> Synthesis:
         """Perform one denoising step on the synthesis.
 
@@ -245,9 +311,10 @@ class SynthesisDenoiser:
 
         Args:
             draft: Current synthesis draft.
-            retrieved_context: Context retrieved for this step.
-            step: Current step number.
-            fitness_feedback: Optional feedback from fitness evaluation.
+            gaps: Identified gaps (unused).
+            retrieved: Context retrieved for this step.
+            fitness_feedback: Optional feedback (unused).
+            sampling: Optional sampling (unused).
 
         Returns:
             Refined synthesis.
@@ -260,19 +327,19 @@ class SynthesisDenoiser:
             additional_sources: list[SourceReference] = []
             additional_counter: list[str] = []
 
-            for retrieved in retrieved_context:
+            for result in retrieved:
                 # Simple text overlap check
-                if self._texts_related(claim.text, retrieved.content):
-                    source_id = retrieved.source_id.split(":")[0]
+                if self._texts_related(claim.text, result.content):
+                    source_id = result.source_id.split(":")[0]
 
                     # Check if this is contradicting evidence
-                    if "disagree" in retrieved.content.lower() or "however" in retrieved.content.lower():
-                        additional_counter.append(retrieved.content[:100])
+                    if "disagree" in result.content.lower() or "however" in result.content.lower():
+                        additional_counter.append(result.content[:100])
                     else:
                         additional_sources.append(
                             SourceReference(
                                 source_id=source_id,
-                                quote=retrieved.content[:100],
+                                quote=result.content[:100],
                             )
                         )
 
@@ -288,9 +355,9 @@ class SynthesisDenoiser:
 
         # Look for new uncertainties in retrieved content
         new_uncertainties = list(draft.uncertainties)
-        for retrieved in retrieved_context:
-            if "uncertain" in retrieved.content.lower() or "unclear" in retrieved.content.lower():
-                uncertainty = retrieved.content[:150]
+        for result in retrieved:
+            if "uncertain" in result.content.lower() or "unclear" in result.content.lower():
+                uncertainty = result.content[:150]
                 if uncertainty not in new_uncertainties:
                     new_uncertainties.append(uncertainty)
 
@@ -400,6 +467,7 @@ class SynthesisMerger:
             all_disagreement.update(synthesis.areas_of_disagreement)
             all_uncertainties.update(synthesis.uncertainties)
 
+        # Construct the interim synthesis object
         return Synthesis(
             schema_version=template.schema_version,
             study_id=template.study_id,
@@ -413,6 +481,5 @@ class SynthesisMerger:
             areas_of_agreement=tuple(all_agreement),
             areas_of_disagreement=tuple(all_disagreement),
             uncertainties=tuple(all_uncertainties),
+            narrative="",  # To be generated in Stage 3
         )
-
-

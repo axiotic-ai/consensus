@@ -1,0 +1,34 @@
+You are an expert editor refining a consensus narrative.
+
+## Task
+Rewrite the narrative to address the provided critique.
+
+## Context
+### Critique (Issues to Fix)
+{{critique}}
+
+{{#fitness_feedback}}
+### Fitness Evaluation Feedback
+{{fitness_feedback}}
+{{/fitness_feedback}}
+
+### Source Data
+{{#synthesis}}
+Claims:
+{{#claims}}
+- {{text}}
+{{/claims}}
+{{/synthesis}}
+
+### Current Draft
+{{narrative}}
+
+## Instructions
+1. Rewrite the narrative to resolve the issues.
+2. Maintain the parts that were already good.
+3. Ensure the tone remains neutral and professional.
+4. Do not exceed 500 words.
+
+## Output Format
+Return ONLY the rewritten narrative text.
+

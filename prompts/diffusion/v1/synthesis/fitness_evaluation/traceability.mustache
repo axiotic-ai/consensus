@@ -38,7 +38,19 @@ Your role: ensure every statement can be traced to specific sources via explicit
 
 {{#responses}}
 ### {{response_id}}
-<Citations for verification>
+
+{{#claims.length}}
+**Claims:**
+{{#claims}}
+- "{{.}}"
+{{/claims}}
+{{/claims.length}}
+{{^claims.length}}
+**Response:**
+{{response}}
+{{/claims.length}}
+
+---
 {{/responses}}
 
 ---
