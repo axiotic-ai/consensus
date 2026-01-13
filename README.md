@@ -92,3 +92,11 @@ They should include provenance fields such as `schema_version`, `generated_at`, 
 ## Status
 
 This repo currently provides the **scaffolded library structure** (models, I/O, prompt versioning, LLM adapter, test skeleton). The end-to-end synthesis parsing/validation/emission logic is the next step.
+
+## License
+
+Copyright (c) 2026 Axiotic.
+
+This project is licensed under the Creative Commons Attribution 4.0 International License.
+
+[![License: CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
