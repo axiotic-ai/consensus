@@ -71,24 +71,35 @@ Your role: ensure each claim can be independently evaluated, accepted, or reject
 
 ## Required Output Format
 
-```yaml
-dimension: atomicity
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of claims are atomic vs compound?
-  - Cite specific node IDs that are problematic
-  - Quote the text and explain what separate propositions are bundled
-  - Note common patterns (e.g., many causal chains, conjunctions)>
-suggestions:
-  - "<Actionable decomposition, e.g., 'Node c002 (\"X causes Y and also leads to Z\") should split into: c002a \"X causes Y\" and c002b \"X causes Z\"'>"
-  - "<Provide exact text for proposed split nodes>"
-compound_nodes:
-  - "<List node IDs that bundle multiple propositions>"
-exemplars:
-  - "<List 1-2 node IDs that are perfectly atomic (for next generation to emulate)>"
+```xml
+<fitness_evaluation>
+  <dimension>atomicity</dimension>
+  <band>1-9</band>
+  <score>1-5</score>
+  <rationale>
+    Multi-line analysis:
+    - What proportion of claims are atomic vs compound?
+    - Cite specific node IDs that are problematic
+    - Quote the text and explain what separate propositions are bundled
+    - Note common patterns (e.g., many causal chains, conjunctions)
+  </rationale>
+  <suggestions>
+    <suggestion>Node c002 ("X causes Y and also leads to Z") should split into: c002a "X causes Y" and c002b "X causes Z"</suggestion>
+  </suggestions>
+  <compound_nodes>
+    <node>c002</node>
+  </compound_nodes>
+  <exemplars>
+    <exemplar>c005 is perfectly atomic</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation toward independently evaluable claims. Be specific about how to split compound nodes.
 

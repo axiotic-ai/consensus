@@ -105,24 +105,36 @@ Think of this as communicating with future iterations: your critique shapes how 
 
 ## Required Output Format
 
-```yaml
-dimension: groundedness
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line detailed analysis.
-  - How many nodes are well-grounded vs problematic?
-  - Cite specific node IDs with issues
-  - Quote examples of good grounding and failures
-  - Be specific and concrete>
-suggestions:
-  - "<Actionable improvement for next generation, e.g., 'Node c003: claim states X but evidence only says Y; revise claim to match quote or find supporting evidence'>"
-  - "<Each suggestion should cite node ID and explain the specific fix needed>"
-critical_issues:
-  - "<List any nodes with NO evidence or fabricated quotes (these are validity failures)>"
-exemplars:
-  - "<List 1-2 node IDs that exemplify excellent grounding (for next generation to emulate)>"
+```xml
+<fitness_evaluation>
+  <dimension>groundedness</dimension>
+  <band>1-9</band>
+  <score>1-5</score>
+  <rationale>
+    Multi-line detailed analysis:
+    - How many nodes are well-grounded vs problematic?
+    - Cite specific node IDs with issues
+    - Quote examples of good grounding and failures
+    - Be specific and concrete
+  </rationale>
+  <suggestions>
+    <suggestion>Node c003: claim states X but evidence only says Y; revise claim to match quote or find supporting evidence</suggestion>
+    <suggestion>Node c005: Add evidence from source S2.</suggestion>
+  </suggestions>
+  <critical_issues>
+    <issue>Node c001 has NO evidence (validity failure)</issue>
+  </critical_issues>
+  <exemplars>
+    <exemplar>c004 is excellent</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback is part of an evolutionary optimization. Be specific, actionable, and constructive. The next generation will use your critique to refine the graph.
 

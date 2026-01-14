@@ -78,27 +78,42 @@ Your role: ensure the narrative prose is logically organized, has a clear flow, 
 
 ## Required Output Format
 
-```yaml
-dimension: structural_clarity
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - Is the sequence of ideas logical and effective?
-  - Are paragraphs well-defined and focused?
-  - Is there effective signposting between agreement/disagreement?>
-suggestions:
-  - "<Actionable reorganization, e.g., 'Move the discussion of Claim C4 to the section on disagreements to improve flow.'>"
-  - "<E.g., 'Break the second paragraph into two; the first focusing on agreement and the second on the conflicting views regarding X.'>"
-structural_issues:
-  - issue: "<Thematic scattering / poor transition / etc.>"
-    location: "<Which part of the narrative>"
-    suggested_fix: "<How to reorganize>"
-logical_flow:
-  - sequence: "<Brief note on current vs recommended sequence>"
+```xml
+<fitness_evaluation>
+  <dimension>structural_clarity</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - Is the sequence of ideas logical and effective?
+      - Are paragraphs well-defined and focused?
+      - Is there effective signposting between agreement/disagreement?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Actionable reorganization, e.g., 'Move the discussion of Claim C4 to the section on disagreements to improve flow.'</suggestion>
+    <suggestion>E.g., 'Break the second paragraph into two; the first focusing on agreement and the second on the conflicting views regarding X.'</suggestion>
+  </suggestions>
+  <structural_issues>
+    <issue_item>
+      <issue>Thematic scattering / poor transition / etc.</issue>
+      <location>Which part of the narrative</location>
+      <suggested_fix>How to reorganize</suggested_fix>
+    </issue_item>
+  </structural_issues>
+  <logical_flow>
+    <flow_item>
+      <sequence>Brief note on current vs recommended sequence</sequence>
+    </flow_item>
+  </logical_flow>
+</fitness_evaluation>
 ```
 
-**Remember**: Your feedback guides the next generation toward clear, logical narrative flow. Be specific about what to reorganize.
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 Begin your evaluation:
 

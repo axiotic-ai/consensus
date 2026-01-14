@@ -93,32 +93,50 @@ Your role: ensure every statement can be traced to specific sources via explicit
 
 ## Required Output Format
 
-```yaml
-dimension: traceability
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of claims have specific citations?
-  - Which claims lack source attribution?
-  - Are there vague attributions?
-  - Is the audit trail complete?>
-suggestions:
-  - "<Actionable fix, e.g., 'Claim C6: add source_id citation (appears to come from r1_s02 based on content)'>"
-  - "<E.g., 'Replace \"multiple experts\" in C3 with specific source_ids: r1_s01, r1_s03, r1_s05'>"
-missing_citations:
-  - claim_id: "C6"
-    claim_text: "<Quote the claim>"
-    likely_source: "<If identifiable from context>"
-    action: "<Add citation to source_id>"
-vague_attributions:
-  - claim_id: "C3"
-    current_attribution: "\"several experts\""
-    specific_sources: ["r1_s01", "r1_s03", "r1_s05"]
-    action: "<Replace vague attribution with specific IDs>"
-exemplars:
-  - "<List claims with perfect traceability>"
+```xml
+<fitness_evaluation>
+  <dimension>traceability</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - What proportion of claims have specific citations?
+      - Which claims lack source attribution?
+      - Are there vague attributions?
+      - Is the audit trail complete?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Claim C6: add source_id citation (appears to come from r1_s02 based on content).</suggestion>
+    <suggestion>Replace 'multiple experts' in C3 with specific source_ids: r1_s01, r1_s03, r1_s05.</suggestion>
+  </suggestions>
+  <missing_citations>
+    <claim>
+      <claim_id>C6</claim_id>
+      <claim_text>Quote the claim</claim_text>
+      <likely_source>If identifiable from context</likely_source>
+      <action>Add citation to source_id</action>
+    </claim>
+  </missing_citations>
+  <vague_attributions>
+    <attribution>
+      <claim_id>C3</claim_id>
+      <current_attribution>several experts</current_attribution>
+      <specific_sources>r1_s01, r1_s03, r1_s05</specific_sources>
+      <action>Replace vague attribution with specific IDs</action>
+    </attribution>
+  </vague_attributions>
+  <exemplars>
+    <exemplar>List claims with perfect traceability.</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation toward complete auditability. Be specific about missing or vague citations.
 

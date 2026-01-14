@@ -70,35 +70,45 @@ Your role: eliminate wasteful duplication that inflates the graph without adding
 
 ## Required Output Format
 
-```yaml
-dimension: non_redundancy
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of claims are distinct?
-  - Identify specific pairs/clusters of redundant nodes
-  - Quote the similar texts and explain why they're redundant or distinct
-  - Note patterns (e.g., same claim from different sources duplicated)>
-suggestions:
-  - "Merge c001 and c005: semantically equivalent (Funding vs Resources). Prefer c001 wording."
-  - "Drop c003 as a duplicate of c002."
-redundant_clusters:
-  - cluster_id: "R1"
-    nodes: ["c001", "c005"]
-    explanation: "Both claims address insufficient funding."
-  - cluster_id: "R2"
-    nodes: ["c003", "c007", "c012"]
-    explanation: "All are variations of 'need more training'."
-preserved_distinctions:
-  - "c002 and c004 use similar language but differ in scope (national vs local)."
+```xml
+<fitness_evaluation>
+  <dimension>non_redundancy</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      What proportion of claims are distinct?
+      Identify specific pairs/clusters of redundant nodes.
+      Quote the similar texts and explain why they're redundant or distinct.
+      Note patterns (e.g., same claim from different sources duplicated).
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Merge c001 and c005: semantically equivalent (Funding vs Resources). Prefer c001 wording.</suggestion>
+    <suggestion>Drop c003 as a duplicate of c002.</suggestion>
+  </suggestions>
+  <redundant_clusters>
+    <cluster>
+      <id>R1</id>
+      <nodes>c001, c005</nodes>
+      <explanation>Both claims address insufficient funding.</explanation>
+    </cluster>
+    <cluster>
+      <id>R2</id>
+      <nodes>c003, c007, c012</nodes>
+      <explanation>All are variations of 'need more training'.</explanation>
+    </cluster>
+  </redundant_clusters>
+  <preserved_distinctions>
+    <distinction>c002 and c004 use similar language but differ in scope (national vs local).</distinction>
+  </preserved_distinctions>
+</fitness_evaluation>
 ```
 
-**YAML Formatting Rules**:
-1. Always valid YAML.
-2. For `rationale`, use the block scalar `|` to allow multi-line text without quoting issues.
-3. For `suggestions` and `preserved_distinctions`, avoid double quotes `"` inside the strings. Use single quotes `'` if needed.
-4. Ensure indentation is consistent (2 spaces).
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation toward concise, non-redundant representation. Be specific about what to merge and what nuance to preserve.
 

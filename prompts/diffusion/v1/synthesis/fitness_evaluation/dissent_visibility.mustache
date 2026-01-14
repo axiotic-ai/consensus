@@ -105,34 +105,50 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 
 ## Required Output Format
 
-```yaml
-dimension: dissent_visibility
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What disagreements exist in sources?
-  - Which are prominently represented vs hidden?
-  - Do minority views have equal evidence quality?
-  - Are conflict sections substantive or empty?>
-suggestions:
-  - "<Actionable improvement, e.g., 'Claim C2 marked as consensus but r1_s02 dissents; downgrade to majority and add counterargument'>"
-  - "<E.g., 'Minority view from r1_s04 buried in uncertainties; elevate to divergent claims with full evidence'>"
-hidden_conflicts:
-  - claim_id: "C2"
-    issue: "<What disagreement is not visible>"
-    sources: ["r1_s01", "r1_s02"]
-    suggested_fix: "<How to make it explicit>"
-underrepresented_minorities:
-  - source_id: "r1_s04"
-    position: "<Brief summary>"
-    current_representation: "<How it appears, if at all>"
-    needed_action: "<What to add/strengthen>"
-exemplars:
-  - "<List claims or sections that excellently preserve dissent>"
+```xml
+<fitness_evaluation>
+  <dimension>dissent_visibility</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - What disagreements exist in sources?
+      - Which are prominently represented vs hidden?
+      - Do minority views have equal evidence quality?
+      - Are conflict sections substantive or empty?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Actionable improvement, e.g., 'Claim C2 marked as consensus but r1_s02 dissents; downgrade to majority and add counterargument'</suggestion>
+    <suggestion>E.g., 'Minority view from r1_s04 buried in uncertainties; elevate to divergent claims with full evidence'</suggestion>
+  </suggestions>
+  <hidden_conflicts>
+    <conflict>
+      <claim_id>C2</claim_id>
+      <issue>What disagreement is not visible</issue>
+      <sources>r1_s01, r1_s02</sources>
+      <suggested_fix>How to make it explicit</suggested_fix>
+    </conflict>
+  </hidden_conflicts>
+  <underrepresented_minorities>
+    <minority>
+      <source_id>r1_s04</source_id>
+      <position>Brief summary</position>
+      <current_representation>How it appears, if at all</current_representation>
+      <needed_action>What to add/strengthen</needed_action>
+    </minority>
+  </underrepresented_minorities>
+  <exemplars>
+    <exemplar>List claims or sections that excellently preserve dissent</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
 
-**Remember**: Your feedback guides the next generation toward prominent, fair representation of disagreement. Be specific about hidden conflicts and underrepresented minorities.
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 Begin your evaluation:
 

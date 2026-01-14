@@ -60,13 +60,23 @@ Focus on:
 
 ## Required Output Format
 
-```yaml
-gaps:
-  - description: "<What is missing or weak in the graph>"
-    query: "<Search query to find relevant content from expert responses>"
-  - description: "<Another gap>"
-    query: "<Another search query>"
+```xml
+<gaps>
+  <gap>
+    <description>What is missing or weak in the graph</description>
+    <query>Search query to find relevant content from expert responses</query>
+  </gap>
+  <gap>
+    <description>Another gap</description>
+    <query>Another search query</query>
+  </gap>
+</gaps>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<gaps>` tags.
+2. Use `<gap>` tags for each gap item.
+3. Ensure all tags are properly closed.
 
 Generate 3-5 gaps, prioritized by importance. Each query should be specific enough to retrieve targeted content.
 

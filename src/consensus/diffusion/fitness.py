@@ -453,8 +453,7 @@ class FitnessEvaluator(Protocol[T]):
 
 import asyncio
 import logging
-
-import yaml
+import xml.etree.ElementTree as ET
 
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
@@ -571,7 +570,7 @@ class LLMFitnessEvaluator(Generic[T]):
         return score
 
     def _parse_dimension_result(self, llm_output: str, dimension: str) -> FitnessScore:
-        """Parse LLM YAML output for a single dimension.
+        """Parse LLM XML output for a single dimension.
 
         Args:
             llm_output: Raw LLM response text.
@@ -580,58 +579,75 @@ class LLMFitnessEvaluator(Generic[T]):
         Returns:
             FitnessScore for the dimension.
         """
-        yaml_content = self._extract_yaml(llm_output)
+        xml_content = self._extract_xml(llm_output)
 
         try:
-            data = yaml.safe_load(yaml_content)
-        except yaml.YAMLError as e:
-            logger.warning("Failed to parse %s YAML: %s", dimension, e)
+            root = ET.fromstring(xml_content)
+        except ET.ParseError as e:
+            logger.warning("Failed to parse %s XML: %s", dimension, e)
+            # Log the content that failed parsing for debugging
+            logger.debug("Failed XML content: %s", xml_content)
             return self._default_score(dimension, f"Parse error: {e}")
 
-        if not isinstance(data, dict):
-            return self._default_score(dimension, "Output was not YAML dict")
+        # Extract fields
+        try:
+            # Score
+            score_elem = root.find("score")
+            try:
+                score = int(score_elem.text.strip()) if score_elem is not None and score_elem.text else 1
+            except (ValueError, AttributeError):
+                score = 1
 
-        # Extract fields with defaults
-        band = data.get("band", 1)
-        score = data.get("score", 1)
-        rationale = data.get("rationale", "No rationale provided")
-        suggestions = data.get("suggestions", [])
+            # Rationale
+            rationale_elem = root.find("rationale")
+            rationale = rationale_elem.text.strip() if rationale_elem is not None and rationale_elem.text else "No rationale provided"
 
-        # Ensure suggestions is a list
-        if isinstance(suggestions, str):
-            suggestions = [suggestions]
-        elif not isinstance(suggestions, list):
+            # Suggestions
             suggestions = []
+            suggestions_elem = root.find("suggestions")
+            if suggestions_elem is not None:
+                for s in suggestions_elem.findall("suggestion"):
+                    if s.text:
+                        suggestions.append(s.text.strip())
+            
+            # Fallback if suggestions were parsed but empty list found in XML
+            if not suggestions and suggestions_elem is None:
+                # Sometimes LLMs might put direct text if confused, but we expect <suggestions><suggestion>...
+                pass
+
+        except Exception as e:
+            logger.warning("Error extracting fields from %s XML: %s", dimension, e)
+            return self._default_score(dimension, f"Extraction error: {e}")
 
         return FitnessScore(
             dimension=dimension,
-            score=int(score),
-            rationale=str(rationale),
-            suggestions=tuple(str(s) for s in suggestions if s),
+            score=score,
+            rationale=rationale,
+            suggestions=tuple(suggestions),
         )
 
-    def _extract_yaml(self, text: str) -> str:
-        """Extract YAML block from LLM response."""
-        # Try to find ```yaml block
-        if "```yaml" in text:
-            start = text.find("```yaml") + 7
-            end = text.find("```", start)
-            if end > start:
-                return text[start:end].strip()
+    def _extract_xml(self, text: str) -> str:
+        """Extract XML block from LLM response."""
+        start_tag = "<fitness_evaluation>"
+        end_tag = "</fitness_evaluation>"
+        
+        start = text.find(start_tag)
+        if start == -1:
+            # Try finding xml code block
+            if "```xml" in text:
+                s = text.find("```xml") + 6
+                e = text.find("```", s)
+                if e > s:
+                    return text[s:e].strip()
+            return text.strip()
 
-        # Try to find ``` block
-        if "```" in text:
-            start = text.find("```") + 3
-            # Skip language identifier if present
-            newline = text.find("\n", start)
-            if newline > start:
-                start = newline + 1
-            end = text.find("```", start)
-            if end > start:
-                return text[start:end].strip()
-
-        # Assume entire response is YAML
-        return text.strip()
+        end = text.find(end_tag, start)
+        if end == -1:
+            # If start tag exists but no end tag, take everything after start
+            # Trying to be robust to truncation
+            return text[start:] + end_tag
+            
+        return text[start : end + len(end_tag)].strip()
 
     def _default_score(self, dimension: str, reason: str) -> FitnessScore:
         """Return a default low score for a dimension that failed to parse."""

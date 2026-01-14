@@ -110,31 +110,49 @@ Your role: ensure the synthesis is logically organized to facilitate expert comp
 
 ## Required Output Format
 
-```yaml
-dimension: structural_clarity
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - Are sections well-defined and appropriate?
-  - Which claims are misplaced?
-  - Are related claims scattered or grouped?
-  - Is thematic organization clear?>
-suggestions:
-  - "<Actionable reorganization, e.g., 'Move claim C4 from commonly-raised to divergent - it only appears in one source'>"
-  - "<E.g., 'Group claims C2, C5, C8 together as subsection on topic X'>"
-misplaced_claims:
-  - claim_id: "C4"
-    current_section: "commonly-raised"
-    should_be: "divergent"
-    reason: "<Why it's misplaced>"
-thematic_clusters:
-  - theme: "<Topic name>"
-    claims: ["C2", "C5", "C8"]
-    suggestion: "<How to group them>"
-exemplars:
-  - "<List well-structured sections or claim groupings>"
+```xml
+<fitness_evaluation>
+  <dimension>structural_clarity</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - Are sections well-defined and appropriate?
+      - Which claims are misplaced?
+      - Are related claims scattered or grouped?
+      - Is thematic organization clear?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Move claim C4 from commonly-raised to divergent - it only appears in one source.</suggestion>
+    <suggestion>Group claims C2, C5, C8 together as subsection on topic X.</suggestion>
+  </suggestions>
+  <misplaced_claims>
+    <claim>
+      <claim_id>C4</claim_id>
+      <current_section>commonly-raised</current_section>
+      <should_be>divergent</should_be>
+      <reason>Why it's misplaced</reason>
+    </claim>
+  </misplaced_claims>
+  <thematic_clusters>
+    <cluster>
+      <theme>Topic name</theme>
+      <claims>C2, C5, C8</claims>
+      <suggestion>How to group them</suggestion>
+    </cluster>
+  </thematic_clusters>
+  <exemplars>
+    <exemplar>List well-structured sections or claim groupings.</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation toward clear, logical organization. Be specific about what to reorganize.
 

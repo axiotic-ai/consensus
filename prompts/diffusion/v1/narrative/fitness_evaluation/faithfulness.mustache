@@ -93,29 +93,44 @@ Your role: ensure the narrative accurately represents the source synthesis witho
 
 ## Required Output Format
 
-```yaml
-dimension: faithfulness
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of the narrative traces accurately to the synthesis?
-  - Identify specific sentences/phrases that introduce novel content.
-  - Note any distortions of expert hedging or qualifications.>
-suggestions:
-  - "<Actionable correction, e.g., 'Sentence "X will definitely lead to Y" upgrades the experts' hedging; revise to "Experts indicated X may lead to Y" as per Claim C3.'>"
-  - "<E.g., 'The second paragraph discusses policy implications not found in the synthesis; remove these novel claims.'>"
-novel_content:
-  - sentence: "<The non-faithful sentence>"
-    problem: "<Why it's novel/distorted>"
-    suggested_fix: "<How to align with synthesis>"
-distortions:
-  - synthesis_claim_id: "<ID>"
-    narrative_phrasing: "<How it's written>"
-    issue: "<How it deviates from ground truth>"
+```xml
+<fitness_evaluation>
+  <dimension>faithfulness</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - What proportion of the narrative traces accurately to the synthesis?
+      - Identify specific sentences/phrases that introduce novel content.
+      - Note any distortions of expert hedging or qualifications.
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Actionable correction, e.g., 'Sentence "X will definitely lead to Y" upgrades the experts' hedging; revise to "Experts indicated X may lead to Y" as per Claim C3.'</suggestion>
+    <suggestion>E.g., 'The second paragraph discusses policy implications not found in the synthesis; remove these novel claims.'</suggestion>
+  </suggestions>
+  <novel_content>
+    <content>
+      <sentence>The non-faithful sentence</sentence>
+      <problem>Why it's novel/distorted</problem>
+      <suggested_fix>How to align with synthesis</suggested_fix>
+    </content>
+  </novel_content>
+  <distortions>
+    <distortion>
+      <synthesis_claim_id>ID</synthesis_claim_id>
+      <narrative_phrasing>How it's written</narrative_phrasing>
+      <issue>How it deviates from ground truth</issue>
+    </distortion>
+  </distortions>
+</fitness_evaluation>
 ```
 
-**Remember**: Your feedback guides the next generation toward accurate, grounded narrative. Be specific about what is unfaithful.
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 Begin your evaluation:
 

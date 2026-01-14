@@ -271,5 +271,3 @@ class Merger(Protocol[T]):
             Merged artefact incorporating the best from each candidate.
         """
         ...
-
-

@@ -127,7 +127,15 @@ class DiffusionStrategy:
 
         # Stage 1: Extract argumentation graph via TTD
         logger.info("Stage 1: Argumentation graph extraction")
+        # Ensure we await the coroutine returned by _extract_graph
         graph = await self._extract_graph(context, responses, checkpoint_manager)
+        
+        # Verify graph is not a coroutine (debugging aid for user's issue)
+        if hasattr(graph, '__await__'):
+            logger.error("FATAL: _extract_graph returned a coroutine!")
+            # This should be unreachable if await works, but helps diagnose partial awaits
+            graph = await graph # type: ignore
+
         logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
 
         # Fill in context fields

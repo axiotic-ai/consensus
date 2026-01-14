@@ -82,43 +82,53 @@ class LLMGapIdentifier(Generic[T]):
         return self._parse_gaps(response.content)
 
     def _parse_gaps(self, llm_output: str) -> list[IdentifiedGap]:
-        """Parse LLM output into list of IdentifiedGap."""
-        yaml_content = self._extract_yaml(llm_output)
+        """Parse LLM XML output into list of IdentifiedGap."""
+        import xml.etree.ElementTree as ET
+        
+        xml_content = self._extract_xml(llm_output)
 
         try:
-            data = yaml.safe_load(yaml_content)
-        except yaml.YAMLError as e:
-            logger.warning("Failed to parse gap identification YAML: %s", e)
-            return []
-
-        if not isinstance(data, dict):
-            logger.warning("Gap identification output was not a dict")
-            return []
-
-        gaps_data = data.get("gaps", [])
-        if not isinstance(gaps_data, list):
-            logger.warning("gaps field was not a list")
+            root = ET.fromstring(xml_content)
+        except ET.ParseError as e:
+            logger.warning("Failed to parse gap identification XML: %s", e)
+            logger.debug("Failed XML content: %s", xml_content)
             return []
 
         gaps: list[IdentifiedGap] = []
-        for item in gaps_data:
-            if isinstance(item, dict):
-                description = str(item.get("description", ""))
-                query = str(item.get("query", ""))
-                if description and query:
-                    gaps.append(IdentifiedGap(description=description, query=query))
+        
+        for gap_elem in root.findall("gap"):
+            desc_elem = gap_elem.find("description")
+            query_elem = gap_elem.find("query")
+            
+            description = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
+            query = query_elem.text.strip() if query_elem is not None and query_elem.text else ""
+            
+            if description and query:
+                gaps.append(IdentifiedGap(description=description, query=query))
 
         logger.debug("Identified %d gaps", len(gaps))
         return gaps
 
-    def _extract_yaml(self, text: str) -> str:
-        """Extract YAML block from LLM response."""
-        if "```yaml" in text:
-            start = text.find("```yaml") + 7
-            end = text.find("```", start)
-            if end > start:
-                return text[start:end].strip()
-        return text.strip()
+    def _extract_xml(self, text: str) -> str:
+        """Extract XML block from LLM response."""
+        start_tag = "<gaps>"
+        end_tag = "</gaps>"
+        
+        start = text.find(start_tag)
+        if start == -1:
+            # Try finding xml code block
+            if "```xml" in text:
+                s = text.find("```xml") + 6
+                e = text.find("```", s)
+                if e > s:
+                    return text[s:e].strip()
+            return text.strip()
+
+        end = text.find(end_tag, start)
+        if end == -1:
+            return text[start:] + end_tag
+            
+        return text[start : end + len(end_tag)].strip()
 
 
 class PassthroughGapIdentifier(Generic[T]):

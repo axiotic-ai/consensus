@@ -38,22 +38,34 @@ Provide a MERGED graph that:
 3. Preserves all valid relationships
 4. Uses consistent node IDs (prefer lower-numbered IDs for duplicates)
 
-```yaml
-nodes:
-  - node_id: "..."
-    type: "..."
-    text: "..."
-    sources: [...]
-    evidence:
-      - source_id: "..."
-        quote: "..."
-
-edges:
-  - edge_id: "..."
-    type: "..."
-    from_node: "..."
-    to_node: "..."
+```xml
+<graph>
+  <nodes>
+    <node id="node_id" type="claim">
+      <text>Claim text</text>
+      <sources>
+        <source>source_id</source>
+      </sources>
+      <evidence>
+        <quote source="source_id">Verbatim quote</quote>
+      </evidence>
+    </node>
+  </nodes>
+  
+  <edges>
+    <edge id="edge_id" type="supports" from="from_node" to="to_node">
+      <sources>
+        <source>source_id</source>
+      </sources>
+    </edge>
+  </edges>
+</graph>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<graph>` tags.
+2. Ensure all tags are properly closed.
+3. Use consistent node and edge IDs.
 
 Begin your merge:
 

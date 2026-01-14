@@ -256,7 +256,8 @@ class SynthesisDenoiser:
         Returns:
             List of identified gaps with retrieval queries.
         """
-        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.io.xml_io import extract_xml_block
+        import xml.etree.ElementTree as ET
         import logging
         
         logger = logging.getLogger(__name__)
@@ -274,28 +275,29 @@ class SynthesisDenoiser:
         prompt = renderer.render(**context)
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
-        # Parse YAML response
+        # Parse XML response
         try:
-            yaml_content = parse_yaml_block(response.content)
-            import yaml as pyyaml
-            data = pyyaml.safe_load(yaml_content)
-            
-            if not isinstance(data, dict) or "gaps" not in data:
-                logger.warning("Gap identification returned invalid format, using heuristic fallback")
-                return self._heuristic_identify(draft)
+            xml_content = extract_xml_block(response.content)
+            root = ET.fromstring(xml_content)
             
             gaps = []
-            for item in data["gaps"]:
-                if isinstance(item, dict) and "description" in item and "query" in item:
+            for gap_elem in root.findall("gap"):
+                desc_elem = gap_elem.find("description")
+                query_elem = gap_elem.find("query")
+                
+                description = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
+                query = query_elem.text.strip() if query_elem is not None and query_elem.text else ""
+                
+                if description and query:
                     gaps.append(IdentifiedGap(
-                        description=item["description"],
-                        query=item["query"]
+                        description=description,
+                        query=query
                     ))
             
             return gaps if gaps else self._heuristic_identify(draft)
             
         except Exception as e:
-            logger.warning("Failed to parse gap identification output: %s, using heuristic fallback", e)
+            logger.warning("Failed to parse gap identification XML output: %s, using heuristic fallback", e)
             return self._heuristic_identify(draft)
     
     def _heuristic_identify(self, draft: Synthesis) -> list[IdentifiedGap]:
@@ -355,7 +357,8 @@ class SynthesisDenoiser:
         Returns:
             Refined synthesis.
         """
-        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.io.xml_io import extract_xml_block
+        import xml.etree.ElementTree as ET
         import logging
         
         logger = logging.getLogger(__name__)
@@ -395,41 +398,71 @@ class SynthesisDenoiser:
         prompt = renderer.render(**context)
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
-        # Parse YAML response to get refined synthesis
+        # Parse XML response to get refined synthesis
         try:
-            yaml_content = parse_yaml_block(response.content)
-            import yaml as pyyaml
-            data = pyyaml.safe_load(yaml_content)
-            
-            if not isinstance(data, dict):
-                logger.warning("Gap resolution returned invalid format, using heuristic fallback")
-                return self._heuristic_resolve(draft, retrieved)
+            xml_content = extract_xml_block(response.content)
+            root = ET.fromstring(xml_content)
             
             # Parse claims
             claims: list[Claim] = []
-            if "claims" in data and isinstance(data["claims"], list):
-                for claim_data in data["claims"]:
+            claims_elem = root.find("claims")
+            if claims_elem is not None:
+                for claim_elem in claims_elem.findall("claim"):
+                    claim_id = claim_elem.get("id", f"C{len(claims)}")
+                    agreement_level = claim_elem.get("agreement_level", "divided")
+                    
+                    text_elem = claim_elem.find("text")
+                    text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+                    
                     sources = []
-                    if "sources" in claim_data and isinstance(claim_data["sources"], list):
-                        for src in claim_data["sources"]:
-                            if isinstance(src, dict) and "source_id" in src and "quote" in src:
+                    sources_elem = claim_elem.find("sources")
+                    if sources_elem is not None:
+                        for source_elem in sources_elem.findall("source"):
+                            source_id = source_elem.get("id", "")
+                            quote_elem = source_elem.find("quote")
+                            quote = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else ""
+                            if source_id and quote:
                                 sources.append(SourceReference(
-                                    source_id=src["source_id"],
-                                    quote=src["quote"]
+                                    source_id=source_id,
+                                    quote=quote
                                 ))
                     
+                    counterarguments = []
+                    counterargs_elem = claim_elem.find("counterarguments")
+                    if counterargs_elem is not None:
+                        for counterarg_elem in counterargs_elem.findall("counterargument"):
+                            if counterarg_elem.text:
+                                counterarguments.append(counterarg_elem.text.strip())
+                    
                     claims.append(Claim(
-                        claim_id=claim_data.get("claim_id", f"C{len(claims)}"),
-                        text=claim_data.get("text", ""),
+                        claim_id=claim_id,
+                        text=text,
                         sources=tuple(sources),
-                        agreement_level=claim_data.get("agreement_level", "divided"),  # type: ignore
-                        counterarguments=tuple(claim_data.get("counterarguments", []))
+                        agreement_level=agreement_level,  # type: ignore
+                        counterarguments=tuple(counterarguments)
                     ))
             
             # Parse other sections
-            areas_of_agreement = tuple(data.get("areas_of_agreement", []))
-            areas_of_disagreement = tuple(data.get("areas_of_disagreement", []))
-            uncertainties = tuple(data.get("uncertainties", []))
+            areas_of_agreement = []
+            agreement_elem = root.find("areas_of_agreement")
+            if agreement_elem is not None:
+                for item_elem in agreement_elem.findall("item"):
+                    if item_elem.text:
+                        areas_of_agreement.append(item_elem.text.strip())
+            
+            areas_of_disagreement = []
+            disagreement_elem = root.find("areas_of_disagreement")
+            if disagreement_elem is not None:
+                for item_elem in disagreement_elem.findall("item"):
+                    if item_elem.text:
+                        areas_of_disagreement.append(item_elem.text.strip())
+            
+            uncertainties_list = []
+            uncertainties_elem = root.find("uncertainties")
+            if uncertainties_elem is not None:
+                for item_elem in uncertainties_elem.findall("item"):
+                    if item_elem.text:
+                        uncertainties_list.append(item_elem.text.strip())
             
             return Synthesis(
                 schema_version=draft.schema_version,
@@ -441,14 +474,15 @@ class SynthesisDenoiser:
                 prompt_version=draft.prompt_version,
                 code_version=draft.code_version,
                 claims=tuple(claims),
-                areas_of_agreement=areas_of_agreement,
-                areas_of_disagreement=areas_of_disagreement,
-                uncertainties=uncertainties,
+                areas_of_agreement=tuple(areas_of_agreement),
+                areas_of_disagreement=tuple(areas_of_disagreement),
+                uncertainties=tuple(uncertainties_list),
                 narrative="",  # Narrative filled in Stage 3
             )
             
         except Exception as e:
-            logger.warning("Failed to parse gap resolution output: %s, using heuristic fallback", e)
+            logger.warning("Failed to parse gap resolution XML output: %s, using heuristic fallback", e)
+            logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     
     def _heuristic_resolve(

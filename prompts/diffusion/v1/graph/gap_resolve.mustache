@@ -72,25 +72,37 @@ Produce a refined argumentation graph that:
 
 ## Required Output Format
 
-Output the complete refined graph in YAML:
+Output the complete refined graph in XML:
 
-```yaml
-nodes:
-  - node_id: "<unique_id>"
-    node_type: "claim"  # or "evidence_quote" or "counterclaim"
-    text: "<claim text>"
-    sources: ["<source_id>"]
-    evidence:
-      - source_id: "<source_id>"
-        quote: "<verbatim quote>"
-
-edges:
-  - edge_id: "<unique_id>"
-    edge_type: "supports"  # or "attacks" or "refines" or "about" or "depends_on"
-    from_node: "<node_id>"
-    to_node: "<node_id>"
-    sources: ["<source_id>"]
+```xml
+<graph>
+  <nodes>
+    <node id="unique_id" type="claim">
+      <text>Claim text</text>
+      <sources>
+        <source>source_id</source>
+      </sources>
+      <evidence>
+        <quote source="source_id">Verbatim quote</quote>
+      </evidence>
+    </node>
+  </nodes>
+  
+  <edges>
+    <edge id="unique_id" type="supports" from="node_id" to="node_id">
+      <sources>
+        <source>source_id</source>
+      </sources>
+    </edge>
+  </edges>
+</graph>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<graph>` tags.
+2. Node types: claim, evidence_quote, counterclaim, uncertainty.
+3. Edge types: supports, attacks, refines, about, depends_on.
+4. Ensure all tags are properly closed.
 
 Include ALL nodes and edges (existing + new). Use consistent IDs.
 

@@ -98,24 +98,37 @@ Your role: ensure all expert voices and substantive content are proportionally r
 
 ## Required Output Format
 
-```yaml
-dimension: coverage
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis structured by source:
-  - For each source_id, summarize: major claims, what's captured, what's missing
-  - Note if any source is over/underrepresented
-  - Identify themes or content types that are systematically missing
-  - Be specific with examples>
-suggestions:
-  - "<Actionable improvement, e.g., 'Source r1_s03 discusses X extensively but no nodes capture this; add claim node for X with evidence from r1_s03'>"
-  - "<E.g., 'Source r1_s01 expresses uncertainty about Y; add uncertainty node'>"
-missing_content:
-  - "<List specific missing claims/themes with source_id where they appear>"
-representation_balance:
-  <For each source_id, note node count and assessment: "well-represented" | "underrepresented" | "overrepresented">
+```xml
+<fitness_evaluation>
+  <dimension>coverage</dimension>
+  <band>1-9</band>
+  <score>1-5</score>
+  <rationale>
+    Multi-line analysis structured by source:
+    - For each source_id, summarize: major claims, what's captured, what's missing
+    - Note if any source is over/underrepresented
+    - Identify themes or content types that are systematically missing
+    - Be specific with examples
+  </rationale>
+  <suggestions>
+    <suggestion>Source r1_s03 discusses X extensively but no nodes capture this; add claim node for X with evidence from r1_s03</suggestion>
+    <suggestion>Source r1_s01 expresses uncertainty about Y; add uncertainty node</suggestion>
+  </suggestions>
+  <missing_content>
+    <content>Missing claim about X from source r1_s03</content>
+  </missing_content>
+  <representation_balance>
+    <source id="r1_s01">well-represented</source>
+    <source id="r1_s02">underrepresented</source>
+  </representation_balance>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation. Be specific about what's missing and where to find it in the source responses.
 

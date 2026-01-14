@@ -113,35 +113,54 @@ Your role: ensure the synthesis addresses all aspects of the question and repres
 
 ## Required Output Format
 
-```yaml
-dimension: completeness
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What aspects of the question are addressed vs missing?
-  - Are all sources represented?
-  - What themes from sources are absent?
-  - Are uncertainties and gaps flagged?>
-suggestions:
-  - "<Actionable addition, e.g., 'Question asks about both drivers and solutions; synthesis addresses drivers but solutions are missing; add claims from r1_s02, r1_s04 on solutions'>"
-  - "<E.g., 'Source r1_s03 has no representation; add their perspective on X'>"
-missing_question_aspects:
-  - aspect: "<Part of question not addressed>"
-    suggested_content: "<What to add and from which sources>"
-underrepresented_sources:
-  - source_id: "r1_s03"
-    current_coverage: "<Brief note on how represented, if at all>"
-    missing_content: "<What substantive content should be added>"
-missing_themes:
-  - theme: "<Thematic gap>"
-    sources: ["r1_s01", "r1_s05"]
-    suggested_addition: "<What claims to add>"
-exemplars:
-  - "<Note aspects that are comprehensively covered>"
+```xml
+<fitness_evaluation>
+  <dimension>completeness</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - What aspects of the question are addressed vs missing?
+      - Are all sources represented?
+      - What themes from sources are absent?
+      - Are uncertainties and gaps flagged?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Actionable addition, e.g., 'Question asks about both drivers and solutions; synthesis addresses drivers but solutions are missing; add claims from r1_s02, r1_s04 on solutions'</suggestion>
+    <suggestion>E.g., 'Source r1_s03 has no representation; add their perspective on X'</suggestion>
+  </suggestions>
+  <missing_question_aspects>
+    <aspect_item>
+      <aspect>Part of question not addressed</aspect>
+      <suggested_content>What to add and from which sources</suggested_content>
+    </aspect_item>
+  </missing_question_aspects>
+  <underrepresented_sources>
+    <source_item>
+      <source_id>r1_s03</source_id>
+      <current_coverage>Brief note on how represented, if at all</current_coverage>
+      <missing_content>What substantive content should be added</missing_content>
+    </source_item>
+  </underrepresented_sources>
+  <missing_themes>
+    <theme_item>
+      <theme>Thematic gap</theme>
+      <sources>r1_s01, r1_s05</sources>
+      <suggested_addition>What claims to add</suggested_addition>
+    </theme_item>
+  </missing_themes>
+  <exemplars>
+    <exemplar>Note aspects that are comprehensively covered</exemplar>
+  </exemplars>
+</fitness_evaluation>
 ```
 
-**Remember**: Your feedback guides the next generation toward comprehensive coverage. Be specific about what is missing and where to find it.
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 Begin your evaluation:
 

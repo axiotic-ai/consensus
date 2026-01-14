@@ -473,8 +473,9 @@ class GraphDenoiser:
         Returns:
             List of identified gaps with retrieval queries.
         """
-        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.io.xml_io import extract_xml_block
         from consensus.summarise.template_utils import format_graph_for_template
+        import xml.etree.ElementTree as ET
         
         template_path = self._prompt_renderer.template_path.parent / "gap_identify.mustache"
         renderer = PromptRenderer(template_path)
@@ -489,28 +490,29 @@ class GraphDenoiser:
         prompt = renderer.render(**context)
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
-        # Parse YAML response
+        # Parse XML response
         try:
-            yaml_content = parse_yaml_block(response.content)
-            import yaml as pyyaml
-            data = pyyaml.safe_load(yaml_content)
-            
-            if not isinstance(data, dict) or "gaps" not in data:
-                logger.warning("Gap identification returned invalid format, using heuristic fallback")
-                return self._heuristic_identify(draft)
+            xml_content = extract_xml_block(response.content)
+            root = ET.fromstring(xml_content)
             
             gaps = []
-            for item in data["gaps"]:
-                if isinstance(item, dict) and "description" in item and "query" in item:
+            for gap_elem in root.findall("gap"):
+                desc_elem = gap_elem.find("description")
+                query_elem = gap_elem.find("query")
+                
+                description = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
+                query = query_elem.text.strip() if query_elem is not None and query_elem.text else ""
+                
+                if description and query:
                     gaps.append(IdentifiedGap(
-                        description=item["description"],
-                        query=item["query"]
+                        description=description,
+                        query=query
                     ))
             
             return gaps if gaps else self._heuristic_identify(draft)
             
         except Exception as e:
-            logger.warning("Failed to parse gap identification output: %s, using heuristic fallback", e)
+            logger.warning("Failed to parse gap identification XML output: %s, using heuristic fallback", e)
             return self._heuristic_identify(draft)
     
     def _heuristic_identify(self, draft: ArgumentationGraph) -> list[IdentifiedGap]:
@@ -572,8 +574,9 @@ class GraphDenoiser:
         Returns:
             Refined graph.
         """
-        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.io.xml_io import extract_xml_block
         from consensus.summarise.template_utils import format_graph_for_template
+        import xml.etree.ElementTree as ET
         
         # If no retrieved content, return draft unchanged
         if not retrieved:
@@ -610,47 +613,72 @@ class GraphDenoiser:
         prompt = renderer.render(**context)
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
-        # Parse YAML response to get refined graph
+        # Parse XML response to get refined graph
         try:
-            yaml_content = parse_yaml_block(response.content)
-            import yaml as pyyaml
-            data = pyyaml.safe_load(yaml_content)
-            
-            if not isinstance(data, dict):
-                logger.warning("Gap resolution returned invalid format, using heuristic fallback")
-                return self._heuristic_resolve(draft, retrieved)
+            xml_content = extract_xml_block(response.content)
+            root = ET.fromstring(xml_content)
             
             # Parse nodes
             nodes: list[GraphNode] = []
-            if "nodes" in data and isinstance(data["nodes"], list):
-                for node_data in data["nodes"]:
+            nodes_elem = root.find("nodes")
+            if nodes_elem is not None:
+                for node_elem in nodes_elem.findall("node"):
+                    node_id = node_elem.get("id", f"n_{uuid.uuid4().hex[:6]}")
+                    node_type = node_elem.get("type", "claim")
+                    
+                    text_elem = node_elem.find("text")
+                    text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+                    
+                    sources = []
+                    sources_elem = node_elem.find("sources")
+                    if sources_elem is not None:
+                        for source_elem in sources_elem.findall("source"):
+                            if source_elem.text:
+                                sources.append(source_elem.text.strip())
+                    
                     evidence_refs = []
-                    if "evidence" in node_data and isinstance(node_data["evidence"], list):
-                        for ev in node_data["evidence"]:
-                            if isinstance(ev, dict) and "source_id" in ev and "quote" in ev:
+                    evidence_elem = node_elem.find("evidence")
+                    if evidence_elem is not None:
+                        for quote_elem in evidence_elem.findall("quote"):
+                            source_id = quote_elem.get("source", "")
+                            quote_text = quote_elem.text.strip() if quote_elem.text else ""
+                            if source_id and quote_text:
                                 evidence_refs.append(SourceReference(
-                                    source_id=ev["source_id"],
-                                    quote=ev["quote"]
+                                    source_id=source_id,
+                                    quote=quote_text
                                 ))
                     
                     nodes.append(GraphNode(
-                        node_id=node_data.get("node_id", f"n_{uuid.uuid4().hex[:6]}"),
-                        node_type=node_data.get("node_type", "claim"),  # type: ignore
-                        text=node_data.get("text", ""),
-                        sources=tuple(node_data.get("sources", [])),
+                        node_id=node_id,
+                        node_type=node_type,  # type: ignore
+                        text=text,
+                        sources=tuple(sources),
                         evidence=tuple(evidence_refs)
                     ))
             
             # Parse edges
             edges: list[GraphEdge] = []
-            if "edges" in data and isinstance(data["edges"], list):
-                for edge_data in data["edges"]:
+            edges_elem = root.find("edges")
+            if edges_elem is not None:
+                for edge_elem in edges_elem.findall("edge"):
+                    edge_id = edge_elem.get("id", f"e_{uuid.uuid4().hex[:6]}")
+                    edge_type = edge_elem.get("type", "supports")
+                    from_node = edge_elem.get("from", "")
+                    to_node = edge_elem.get("to", "")
+                    
+                    sources = []
+                    sources_elem = edge_elem.find("sources")
+                    if sources_elem is not None:
+                        for source_elem in sources_elem.findall("source"):
+                            if source_elem.text:
+                                sources.append(source_elem.text.strip())
+                    
                     edges.append(GraphEdge(
-                        edge_id=edge_data.get("edge_id", f"e_{uuid.uuid4().hex[:6]}"),
-                        edge_type=edge_data.get("edge_type", "supports"),  # type: ignore
-                        from_node=edge_data.get("from_node", ""),
-                        to_node=edge_data.get("to_node", ""),
-                        sources=tuple(edge_data.get("sources", [])),
+                        edge_id=edge_id,
+                        edge_type=edge_type,  # type: ignore
+                        from_node=from_node,
+                        to_node=to_node,
+                        sources=tuple(sources),
                         evidence=()
                     ))
             
@@ -668,7 +696,8 @@ class GraphDenoiser:
             )
             
         except Exception as e:
-            logger.warning("Failed to parse gap resolution output: %s, using heuristic fallback", e)
+            logger.warning("Failed to parse gap resolution XML output: %s, using heuristic fallback", e)
+            logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     
     def _heuristic_resolve(

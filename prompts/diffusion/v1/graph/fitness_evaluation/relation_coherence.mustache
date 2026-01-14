@@ -107,32 +107,49 @@ Your role: ensure edges accurately reflect relationships stated in source text, 
 
 ## Required Output Format
 
-```yaml
-dimension: relation_coherence
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of edges are well-justified?
-  - Cite specific edge IDs with weak/missing justification
-  - Note edges with incorrect type labels
-  - Identify missing edges between obviously related nodes>
-suggestions:
-  - "<Actionable fix, e.g., 'Edge x002 (c001 --supports--> c003): justification quote does not show support; retype as --refines-- or remove'>"
-  - "<E.g., 'Add edge: c004 --attacks--> c006 (both claim opposite causal directions; quote from r1_s02 shows contradiction)'>"
-unjustified_edges:
-  - "<List edge IDs lacking textual justification>"
-mistyped_edges:
-  - edge_id: "x005"
-    current_type: "supports"
-    should_be: "refines"
-    reason: "<Why the retype is needed>"
-missing_edges:
-  - from_node: "c004"
-    to_node: "c006"
-    edge_type: "attacks"
-    justification: "<Quote from sources showing this relationship>"
+```xml
+<fitness_evaluation>
+  <dimension>relation_coherence</dimension>
+  <band>1-9</band>
+  <score>1-5</score>
+  <rationale>
+    Multi-line analysis:
+    - What proportion of edges are well-justified?
+    - Cite specific edge IDs with weak/missing justification
+    - Note edges with incorrect type labels
+    - Identify missing edges between obviously related nodes
+  </rationale>
+  <suggestions>
+    <suggestion>Edge x002 (c001 --supports--> c003): justification quote does not show support; retype as --refines-- or remove</suggestion>
+    <suggestion>Add edge: c004 --attacks--> c006 (both claim opposite causal directions; quote from r1_s02 shows contradiction)</suggestion>
+  </suggestions>
+  <unjustified_edges>
+    <edge>x001</edge>
+  </unjustified_edges>
+  <mistyped_edges>
+    <edge>
+      <id>x005</id>
+      <current_type>supports</current_type>
+      <should_be>refines</should_be>
+      <reason>Justification shows qualification, not support</reason>
+    </edge>
+  </mistyped_edges>
+  <missing_edges>
+    <edge>
+      <from_node>c004</from_node>
+      <to_node>c006</to_node>
+      <edge_type>attacks</edge_type>
+      <justification>Quote from sources showing this relationship</justification>
+    </edge>
+  </missing_edges>
+</fitness_evaluation>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 **Remember**: Your feedback guides the next generation toward accurate graph structure. Be specific about which edges to fix, remove, or add.
 

@@ -89,28 +89,43 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 
 ## Required Output Format
 
-```yaml
-dimension: dissent_visibility
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What disagreements in the synthesis are missing or downplayed?
-  - Does the prose imply false consensus?
-  - Are minority views and counterarguments given appropriate weight?>
-suggestions:
-  - "<Actionable improvement, e.g., 'The narrative presents Claim C2 as consensus, but the synthesis shows significant counterarguments; rephrase to "While most experts agreed X, some raised concerns regarding Y".'>"
-  - "<E.g., 'Ensure the uncertainty regarding Z is mentioned in the opening section rather than buried.'>"
-hidden_conflicts:
-  - synthesis_claim_id: "<ID>"
-    issue: "<What disagreement is not visible in the prose>"
-    suggested_fix: "<How to rephrase for visibility>"
-underrepresented_nuance:
-  - theme: "<Thematic area>"
-    missing_dissent: "<What conflicting view was omitted>"
+```xml
+<fitness_evaluation>
+  <dimension>dissent_visibility</dimension>
+  <score>1-5</score>
+  <rationale>
+    <analysis>
+      Multi-line analysis:
+      - What disagreements in the synthesis are missing or downplayed?
+      - Does the prose imply false consensus?
+      - Are minority views and counterarguments given appropriate weight?
+    </analysis>
+  </rationale>
+  <suggestions>
+    <suggestion>Actionable improvement, e.g., 'The narrative presents Claim C2 as consensus, but the synthesis shows significant counterarguments; rephrase to "While most experts agreed X, some raised concerns regarding Y".'</suggestion>
+    <suggestion>E.g., 'Ensure the uncertainty regarding Z is mentioned in the opening section rather than buried.'</suggestion>
+  </suggestions>
+  <hidden_conflicts>
+    <conflict>
+      <synthesis_claim_id>ID</synthesis_claim_id>
+      <issue>What disagreement is not visible in the prose</issue>
+      <suggested_fix>How to rephrase for visibility</suggested_fix>
+    </conflict>
+  </hidden_conflicts>
+  <underrepresented_nuance>
+    <nuance>
+      <theme>Thematic area</theme>
+      <missing_dissent>What conflicting view was omitted</missing_dissent>
+    </nuance>
+  </underrepresented_nuance>
+</fitness_evaluation>
 ```
 
-**Remember**: Your feedback guides the next generation toward prominent, fair representation of disagreement in the narrative. Be specific about what is being "smoothed over".
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<fitness_evaluation>` tags.
+2. Use `<suggestion>` tags for each item in the suggestions list.
+3. Ensure all tags are properly closed.
+4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
 
 Begin your evaluation:
 

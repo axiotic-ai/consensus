@@ -50,26 +50,40 @@ Provide a MERGED synthesis that:
 4. Includes all counterarguments
 5. Merges all areas of agreement, disagreement, and uncertainties
 
-```yaml
-claims:
-  - claim_id: "..."
-    text: "..."
-    agreement_level: "..."
-    sources:
-      - source_id: "..."
-        quote: "..."
-    counterarguments:
-      - "..."
-
-areas_of_agreement:
-  - "..."
-
-areas_of_disagreement:
-  - "..."
-
-uncertainties:
-  - "..."
+```xml
+<synthesis>
+  <claims>
+    <claim id="claim_id" agreement_level="consensus">
+      <text>Claim text</text>
+      <sources>
+        <source id="source_id">
+          <quote>Verbatim quote</quote>
+        </source>
+      </sources>
+      <counterarguments>
+        <counterargument>Counterargument text</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
+  
+  <areas_of_agreement>
+    <item>Agreement summary</item>
+  </areas_of_agreement>
+  
+  <areas_of_disagreement>
+    <item>Disagreement summary</item>
+  </areas_of_disagreement>
+  
+  <uncertainties>
+    <item>Uncertainty summary</item>
+  </uncertainties>
+</synthesis>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<synthesis>` tags.
+2. Ensure all tags are properly closed.
+3. Use consistent claim IDs.
 
 Begin your merge:
 

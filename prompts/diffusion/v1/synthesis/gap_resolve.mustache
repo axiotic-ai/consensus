@@ -85,31 +85,46 @@ Produce a refined synthesis that:
 
 ## Required Output Format
 
-Output the complete refined synthesis in YAML:
+Output the complete refined synthesis in XML:
 
-```yaml
-claims:
-  - claim_id: "<unique_id>"
-    text: "<claim text>"
-    agreement_level: "consensus"  # or "majority" or "minority" or "contested"
-    sources:
-      - source_id: "<source_id>"
-        quote: "<verbatim quote>"
-    counterarguments:
-      - "<counterargument if any>"
-
-areas_of_agreement:
-  - "<summary of agreed points>"
-
-areas_of_disagreement:
-  - "<summary of disagreements>"
-
-uncertainties:
-  - "<identified uncertainties>"
-
-needs_clarification:
-  - "<items needing expert clarification>"
+```xml
+<synthesis>
+  <claims>
+    <claim id="unique_id" agreement_level="consensus">
+      <text>Claim text</text>
+      <sources>
+        <source id="source_id">
+          <quote>Verbatim quote</quote>
+        </source>
+      </sources>
+      <counterarguments>
+        <counterargument>Counterargument if any</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
+  
+  <areas_of_agreement>
+    <item>Summary of agreed points</item>
+  </areas_of_agreement>
+  
+  <areas_of_disagreement>
+    <item>Summary of disagreements</item>
+  </areas_of_disagreement>
+  
+  <uncertainties>
+    <item>Identified uncertainties</item>
+  </uncertainties>
+  
+  <needs_clarification>
+    <item>Items needing expert clarification</item>
+  </needs_clarification>
+</synthesis>
 ```
+
+**XML Formatting Rules**:
+1. Output MUST be valid XML within `<synthesis>` tags.
+2. Agreement levels: consensus, majority, minority, contested.
+3. Ensure all tags are properly closed.
 
 Include ALL claims and sections (existing + new). Use consistent IDs.
 
