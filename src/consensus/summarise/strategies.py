@@ -193,7 +193,8 @@ class DiffusionStrategy:
         checkpoint_manager: CheckpointManager | None = None,
     ) -> ArgumentationGraph:
         """Extract argumentation graph using TTD."""
-        graph_renderer = PromptRenderer(self._prompts_dir / "graph" / "draft_prose.mustache")
+        # Note: renderer is used to locate template directory; actual templates loaded internally
+        graph_renderer = PromptRenderer(self._prompts_dir / "graph" / "extraction_single.mustache")
         
         draft_generator = GraphDraftGenerator(
             llm_client=self._llm_client,
@@ -253,7 +254,8 @@ class DiffusionStrategy:
         checkpoint_manager: CheckpointManager | None = None,
     ) -> Synthesis:
         """Generate synthesis using TTD with graph for retrieval."""
-        synthesis_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "draft_prose.mustache")
+        # Note: renderer is used to locate template directory; actual templates loaded internally
+        synthesis_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "draft.mustache")
 
         draft_generator = SynthesisDraftGenerator(
             llm_client=self._llm_client,
