@@ -164,3 +164,4 @@ def draw_three(allow_reversed: bool = True) -> TarotSpread:
     """
     return draw(n=3, allow_reversed=allow_reversed)
 
+

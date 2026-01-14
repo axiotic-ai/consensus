@@ -286,3 +286,4 @@ class TestPromptRendererWithRealTemplates:
         assert len(result) > 0
         assert "Test claim" in result
 
+

@@ -275,3 +275,4 @@ class TestFormatSynthesisForTemplate:
         assert result["areas_of_disagreement"] == ["Disagreement 1"]
         assert result["uncertainties"] == ["Uncertainty 1"]
 
+

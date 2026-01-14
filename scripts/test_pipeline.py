@@ -244,13 +244,7 @@ async def main_async() -> int:
         return 1
 
     # Configure TTD
-    ttd_config = TTDConfig(
-        n_initial_drafts=2,  # Generate 2 parallel drafts
-        n_denoise_steps=1,   # Run 1 denoising step
-        retrieval_top_k=3,
-        temp_range=(args.temperature, args.temperature + 0.2),
-        parallel_execution=True, # Enable parallel execution
-    )
+    ttd_config = TTDConfig()
 
     # Initialize Pipeline
     pipeline = SynthesisPipeline(

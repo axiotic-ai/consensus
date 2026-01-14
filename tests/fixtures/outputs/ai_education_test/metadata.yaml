@@ -1,12 +1,12 @@
-timestamp: '2026-01-14T12:55:48.264650+00:00'
+timestamp: '2026-01-14T14:08:49.173824+00:00'
 method: diffusion
 question_id: sen_crisis_q1
 num_responses: 12
 model: google/gemini-2.5-flash-lite
 temperature: 0.7
-graph_nodes: 662
-graph_edges: 764
-synthesis_claims: 29
+graph_nodes: 822
+graph_edges: 909
+synthesis_claims: 30
 ttd_config:
   n_initial_drafts: 2
   n_denoise_steps: 1

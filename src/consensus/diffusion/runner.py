@@ -30,6 +30,7 @@ from consensus.diffusion.protocols import (
 )
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import ArgumentationGraph, ExpertResponse
+from consensus.logging_utils import set_llm_context, clear_llm_context
 
 if TYPE_CHECKING:
     from consensus.diffusion.fitness import FitnessEvaluator, FitnessEvaluation
@@ -59,9 +60,9 @@ class TTDConfig:
         top_k_choices: Discrete top_k values to choose from.
     """
 
-    n_initial_drafts: int = 3
-    n_denoise_steps: int = 5
-    retrieval_top_k: int = 5
+    n_initial_drafts: int = 5
+    n_denoise_steps: int = 3
+    retrieval_top_k: int = 25
     parallel_execution: bool = False  # Sequential by default for simplicity
     use_fitness_feedback: bool = True
     use_nsga2_selection: bool = True
@@ -157,6 +158,24 @@ class TTDRunner(Generic[T]):
             self._fitness_evaluator is not None,
         )
 
+        # Generate sampling configs upfront (used for both draft generation and denoising)
+        # This ensures each trajectory has consistent sampling throughout its lifecycle
+        sampling_configs: list[SamplingConfig] | None = None
+        if self._config.randomize_sampling:
+            sampling_configs = [
+                SamplingConfig.random(
+                    temp_range=self._config.temp_range,
+                    top_p_range=self._config.top_p_range,
+                    top_k_choices=self._config.top_k_choices,
+                )
+                for _ in range(self._config.n_initial_drafts)
+            ]
+            logger.info(
+                "Generated %d sampling configs for draft generation (temps: %s)",
+                len(sampling_configs),
+                [f"{s.temperature:.2f}" for s in sampling_configs],
+            )
+
         # Stage 1: Generate or load initial drafts
         initial_drafts: list[T] = []
         if checkpoint_manager and stage and artefact_type:
@@ -165,10 +184,12 @@ class TTDRunner(Generic[T]):
                 initial_drafts = loaded_drafts
         
         if not initial_drafts:
+            # Draft generator sets its own context per draft (draft_1, draft_2, etc.)
             initial_drafts = await self._draft_generator.generate(
                 question=question,
                 responses=responses,
                 n_drafts=self._config.n_initial_drafts,
+                sampling_configs=sampling_configs,
             )
             if checkpoint_manager and stage:
                 checkpoint_manager.save_initial_drafts(stage, initial_drafts)
@@ -186,14 +207,9 @@ class TTDRunner(Generic[T]):
                     logger.info("Resumed trajectory %s from checkpoint at step %d", trajectory_id, loaded_state.current_step)
                     continue
 
-            # Generate random sampling config for evolutionary diversity
-            sampling: SamplingConfig | None = None
-            if self._config.randomize_sampling:
-                sampling = SamplingConfig.random(
-                    temp_range=self._config.temp_range,
-                    top_p_range=self._config.top_p_range,
-                    top_k_choices=self._config.top_k_choices,
-                )
+            # Use the same sampling config that was used for draft generation
+            # This ensures consistency across the trajectory's lifecycle
+            sampling = sampling_configs[i] if sampling_configs else None
 
             state: DiffusionState[T] = DiffusionState(
                 trajectory_id=trajectory_id,
@@ -217,11 +233,12 @@ class TTDRunner(Generic[T]):
                 logger.debug("Initialized trajectory %d: %s", i, state.trajectory_id)
 
         # Stage 2: Evolve each trajectory through denoising steps
-        # Execute trajectories in parallel
+        # Execute trajectories in parallel, each with its own context
         trajectory_tasks = []
         for state in states:
             if not state.is_complete:
-                trajectory_tasks.append(
+                # Use create_task to give each trajectory its own context copy
+                task = asyncio.create_task(
                     self._evolve_trajectory(
                         state=state,
                         question=question,
@@ -229,8 +246,10 @@ class TTDRunner(Generic[T]):
                         graph=graph,
                         checkpoint_manager=checkpoint_manager,
                         stage=stage,
-                    )
+                    ),
+                    name=f"trajectory_{state.trajectory_id}",
                 )
+                trajectory_tasks.append(task)
         
         if trajectory_tasks:
             await asyncio.gather(*trajectory_tasks)
@@ -245,7 +264,9 @@ class TTDRunner(Generic[T]):
 
         # Stage 4: Merge final candidates
         logger.info("Merging %d final candidates", len(states))
+        set_llm_context(trajectory="final", phase="merge")
         final_artefact = await self._merger.merge(states)
+        clear_llm_context()
 
         return final_artefact
 
@@ -283,11 +304,15 @@ class TTDRunner(Generic[T]):
 
         # Resume from current step
         for step in range(state.current_step, state.total_steps):
+            # Set context for this trajectory and step
+            set_llm_context(trajectory=state.trajectory_id, step=step)
+            
             # Step 1: Evaluate fitness (optional)
             fitness_feedback: str | None = None
             fitness_evaluation: FitnessEvaluation | None = None
 
             if self._fitness_evaluator is not None and self._config.use_fitness_feedback:
+                set_llm_context(phase="fitness_eval")
                 fitness_evaluation = await self._fitness_evaluator.evaluate(
                     draft=state.current_draft,
                     responses=responses,
@@ -307,6 +332,7 @@ class TTDRunner(Generic[T]):
 
             # Step 2: Identify gaps + generate queries (single LLM call)
             # Use trajectory's sampling config for evolutionary diversity
+            set_llm_context(phase="gap_identify")
             identified_gaps = await self._gap_identifier.identify(
                 draft=state.current_draft,
                 fitness_feedback=fitness_feedback,
@@ -331,7 +357,10 @@ class TTDRunner(Generic[T]):
             
             all_retrieved = []
             if retrieval_tasks:
-                retrieval_results = await asyncio.gather(*retrieval_tasks)
+                # Wrap in tasks for context isolation
+                retrieval_results = await asyncio.gather(
+                    *[asyncio.create_task(t) for t in retrieval_tasks]
+                )
                 for retrieved_list in retrieval_results:
                     all_retrieved.extend(retrieved_list)
 
@@ -352,6 +381,7 @@ class TTDRunner(Generic[T]):
 
             # Step 4: Resolve gaps (LLM call to synthesize content)
             # Use trajectory's sampling config for evolutionary diversity
+            set_llm_context(phase="gap_resolve")
             refined = await self._gap_resolver.resolve(
                 draft=state.current_draft,
                 gaps=identified_gaps,
@@ -389,6 +419,7 @@ class TTDRunner(Generic[T]):
             if checkpoint_manager and stage:
                 checkpoint_manager.save_trajectory(stage, state)
 
+        clear_llm_context()
         logger.debug("Trajectory %s evolution complete", state.trajectory_id)
 
     async def _nsga2_select(
@@ -413,17 +444,25 @@ class TTDRunner(Generic[T]):
             return states
 
         # Evaluate final fitness for each candidate in parallel
+        # Each evaluation needs its own context with the candidate's trajectory ID
+        async def eval_candidate(state: DiffusionState[T]) -> FitnessEvaluation:
+            set_llm_context(trajectory=state.trajectory_id, phase="nsga2_fitness")
+            return await self._fitness_evaluator.evaluate(
+                draft=state.current_draft,
+                responses=responses,
+                question=question,
+            )
+
         eval_tasks = []
         for state in states:
-            eval_tasks.append(
-                self._fitness_evaluator.evaluate(
-                    draft=state.current_draft,
-                    responses=responses,
-                    question=question,
-                )
+            task = asyncio.create_task(
+                eval_candidate(state),
+                name=f"nsga2_eval_{state.trajectory_id}",
             )
+            eval_tasks.append(task)
         
         evaluations = await asyncio.gather(*eval_tasks)
+        clear_llm_context()
 
         # Use NSGA-II to select from Pareto fronts
         selected = nsga2_select(

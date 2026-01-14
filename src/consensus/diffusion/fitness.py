@@ -456,6 +456,7 @@ import logging
 import xml.etree.ElementTree as ET
 
 from consensus.llm.client import LLMClient
+from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses, format_synthesis_for_template
 
@@ -521,16 +522,19 @@ class LLMFitnessEvaluator(Generic[T]):
         else:
             formatted_responses = format_expert_responses(list(responses))
 
+        # Create tasks with isolated context for each dimension
         tasks = []
         for dimension in self._dimensions:
-            tasks.append(
+            task = asyncio.create_task(
                 self._evaluate_single_dimension(
                     dimension=dimension,
                     draft=draft,
                     formatted_responses=formatted_responses,
                     question=question,
-                )
+                ),
+                name=f"fitness_{dimension}",
             )
+            tasks.append(task)
 
         results = await asyncio.gather(*tasks)
         dimension_scores = dict(zip(self._dimensions, results))
@@ -556,6 +560,8 @@ class LLMFitnessEvaluator(Generic[T]):
             responses=formatted_responses,
         )
 
+        # Set context for this dimension evaluation
+        set_llm_context(phase=f"fitness:{dimension}")
         # Call LLM asynchronously
         llm_response = await self._llm_client.a_generate(prompt)
 
@@ -584,8 +590,8 @@ class LLMFitnessEvaluator(Generic[T]):
         try:
             root = ET.fromstring(xml_content)
         except ET.ParseError as e:
-            logger.warning("Failed to parse %s XML: %s", dimension, e)
-            # Log the content that failed parsing for debugging
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: fitness %s parse failed (%s), using default score", ctx, dimension, e)
             logger.debug("Failed XML content: %s", xml_content)
             return self._default_score(dimension, f"Parse error: {e}")
 
@@ -616,7 +622,8 @@ class LLMFitnessEvaluator(Generic[T]):
                 pass
 
         except Exception as e:
-            logger.warning("Error extracting fields from %s XML: %s", dimension, e)
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: fitness %s extraction failed (%s), using default score", ctx, dimension, e)
             return self._default_score(dimension, f"Extraction error: {e}")
 
         return FitnessScore(

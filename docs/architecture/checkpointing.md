@@ -66,3 +66,4 @@ Setting `force_restart=True` will cause the `CheckpointManager` to delete the `.
 
 Persisting intermediate trajectory states provides a rich audit trail for the synthesis process. Researchers can inspect `traj_XX.yaml` files to understand how a claim evolved and which specific expert responses influenced its refinement at each step.
 
+

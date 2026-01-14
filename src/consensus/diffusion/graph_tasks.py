@@ -7,6 +7,7 @@ expert responses.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,6 +27,7 @@ from consensus.domain.models import (
 )
 from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
+from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
 
@@ -63,12 +65,13 @@ class GraphDraftGenerator:
         question: str,
         responses: Sequence[ExpertResponse],
         n_drafts: int,
+        sampling_configs: Sequence[SamplingConfig] | None = None,
     ) -> list[ArgumentationGraph]:
-        """Generate N initial graph extractions.
+        """Generate N initial graph extractions in parallel.
 
         Each draft represents a complete extraction pass.
         
-        Process:
+        Process (per draft, all drafts run in parallel):
         1. For each response: extract single-expert graph (parallelized)
         2. Merge all single-expert graphs
         3. Run resolution pass to find cross-expert edges
@@ -77,57 +80,105 @@ class GraphDraftGenerator:
             question: The question being addressed.
             responses: Expert responses to extract from.
             n_drafts: Number of drafts to generate.
+            sampling_configs: Optional sampling configs for each draft.
+                If provided, must have length n_drafts.
 
         Returns:
             List of initial ArgumentationGraph drafts.
         """
-        import asyncio
-
-        drafts: list[ArgumentationGraph] = []
-
+        logger.info("Generating %d graph extraction drafts in parallel", n_drafts)
+        
+        # Create tasks for all drafts
+        tasks = []
         for i in range(n_drafts):
-            logger.info("Generating graph extraction draft %d/%d", i + 1, n_drafts)
+            sampling = sampling_configs[i] if sampling_configs else None
+            task = asyncio.create_task(
+                self._generate_single_draft(question, responses, i, n_drafts, sampling),
+                name=f"draft_{i+1}",
+            )
+            tasks.append(task)
+        
+        # Run all drafts in parallel
+        drafts = await asyncio.gather(*tasks)
+        return list(drafts)
+    
+    async def _generate_single_draft(
+        self,
+        question: str,
+        responses: Sequence[ExpertResponse],
+        draft_index: int,
+        total_drafts: int,
+        sampling: SamplingConfig | None = None,
+    ) -> ArgumentationGraph:
+        """Generate a single complete draft (extract + merge + resolve).
+        
+        Args:
+            question: The question being addressed.
+            responses: Expert responses to extract from.
+            draft_index: 0-based index of this draft.
+            total_drafts: Total number of drafts being generated.
+            sampling: Optional sampling config for this draft.
             
-            # Phase 1: Map (Extract from each expert in parallel)
-            tasks = []
-            for j, response in enumerate(responses):
-                expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
-                logger.info("  [%d/%d] Queueing extraction for %s", j + 1, len(responses), expert_id)
-                tasks.append(self._a_extract_single_expert(question, response, i))
+        Returns:
+            Complete ArgumentationGraph for this draft.
+        """
+        draft_num = draft_index + 1
+        # Set context for this draft
+        set_llm_context(trajectory=f"draft_{draft_num}")
+        logger.info(
+            "Starting graph extraction draft %d/%d%s",
+            draft_num, total_drafts,
+            f" (temp={sampling.temperature:.2f})" if sampling else ""
+        )
+        
+        # Phase 1: Map (Extract from each expert in parallel)
+        tasks = []
+        for j, response in enumerate(responses):
+            expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
+            logger.info("  [draft_%d] [%d/%d] Queueing extraction for %s", draft_num, j + 1, len(responses), expert_id)
+            task = asyncio.create_task(
+                self._a_extract_single_expert(question, response, draft_index, sampling),
+                name=f"draft_{draft_num}_extract_{expert_id}",
+            )
+            tasks.append(task)
 
-            # Run parallel extraction
-            expert_graphs = await asyncio.gather(*tasks)
-            
-            # Log results
-            for j, graph in enumerate(expert_graphs):
-                expert_id = getattr(responses[j], "expert_id", getattr(responses[j], "response_id", f"expert_{j+1}"))
-                logger.debug("    Extracted %d nodes and %d edges for %s", len(graph.nodes), len(graph.edges), expert_id)
+        # Run parallel extraction
+        expert_graphs = await asyncio.gather(*tasks)
+        
+        # Log results
+        for j, graph in enumerate(expert_graphs):
+            expert_id = getattr(responses[j], "expert_id", getattr(responses[j], "response_id", f"expert_{j+1}"))
+            logger.debug("  [draft_%d] Extracted %d nodes and %d edges for %s", draft_num, len(graph.nodes), len(graph.edges), expert_id)
 
-            # Phase 2: Merge
-            logger.info("Merging %d individual graphs", len(expert_graphs))
-            merged_graph = self._merge_graphs(expert_graphs)
-            logger.debug("  Merged graph has %d nodes and %d edges", len(merged_graph.nodes), len(merged_graph.edges))
+        # Phase 2: Merge
+        logger.info("[draft_%d] Merging %d individual graphs", draft_num, len(expert_graphs))
+        merged_graph = self._merge_graphs(expert_graphs)
+        logger.debug("  [draft_%d] Merged graph has %d nodes and %d edges", draft_num, len(merged_graph.nodes), len(merged_graph.edges))
 
-            # Phase 3: Resolve (Find cross-expert relationships)
-            # Only resolve if we have multiple experts
-            if len(responses) > 1:
-                logger.info("Resolving cross-expert relationships...")
-                final_graph = await self._resolve_relationships(question, merged_graph)
-                logger.info("  Resolution complete: %d nodes, %d edges", len(final_graph.nodes), len(final_graph.edges))
-            else:
-                final_graph = merged_graph
+        # Phase 3: Resolve (Find cross-expert relationships)
+        # Only resolve if we have multiple experts
+        if len(responses) > 1:
+            logger.info("[draft_%d] Resolving cross-expert relationships...", draft_num)
+            final_graph = await self._resolve_relationships(question, merged_graph, sampling)
+            logger.info("[draft_%d] Resolution complete: %d nodes, %d edges", draft_num, len(final_graph.nodes), len(final_graph.edges))
+        else:
+            final_graph = merged_graph
 
-            drafts.append(final_graph)
-
-        return drafts
+        return final_graph
 
     async def _a_extract_single_expert(
         self,
         question: str,
         response: ExpertResponse,
         draft_index: int,
+        sampling: SamplingConfig | None = None,
+        max_retries: int = 3,
     ) -> ArgumentationGraph:
-        """Asynchronously extract graph from a single expert response."""
+        """Asynchronously extract graph from a single expert response.
+        
+        Includes retry logic with exponential backoff to ensure each expert
+        is represented in the final graph.
+        """
         template_path = self._prompt_renderer.template_path.parent / "extraction_single.mustache"
         renderer = PromptRenderer(template_path)
 
@@ -146,14 +197,42 @@ class GraphDraftGenerator:
             response=response_text
         )
 
-        llm_response = await self._llm_client.a_generate(prompt)
-
-        return self._parse_extraction(
-            llm_output=llm_response.content,
-            model=llm_response.model,
-            draft_index=draft_index,
-            expert_id=expert_id
+        # Set context for this extraction
+        set_llm_context(phase=f"extract:{expert_id}")
+        
+        last_error: Exception | None = None
+        for attempt in range(max_retries):
+            llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
+            
+            result = self._parse_extraction(
+                llm_output=llm_response.content,
+                model=llm_response.model,
+                draft_index=draft_index,
+                expert_id=expert_id,
+                suppress_warning=(attempt < max_retries - 1),  # Only warn on final failure
+            )
+            
+            # Check if extraction succeeded (has nodes)
+            if result.nodes:
+                return result
+            
+            # Extraction failed (empty graph) - retry with backoff
+            if attempt < max_retries - 1:
+                backoff = 2 ** attempt  # 1s, 2s, 4s
+                ctx = format_llm_context()
+                logger.info(
+                    "%s Extraction returned empty graph, retrying in %ds (attempt %d/%d)",
+                    ctx, backoff, attempt + 1, max_retries
+                )
+                await asyncio.sleep(backoff)
+        
+        # All retries exhausted - return empty graph with warning
+        ctx = format_llm_context()
+        logger.warning(
+            "%s EXTRACTION FAILED: All %d attempts returned empty graph for %s",
+            ctx, max_retries, expert_id
         )
+        return result  # Return last (empty) result
 
     def _extract_single_expert(
         self,
@@ -171,13 +250,25 @@ class GraphDraftGenerator:
         model: str,
         draft_index: int,
         expert_id: str,
+        suppress_warning: bool = False,
     ) -> ArgumentationGraph:
-        """Parse LLM extraction output into ArgumentationGraph."""
+        """Parse LLM extraction output into ArgumentationGraph.
+        
+        Args:
+            llm_output: Raw LLM response.
+            model: Model identifier.
+            draft_index: Which draft this is for.
+            expert_id: Expert being extracted.
+            suppress_warning: If True, don't log warning on failure (used during retries).
+        """
         try:
             xml_content = extract_xml_block(llm_output)
             root = parse_xml(xml_content)
-        except Exception:
+        except Exception as e:
             # Return empty graph on failure
+            if not suppress_warning:
+                ctx = format_llm_context()
+                logger.warning("%s HEURISTIC FALLBACK: extraction parse failed (%s), returning empty graph", ctx, e)
             return ArgumentationGraph(
                 schema_version=SCHEMA_VERSION,
                 study_id="", round_id="", question_id="",
@@ -298,6 +389,7 @@ class GraphDraftGenerator:
         self,
         question: str,
         graph: ArgumentationGraph,
+        sampling: SamplingConfig | None = None,
     ) -> ArgumentationGraph:
         """Identify cross-expert relationships and merge identical claims."""
         template_path = self._prompt_renderer.template_path.parent / "resolution.mustache"
@@ -314,7 +406,8 @@ class GraphDraftGenerator:
             claims=claims_data
         )
 
-        llm_response = await self._llm_client.a_generate(prompt)
+        set_llm_context(phase="resolution")
+        llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
         return self._apply_resolution(graph, llm_response.content)
 
@@ -324,8 +417,9 @@ class GraphDraftGenerator:
             xml_content = extract_xml_block(llm_output)
             root = parse_xml(xml_content)
         except Exception as e:
-            logger.error("Failed to parse resolution XML: %s", e)
-            return graph # Fail safe, return original
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: resolution parse failed (%s), returning unresolved graph", ctx, e)
+            return graph  # Fail safe, return original
 
         new_edges = list(graph.edges)
         
@@ -509,10 +603,15 @@ class GraphDenoiser:
                         query=query
                     ))
             
-            return gaps if gaps else self._heuristic_identify(draft)
+            if gaps:
+                return gaps
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_identify returned no gaps, using heuristic", ctx)
+            return self._heuristic_identify(draft)
             
         except Exception as e:
-            logger.warning("Failed to parse gap identification XML output: %s, using heuristic fallback", e)
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_identify parse failed (%s), using heuristic", ctx, e)
             return self._heuristic_identify(draft)
     
     def _heuristic_identify(self, draft: ArgumentationGraph) -> list[IdentifiedGap]:
@@ -696,7 +795,8 @@ class GraphDenoiser:
             )
             
         except Exception as e:
-            logger.warning("Failed to parse gap resolution XML output: %s, using heuristic fallback", e)
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_resolve parse failed (%s), using heuristic", ctx, e)
             logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     

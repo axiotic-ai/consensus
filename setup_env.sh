@@ -76,3 +76,4 @@ echo "Then you can generate experts:"
 echo "  cd /Users/samj/axiotic/consensus"
 echo "  PYTHONPATH=src python -m scripts.generate_experts.run --num-experts 12"
 
+

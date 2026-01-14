@@ -139,7 +139,6 @@ class OpenRouterClient(LLMClient):
             payload.get("top_p"),
             payload.get("top_k"),
         )
-        logger.debug("LLM Prompt:\n%s", prompt)
 
         headers = {
             "Authorization": f"Bearer {self._config.openrouter_api_key}",
@@ -181,14 +180,26 @@ class OpenRouterClient(LLMClient):
         usage = data.get("usage", {})
         model_used = data.get("model", self._config.model)
 
-        logger.debug(
-            "LLM Response: model=%s, duration=%.2fs, prompt_tokens=%s, completion_tokens=%s",
+        # Log response with context (trajectory/phase) and truncation
+        from consensus.logging_utils import format_llm_context, truncate_response
+
+        ctx_prefix = format_llm_context()
+        # Include sampling params if used
+        sampling_info = ""
+        if sampling is not None:
+            sampling_info = f" | temp={sampling.temperature:.2f}, top_p={sampling.top_p:.2f}, top_k={sampling.top_k}"
+        logger.info(
+            "%s LLM Response: model=%s, duration=%.2fs, tokens=%s/%s%s",
+            ctx_prefix,
             model_used,
             duration,
             usage.get("prompt_tokens"),
             usage.get("completion_tokens"),
+            sampling_info,
         )
-        logger.debug("LLM Content:\n%s", content)
+        # Uncomment to see truncated response content:
+        # truncated = truncate_response(content, max_lines=20)
+        # logger.info("%s Response:\n%s", ctx_prefix, truncated)
 
         return LLMResponse(
             content=content,

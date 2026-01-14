@@ -50,6 +50,7 @@ class DraftGenerator(Protocol[T]):
         question: str,
         responses: Sequence[ExpertResponse],
         n_drafts: int,
+        sampling_configs: Sequence[SamplingConfig] | None = None,
     ) -> list[T]:
         """Generate initial draft artefacts.
 
@@ -57,6 +58,9 @@ class DraftGenerator(Protocol[T]):
             question: The question being addressed.
             responses: Expert responses to extract from.
             n_drafts: Number of parallel draft candidates to generate.
+            sampling_configs: Optional sampling configs for each draft.
+                If provided, must have length n_drafts. Each draft will
+                use its corresponding config for LLM calls.
 
         Returns:
             List of initial draft artefacts.

@@ -40,3 +40,4 @@ class TraceabilityError(ConsensusError):
         super().__init__(f"Claim '{claim_id}' is not traceable: {reason}")
 
 
+

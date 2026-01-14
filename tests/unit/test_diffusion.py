@@ -277,12 +277,12 @@ class TestDiffusionStateSampling:
 class TestHybridRetriever:
     """Tests for HybridRetriever."""
 
-    def test_retrieve_from_responses(
+    async def test_retrieve_from_responses(
         self, sample_responses: list[ExpertResponse]
     ) -> None:
         """Can retrieve from expert responses."""
         retriever = HybridRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="claim evidence",
             top_k=5,
             responses=sample_responses,
@@ -291,10 +291,10 @@ class TestHybridRetriever:
         assert len(results) > 0
         assert all(isinstance(r, RetrievalResult) for r in results)
 
-    def test_retrieve_from_graph(self, sample_graph: ArgumentationGraph) -> None:
+    async def test_retrieve_from_graph(self, sample_graph: ArgumentationGraph) -> None:
         """Can retrieve from argumentation graph."""
         retriever = HybridRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="claim true",
             top_k=5,
             graph=sample_graph,
@@ -302,14 +302,14 @@ class TestHybridRetriever:
 
         assert len(results) > 0
 
-    def test_hybrid_retrieve(
+    async def test_hybrid_retrieve(
         self,
         sample_responses: list[ExpertResponse],
         sample_graph: ArgumentationGraph,
     ) -> None:
         """Can retrieve from both sources."""
         retriever = HybridRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="claim evidence",
             top_k=10,
             graph=sample_graph,
@@ -320,12 +320,12 @@ class TestHybridRetriever:
         source_types = {r.source_type for r in results}
         assert len(source_types) >= 1  # At least one source type
 
-    def test_respects_top_k(
+    async def test_respects_top_k(
         self, sample_responses: list[ExpertResponse]
     ) -> None:
         """Retrieval respects top_k limit."""
         retriever = HybridRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="claim",
             top_k=2,
             responses=sample_responses,
@@ -333,10 +333,10 @@ class TestHybridRetriever:
 
         assert len(results) <= 2
 
-    def test_empty_query(self, sample_responses: list[ExpertResponse]) -> None:
+    async def test_empty_query(self, sample_responses: list[ExpertResponse]) -> None:
         """Empty query returns some results based on overlap."""
         retriever = HybridRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="",
             top_k=5,
             responses=sample_responses,
@@ -348,14 +348,14 @@ class TestHybridRetriever:
 class TestResponseOnlyRetriever:
     """Tests for ResponseOnlyRetriever."""
 
-    def test_only_uses_responses(
+    async def test_only_uses_responses(
         self,
         sample_responses: list[ExpertResponse],
         sample_graph: ArgumentationGraph,
     ) -> None:
         """Only retrieves from responses, ignores graph."""
         retriever = ResponseOnlyRetriever()
-        results = retriever.retrieve(
+        results = await retriever.retrieve(
             query="claim",
             top_k=10,
             graph=sample_graph,

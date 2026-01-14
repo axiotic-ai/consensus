@@ -24,6 +24,7 @@ from consensus.domain.models import (
 )
 from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
+from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses, format_synthesis_for_template
 
@@ -57,6 +58,7 @@ class SynthesisDraftGenerator:
         question: str,
         responses: Sequence[ExpertResponse],
         n_drafts: int,
+        sampling_configs: Sequence[SamplingConfig] | None = None,
     ) -> list[Synthesis]:
         """Generate N initial synthesis drafts (parallelized).
 
@@ -67,21 +69,33 @@ class SynthesisDraftGenerator:
             question: The question being addressed.
             responses: Expert responses (for context).
             n_drafts: Number of drafts to generate.
+            sampling_configs: Optional sampling configs for each draft.
+                If provided, must have length n_drafts.
 
         Returns:
             List of initial Synthesis drafts.
         """
         import asyncio
+        import logging
+        logger = logging.getLogger(__name__)
 
-        async def generate_single_draft(i: int):
+        async def generate_single_draft(i: int) -> Synthesis:
+            sampling = sampling_configs[i] if sampling_configs else None
+            # Set context for this draft
+            set_llm_context(trajectory=f"draft_{i+1}", phase="synthesis")
+            logger.info(
+                "Generating synthesis draft %d/%d%s",
+                i + 1, n_drafts,
+                f" (temp={sampling.temperature:.2f})" if sampling else ""
+            )
+            
             # Generate synthesis via LLM
             prompt = self._prompt_renderer.render(
                 question=question,
                 responses=format_expert_responses(list(responses)),
                 response_count=len(responses),
             )
-
-            llm_response = await self._llm_client.a_generate(prompt)
+            llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
 
             # Parse LLM output into synthesis structure
             return self._parse_synthesis(
@@ -91,7 +105,11 @@ class SynthesisDraftGenerator:
                 draft_index=i,
             )
 
-        tasks = [generate_single_draft(i) for i in range(n_drafts)]
+        # Create tasks with isolated context for each draft
+        tasks = [
+            asyncio.create_task(generate_single_draft(i), name=f"synth_draft_{i}")
+            for i in range(n_drafts)
+        ]
         return await asyncio.gather(*tasks)
 
     def _parse_synthesis(
@@ -294,10 +312,15 @@ class SynthesisDenoiser:
                         query=query
                     ))
             
-            return gaps if gaps else self._heuristic_identify(draft)
+            if gaps:
+                return gaps
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_identify returned no gaps, using heuristic", ctx)
+            return self._heuristic_identify(draft)
             
         except Exception as e:
-            logger.warning("Failed to parse gap identification XML output: %s, using heuristic fallback", e)
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_identify parse failed (%s), using heuristic", ctx, e)
             return self._heuristic_identify(draft)
     
     def _heuristic_identify(self, draft: Synthesis) -> list[IdentifiedGap]:
@@ -481,7 +504,8 @@ class SynthesisDenoiser:
             )
             
         except Exception as e:
-            logger.warning("Failed to parse gap resolution XML output: %s, using heuristic fallback", e)
+            ctx = format_llm_context()
+            logger.warning("%s HEURISTIC FALLBACK: gap_resolve parse failed (%s), using heuristic", ctx, e)
             logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     
