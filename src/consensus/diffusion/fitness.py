@@ -427,7 +427,7 @@ def nsga2_select(
 class FitnessEvaluator(Protocol[T]):
     """Protocol for fitness evaluation of draft artefacts."""
 
-    def evaluate(
+    async def evaluate(
         self,
         draft: T,
         responses: Sequence[ExpertResponse],
@@ -495,7 +495,7 @@ class LLMFitnessEvaluator(Generic[T]):
         if missing:
             raise ValueError(f"Missing prompt renderers for dimensions: {missing}")
 
-    def evaluate(
+    async def evaluate(
         self,
         draft: T,
         responses: Union[Sequence[ExpertResponse], Sequence[Synthesis]],
@@ -505,9 +505,6 @@ class LLMFitnessEvaluator(Generic[T]):
 
         Each dimension is evaluated independently by its own prompt.
         Results are assembled into a complete fitness evaluation.
-
-        Note: This method is synchronous but executes dimension evaluations
-        in parallel using a temporary asyncio event loop.
 
         Args:
             draft: The draft artefact to evaluate.
@@ -525,22 +522,19 @@ class LLMFitnessEvaluator(Generic[T]):
         else:
             formatted_responses = format_expert_responses(list(responses))
 
-        async def _evaluate_all() -> dict[str, FitnessScore]:
-            tasks = []
-            for dimension in self._dimensions:
-                tasks.append(
-                    self._evaluate_single_dimension(
-                        dimension=dimension,
-                        draft=draft,
-                        formatted_responses=formatted_responses,
-                        question=question,
-                    )
+        tasks = []
+        for dimension in self._dimensions:
+            tasks.append(
+                self._evaluate_single_dimension(
+                    dimension=dimension,
+                    draft=draft,
+                    formatted_responses=formatted_responses,
+                    question=question,
                 )
+            )
 
-            results = await asyncio.gather(*tasks)
-            return dict(zip(self._dimensions, results))
-
-        dimension_scores = asyncio.run(_evaluate_all())
+        results = await asyncio.gather(*tasks)
+        dimension_scores = dict(zip(self._dimensions, results))
 
         # Assemble into specified evaluation class
         return self._evaluation_class(**dimension_scores)  # type: ignore

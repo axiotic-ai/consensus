@@ -162,8 +162,8 @@ def _dataclass_to_dict(obj: Any) -> Any:
 # ---------------------------------------------------------------------------
 
 
-def main() -> int:
-    """Main entry point."""
+async def main_async() -> int:
+    """Main async entry point."""
     parser = argparse.ArgumentParser(
         description="Test synthesis pipeline with prose expert responses",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -249,7 +249,7 @@ def main() -> int:
         n_denoise_steps=1,   # Run 1 denoising step
         retrieval_top_k=3,
         temp_range=(args.temperature, args.temperature + 0.2),
-        parallel_execution=False,
+        parallel_execution=True, # Enable parallel execution
     )
 
     # Initialize Pipeline
@@ -283,7 +283,7 @@ def main() -> int:
             context=context,
             force_restart=args.force_restart,
         )
-        graph = pipeline._strategy._extract_graph(context, responses, checkpoint_manager) # type: ignore
+        graph = await pipeline._strategy._extract_graph(context, responses, checkpoint_manager) # type: ignore
         save_yaml(graph, args.output / "graph.yaml")
     
     elif args.method == "diffusion" and args.synthesis_only:
@@ -294,7 +294,7 @@ def main() -> int:
         # Run Full Pipeline
         logger.info("Running Full Pipeline (%s)...", args.method)
         try:
-            result = pipeline.run_full(context, responses) # type: ignore
+            result = await pipeline.run_full(context, responses) # type: ignore
             graph = result.graph
             synthesis = result.synthesis
             
@@ -335,6 +335,11 @@ def main() -> int:
     logger.info("=== Pipeline Complete ===")
     logger.info("Output saved to: %s", args.output)
     return 0
+
+
+def main() -> int:
+    import asyncio
+    return asyncio.run(main_async())
 
 
 if __name__ == "__main__":

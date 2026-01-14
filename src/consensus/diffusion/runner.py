@@ -13,6 +13,7 @@ Uses the agentic pipeline:
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
 from dataclasses import dataclass
@@ -127,7 +128,7 @@ class TTDRunner(Generic[T]):
         """Return the TTD configuration."""
         return self._config
 
-    def run(
+    async def run(
         self,
         question: str,
         responses: Sequence[ExpertResponse],
@@ -164,7 +165,7 @@ class TTDRunner(Generic[T]):
                 initial_drafts = loaded_drafts
         
         if not initial_drafts:
-            initial_drafts = self._draft_generator.generate(
+            initial_drafts = await self._draft_generator.generate(
                 question=question,
                 responses=responses,
                 n_drafts=self._config.n_initial_drafts,
@@ -216,16 +217,23 @@ class TTDRunner(Generic[T]):
                 logger.debug("Initialized trajectory %d: %s", i, state.trajectory_id)
 
         # Stage 2: Evolve each trajectory through denoising steps
+        # Execute trajectories in parallel
+        trajectory_tasks = []
         for state in states:
             if not state.is_complete:
-                self._evolve_trajectory(
-                    state=state,
-                    question=question,
-                    responses=responses,
-                    graph=graph,
-                    checkpoint_manager=checkpoint_manager,
-                    stage=stage,
+                trajectory_tasks.append(
+                    self._evolve_trajectory(
+                        state=state,
+                        question=question,
+                        responses=responses,
+                        graph=graph,
+                        checkpoint_manager=checkpoint_manager,
+                        stage=stage,
+                    )
                 )
+        
+        if trajectory_tasks:
+            await asyncio.gather(*trajectory_tasks)
 
         # Stage 3: NSGA-II selection (if enabled and fitness evaluator available)
         if (
@@ -233,15 +241,15 @@ class TTDRunner(Generic[T]):
             and self._config.use_nsga2_selection
             and len(states) > 1
         ):
-            states = self._nsga2_select(states, question, responses)
+            states = await self._nsga2_select(states, question, responses)
 
         # Stage 4: Merge final candidates
         logger.info("Merging %d final candidates", len(states))
-        final_artefact = self._merger.merge(states)
+        final_artefact = await self._merger.merge(states)
 
         return final_artefact
 
-    def _evolve_trajectory(
+    async def _evolve_trajectory(
         self,
         state: DiffusionState[T],
         question: str,
@@ -280,7 +288,7 @@ class TTDRunner(Generic[T]):
             fitness_evaluation: FitnessEvaluation | None = None
 
             if self._fitness_evaluator is not None and self._config.use_fitness_feedback:
-                fitness_evaluation = self._fitness_evaluator.evaluate(
+                fitness_evaluation = await self._fitness_evaluator.evaluate(
                     draft=state.current_draft,
                     responses=responses,
                     question=question,
@@ -299,7 +307,7 @@ class TTDRunner(Generic[T]):
 
             # Step 2: Identify gaps + generate queries (single LLM call)
             # Use trajectory's sampling config for evolutionary diversity
-            identified_gaps = self._gap_identifier.identify(
+            identified_gaps = await self._gap_identifier.identify(
                 draft=state.current_draft,
                 fitness_feedback=fitness_feedback,
                 sampling=state.sampling_config,
@@ -309,15 +317,23 @@ class TTDRunner(Generic[T]):
                 logger.debug("  Gap: %s | Query: %s", gap.description, gap.query)
 
             # Step 3: Retrieve content for each query
-            all_retrieved = []
+            # Parallel retrieval
+            retrieval_tasks = []
             for gap in identified_gaps[: self._config.retrieval_top_k]:  # Limit queries
-                retrieved = self._retriever.retrieve(
-                    query=gap.query,
-                    top_k=self._config.retrieval_top_k,
-                    graph=graph,
-                    responses=responses,
+                retrieval_tasks.append(
+                    self._retriever.retrieve(
+                        query=gap.query,
+                        top_k=self._config.retrieval_top_k,
+                        graph=graph,
+                        responses=responses,
+                    )
                 )
-                all_retrieved.extend(retrieved)
+            
+            all_retrieved = []
+            if retrieval_tasks:
+                retrieval_results = await asyncio.gather(*retrieval_tasks)
+                for retrieved_list in retrieval_results:
+                    all_retrieved.extend(retrieved_list)
 
             # Deduplicate retrieved items by source_id
             seen_sources: set[str] = set()
@@ -336,7 +352,7 @@ class TTDRunner(Generic[T]):
 
             # Step 4: Resolve gaps (LLM call to synthesize content)
             # Use trajectory's sampling config for evolutionary diversity
-            refined = self._gap_resolver.resolve(
+            refined = await self._gap_resolver.resolve(
                 draft=state.current_draft,
                 gaps=identified_gaps,
                 retrieved=unique_retrieved,
@@ -375,7 +391,7 @@ class TTDRunner(Generic[T]):
 
         logger.debug("Trajectory %s evolution complete", state.trajectory_id)
 
-    def _nsga2_select(
+    async def _nsga2_select(
         self,
         states: list[DiffusionState[T]],
         question: str,
@@ -396,15 +412,18 @@ class TTDRunner(Generic[T]):
         if self._fitness_evaluator is None:
             return states
 
-        # Evaluate final fitness for each candidate
-        evaluations: list[FitnessEvaluation] = []
+        # Evaluate final fitness for each candidate in parallel
+        eval_tasks = []
         for state in states:
-            evaluation = self._fitness_evaluator.evaluate(
-                draft=state.current_draft,
-                responses=responses,
-                question=question,
+            eval_tasks.append(
+                self._fitness_evaluator.evaluate(
+                    draft=state.current_draft,
+                    responses=responses,
+                    question=question,
+                )
             )
-            evaluations.append(evaluation)
+        
+        evaluations = await asyncio.gather(*eval_tasks)
 
         # Use NSGA-II to select from Pareto fronts
         selected = nsga2_select(
@@ -424,7 +443,7 @@ class TTDRunner(Generic[T]):
         # Return just the states (not the evaluations)
         return [s for s, _ in selected]
 
-    def run_single_trajectory(
+    async def run_single_trajectory(
         self,
         question: str,
         responses: Sequence[ExpertResponse],
@@ -443,7 +462,7 @@ class TTDRunner(Generic[T]):
             Tuple of (final artefact, state with full trace).
         """
         # Generate single draft
-        drafts = self._draft_generator.generate(
+        drafts = await self._draft_generator.generate(
             question=question,
             responses=responses,
             n_drafts=1,
@@ -456,6 +475,6 @@ class TTDRunner(Generic[T]):
             total_steps=self._config.n_denoise_steps,
         )
 
-        self._evolve_trajectory(state, question, responses, graph)
+        await self._evolve_trajectory(state, question, responses, graph)
 
         return state.current_draft, state

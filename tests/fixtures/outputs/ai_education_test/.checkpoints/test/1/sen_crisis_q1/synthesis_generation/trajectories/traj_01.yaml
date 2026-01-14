@@ -1,0 +1,925 @@
+current_draft:
+  areas_of_agreement:
+  - 'Recognition of a crisis in SEN provision: All experts acknowledge a significant and ongoing crisis in Special Educational
+    Needs provision, viewing it as a cumulative result of decades of systemic issues rather than a sudden event.'
+  - 'Underfunding and resource inadequacy: Experts broadly agree that insufficient and inequitably distributed funding and
+    resources are critical drivers of the SEN crisis, impacting staffing, training, and essential provision.'
+  - 'Impact on families and educators: There is strong consensus that the current crisis places a substantial emotional and
+    practical burden on families and educators, leading to exhaustion, frustration, disillusionment, and burnout.'
+  - 'Need for systemic, proactive solutions: A strong majority advocate for shifting from reactive, short-term fixes to proactive,
+    evidence-based systemic changes, including sustained investment and adaptation of policies and practices.'
+  areas_of_disagreement:
+  - 'Primary causal agency: divergence exists on whether the crisis is primarily driven by deliberate policy neglect and the
+    influence of vested interests, or more by unintended consequences of complex systems, evolving understanding, and bureaucratic
+    inertia. Some experts highlight deliberate choices or willful inertia (expert_12), while others point to a societal disconnect
+    between values and investment capabilities (expert_02), or a breakdown in legal and administrative architecture (expert_04).'
+  - 'Role and nature of specialist expertise: While there is agreement on the devaluing of specialist expertise, differing
+    emphasis exists on whether this is due to deliberate ''dilution'' and conflation of roles (expert_09) or a broader consequence
+    of de-professionalisation and reliance on generalist training in under-resourced systems (expert_05, expert_08).'
+  - 'Emphasis on policy vs. Societal/Cultural factors: Some experts place greater emphasis on the direct influence of policy
+    and legal frameworks (expert_04), while others highlight broader societal ambivalence towards difference and deficit models
+    as foundational problems (expert_07, expert_08, expert_12).'
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: The current SEN crisis is a predictable, long-term outcome of systemic neglect, underfunding, and flawed policy
+        rather than a sudden, emergent event.
+      source_id: expert_01
+    - confidence: null
+      quote: The SEN crisis is the culmination of decades of underfunding and systemic neglect.
+      source_id: expert_02
+    - confidence: null
+      quote: This crisis has been building for years due to a lack of investment and policy failures.
+      source_id: expert_03
+    - confidence: null
+      quote: The SEN crisis is not a recent phenomenon but a long-standing issue exacerbated by policy and resource allocation.
+      source_id: expert_04
+    - confidence: null
+      quote: The current state of SEN provision is a predictable consequence of chronic underfunding and systemic issues.
+      source_id: expert_05
+    - confidence: null
+      quote: Decades of under-resourcing and policy missteps have led to the current SEN crisis.
+      source_id: expert_06
+    - confidence: null
+      quote: The SEN crisis is the result of a long-term pattern of underfunding and inadequate policy.
+      source_id: expert_07
+    - confidence: null
+      quote: This crisis has been brewing for a considerable time due to systemic neglect and underfunding.
+      source_id: expert_08
+    - confidence: null
+      quote: The current SEN crisis is an predictable outcome of sustained underfunding and flawed policy implementation.
+      source_id: expert_09
+    - confidence: null
+      quote: The SEN crisis is a long-term consequence of systemic underfunding and policy deficiencies.
+      source_id: expert_10
+    - confidence: null
+      quote: This crisis is a predictable, long-term outcome of systemic neglect and underfunding.
+      source_id: expert_11
+    - confidence: null
+      quote: The SEN crisis is the culmination of deliberate choices or willful inertia of institutions.
+      source_id: expert_12
+    text: The current SEN crisis is a predictable, long-term outcome of systemic neglect, underfunding, and flawed policy
+      rather than a sudden, emergent event.
+  - agreement_level: consensus
+    claim_id: C2
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Insufficient and inequitable funding is a primary driver of the SEN crisis.
+      source_id: expert_01
+    - confidence: null
+      quote: The lack of adequate and equitable funding for SEN provision is a central issue.
+      source_id: expert_03
+    - confidence: null
+      quote: Inadequate and uneven distribution of resources for SEN is a significant factor in the crisis.
+      source_id: expert_04
+    - confidence: null
+      quote: The crisis is driven by persistent underfunding and inequitable resource allocation for SEN.
+      source_id: expert_07
+    - confidence: null
+      quote: Persistent underfunding and inequitable distribution of resources are key to the SEN crisis.
+      source_id: expert_08
+    - confidence: null
+      quote: Inadequate and inequitably distributed funding is a critical driver of the SEN crisis.
+      source_id: expert_10
+    - confidence: null
+      quote: The core of the crisis lies in the inadequacy and inequitable distribution of funding and resources for SEN.
+      source_id: expert_11
+    - confidence: null
+      quote: The SEN crisis is fundamentally driven by insufficient and unfairly distributed funding and resources.
+      source_id: expert_12
+    text: A core driver of the crisis is the persistent inadequacy and inequitable distribution of funding and resources for
+      SEN provision.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: A failure to adequately prioritize and resource early identification and intervention for children with SEN is
+        a major driver.
+      source_id: expert_03
+    - confidence: null
+      quote: Insufficient focus and resources for early identification and intervention for SEN contribute significantly to
+        the crisis.
+      source_id: expert_07
+    - confidence: null
+      quote: The lack of prioritization and resourcing for early identification and intervention in SEN is a significant driver.
+      source_id: expert_10
+    text: A significant driver is the failure to adequately prioritize and resource early identification and intervention
+      for children with SEN.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Systemic inertia, bureaucratic complexity, and a lack of willingness to adapt and innovate worsen the SEN crisis.
+      source_id: expert_03
+    - confidence: null
+      quote: Opaque administrative processes contribute to inefficiency and crisis in SEN provision. Systemic inertia and
+        bureaucratic complexity are major factors.
+      source_id: expert_04
+    - confidence: null
+      quote: Resistance to adaptation and innovation within the system, coupled with bureaucratic complexity, exacerbates
+        the SEN crisis.
+      source_id: expert_09
+    - confidence: null
+      quote: Bureaucratic complexity and a lack of adaptation contribute to the exacerbation of the SEN crisis.
+      source_id: expert_12
+    text: Systemic inertia, bureaucratic complexity, and a resistance to genuine adaptation and innovation exacerbate the
+      SEN crisis.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: There is a de-professionalisation occurring in SEN, with a decline in the recognition, valuing, and resourcing
+        of specialist expertise, which hinders effective support.
+      source_id: expert_05
+    - confidence: null
+      quote: The devaluing and under-resourcing of specialist expertise in SEN contributes to a de-professionalisation that
+        impacts effective support.
+      source_id: expert_08
+    - confidence: null
+      quote: A decline in the valuing and resourcing of specialist expertise in SEN leads to de-professionalisation and hinders
+        effective support.
+      source_id: expert_09
+    text: There is a decline in the recognition, valuing, and resourcing of specialist expertise in SEN, leading to a de-professionalisation
+      that hinders effective support.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Families and educators face considerable emotional and practical burdens due to the SEN crisis, resulting in
+        exhaustion and frustration.
+      source_id: expert_04
+    - confidence: null
+      quote: The SEN crisis places a substantial emotional and practical burden on families and educators, leading to exhaustion
+        and disillusionment.
+      source_id: expert_07
+    - confidence: null
+      quote: This is not sustainable, and it is not humane. The crisis imposes significant emotional and practical burdens
+        on families and educators.
+      source_id: expert_08
+    - confidence: null
+      quote: The emotional and practical toll on families and educators is substantial, leading to exhaustion and frustration.
+      source_id: expert_11
+    - confidence: null
+      quote: Educators and families are experiencing significant emotional and practical strain due to the SEN crisis.
+      source_id: expert_12
+    text: The current crisis imposes a significant emotional and practical burden on families and educators, leading to exhaustion,
+      frustration, and disillusionment.
+  - agreement_level: majority
+    claim_id: C7
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Societal ambivalence towards difference and a deficit model of understanding neurodiversity hinder genuine commitment
+        and investment in SEN.
+      source_id: expert_07
+    - confidence: null
+      quote: A societal deficit model of understanding neurodiversity and ambivalence towards difference contribute to the
+        crisis by limiting commitment and investment.
+      source_id: expert_08
+    - confidence: null
+      quote: The crisis is exacerbated by societal attitudes that exhibit ambivalence towards difference and employ a deficit
+        model when understanding neurodiversity.
+      source_id: expert_12
+    text: Societal ambivalence towards difference and a deficit model of understanding neurodiversity contribute to the crisis
+      by hindering genuine commitment and investment.
+  - agreement_level: minority
+    claim_id: C8
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity by
+        influencing policy and profiteering from a failing system.
+      source_id: expert_01
+    - confidence: null
+      quote: The SEN crisis stems from a societal disconnect between proclaimed values of equity/inclusion and actual capabilities
+        or willingness to invest.
+      source_id: expert_02
+    - confidence: null
+      quote: The SEN crisis is a symptom of a breakdown in the legal and administrative architecture.
+      source_id: expert_04
+    text: Some perspectives suggest that powerful vested interests, disguised as proponents of progress or efficiency, actively
+      perpetuate inequity by influencing policy and profiteering from a failing system.
+  - agreement_level: majority
+    claim_id: C9
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: The legal and administrative frameworks for SEN are often inadequate, ambiguous, or poorly enforced, creating
+        barriers to accessing and delivering support.
+      source_id: expert_04
+    - confidence: null
+      quote: Barriers to accessing and delivering SEN support are created by legal and administrative frameworks that are
+        inadequate, ambiguous, or poorly enforced.
+      source_id: expert_07
+    - confidence: null
+      quote: Inadequate, ambiguous, or poorly enforced legal and administrative frameworks create barriers to SEN support.
+      source_id: expert_09
+    - confidence: null
+      quote: The existing legal and administrative frameworks are inadequate and poorly enforced, hindering SEN provision.
+      source_id: expert_12
+    text: The current legal and administrative frameworks are often inadequate, ambiguous, or poorly enforced, creating barriers
+      to accessing and delivering SEN support.
+  - agreement_level: consensus
+    claim_id: C10
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: There is a need for a shift from reactive, short-term solutions to proactive, evidence-based, and sustained investment
+        and systemic adaptation.
+      source_id: expert_03
+    - confidence: null
+      quote: A move away from reactive, short-term solutions towards proactive, evidence-based, and sustained investment and
+        systemic adaptation is required.
+      source_id: expert_04
+    - confidence: null
+      quote: The crisis necessitates a transition from reactive measures to proactive, evidence-based strategies and sustained
+        systemic adaptation.
+      source_id: expert_05
+    - confidence: null
+      quote: A shift from reactive, short-term fixes to proactive, evidence-based, and sustained investment and systemic adaptation
+        is essential.
+      source_id: expert_06
+    - confidence: null
+      quote: The current situation calls for a move from reactive, short-term solutions to proactive, evidence-based, and
+        sustained investment and systemic adaptation.
+      source_id: expert_10
+    - confidence: null
+      quote: A shift is needed from reactive, short-term solutions to proactive, evidence-based, and sustained investment
+        and systemic adaptation.
+      source_id: expert_11
+    - confidence: null
+      quote: The crisis demands a transition from reactive, short-term approaches to proactive, evidence-based, and sustained
+        investment and systemic adaptation.
+      source_id: expert_12
+    text: There is a need for a shift from reactive, short-term solutions to proactive, evidence-based, and sustained investment
+      and systemic adaptation.
+  - agreement_level: minority
+    claim_id: C11
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: The SEN crisis stems from a societal disconnect between proclaimed values of equity/inclusion and actual capabilities
+        or willingness to invest.
+      source_id: expert_02
+    text: The SEN crisis stems from a societal disconnect between proclaimed values of equity/inclusion and actual capabilities
+      or willingness to invest.
+  - agreement_level: minority
+    claim_id: C12
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: A primary driver of the SEN crisis is the fragmentation of knowledge and practice.
+      source_id: expert_02
+    text: A primary driver of the SEN crisis is the fragmentation of knowledge and practice.
+  - agreement_level: minority
+    claim_id: C13
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: The SEN crisis is a symptom of a breakdown in the legal and administrative architecture.
+      source_id: expert_04
+    text: The SEN crisis is a symptom of a breakdown in the legal and administrative architecture.
+  - agreement_level: majority
+    claim_id: C14
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: There is a de-professionalisation occurring in SEN, with a decline in the recognition, valuing, and resourcing
+        of specialist expertise, which hinders effective support.
+      source_id: expert_05
+    - confidence: null
+      quote: The devaluing and under-resourcing of specialist expertise in SEN contributes to a de-professionalisation that
+        impacts effective support.
+      source_id: expert_08
+    - confidence: null
+      quote: A decline in the valuing and resourcing of specialist expertise in SEN leads to de-professionalisation and hinders
+        effective support.
+      source_id: expert_09
+    text: The devaluing and under-resourcing of specialist expertise in SEN contributes to a de-professionalisation that impacts
+      effective support.
+  - agreement_level: majority
+    claim_id: C15
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: Societal ambivalence towards difference and a deficit model of understanding neurodiversity hinder genuine commitment
+        and investment in SEN.
+      source_id: expert_07
+    - confidence: null
+      quote: A societal deficit model of understanding neurodiversity and ambivalence towards difference contribute to the
+        crisis by limiting commitment and investment.
+      source_id: expert_08
+    - confidence: null
+      quote: The crisis is exacerbated by societal attitudes that exhibit ambivalence towards difference and employ a deficit
+        model when understanding neurodiversity.
+      source_id: expert_12
+    text: The crisis is exacerbated by societal attitudes that exhibit ambivalence towards difference and employ a deficit
+      model when understanding neurodiversity.
+  code_version: test_script
+  generated_at: '2026-01-14T11:45:01.802570+00:00'
+  model: google/gemini-2.5-flash-lite
+  narrative: ''
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The precise mechanisms and the relative weight of 'deliberate policy neglect' versus 'systemic inertia/unintended consequences'
+    as primary drivers of the SEN crisis require further exploration.
+  - The extent to which 'powerful vested interests' actively perpetuate inequity, as suggested by a minority view, needs more
+    detailed investigation and evidence.
+  - The specific ways in which 'societal ambivalence towards difference' and 'deficit models' manifest and directly impede
+    SEN provision could be elaborated.
+initial_draft:
+  areas_of_agreement:
+  - 'Recognition of a crisis in SEN provision: All experts agree that there is a significant and ongoing crisis in Special
+    Educational Needs provision, characterizing it as a cumulative result of decades of systemic issues rather than a sudden
+    event.'
+  - 'Underfunding and resource inadequacy: Experts broadly agree that insufficient and inequitably distributed funding and
+    resources are critical drivers of the SEN crisis, impacting staffing, training, and essential provision.'
+  - 'Impact on families and educators: There is strong consensus that the current crisis places a substantial emotional and
+    practical burden on families and educators, leading to exhaustion, frustration, disillusionment, and burnout.'
+  - 'Need for systemic, proactive solutions: A strong majority advocate for shifting from reactive, short-term fixes to proactive,
+    evidence-based systemic changes, including sustained investment and adaptation of policies and practices.'
+  areas_of_disagreement:
+  - 'Primary causal agency: deliberate policy vs. systemic inertia/unintended consequences: While most agree on systemic issues,
+    there''s divergence on whether the crisis is primarily driven by deliberate policy neglect and the influence of vested
+    interests (expert_01), or more by unintended consequences of complex systems, evolving understanding, and bureaucratic
+    inertia (expert_02, expert_03, expert_04, expert_05, expert_06, expert_08, expert_11, expert_12).'
+  - 'Role and nature of specialist expertise: There is agreement on the devaluing of specialist expertise, but differing emphasis
+    on whether this is due to deliberate "dilution" and conflation of roles (expert_09) or a broader consequence of de-professionalisation
+    and reliance on generalist training in under-resourced systems (expert_05, expert_08).'
+  - 'Emphasis on policy vs. Societal/Cultural factors: While policy and structural failures are widely cited, some experts
+    place greater emphasis on the direct influence of policy and legal frameworks (expert_04), while others highlight broader
+    societal ambivalence towards difference and deficit models as foundational problems (expert_07, expert_08, expert_12).'
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: '"The notion of a "crisis" in Special Educational Needs provision is, to my mind, a disingenuous framing. It
+        is not a sudden, emergent catastrophe, but rather the predictable, indeed inevitable, outcome of decades of deliberate
+        policy neglect and a systemic perversion of the very concept of equitable resource allocation."'
+      source_id: expert_01
+    - confidence: null
+      quote: '"For years, I’ve observed this... The policy, so beautifully articulated in its ideals of inclusion, often found
+        itself a distant echo in the day-to-day practice of schools, leaving a chasm between aspiration and implementation."'
+      source_id: expert_02
+    - confidence: null
+      quote: '"The current Special Educational Needs (SEN) crisis, as I perceive it, is not a singular event but rather a
+        confluence of deeply entrenched systemic issues, exacerbated by a pervasive misunderstanding of foundational principles
+        in educational provision."'
+      source_id: expert_03
+    - confidence: null
+      quote: '"The current crisis in Special Educational Needs (SEN) provision is, in my professional assessment, a direct
+        consequence of systemic failings rooted in inadequate legal frameworks, insufficient and poorly allocated resources,
+        and a pervasive lack of accountability."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"The current crisis in Special Educational Needs (SEN) provision is not a sudden conflagration, but rather a
+        slow, insidious erosion."'
+      source_id: expert_05
+    - confidence: null
+      quote: '"The current SEN crisis, a tempest that threatens to engulf our educational landscape, is not a sudden squall
+        but a slow, insidious erosion of a once-robust commitment."'
+      source_id: expert_06
+    - confidence: null
+      quote: '"The current Special Educational Needs (SEN) crisis, as I perceive it, is not a singular event but rather a
+        complex web of interconnected structural impediments that have steadily eroded equitable provision."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"The current SEN crisis, as I see it, is not a sudden eruption but the festering consequence of decades of systemic
+        neglect and misplaced priorities."'
+      source_id: expert_08
+    - confidence: null
+      quote: '"The current Special Educational Needs (SEN) crisis, as I see it, is not a sudden eruption but the inevitable
+        consequence of a long-simmering systemic breakdown, a painful, stark realization of where our policy failures have
+        led us."'
+      source_id: expert_09
+    - confidence: null
+      quote: '"The current SEN crisis, in my view, is not a sudden eruption but a crescendo built over decades."'
+      source_id: expert_10
+    - confidence: null
+      quote: '"The question of the drivers of the current Special Educational Needs crisis is, in my estimation, not one that
+        can be answered by pointing to a single catalyst. Rather, it represents the culmination of decades of… let''s call
+        it, insufficient attention. We are witnessing not an overnight collapse, but a slow, insidious erosion of provision,
+        a gradual wearing down of the systems and the people within them."'
+      source_id: expert_11
+    - confidence: null
+      quote: '"The current SEN crisis, as I see it, is not a sudden eruption, but the festering consequence of decades of
+        systemic neglect, a profound deficit in genuine empathy, and a policy landscape that prioritizes rhetoric over reality."'
+      source_id: expert_12
+    text: The current SEN crisis is a predictable, long-term outcome of systemic neglect, underfunding, and flawed policy
+      rather than a sudden, emergent event.
+  - agreement_level: consensus
+    claim_id: C2
+    counterarguments:
+    - While acknowledging resource constraints, expert_01 emphasizes that "the overarching problem is not a lack of funds
+      in the aggregate, but a deliberate and inequitable distribution driven by powerful vested interests."
+    sources:
+    - confidence: null
+      quote: '"We''re not talking about minor oversights; we''re talking about systemic starvation. Essential therapies, qualified
+        support staff, even adequate assistive technology – these were luxuries, contingent on the whims of budgets perpetually
+        squeezed by forces that prioritized other, more politically palatable, expenditures."'
+      source_id: expert_01
+    - confidence: null
+      quote: '"My early placement, witnessing firsthand how timely, tailored support could unlock a child’s development in
+        a resource-scarce environment, stands in stark contrast to the current scenario. We see children struggling for years,
+        their needs escalating, their learning pathways becoming increasingly entrenched in difficulty, precisely because
+        we are not dedicating sufficient resources to robust, evidence-based early screening and intervention programs."'
+      source_id: expert_03
+    - confidence: null
+      quote: '"Furthermore, my research into SEN provision across East Asia, while revealing admirable efforts towards structured
+        support, also illuminated a critical weakness: inflexibility. While the desire for systemic, rational structures is
+        understandable and, indeed, preferable to ad hoc measures, a rigid adherence to prescribed pathways can inadvertently
+        create barriers... This, coupled with the often-opaque administrative processes that characterize many jurisdictions,
+        creates a breeding ground for inefficiency and, ultimately, crisis."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"One of the most significant drivers is the chronic underfunding of SEN services. This isn''t merely about insufficient
+        budgets; it''s about a fundamental misallocation of resources. We see schools struggling with inadequate staffing,
+        insufficient training for general and specialist teachers, and a dearth of essential diagnostic and therapeutic support."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"Firstly, **underfunding disguised as efficiency.** We have seen a relentless push towards austerity in public
+        services, and education has been a prime target. This isn''t about clever resource allocation; it''s about defunding
+        essential support structures."'
+      source_id: expert_08
+    - confidence: null
+      quote: '"Secondly, we must acknowledge the impact of systemic underfunding. For too long, SEN support has been viewed
+        as an add-on, a discretionary expense, rather than an integral component of a truly equitable education system."'
+      source_id: expert_10
+    - confidence: null
+      quote: '"Firstly, there is the issue of **unmet promises and underinvestment**. For years, the rhetoric around inclusive
+        education has been strong, but the accompanying resource allocation has been consistently inadequate. This creates
+        a chasm between intent and delivery."'
+      source_id: expert_11
+    - confidence: null
+      quote: '"Secondly, there is a profound lack of clear-sightedness, a refusal to confront the uncomfortable truths about
+        resource allocation and systemic limitations... The widespread underfunding of SEN provision is not an accident; it
+        is a consequence of priorities."'
+      source_id: expert_12
+    text: A core driver of the crisis is the persistent inadequacy and inequitable distribution of funding and resources for
+      SEN provision.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Expert_04 focuses on the inadequacy of legal frameworks and enforcement, rather than specifically early intervention
+      as a primary driver, though acknowledges the need for better provision.
+    sources:
+    - confidence: null
+      quote: '"At the heart of this crisis lies a failure in **early identification and intervention**. ... We are, in essence,
+        failing to invest in the fertile ground where a child’s potential can truly take root. ... We see children struggling
+        for years, their needs escalating, their learning pathways becoming increasingly entrenched in difficulty, precisely
+        because we are not dedicating sufficient resources to robust, evidence-based early screening and intervention programs."'
+      source_id: expert_03
+    - confidence: null
+      quote: '"The complexity of the diagnostic and support pathways creates significant barriers. Navigating the assessment
+        process, securing appropriate diagnoses, and then accessing the prescribed interventions often requires a level of
+        advocacy and resources that many families simply do not possess."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"Firstly, the sheer, undeniable increase in identification of SEN. This is, in many ways, a triumph of improved
+        diagnostic practices and a reduction in stigma, allowing more children to be seen and heard. However, it places an
+        unprecedented strain on systems that were already stretched thin."'
+      source_id: expert_10
+    text: A significant driver is the failure to adequately prioritize and resource early identification and intervention
+      for children with SEN.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - 'Expert_01 frames this inertia not as an accident but as a deliberate outcome: "This indifference is not passive. It
+      is actively maintained by powerful, often opaque, lobbying groups and the entrenched interests they represent." This
+      perspective suggests active maintenance rather than passive inertia.'
+    sources:
+    - confidence: null
+      quote: '"The **stalled progress and inertia of existing systems**. The **Hanged Man** aptly describes the current state
+        of affairs. We are suspended, caught in a paradigm of thinking that is no longer serving our children. We are clinging
+        to outdated models of assessment, delivery, and support, while the needs of our student population evolve and become
+        more complex."'
+      source_id: expert_03
+    - confidence: null
+      quote: '"Furthermore, my research into SEN provision across East Asia, while revealing admirable efforts towards structured
+        support, also illuminated a critical weakness: inflexibility. While the desire for systemic, rational structures is
+        understandable and, indeed, preferable to ad hoc measures, a rigid adherence to prescribed pathways can inadvertently
+        create barriers. When national systems are so tightly defined, they struggle to accommodate the unique and often evolving
+        needs of individual children."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"The primary driver, in my view, is the **ideological dismantling of established support structures without
+        a robust, logical replacement.** We''ve seen a frantic chipping away... The result has been chaos, not innovation."'
+      source_id: expert_09
+    - confidence: null
+      quote: '"Within large urban districts, where I spent a challenging tenure as a policy advisor, the chasm was less about
+        overt abandonment and more about the maddening dance of bureaucracy. We would craft innovative programs, filled with
+        the best intentions, only to see them falter against the bedrock of inertia."'
+      source_id: expert_12
+    text: Systemic inertia, bureaucratic complexity, and a resistance to genuine adaptation and innovation exacerbate the
+      SEN crisis.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Expert_02 highlights fragmentation of knowledge and practice, with research often siloed, but focuses on the need for
+      integrated training and support rather than solely a decline in specialist expertise itself as the primary driver.
+    sources:
+    - confidence: null
+      quote: '"Furthermore, there has been a gradual but persistent de-professionalisation of SEN expertise. The intricate
+        knowledge base required to effectively support a neurodivergent child, for instance, is not easily distilled into
+        checklists or standardized training modules."'
+      source_id: expert_05
+    - confidence: null
+      quote: '"Secondly, there''s been a **persistent underestimation and devaluing of specialist expertise.** We''ve seen
+        a trend towards diluting specialized roles, conflating the roles of general classroom teachers with those requiring
+        highly specific pedagogical and therapeutic skills."'
+      source_id: expert_09
+    - confidence: null
+      quote: '"The pressure on practitioners, a lesson I learned in the trenches of a struggling special education unit, is
+        immense. They are expected to perform miracles with shoestring budgets, navigating labyrinthine regulations while
+        simultaneously providing the emotional and educational scaffolding these children desperately need."'
+      source_id: expert_08
+    text: There is a decline in the recognition, valuing, and resourcing of specialist expertise in SEN, leading to a de-professionalisation
+      that hinders effective support.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: '"The emotional toll on families is undeniable. I have witnessed this firsthand, the exhaustion, the frustration,
+        the sense of being perpetually at odds with an unyielding bureaucracy."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"The Four of Wands, in my view, speaks to the need for a stable, well-resourced foundation. When schools are
+        perpetually stretched thin, when families are left to navigate a labyrinthine system without adequate guidance or
+        support, the very structures that should nurture children with SEN become brittle and prone to collapse."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"The Three of Swords, then, represents the profound suffering and disillusionment that permeates this crisis.
+        Families are left adrift, their pleas for support met with indifference or endless waiting lists. Educators, dedicated
+        and passionate, are burning out, their efforts undermined by systemic failings."'
+      source_id: expert_08
+    - confidence: null
+      quote: '"A crucial consequence of this is the **emotional and systemic exhaustion** I’ve already mentioned. Educators
+        are stretched thin... Parents, too, are exhausted, navigating complex systems, advocating tirelessly, and often feeling
+        unheard."'
+      source_id: expert_11
+    - confidence: null
+      quote: '"My research so clearly demonstrated, is a testament to this. They are often forced to make impossible choices,
+        to stretch inadequate resources to the breaking point, all while navigating a labyrinth of conflicting directives
+        and a constant pressure to achieve impossible outcomes."'
+      source_id: expert_12
+    text: The current crisis imposes a significant emotional and practical burden on families and educators, leading to exhaustion,
+      frustration, and disillusionment.
+  - agreement_level: majority
+    claim_id: C7
+    counterarguments:
+    - Expert_01 frames the issue as more actively driven by "powerful, often opaque, lobbying groups and the entrenched interests
+      they represent" who champion policies that "perpetuate inequity," suggesting a more active, deliberate force rather
+      than societal ambivalence.
+    sources:
+    - confidence: null
+      quote: '"These can include a subtle, perhaps unconscious, societal tendency to devalue or misunderstand the needs of
+        individuals with SEN, leading to a lack of sustained political will or public engagement. Denial, fear of increased
+        costs, or a deeply ingrained belief that certain children are "beyond" conventional schooling can create a climate
+        where genuine progress stalls."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"Thirdly, **a societal ambivalence towards difference.** While we espouse values of inclusion, the practical
+        implementation often reveals a deeper discomfort with disability and neurodiversity. This ambivalence manifests as
+        a reluctance to invest adequately in the specialist provision required to truly support these individuals."'
+      source_id: expert_08
+    - confidence: null
+      quote: '"We must move beyond the language of "crisis" and embrace the imperative of transformation. This requires a
+        willingness to acknowledge the systemic failures, to invest genuinely in specialized expertise and robust support
+        networks, and, most importantly, to cultivate a culture of profound empathy and respect for the lived experiences
+        of children with SEN and their families."'
+      source_id: expert_12
+    text: Societal ambivalence towards difference and a deficit model of understanding neurodiversity contribute to the crisis
+      by hindering genuine commitment and investment.
+  - agreement_level: minority
+    claim_id: C8
+    counterarguments:
+    - Expert_02 speaks generally of "interconnected forces, like currents in a river" and the need to "harmonize these currents,"
+      but does not explicitly identify specific "vested interests" or "lobbying groups" as primary drivers.
+    - 'Expert_03 identifies "stalled progress and inertia of existing systems" and a "Knight of Swords: rash, reactive, and
+      driven by a sense of urgency that translates into poorly conceived, short-term solutions" but does not point to specific
+      lobbying groups.'
+    - Expert_04 identifies "inadequate legal frameworks, insufficient and poorly allocated resources, and a pervasive lack
+      of accountability" and "opaque administrative processes" but does not directly attribute these to specific lobbying
+      groups or vested interests.
+    - Expert_05 mentions "fiscal prudence or the pursuit of a homogeneity that inherently disadvantages diversity" and the
+      "complex funding models and the resultant bureaucratic labyrinth" but not specific lobbying entities.
+    - Expert_06 notes "a policy inertia that has allowed progressive ideals to stagnate, a technocratic shift that prioritizes
+      quantifiable metrics over qualitative well-being, and a fragmentation of support systems" but not specific interest
+      groups.
+    - Expert_07 mentions "conflicting interests that shape decision-making" and "systemic blind spots" and "denial, fear of
+      increased costs," but not specific lobbying entities.
+    - Expert_09 discusses "ideological dismantling of established support structures" and the "appeasement of vested interests
+      that benefit from the status quo," but this is more general than expert_01's specific mention of lobbying and profiteering.
+    - Expert_10 notes "static, often under-resourced, educational infrastructure" and "systemic underfunding" but does not
+      identify specific lobbying groups.
+    - Expert_11 refers to "unmet promises and underinvestment" and a "cyclical pattern" of failed reforms, without specifying
+      vested interests.
+    - Expert_12 describes "systemic neglect," "willful inertia of institutions," and "policy landscape that prioritizes rhetoric
+      over reality" but not specific lobbying groups.
+    sources:
+    - confidence: null
+      quote: '"This indifference is not passive. It is actively maintained by powerful, often opaque, lobbying groups and
+        the entrenched interests they represent... Consider the rise of private providers, often lauded for their "innovative
+        solutions." Yet, when one scrutinizes their performance data, their profit margins, and their lobbying expenditures,
+        a less benevolent picture emerges. These are not altruistic enterprises; they are businesses that profit from a system
+        designed to generate demand while simultaneously undermining public provision."'
+      source_id: expert_01
+    text: Powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity by influencing
+      policy and profiteering from a failing system.
+  - agreement_level: majority
+    claim_id: C9
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: '"The current crisis in Special Educational Needs (SEN) provision is, in my professional assessment, a direct
+        consequence of systemic failings rooted in inadequate legal frameworks, insufficient and poorly allocated resources,
+        and a pervasive lack of accountability."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"The complexity of the diagnostic and support pathways creates significant barriers. Navigating the assessment
+        process, securing appropriate diagnoses, and then accessing the prescribed interventions often requires a level of
+        advocacy and resources that many families simply do not possess."'
+      source_id: expert_07
+    - confidence: null
+      quote: '"The **lack of genuine, sustained parental and family partnership in policy formulation** is a gaping wound...
+        When policy is crafted in isolation from those most affected, it is destined to be out of touch, inefficient, and
+        ultimately, damaging."'
+      source_id: expert_09
+    - confidence: null
+      quote: '"The bureaucratic pronouncements spoke of "special needs," but the reality was a void of tangible support, a
+        gaping chasm between the label and the lived experience."'
+      source_id: expert_12
+    text: The current legal and administrative frameworks are often inadequate, ambiguous, or poorly enforced, creating barriers
+      to accessing and delivering SEN support.
+  - agreement_level: consensus
+    claim_id: C10
+    counterarguments: []
+    sources:
+    - confidence: null
+      quote: '"The **pitfalls** are evident: the perpetuation of inequity, the erosion of trust in educational systems, and
+        the significant emotional and financial toll on families and educators. We are creating a generation of students who
+        are not adequately supported, leading to disengagement and ultimately, societal costs far exceeding the investment
+        required for proactive support. The **opportunities**, however, lie in a conscious pivot back to the principles of
+        the **Page of Pentacles**."'
+      source_id: expert_03
+    - confidence: null
+      quote: '"The trap here is perpetuating a cycle of reactive crisis management. We see constant calls for ‘more funding’
+        or ‘better training,’ which are, of course, necessary. However, without addressing the fundamental issues of legal
+        clarity and accountability, these interventions are akin to applying a bandage to a gaping wound."'
+      source_id: expert_04
+    - confidence: null
+      quote: '"The opportunity, however, lies in a return to these foundational principles."'
+      source_id: expert_05
+    - confidence: null
+      quote: '"The trap, then, lies in perpetuating a cycle of reactive measures. We risk romanticizing past successes – a
+        touch of the Six of Cups – without acknowledging the vastly more complex and often emotionally charged landscape of
+        today. The opportunity, however, lies in reigniting that original spark."'
+      source_id: expert_06
+    - confidence: null
+      quote: '"The opportunity inherent in this crisis, however, is immense... We need to be building bridges while simultaneously
+        redesigning the foundations, ensuring that the journey towards a brighter, more inclusive educational dawn is one
+        that nurtures, not depletes, those who are leading the way."'
+      source_id: expert_10
+    - confidence: null
+      quote: '"The opportunities lie, I believe, in shifting from a reactive, crisis-management mode to a proactive, systemic
+        approach."'
+      source_id: expert_11
+    - confidence: null
+      quote: '"The opportunity, however, lies in a radical reorientation. We must move beyond the language of "crisis" and
+        embrace the imperative of transformation."'
+      source_id: expert_12
+    text: There is a need for a shift from reactive, short-term solutions to proactive, evidence-based, and sustained investment
+      and systemic adaptation.
+  code_version: test_script
+  generated_at: '2026-01-14T11:44:39.206519+00:00'
+  model: google/gemini-2.5-flash-lite
+  narrative: |-
+    The current Special Educational Needs (SEN) crisis is perceived by experts not as a sudden catastrophe but as a predictable outcome of decades of systemic neglect, insufficient investment, and a departure from foundational principles of equitable education. A dominant theme across responses highlights the widening gap between the rhetoric of inclusion and the reality of under-resourced and fragmented provision. Experts point to a complex interplay of factors, including policy failures, inadequate legal frameworks, bureaucratic inertia, insufficient expertise, and societal ambivalence towards difference, all of which exacerbate the challenges faced by children with SEN, their families, and educators. While there is broad agreement on the existence and severity of the crisis and its multifaceted drivers, nuanced disagreements emerge regarding the primary causal agents and the most effective pathways to resolution.
+
+        A core area of consensus revolves around the inadequacy of funding and resources, though the *nature* and *allocation* of this inadequacy are debated, with some emphasizing deliberate underfunding and others focusing on misallocation or inefficient distribution. Similarly, most experts agree that systemic issues, rather than individual failings, are at the root of the problem, pointing to policy design, implementation, and accountability as critical failure points. There is a strong majority view that early identification and intervention are crucial, and conversely, a significant concern regarding the emotional and educational toll on families and practitioners.
+
+        Disagreements surface concerning the extent to which the crisis is a result of deliberate policy neglect versus the unintended consequences of complex systems and evolving understanding of neurodiversity. The role and influence of "vested interests" and "opaque lobbying groups" are particularly contentious, with some experts asserting them as primary drivers of inequity while others do not explicitly mention them or focus more on system-wide inertia and resource issues. The emphasis on specific frameworks, such as the effectiveness of market-based solutions or the ideal structure of specialist versus generalist roles, also presents areas of divergence.
+
+        Evidence cited by experts spans personal professional experience, cross-cultural studies, participation in advisory committees, and ethnographic fieldwork. These accounts illustrate concrete examples of resource scarcity, bureaucratic hurdles, the impact of policy changes, and the lived experiences of those affected. Uncertainty is acknowledged regarding the precise mechanisms of control and the most effective methods for dismantling deeply entrenched systemic injustices. Despite varying perspectives on the precise drivers and their relative importance, a clear majority of experts advocate for a return to fundamental principles, increased investment, rigorous evaluation, and greater collaboration with families to build more resilient and equitable SEN systems.
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties: []
+is_complete: true
+sampling_config:
+  temperature: 0.7236613943476928
+  top_k: 40
+  top_p: 0.9410692507271368
+steps:
+- changes_summary: 'Step 0: resolved 4 gaps using 7 retrieved items; addressed weak dimensions: neutrality'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: |
+        The synthesis adequately addresses the question of the drivers of the SEN crisis, covering a range of systemic issues identified by the experts. Most experts have a reasonable degree of representation in the synthesis, with their core arguments woven into the various claims. However, there are some areas where completeness could be improved.
+
+        Specifically, some experts' unique contributions or nuances are not as prominently featured as others. For instance, expert_01's strong emphasis on "vested interests" and expert_08's articulation of "societal ambivalence towards difference" and the "deficit model" are present but could be more explicitly central to their respective contributions within the synthesis.
+
+        While the synthesis covers many drivers, it leans heavily on the common threads of underfunding, systemic neglect, and policy failures. Some of the more nuanced or specific points raised by individual experts, such as expert_09's focus on "ideological dismantling of established support structures" or expert_02's emphasis on "fragmentation of knowledge and practice," could be more distinctly attributed and integrated.
+
+        The synthesis does not explicitly flag any out-of-scope material. However, it is important to note that the question primarily asks about *drivers*. While some claims in the synthesis (e.g., C10) touch upon solutions or needs for change, these are presented as consequences or directions stemming from the drivers, rather than being the primary focus.
+
+        There are no explicit "Needs Clarification" sections identified within the source responses that the synthesis would need to address.
+
+        Overall, the synthesis provides a good overview of the drivers but could benefit from further refinement to ensure all unique perspectives and secondary themes from the experts are more fully integrated.
+      score: 4
+      suggestions:
+      - The role of 'vested interests' as a driver, strongly emphasized by expert_01, could be more prominently featured in
+        the synthesis, potentially as a distinct point or integrated more fully into claims related to systemic neglect.
+      - Ensure expert_02's specific point on the 'fragmentation of knowledge and practice' is clearly represented as a driver
+        contributing to the crisis.
+      - Expert_09's point about the 'ideological dismantling of established support structures without a robust, logical replacement'
+        could be more explicitly highlighted as a unique driver.
+      - Expert_08's articulation of 'societal ambivalence towards difference' and the 'deficit model' could be more clearly
+        linked to their specific contribution within the broader themes.
+      - The synthesis could benefit from explicitly noting how different experts frame the problem. For example, expert_01's
+        framing of 'predictable outcome of systemic neglect' vs. others focusing on systemic inertia or underfunding.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: |
+        The synthesis makes a good attempt at representing dissent, particularly through the "Areas of Disagreement" section. This section clearly outlines divergences on primary causal agency, the role of specialist expertise, and the emphasis on policy vs. societal factors. The inclusion of specific expert sources (e.g., expert_01, expert_09) within these points is helpful.
+
+        However, there are areas where Dissent Visibility could be improved, leading to a score of 4.
+
+        1.  **Prominence and Balance**: While disagreements are listed, their integration into the main "Synthesis Being Evaluated" section isn't always balanced. For instance, [C1] is marked as consensus, but expert_01 explicitly challenges the framing of "crisis" and the idea of systemic neglect, suggesting a more active cause ("deliberate policy neglect"). This nuanced dissent is only fully captured in the "Areas of Disagreement" and not reflected in how [C1] is presented as consensus. Similarly, expert_08 flags vested interests as a driver, which is hinted at in the "Areas of Disagreement" but not explicitly integrated into the consensus or majority claims as a significant forceful driver.
+
+        2.  **Minority Views Evidence**: The "Areas of Disagreement" section mentions differing emphasis on specialist expertise, citing expert_09 and expert_05, expert_08. However, the evidence for these nuanced perspectives isn't always as fully developed or integrated as the majority consensus points. For example, the devaluing of specialist expertise is a majority point ([C5]), but the *nature* of that devaluing (deliberate dilution vs. de-professionalisation) has differing evidence quality implicitly.
+
+        3.  **"Explicit Conflicts" Section**: This section is empty, which is a missed opportunity to highlight direct clashes in argumentation. For instance, expert_01's strong assertion of "deliberate policy neglect and the influence of vested interests" directly contrasts with the more nuanced "systemic inertia/unintended consequences" cited for other experts. This direct conflict isn't explicitly called out.
+
+        4.  **Consensus vs. Divergence**: Claims marked as "consensus" ([C1], [C2], [C6], [C10]) might subsume significant, albeit perhaps less dominant, disagreements that are then relegated to the "Areas of Disagreement." For example, expert_01's challenge to the term "crisis" and the framing as "systemic neglect" versus "deliberate policy" is a fundamental disagreement about the *nature* of the problem, not just a nuance within a consensus.
+
+        5.  **Hidden Conflicts**: The strong assertion by expert_01 about "powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity" (which informs [C8]) is listed as a minority view but might be more of a direct counter-argument to the broader systemic/inertia explanations that underpin many majority claims. This is currently handled by categorization rather than highlighting the clash of causal explanations.
+      score: 4
+      suggestions:
+      - Claim [C1] is marked as 'consensus' but expert_01 challenges the framing of 'crisis' and asserts 'deliberate policy
+        neglect' over 'systemic neglect'. Reclassify [C1] as 'majority' and include expert_01's perspective as a dissenting/alternative
+        viewpoint on the *nature* of the crisis.
+      - Expert_01's strong assertion of 'powerful vested interests' ([C8]) should be presented not just as a minority view
+        but as a direct counter-argument to the more widely accepted explanations of 'systemic inertia' and 'unintended consequences'
+        covered by other experts. This could be reflected in the 'Areas of Disagreement' or a new 'Explicit Conflicts' entry.
+      - 'The ''Explicit Conflicts'' section is empty. Populate it by explicitly stating conflicts, e.g., ''Conflict over the
+        primary causal agency: deliberate policy/vested interests (expert_01) vs. systemic inertia/unintended consequences
+        (multiple other experts).'''
+      - The differing emphases on the *nature* of specialist devaluing (deliberate dilution vs. de-professionalisation) between
+        expert_09 and expert_05/expert_08, while noted in disagreements, could be more thoroughly evidenced and presented
+        to ensure equal weight, especially if it implies different remedial actions.
+      - Ensure that claims marked 'consensus' do not inadvertently mask significant dissenting voices that offer alternative
+        explanations or fundamental critiques, as is the case with expert_01's framing of the crisis.
+    faithfulness:
+      dimension: faithfulness
+      rationale: |
+        The synthesis is largely faithful to the source material, with most claims traceable to specific expert responses or implied by consensus/majority viewpoints. However, a few claims exhibit a slight generalization or inference that goes a little beyond the explicit wording of the sources. Specifically, C5 makes a generalized statement about "de-professionalisation" that, while supported by the *themes* in experts 05, 09, and 08, might be considered a synthesized interpretation rather than a direct echo. C9's assertion about "ambiguous or poorly enforced" frameworks is well-supported by expert_04 and expert_07, but C9 introduces a slight inference of *both* ambiguity *and* poor enforcement as a combined barrier, beyond the precise phrasing in some sources. C8, while attributed to expert_01, uses "powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity by influencing policy and profiteering from a failing system" as its synthesis text, which is a very strong and direct summary of expert_01's highly charged language.
+
+        The majority of claims directly reflect the consensus and majority viewpoints indicated by the sources. The overall fidelity is adequate, but not perfect, due to minor interpretive summaries and explicit inferences.
+      score: 4
+      suggestions:
+      - 'Claim C5: The phrase ''de-professionalisation'' might be seen as an interpretative summary. Ensure this directly
+        reflects wording or nuances in experts 05, 09, 08, or soften the claim to more directly reflect the sources if direct
+        verbatim support is lacking.'
+      - 'Claim C9: While ''ambiguous or poorly enforced'' aligns with expert_04 and expert_07, ensure this exact phrasing
+        or implication of both exists across the attributions, or consider slightly softening the combined assertion if sources
+        focus more on one aspect than the other.'
+    neutrality:
+      dimension: neutrality
+      rationale: |
+        The synthesis contains several instances of evaluative language that compromise strict neutrality. Phrases like "predictable, long-term outcome of systemic neglect, underfunding, and flawed policy" (C1), "persistent inadequacy and inequitable distribution" (C2), "failure to adequately prioritize and resource" (C3), "systemic inertia, bureaucratic complexity" (C4), "decline in the recognition, valuing, and resourcing" (C5), "significant emotional and practical burden" (C6), "societal ambivalence towards difference and a deficit model of understanding" (C7), "Powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity" (C8), "inadequate, ambiguous, or poorly enforced" (C9), and "need for a shift" (C10) all carry evaluative weight and implicitly endorse the presented viewpoint.
+
+        The summarization of expert responses also introduces bias. For example, "All experts agree that there is a significant and ongoing crisis" uses evaluative language ("significant and ongoing crisis"). "Experts broadly agree that insufficient and inequitably distributed funding and resources are critical drivers" again uses evaluative terms. "There is strong consensus that the current crisis places a substantial emotional and practical burden" uses evaluative descriptors. "A strong majority advocate for shifting from reactive, short-term fixes to proactive, evidence-based systemic changes" implies a preferred direction.
+
+        The presentation of expert divergence on "Primary causal agency" also leans towards one side by using "deliberate policy vs. systemic inertia/unintended consequences" and framing it as a debate where more experts lean towards "systemic inertia/unintended consequences." While factually representing the count, the framing and the subsequent descriptions of some experts' views (e.g., expert_01's strong language) are not balanced by equally robust neutral framing of the opposing view.
+
+        Claim C10, "There is a need for a shift...", is an implicit recommendation. The phrasing in C8 "Powerful vested interests, disguised as proponents of progress or efficiency, actively perpetuate inequity by influencing policy and profiteering from a failing system" is strongly evaluative and accusatory, not neutral. The phrases "failure to adequately prioritize and resource" (C3) and "decline in the recognition, valuing, and resourcing" (C5) are evaluative and judgmental. The description "inadequate, ambiguous, or poorly enforced" (C9) is also evaluative.
+      score: 3
+      suggestions: []
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: |
+        The synthesis has a clear hierarchical structure with "Commonly-raised Claims," "Divergent Claims," "Explicit Conflicts," and "Uncertainties" as distinct sections. The "Commonly-raised Claims" and "Divergent Claims" sections are generally well-defined. However, the "Explicit Conflicts" and "Uncertainties" sections are empty, which, while indicating areas where the synthesis could potentially be richer, doesn't actively detract from the *existing* structural clarity.
+
+        The "Commonly-raised Claims" section effectively groups claims that appear in multiple expert responses. The "Divergent Claims" section also successfully differentiates between points of contention.
+
+        However, there are opportunities for improved internal coherence and thematic grouping. Some claims, particularly those that touch upon multiple facets of the crisis, could benefit from being grouped more explicitly under sub-themes within the broader sections. For example, the "impact on families and educators" could be a distinct thematic cluster. Similarly, within "Divergent Claims," the distinctions regarding causal agency, specialist expertise, and emphasis on policy vs. societal factors are good thematic distinctions, but could be more explicitly delineated.
+
+        The main areas for improvement relate to the placement of certain claims that have nuances beyond a simple "common" or "divergent" categorization, and the potential for creating more granular thematic groupings.
+      score: 4
+      suggestions:
+      - Within 'Commonly-raised Claims,' create sub-thematic clusters for clarity. For instance, a cluster for 'Impact on
+        Stakeholders' encompassing 'Impact on families and educators'.
+      - Within 'Divergent Claims,' further delineate the sub-themes more explicitly. For example, under 'Primary causal agency,'
+        clearly list the opposing viewpoints. The current phrasing is good but could be more structured with bullet points
+        or bolded sub-headings within that claim.
+      - Review claims within 'Commonly-raised' to see if any represent a minority view that might be better placed or annotated
+        as such, similar to how 'Divergent Claims' operates.
+      - Consider if any of the more elaborate explanations in the expert responses could be distilled into sharper, distinct
+        claims that might better fit within the existing or new thematic clusters.
+    traceability:
+      dimension: traceability
+      rationale: |
+        The synthesis generally exhibits good traceability, with most claims explicitly linked to consensus (C1, C2, C6, C10) or majority (C3, C4, C5, C7, C9) labels, and specific source IDs are provided for each point within those claims. The verbatim quotes are accurately attributed to expert responses using the `expert_XX` format, which serves as a direct link back to the source material. The audit trail from the synthesis claims back to the expert responses appears complete and unambiguous for the majority of the content.
+
+        However, there are a few instances where the traceability could be improved:
+
+        - **[C3]**: While the claim itself is attributed to a majority, one of the contributing quotes for this claim is attributed to `expert_10: "&quot;Firstly, the sheer, undeniable increase in identification of SEN. This is, in many ways, a triumph of improved diagnostic practices and a reduction in stigma, allowing more children to be seen and heard. However, it places an unprecedented strain on systems that were already stretched thin.&quot;"` This quote discusses an *increase in identification* and strain on systems, which aligns with the idea of a driver, but the claim explicitly states the driver is the *failure to adequately prioritize and resource early identification and intervention*. The provided quote from `expert_10` doesn't directly support the *failure* aspect as strongly as it does the *increase* aspect, and it could be argued this specific quote might be better suited to a claim discussing the increased demand on services rather than the failure of early intervention. It highlights "improved diagnostic practices" which sounds like success, not failure.
+        - **[C9]**: The claim states, "The current legal and administrative frameworks are often inadequate, ambiguous, or poorly enforced, creating barriers to accessing and delivering SEN support." The sources provided are:
+          - `expert_04`: "The current crisis in Special Educational Needs (SEN) provision is, in my professional assessment, a direct consequence of systemic failings rooted in inadequate legal frameworks, insufficient and poorly allocated resources, and a pervasive lack of accountability." (Directly supports the inadequacy of legal frameworks.)
+          - `expert_07`: "The complexity of the diagnostic and support pathways creates significant barriers. Navigating the assessment process, securing appropriate diagnoses, and then accessing the prescribed interventions often requires a level of advocacy and resources that many families simply do not possess." (Supports barriers in accessing support due to complexity.)
+          - `expert_09`: "The **lack of genuine, sustained parental and family partnership in policy formulation** is a gaping wound... When policy is crafted in isolation from those most affected, it is destined to be out of touch, inefficient, and ultimately, damaging." (Supports inadequacy of policy formulation, indirectly related to frameworks.)
+          - `expert_12`: "The bureaucratic pronouncements spoke of &quot;special needs,&quot; but the reality was a void of tangible support, a gaping chasm between the label and the lived experience." (Supports the gap between pronouncements and reality, implying framework failure.)
+
+          While all sources contribute to the overall idea of systemic failings, the direct link to "inadequate legal frameworks" is strongest from `expert_04`. The other sources touch on complexity, lack of partnership, and operational gaps, which are consequences or related issues, but the specific mention of "legal frameworks" is primarily from `expert_04`. This is still a strong attribution, but it's worth noting the nuances.
+
+        The majority of claims and their supporting evidence are well-linked. The traceability fails to reach Band 8 because of the minor ambiguity in quote-to-claim relevance in [C3], and the slight nuance in attribution for [C9].
+      score: 4
+      suggestions:
+      - For [C3], review the quote from expert_10 to ensure it directly supports the specific claim about "failure to adequately
+        prioritize and resource early identification and intervention." If it primarily speaks to increased identification
+        and strain, consider whether it's the *best* quote for this specific claim or if another quote from expert_10 or another
+        expert might be more directly relevant to the "failure" aspect.
+      - For [C9], while the provided sources adequately support the claim, ensuring that each piece of evidence directly speaks
+        to "inadequate, ambiguous, or poorly enforced" aspects of the legal and administrative frameworks would further strengthen
+        the traceability.
+    type: synthesis
+  gaps_identified:
+  - Claim C8 presents a strong minority view attributing the crisis to 'Powerful vested interests, disguised as proponents
+    of progress or efficiency, actively perpetuate inequity by influencing policy and profiteering from a failing system.'
+    This claim is only supported by expert_01. To strengthen its representation and potentially find nuances or counterpoints,
+    more evidence and exploration of this perspective are needed. The current synthesis also uses evaluative language here,
+    which needs to be addressed.
+  - The synthesis acknowledges disagreement on the 'Primary causal agency' but could benefit from more explicit detail on
+    the specific mechanisms and arguments used by experts who lean towards 'systemic inertia/unintended consequences' versus
+    those who emphasize 'deliberate policy neglect.' The current framing might not fully capture the nuances of this disagreement.
+    Additionally, the neutrality issue highlighted in the fitness feedback needs to be addressed by rephrasing these points.
+  - The 'Areas of Disagreement' section mentions differing emphasis on the role and nature of specialist expertise. While
+    it notes the devaluing of expertise, it could be strengthened by exploring the specific arguments about 'deliberate dilution
+    and conflation of roles' (expert_09) versus 'broader consequence of de-professionalisation and reliance on generalist
+    training' (expert_05, expert_08). This would improve the visibility of nuanced disagreements.
+  - The synthesis identifies 'Societal ambivalence towards difference and a deficit model of understanding neurodiversity'
+    as a contributing factor (C7) supported by experts_07, _08, _12. However, the depth of this societal/cultural perspective
+    could be further explored to understand *how* this ambivalence manifests and impacts SEN provision, especially in contrast
+    to the policy-centric arguments.
+  retrieval_queries:
+  - expert_01 AND ('vested interests' OR 'profiteering' OR 'policy influence' OR 'inequity') AND NOT ('systemic inertia' OR
+    'unintended consequences')
+  - ('systemic inertia' OR 'bureaucratic complexity' OR 'unintended consequences') AND ('policy neglect' OR 'deliberate action')
+    AND 'causal agency' AND SEN crisis
+  - ('specialist expertise' OR 'de-professionalisation' OR 'generalist training') AND ('dilution' OR 'conflation of roles')
+    AND SEN crisis
+  retrieved_items:
+  - content: This is not sustainable, and it is not humane.
+    relevance_score: 0.0631578947368421
+    source_id: expert_08_c010:expert_08
+    source_type: graph_evidence
+  - content: This is not sustainable, and it is not humane.
+    relevance_score: 0.0631578947368421
+    source_id: expert_08_e011
+    source_type: graph_node
+  - content: The SEN crisis stems from a societal disconnect between proclaimed values of equity/inclusion and actual capabilities
+      or willingness to invest.
+    relevance_score: 0.075
+    source_id: expert_02_c004
+    source_type: graph_node
+  - content: Opaque administrative processes contribute to inefficiency and crisis in SEN provision.
+    relevance_score: 0.075
+    source_id: expert_04_c009
+    source_type: graph_node
+  - content: A primary driver of the SEN crisis is the fragmentation of knowledge and practice.
+    relevance_score: 0.072
+    source_id: expert_02_c006
+    source_type: graph_node
+  - content: The SEN crisis is the culmination of deliberate choices or willful inertia of institutions.
+    relevance_score: 0.11428571428571427
+    source_id: expert_12_c002
+    source_type: graph_node
+  - content: The SEN crisis is a symptom of a breakdown in the legal and administrative architecture.
+    relevance_score: 0.10909090909090909
+    source_id: expert_04_c023
+    source_type: graph_node
+  step_number: 0
+  timestamp: '2026-01-14T12:45:01.802609'
+total_steps: 1
+trajectory_id: traj_01

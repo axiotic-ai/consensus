@@ -34,7 +34,7 @@ class NarrativeDraftGenerator:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def generate(
+    async def generate(
         self,
         question: str,
         responses: Sequence[Synthesis],  # We treat the Synthesis as the "response" source
@@ -50,8 +50,7 @@ class NarrativeDraftGenerator:
         import asyncio
         
         synthesis = responses[0]  # We expect a single synthesis object as input context
-        drafts: list[str] = []
-
+        
         async def generate_single_draft(i: int):
             # Reuse the narrative_merge template or a specific draft template
             # Ideally we use a dedicated draft template
@@ -62,17 +61,8 @@ class NarrativeDraftGenerator:
             response = await self._llm_client.a_generate(prompt)
             return response.content.strip()
 
-        async def run_parallel():
-            tasks = [generate_single_draft(i) for i in range(n_drafts)]
-            return await asyncio.gather(*tasks)
-
-        try:
-            drafts = asyncio.run(run_parallel())
-        except Exception as e:
-            logger.error("Narrative generation failed: %s", e)
-            raise
-
-        return drafts
+        tasks = [generate_single_draft(i) for i in range(n_drafts)]
+        return await asyncio.gather(*tasks)
 
 
 class NarrativeDenoiser:
@@ -88,7 +78,7 @@ class NarrativeDenoiser:
         self._prompt_renderer = prompt_renderer
         self._context_synthesis = context_synthesis
 
-    def identify(
+    async def identify(
         self,
         draft: str,
         fitness_feedback: str | None = None,
@@ -104,7 +94,7 @@ class NarrativeDenoiser:
             fitness_feedback=fitness_feedback
         )
         
-        response = self._llm_client.generate(prompt, sampling=sampling)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
         
         # Parse gaps from XML response
         gaps = []
@@ -122,7 +112,7 @@ class NarrativeDenoiser:
             
         return gaps
 
-    def resolve(
+    async def resolve(
         self,
         draft: str,
         gaps: list[IdentifiedGap],
@@ -144,7 +134,7 @@ class NarrativeDenoiser:
             fitness_feedback=fitness_feedback
         )
         
-        response = self._llm_client.generate(prompt, sampling=sampling)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
         return response.content.strip()
 
 
@@ -155,7 +145,7 @@ class NarrativeMerger:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def merge(self, candidates: Sequence[DiffusionState[str]]) -> str:
+    async def merge(self, candidates: Sequence[DiffusionState[str]]) -> str:
         """Merge multiple narrative drafts into a final version."""
         if not candidates:
             raise ValueError("No narrative candidates")
@@ -166,7 +156,7 @@ class NarrativeMerger:
         narratives = [s.current_draft for s in candidates]
         
         prompt = renderer.render(narratives=narratives)
-        response = self._llm_client.generate(prompt)
+        response = await self._llm_client.a_generate(prompt)
         
         return response.content.strip()
 

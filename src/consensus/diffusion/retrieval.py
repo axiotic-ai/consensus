@@ -36,7 +36,7 @@ class HybridRetriever:
         self._graph_weight = graph_weight
         self._response_weight = response_weight
 
-    def retrieve(
+    async def retrieve(
         self,
         query: str,
         top_k: int,
@@ -258,7 +258,7 @@ class HybridRetriever:
 class GraphOnlyRetriever:
     """Retrieves only from the argumentation graph."""
 
-    def retrieve(
+    async def retrieve(
         self,
         query: str,
         top_k: int,
@@ -276,7 +276,7 @@ class GraphOnlyRetriever:
 class ResponseOnlyRetriever:
     """Retrieves only from raw expert responses."""
 
-    def retrieve(
+    async def retrieve(
         self,
         query: str,
         top_k: int,
@@ -292,13 +292,13 @@ class ResponseOnlyRetriever:
             # Use HybridRetriever logic for prose responses directly
             # since _retrieve_from_responses expects structured ExpertResponse
             hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
-            return hybrid.retrieve(query, top_k, graph=None, responses=responses)
+            return await hybrid.retrieve(query, top_k, graph=None, responses=responses)
 
         # Check for Synthesis objects (duck typing or isinstance check)
         # Synthesis has claims but they are Claim objects, not strings
         if responses and hasattr(responses[0], "claims") and hasattr(responses[0], "areas_of_agreement"):
             hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
-            return hybrid.retrieve(query, top_k, graph=None, responses=responses)
+            return await hybrid.retrieve(query, top_k, graph=None, responses=responses)
 
         hybrid = HybridRetriever(graph_weight=0.0, response_weight=1.0)
         return hybrid._retrieve_from_responses(query, list(responses))[:top_k]

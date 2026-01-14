@@ -67,3 +67,40 @@ def save_yaml(data: Any, path: Union[str, Path]) -> None:
         )
 
 
+def parse_yaml_block(text: str) -> str:
+    """Extract YAML content from markdown code fences.
+
+    Handles both ```yaml and ``` code blocks, as well as plain YAML.
+
+    Args:
+        text: Text that may contain YAML in code fences.
+
+    Returns:
+        Extracted YAML content.
+
+    Examples:
+        >>> parse_yaml_block("```yaml\\nkey: value\\n```")
+        'key: value'
+        >>> parse_yaml_block("key: value")
+        'key: value'
+    """
+    # Try to find ```yaml block
+    if "```yaml" in text:
+        start = text.find("```yaml") + 7
+        end = text.find("```", start)
+        if end > start:
+            return text[start:end].strip()
+
+    # Try to find ``` block (generic)
+    if "```" in text:
+        start = text.find("```") + 3
+        # Skip language identifier if present
+        newline = text.find("\n", start)
+        if newline > start:
+            start = newline + 1
+        end = text.find("```", start)
+        if end > start:
+            return text[start:end].strip()
+
+    # Assume entire response is YAML
+    return text.strip()

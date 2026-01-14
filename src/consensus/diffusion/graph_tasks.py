@@ -58,7 +58,7 @@ class GraphDraftGenerator:
         self._prompt_renderer = prompt_renderer
         self._code_version = code_version
 
-    def generate(
+    async def generate(
         self,
         question: str,
         responses: Sequence[ExpertResponse],
@@ -89,16 +89,14 @@ class GraphDraftGenerator:
             logger.info("Generating graph extraction draft %d/%d", i + 1, n_drafts)
             
             # Phase 1: Map (Extract from each expert in parallel)
-            async def extract_all_responses():
-                tasks = []
-                for j, response in enumerate(responses):
-                    expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
-                    logger.info("  [%d/%d] Queueing extraction for %s", j + 1, len(responses), expert_id)
-                    tasks.append(self._a_extract_single_expert(question, response, i))
-                return await asyncio.gather(*tasks)
+            tasks = []
+            for j, response in enumerate(responses):
+                expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
+                logger.info("  [%d/%d] Queueing extraction for %s", j + 1, len(responses), expert_id)
+                tasks.append(self._a_extract_single_expert(question, response, i))
 
             # Run parallel extraction
-            expert_graphs = asyncio.run(extract_all_responses())
+            expert_graphs = await asyncio.gather(*tasks)
             
             # Log results
             for j, graph in enumerate(expert_graphs):
@@ -114,7 +112,7 @@ class GraphDraftGenerator:
             # Only resolve if we have multiple experts
             if len(responses) > 1:
                 logger.info("Resolving cross-expert relationships...")
-                final_graph = self._resolve_relationships(question, merged_graph)
+                final_graph = await self._resolve_relationships(question, merged_graph)
                 logger.info("  Resolution complete: %d nodes, %d edges", len(final_graph.nodes), len(final_graph.edges))
             else:
                 final_graph = merged_graph
@@ -296,7 +294,7 @@ class GraphDraftGenerator:
             edges=tuple(all_edges),
         )
 
-    def _resolve_relationships(
+    async def _resolve_relationships(
         self,
         question: str,
         graph: ArgumentationGraph,
@@ -316,7 +314,7 @@ class GraphDraftGenerator:
             claims=claims_data
         )
 
-        llm_response = self._llm_client.generate(prompt)
+        llm_response = await self._llm_client.a_generate(prompt)
         
         return self._apply_resolution(graph, llm_response.content)
 
@@ -456,25 +454,71 @@ class GraphDenoiser:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def identify(
+    async def identify(
         self,
         draft: ArgumentationGraph,
         fitness_feedback: str | None = None,
         sampling: SamplingConfig | None = None,
     ) -> list[IdentifiedGap]:
-        """Identify gaps in the current graph.
+        """Identify gaps in the current graph using LLM analysis.
 
-        Gaps include:
-        - Claims without sufficient evidence
-        - Missing support/attack edges
-        - Overly broad (non-atomic) claims
-        - Potential missing claims from source material
+        Uses gap_identify.mustache template to generate targeted queries
+        for missing content, weak evidence, or structural issues.
 
         Args:
             draft: Current graph draft.
-            fitness_feedback: Optional feedback (unused in heuristic identifier).
-            sampling: Optional sampling (unused in heuristic identifier).
+            fitness_feedback: Optional fitness evaluation feedback.
+            sampling: Optional sampling configuration.
 
+        Returns:
+            List of identified gaps with retrieval queries.
+        """
+        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.summarise.template_utils import format_graph_for_template
+        
+        template_path = self._prompt_renderer.template_path.parent / "gap_identify.mustache"
+        renderer = PromptRenderer(template_path)
+        
+        context: dict[str, Any] = {
+            "draft": format_graph_for_template(draft),
+        }
+        
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+        
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+        
+        # Parse YAML response
+        try:
+            yaml_content = parse_yaml_block(response.content)
+            import yaml as pyyaml
+            data = pyyaml.safe_load(yaml_content)
+            
+            if not isinstance(data, dict) or "gaps" not in data:
+                logger.warning("Gap identification returned invalid format, using heuristic fallback")
+                return self._heuristic_identify(draft)
+            
+            gaps = []
+            for item in data["gaps"]:
+                if isinstance(item, dict) and "description" in item and "query" in item:
+                    gaps.append(IdentifiedGap(
+                        description=item["description"],
+                        query=item["query"]
+                    ))
+            
+            return gaps if gaps else self._heuristic_identify(draft)
+            
+        except Exception as e:
+            logger.warning("Failed to parse gap identification output: %s, using heuristic fallback", e)
+            return self._heuristic_identify(draft)
+    
+    def _heuristic_identify(self, draft: ArgumentationGraph) -> list[IdentifiedGap]:
+        """Fallback heuristic gap identification when LLM fails.
+        
+        Args:
+            draft: Current graph draft.
+            
         Returns:
             List of identified gaps with queries.
         """
@@ -505,7 +549,7 @@ class GraphDenoiser:
         # Wrap as IdentifiedGap objects (using description as query for now)
         return [IdentifiedGap(description=g, query=g) for g in gaps]
 
-    def resolve(
+    async def resolve(
         self,
         draft: ArgumentationGraph,
         gaps: list[IdentifiedGap],
@@ -513,18 +557,131 @@ class GraphDenoiser:
         fitness_feedback: str | None = None,
         sampling: SamplingConfig | None = None,
     ) -> ArgumentationGraph:
-        """Perform one denoising step on the graph.
+        """Perform one denoising step on the graph using LLM synthesis.
 
-        Uses retrieved context to add missing nodes, improve evidence linking,
-        and refine claim atomicity.
+        Uses gap_resolve.mustache to intelligently integrate retrieved content
+        into the graph structure.
 
         Args:
             draft: Current graph draft.
-            gaps: Identified gaps (unused in heuristic resolver).
+            gaps: Identified gaps from identify step.
             retrieved: Context retrieved for this step.
-            fitness_feedback: Optional feedback (unused).
-            sampling: Optional sampling (unused).
+            fitness_feedback: Optional fitness evaluation feedback.
+            sampling: Optional sampling configuration.
 
+        Returns:
+            Refined graph.
+        """
+        from consensus.io.yaml_io import parse_yaml_block
+        from consensus.summarise.template_utils import format_graph_for_template
+        
+        # If no retrieved content, return draft unchanged
+        if not retrieved:
+            return draft
+        
+        template_path = self._prompt_renderer.template_path.parent / "gap_resolve.mustache"
+        renderer = PromptRenderer(template_path)
+        
+        # Format retrieved results for template
+        retrieved_data = [
+            {
+                "source_id": r.source_id,
+                "source_type": r.source_type,
+                "content": r.content
+            }
+            for r in retrieved
+        ]
+        
+        # Format gaps for template
+        gaps_data = [
+            {"description": g.description, "query": g.query}
+            for g in gaps
+        ]
+        
+        context: dict[str, Any] = {
+            "draft": format_graph_for_template(draft),
+            "gaps": gaps_data,
+            "retrieved": retrieved_data,
+        }
+        
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+        
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+        
+        # Parse YAML response to get refined graph
+        try:
+            yaml_content = parse_yaml_block(response.content)
+            import yaml as pyyaml
+            data = pyyaml.safe_load(yaml_content)
+            
+            if not isinstance(data, dict):
+                logger.warning("Gap resolution returned invalid format, using heuristic fallback")
+                return self._heuristic_resolve(draft, retrieved)
+            
+            # Parse nodes
+            nodes: list[GraphNode] = []
+            if "nodes" in data and isinstance(data["nodes"], list):
+                for node_data in data["nodes"]:
+                    evidence_refs = []
+                    if "evidence" in node_data and isinstance(node_data["evidence"], list):
+                        for ev in node_data["evidence"]:
+                            if isinstance(ev, dict) and "source_id" in ev and "quote" in ev:
+                                evidence_refs.append(SourceReference(
+                                    source_id=ev["source_id"],
+                                    quote=ev["quote"]
+                                ))
+                    
+                    nodes.append(GraphNode(
+                        node_id=node_data.get("node_id", f"n_{uuid.uuid4().hex[:6]}"),
+                        node_type=node_data.get("node_type", "claim"),  # type: ignore
+                        text=node_data.get("text", ""),
+                        sources=tuple(node_data.get("sources", [])),
+                        evidence=tuple(evidence_refs)
+                    ))
+            
+            # Parse edges
+            edges: list[GraphEdge] = []
+            if "edges" in data and isinstance(data["edges"], list):
+                for edge_data in data["edges"]:
+                    edges.append(GraphEdge(
+                        edge_id=edge_data.get("edge_id", f"e_{uuid.uuid4().hex[:6]}"),
+                        edge_type=edge_data.get("edge_type", "supports"),  # type: ignore
+                        from_node=edge_data.get("from_node", ""),
+                        to_node=edge_data.get("to_node", ""),
+                        sources=tuple(edge_data.get("sources", [])),
+                        evidence=()
+                    ))
+            
+            return ArgumentationGraph(
+                schema_version=draft.schema_version,
+                study_id=draft.study_id,
+                round_id=draft.round_id,
+                question_id=draft.question_id,
+                generated_at=datetime.now(timezone.utc),
+                model=draft.model,
+                prompt_version=draft.prompt_version,
+                code_version=draft.code_version,
+                nodes=tuple(nodes),
+                edges=tuple(edges),
+            )
+            
+        except Exception as e:
+            logger.warning("Failed to parse gap resolution output: %s, using heuristic fallback", e)
+            return self._heuristic_resolve(draft, retrieved)
+    
+    def _heuristic_resolve(
+        self,
+        draft: ArgumentationGraph,
+        retrieved: list[RetrievalResult],
+    ) -> ArgumentationGraph:
+        """Fallback heuristic gap resolution when LLM fails.
+        
+        Args:
+            draft: Current graph draft.
+            retrieved: Retrieved content.
+            
         Returns:
             Refined graph.
         """
@@ -595,7 +752,7 @@ class GraphMerger:
         """
         self._similarity_threshold = similarity_threshold
 
-    def merge(
+    async def merge(
         self,
         candidates: Sequence[DiffusionState[ArgumentationGraph]],
     ) -> ArgumentationGraph:

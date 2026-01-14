@@ -68,7 +68,7 @@ class SynthesisContext(Protocol):
 class SynthesisStrategy(Protocol):
     """Protocol for synthesis strategies."""
 
-    def run(
+    async def run(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
@@ -106,7 +106,7 @@ class DiffusionStrategy:
         self._ttd_config = ttd_config
         self._artefacts_dir = artefacts_dir
 
-    def run(
+    async def run(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
@@ -127,7 +127,7 @@ class DiffusionStrategy:
 
         # Stage 1: Extract argumentation graph via TTD
         logger.info("Stage 1: Argumentation graph extraction")
-        graph = self._extract_graph(context, responses, checkpoint_manager)
+        graph = await self._extract_graph(context, responses, checkpoint_manager)
         logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
 
         # Fill in context fields
@@ -146,7 +146,7 @@ class DiffusionStrategy:
 
         # Stage 2: Generate synthesis via TTD (using graph for retrieval)
         logger.info("Stage 2: Generating synthesis from graph")
-        synthesis = self._generate_synthesis(context, responses, graph, checkpoint_manager)
+        synthesis = await self._generate_synthesis(context, responses, graph, checkpoint_manager)
         logger.info(
             "Synthesis generation complete. Claims=%d, Agreements=%d, Disagreements=%d",
             len(synthesis.claims),
@@ -156,7 +156,7 @@ class DiffusionStrategy:
 
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
-        narrative = self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
+        narrative = await self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
         logger.info("Narrative generation complete. Length=%d", len(narrative))
 
         # Fill in context fields and narrative
@@ -178,7 +178,7 @@ class DiffusionStrategy:
 
         return PipelineResult(graph=graph, synthesis=synthesis)
 
-    def _extract_graph(
+    async def _extract_graph(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
@@ -228,7 +228,7 @@ class DiffusionStrategy:
             fitness_evaluator=fitness_evaluator,
         )
 
-        return ttd.run(
+        return await ttd.run(
             question=context.question_text,
             responses=responses,
             graph=None,
@@ -237,7 +237,7 @@ class DiffusionStrategy:
             artefact_type="graph",
         )
 
-    def _generate_synthesis(
+    async def _generate_synthesis(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
@@ -288,7 +288,7 @@ class DiffusionStrategy:
             fitness_evaluator=fitness_evaluator,
         )
 
-        return ttd.run(
+        return await ttd.run(
             question=context.question_text,
             responses=responses,
             graph=graph,
@@ -297,7 +297,7 @@ class DiffusionStrategy:
             artefact_type="synthesis",
         )
 
-    def _generate_narrative_ttd(
+    async def _generate_narrative_ttd(
         self,
         context: SynthesisContext,
         synthesis: Synthesis,
@@ -351,7 +351,7 @@ class DiffusionStrategy:
             fitness_evaluator=fitness_evaluator,
         )
 
-        return ttd.run(
+        return await ttd.run(
             question=context.question_text,
             responses=[synthesis], # type: ignore[list-item]
             graph=None,
@@ -374,7 +374,7 @@ class SinglePromptStrategy:
         # For SinglePrompt, we expect prompts_dir to allow reaching summarise/v1/main.mustache.
         self._renderer = PromptRenderer(prompts_dir / "summarise" / "v1" / "main.mustache")
 
-    def run(
+    async def run(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
@@ -387,7 +387,7 @@ class SinglePromptStrategy:
             response_count=len(responses),
         )
 
-        llm_response = self._llm_client.generate(prompt)
+        llm_response = await self._llm_client.a_generate(prompt)
         
         try:
             xml_content = extract_xml_block(llm_response.content)
@@ -482,7 +482,7 @@ class CommitteeStrategy:
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         pass
 
-    def run(
+    async def run(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],

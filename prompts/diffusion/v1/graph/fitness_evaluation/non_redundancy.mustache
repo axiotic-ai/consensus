@@ -81,18 +81,24 @@ rationale: |
   - Quote the similar texts and explain why they're redundant or distinct
   - Note patterns (e.g., same claim from different sources duplicated)>
 suggestions:
-  - "<Actionable merge, e.g., 'Merge c001 (\"Funding is insufficient\") and c005 (\"Resources are inadequate\") - semantically equivalent; prefer c001 wording'>"
-  - "<Specify which node to keep and why>"
+  - "Merge c001 and c005: semantically equivalent (Funding vs Resources). Prefer c001 wording."
+  - "Drop c003 as a duplicate of c002."
 redundant_clusters:
   - cluster_id: "R1"
     nodes: ["c001", "c005"]
-    explanation: "<Why these are semantically equivalent>"
+    explanation: "Both claims address insufficient funding."
   - cluster_id: "R2"
     nodes: ["c003", "c007", "c012"]
-    explanation: "<Why these should be merged>"
+    explanation: "All are variations of 'need more training'."
 preserved_distinctions:
-  - "<Note any apparent overlaps that should NOT be merged, e.g., 'c002 and c004 use similar language but differ in scope (national vs local)'>"
+  - "c002 and c004 use similar language but differ in scope (national vs local)."
 ```
+
+**YAML Formatting Rules**:
+1. Always valid YAML.
+2. For `rationale`, use the block scalar `|` to allow multi-line text without quoting issues.
+3. For `suggestions` and `preserved_distinctions`, avoid double quotes `"` inside the strings. Use single quotes `'` if needed.
+4. Ensure indentation is consistent (2 spaces).
 
 **Remember**: Your feedback guides the next generation toward concise, non-redundant representation. Be specific about what to merge and what nuance to preserve.
 

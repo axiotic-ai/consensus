@@ -45,7 +45,7 @@ class DraftGenerator(Protocol[T]):
     through the denoising process.
     """
 
-    def generate(
+    async def generate(
         self,
         question: str,
         responses: Sequence[ExpertResponse],
@@ -115,7 +115,7 @@ class Retriever(Protocol):
     or both (hybrid retrieval).
     """
 
-    def retrieve(
+    async def retrieve(
         self,
         query: str,
         top_k: int,
@@ -149,7 +149,7 @@ class GapIdentifier(Protocol[T]):
     is missing or weak, and generates targeted retrieval queries.
     """
 
-    def identify(
+    async def identify(
         self,
         draft: T,
         fitness_feedback: str | None = None,
@@ -177,7 +177,7 @@ class GapResolver(Protocol[T]):
     then produces a refined draft with gaps filled.
     """
 
-    def resolve(
+    async def resolve(
         self,
         draft: T,
         gaps: list[IdentifiedGap],
@@ -261,7 +261,7 @@ class Merger(Protocol[T]):
     parallel evolution trajectories.
     """
 
-    def merge(self, candidates: Sequence[DiffusionState[T]]) -> T:
+    async def merge(self, candidates: Sequence[DiffusionState[T]]) -> T:
         """Merge multiple candidates into a single artefact.
 
         Args:

@@ -53,7 +53,7 @@ class LLMGapIdentifier(Generic[T]):
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def identify(
+    async def identify(
         self,
         draft: T,
         fitness_feedback: str | None = None,
@@ -76,7 +76,7 @@ class LLMGapIdentifier(Generic[T]):
         )
 
         # Call LLM with optional sampling config
-        response = self._llm_client.generate(prompt, sampling=sampling)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
 
         # Parse the response
         return self._parse_gaps(response.content)
@@ -140,7 +140,7 @@ class PassthroughGapIdentifier(Generic[T]):
         """
         self._identify_fn = identify_fn
 
-    def identify(
+    async def identify(
         self,
         draft: T,
         fitness_feedback: str | None = None,
@@ -186,7 +186,7 @@ class LLMGapResolver(Generic[T]):
         self._prompt_renderer = prompt_renderer
         self._output_parser = output_parser
 
-    def resolve(
+    async def resolve(
         self,
         draft: T,
         gaps: list[IdentifiedGap],
@@ -234,7 +234,7 @@ class LLMGapResolver(Generic[T]):
         )
 
         # Call LLM with optional sampling config
-        response = self._llm_client.generate(prompt, sampling=sampling)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
 
         # Parse the output into the artefact type
         try:
@@ -262,7 +262,7 @@ class PassthroughGapResolver(Generic[T]):
         """
         self._denoise_fn = denoise_fn
 
-    def resolve(
+    async def resolve(
         self,
         draft: T,
         gaps: list[IdentifiedGap],

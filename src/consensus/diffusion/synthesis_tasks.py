@@ -8,7 +8,7 @@ argumentation graph.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Sequence, Literal
+from typing import Any, Sequence, Literal
 import uuid
 
 from consensus.config import SamplingConfig
@@ -52,7 +52,7 @@ class SynthesisDraftGenerator:
         self._prompt_renderer = prompt_renderer
         self._code_version = code_version
 
-    def generate(
+    async def generate(
         self,
         question: str,
         responses: Sequence[ExpertResponse],
@@ -73,8 +73,6 @@ class SynthesisDraftGenerator:
         """
         import asyncio
 
-        drafts: list[Synthesis] = []
-
         async def generate_single_draft(i: int):
             # Generate synthesis via LLM
             prompt = self._prompt_renderer.render(
@@ -93,18 +91,8 @@ class SynthesisDraftGenerator:
                 draft_index=i,
             )
 
-        async def run_parallel_generation():
-            tasks = [generate_single_draft(i) for i in range(n_drafts)]
-            return await asyncio.gather(*tasks)
-
-        try:
-            drafts = asyncio.run(run_parallel_generation())
-        except Exception:
-            # In production, we might log this and continue, or fail.
-            # For now, let's allow it to fail the pipeline if a draft fails.
-            raise
-
-        return drafts
+        tasks = [generate_single_draft(i) for i in range(n_drafts)]
+        return await asyncio.gather(*tasks)
 
     def _parse_synthesis(
         self,
@@ -249,25 +237,73 @@ class SynthesisDenoiser:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
 
-    def identify(
+    async def identify(
         self,
         draft: Synthesis,
         fitness_feedback: str | None = None,
         sampling: SamplingConfig | None = None,
     ) -> list[IdentifiedGap]:
-        """Identify gaps in the current synthesis.
+        """Identify gaps in the current synthesis using LLM analysis.
 
-        Gaps include:
-        - Claims with weak evidence
-        - Missing counterarguments
-        - Uncategorised claims
-        - Potential missing uncertainties
+        Uses gap_identify.mustache template to generate targeted queries
+        for missing evidence, counterarguments, or structural issues.
 
         Args:
             draft: Current synthesis draft.
-            fitness_feedback: Optional feedback (unused).
-            sampling: Optional sampling (unused).
+            fitness_feedback: Optional fitness evaluation feedback.
+            sampling: Optional sampling configuration.
 
+        Returns:
+            List of identified gaps with retrieval queries.
+        """
+        from consensus.io.yaml_io import parse_yaml_block
+        import logging
+        
+        logger = logging.getLogger(__name__)
+        
+        template_path = self._prompt_renderer.template_path.parent / "gap_identify.mustache"
+        renderer = PromptRenderer(template_path)
+        
+        context: dict[str, Any] = {
+            "draft": format_synthesis_for_template(draft),
+        }
+        
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+        
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+        
+        # Parse YAML response
+        try:
+            yaml_content = parse_yaml_block(response.content)
+            import yaml as pyyaml
+            data = pyyaml.safe_load(yaml_content)
+            
+            if not isinstance(data, dict) or "gaps" not in data:
+                logger.warning("Gap identification returned invalid format, using heuristic fallback")
+                return self._heuristic_identify(draft)
+            
+            gaps = []
+            for item in data["gaps"]:
+                if isinstance(item, dict) and "description" in item and "query" in item:
+                    gaps.append(IdentifiedGap(
+                        description=item["description"],
+                        query=item["query"]
+                    ))
+            
+            return gaps if gaps else self._heuristic_identify(draft)
+            
+        except Exception as e:
+            logger.warning("Failed to parse gap identification output: %s, using heuristic fallback", e)
+            return self._heuristic_identify(draft)
+    
+    def _heuristic_identify(self, draft: Synthesis) -> list[IdentifiedGap]:
+        """Fallback heuristic gap identification when LLM fails.
+        
+        Args:
+            draft: Current synthesis draft.
+            
         Returns:
             List of identified gaps with queries.
         """
@@ -296,7 +332,7 @@ class SynthesisDenoiser:
         # Wrap as IdentifiedGap objects (using description as query for now)
         return [IdentifiedGap(description=g, query=g) for g in gaps]
 
-    def resolve(
+    async def resolve(
         self,
         draft: Synthesis,
         gaps: list[IdentifiedGap],
@@ -304,18 +340,128 @@ class SynthesisDenoiser:
         fitness_feedback: str | None = None,
         sampling: SamplingConfig | None = None,
     ) -> Synthesis:
-        """Perform one denoising step on the synthesis.
+        """Perform one denoising step on the synthesis using LLM synthesis.
 
-        Uses retrieved context and fitness feedback to strengthen evidence,
-        add counterarguments, and improve claim coverage.
+        Uses gap_resolve.mustache to intelligently integrate retrieved content
+        into the synthesis structure.
 
         Args:
             draft: Current synthesis draft.
-            gaps: Identified gaps (unused).
+            gaps: Identified gaps from identify step.
             retrieved: Context retrieved for this step.
-            fitness_feedback: Optional feedback (unused).
-            sampling: Optional sampling (unused).
+            fitness_feedback: Optional fitness evaluation feedback.
+            sampling: Optional sampling configuration.
 
+        Returns:
+            Refined synthesis.
+        """
+        from consensus.io.yaml_io import parse_yaml_block
+        import logging
+        
+        logger = logging.getLogger(__name__)
+        
+        # If no retrieved content, return draft unchanged
+        if not retrieved:
+            return draft
+        
+        template_path = self._prompt_renderer.template_path.parent / "gap_resolve.mustache"
+        renderer = PromptRenderer(template_path)
+        
+        # Format retrieved results for template
+        retrieved_data = [
+            {
+                "source_id": r.source_id,
+                "source_type": r.source_type,
+                "content": r.content
+            }
+            for r in retrieved
+        ]
+        
+        # Format gaps for template
+        gaps_data = [
+            {"description": g.description, "query": g.query}
+            for g in gaps
+        ]
+        
+        context: dict[str, Any] = {
+            "draft": format_synthesis_for_template(draft),
+            "gaps": gaps_data,
+            "retrieved": retrieved_data,
+        }
+        
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+        
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+        
+        # Parse YAML response to get refined synthesis
+        try:
+            yaml_content = parse_yaml_block(response.content)
+            import yaml as pyyaml
+            data = pyyaml.safe_load(yaml_content)
+            
+            if not isinstance(data, dict):
+                logger.warning("Gap resolution returned invalid format, using heuristic fallback")
+                return self._heuristic_resolve(draft, retrieved)
+            
+            # Parse claims
+            claims: list[Claim] = []
+            if "claims" in data and isinstance(data["claims"], list):
+                for claim_data in data["claims"]:
+                    sources = []
+                    if "sources" in claim_data and isinstance(claim_data["sources"], list):
+                        for src in claim_data["sources"]:
+                            if isinstance(src, dict) and "source_id" in src and "quote" in src:
+                                sources.append(SourceReference(
+                                    source_id=src["source_id"],
+                                    quote=src["quote"]
+                                ))
+                    
+                    claims.append(Claim(
+                        claim_id=claim_data.get("claim_id", f"C{len(claims)}"),
+                        text=claim_data.get("text", ""),
+                        sources=tuple(sources),
+                        agreement_level=claim_data.get("agreement_level", "divided"),  # type: ignore
+                        counterarguments=tuple(claim_data.get("counterarguments", []))
+                    ))
+            
+            # Parse other sections
+            areas_of_agreement = tuple(data.get("areas_of_agreement", []))
+            areas_of_disagreement = tuple(data.get("areas_of_disagreement", []))
+            uncertainties = tuple(data.get("uncertainties", []))
+            
+            return Synthesis(
+                schema_version=draft.schema_version,
+                study_id=draft.study_id,
+                round_id=draft.round_id,
+                question_id=draft.question_id,
+                generated_at=datetime.now(timezone.utc),
+                model=draft.model,
+                prompt_version=draft.prompt_version,
+                code_version=draft.code_version,
+                claims=tuple(claims),
+                areas_of_agreement=areas_of_agreement,
+                areas_of_disagreement=areas_of_disagreement,
+                uncertainties=uncertainties,
+                narrative="",  # Narrative filled in Stage 3
+            )
+            
+        except Exception as e:
+            logger.warning("Failed to parse gap resolution output: %s, using heuristic fallback", e)
+            return self._heuristic_resolve(draft, retrieved)
+    
+    def _heuristic_resolve(
+        self,
+        draft: Synthesis,
+        retrieved: list[RetrievalResult],
+    ) -> Synthesis:
+        """Fallback heuristic gap resolution when LLM fails.
+        
+        Args:
+            draft: Current synthesis draft.
+            retrieved: Retrieved content.
+            
         Returns:
             Refined synthesis.
         """
@@ -374,6 +520,7 @@ class SynthesisDenoiser:
             areas_of_agreement=draft.areas_of_agreement,
             areas_of_disagreement=draft.areas_of_disagreement,
             uncertainties=tuple(new_uncertainties),
+            narrative="",
         )
 
     def _texts_related(self, text1: str, text2: str, threshold: float = 0.2) -> bool:
@@ -393,7 +540,7 @@ class SynthesisMerger:
     reconciling conflicts in agreement levels.
     """
 
-    def merge(
+    async def merge(
         self,
         candidates: Sequence[DiffusionState[Synthesis]],
     ) -> Synthesis:

@@ -120,7 +120,7 @@ class SynthesisPipeline:
         else:
             raise ValueError(f"Unknown synthesis method: {method}")
 
-    def run(
+    async def run(
         self,
         context: PipelineContext,
         responses: Sequence[ExpertResponse],
@@ -134,10 +134,10 @@ class SynthesisPipeline:
         Returns:
             The generated synthesis artefact.
         """
-        result = self.run_full(context, responses)
+        result = await self.run_full(context, responses)
         return result.synthesis
 
-    def run_full(
+    async def run_full(
         self,
         context: PipelineContext,
         responses: Sequence[ExpertResponse],
@@ -152,7 +152,7 @@ class SynthesisPipeline:
             PipelineResult with graph and synthesis.
         """
         # Adapt PipelineContext to SynthesisContext (they match structurally)
-        return self._strategy.run(context, responses) # type: ignore[arg-type]
+        return await self._strategy.run(context, responses) # type: ignore[arg-type]
 
     def output_path(self, context: PipelineContext, artefact_type: str = "synthesis") -> Path:
         """Compute the versioned output path for an artefact.
