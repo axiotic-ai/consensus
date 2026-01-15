@@ -1,0 +1,602 @@
+current_draft:
+  text: |-
+    A perspective held by some experts frames the current Special Educational Needs and Disabilities (SEN) situation as a consequence of decades of perceived systemic neglect, institutional inertia, and shifts in priorities. Contributing factors frequently acknowledged by experts include insufficient funding, workforce shortages, and an increasing complexity and prevalence of SEN needs. The de-professionalisation or devaluing of specialist expertise, alongside a loss of momentum, are also noted as significant contributors.
+
+    Experts describe the traditional model of schooling as presenting challenges in adapting to the flexibility and individualized approaches needed for SEN learners. Furthermore, a perceived lack of genuine parental and family partnership in policy formulation is seen by some as exacerbating the problem. The complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading to bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are also points raised by some experts. This perspective frames the SEN situation as reflective of systemic issues and a disconnect between stated values of equity and inclusion and actual investment or capability.
+
+    However, nuanced disagreements exist regarding the precise nature and causality of these systemic issues. On the issue of funding, some experts point to chronic underfunding and resource scarcity, while others argue the primary problem is deliberate inequitable distribution driven by vested interests. Similarly, while systemic failings are acknowledged, debate exists on whether these stem from unintentional breakdown, bureaucratic inertia, and governance failures, or from deliberate policy neglect and exploitation. Expert_01, for instance, rejects the framing of the situation as a "crisis," viewing it instead as a predictable outcome of deliberate policy neglect and an exploitation of the vulnerable. This contention extends to legal and policy frameworks, with differing views on whether they are fundamentally inadequate or if issues lie in their implementation and accountability.
+
+    Further uncertainties persist regarding the drivers of increased SEN identification; some attribute it to a rise in prevalence, while others suggest improved diagnostic practices and reduced stigma. The effectiveness of interventions such as increased funding or training is questioned by some experts, who argue they are insufficient without addressing fundamental issues of legal clarity and accountability. Some experts also critique accountability frameworks, league tables, and quantifiable metrics for potentially failing to capture SEN needs or incentivizing a narrow focus. The "ideological dismantling of established support structures" is highlighted by some as a significant driver or point of contention. Experts highlight that early intervention in SEN has the potential for substantial returns, impacting human potential and societal well-being. The precise weighting and interplay of these drivers remain subjects of varied interpretation, leading to uncertainty about the most effective interventions and the long-term effectiveness of current policy directions.
+  type: narrative
+initial_draft:
+  text: |-
+    The expert consultation on the Special Educational Needs and Disabilities (SEN) crisis reveals a broad consensus on several fundamental drivers, while also highlighting significant areas of debate and lingering uncertainties. A majority of experts agree that the current situation is not an isolated event but a predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities. Key agreed-upon factors include insufficient funding, workforce shortages characterized by a lack of appropriately trained staff, and an increasing complexity and prevalence of SEN needs that place greater demands on the system. The de-professionalisation or devaluing of specialist expertise, alongside a loss of momentum and detachment from original altruistic ideals, are also widely recognized as contributing to the crisis. Experts concur that the traditional model of schooling struggles to accommodate the flexibility and individualized approaches essential for SEN learners, and that a perceived lack of genuine parental and family partnership in policy formulation exacerbates the problem. The complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading to bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are also points of widespread agreement. Ultimately, there is a consensus that the SEN crisis is a symptom of systemic neglect and a deficit in understanding the fundamental requirements for nurturing every child's potential, a societal disconnect between stated values of equity and inclusion and actual investment or capability.
+
+    However, significant divisions emerge regarding the precise nature and causality of these systemic issues. While many acknowledge funding challenges, there is a divergence of opinion on whether the primary issue is chronic underfunding and resource scarcity, or deliberate inequitable distribution driven by vested interests and policy neglect. Similarly, while systemic failures are broadly accepted, debate exists on whether these stem from unintentional breakdown, bureaucratic inertia, and governance failures, or from deliberate policy neglect, exploitation, and the prioritization of vested interests. Expert_01, for instance, explicitly rejects the framing of the situation as a "crisis," viewing it instead as a predictable outcome of deliberate policy neglect and an exploitation of the vulnerable. This contention extends to the legal and policy frameworks, with some arguing for their fundamental inadequacy and others suggesting issues lie in implementation or accountability. The precise weighting and interplay of these various drivers remain subjects of varied interpretation, leading to uncertainty about the most effective interventions. Furthermore, the extent to which increased identification of SEN needs reflects a genuine rise in prevalence versus improved diagnostic practices and reduced stigma is also a point of debate. Lingering uncertainties also surround the long-term effectiveness of current policy directions and the precise causal relationships between identified drivers and their impact on the SEN system.
+  type: narrative
+is_complete: true
+sampling_config:
+  temperature: 0.5400337997376421
+  top_k: 20
+  top_p: 0.8395746790646091
+steps:
+- changes_summary: 'Step 0: resolved 14 gaps using 0 retrieved items; addressed weak dimensions: completeness, neutrality,
+    structural_clarity, traceability'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: ''
+      score: 3
+      suggestions:
+      - Expand on the disagreements regarding funding, explicitly stating the divergence between arguments of chronic underfunding/scarcity
+        versus misallocation driven by vested interests (as indicated in Claims C2, C11, C15, C50).
+      - Elaborate on the debate surrounding the legal and policy frameworks, detailing the differing views on whether they
+        are fundamentally inadequate or if the issues lie in implementation and accountability (as indicated in Claims C4,
+        C6, C38, C44, C7, C17).
+      - Incorporate the specific uncertainty regarding the balance between a genuine rise in SEN prevalence vs. improved diagnostic
+        practices and reduced stigma contributing to increased identification rates (as indicated in Claims C22, C10_new,
+        C17).
+      - Add the claim about the substantial return on investment for early intervention in SEN, noting its impact on human
+        potential and societal well-being (as indicated in Claims C17, C29, C35_new).
+      - Explicitly mention the "ideological dismantling of established support structures" as a point of contention or a significant
+        driver discussed in the synthesis (as indicated in Claims C14, C32_new).
+      - Detail the critique of accountability frameworks, league tables, and quantifiable metrics, and how they may not adequately
+        capture SEN needs or incentivize a narrow focus, as a point of disagreement (as indicated in Claims C11_new, C16_new).
+      - Incorporate the uncertainty about the precise causal relationships between drivers and their impact on the SEN system,
+        and the long-term effectiveness of current policy directions (as indicated in Uncertainties section).
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: ''
+      score: 4
+      suggestions:
+      - 'The opening sentence should immediately signal that there are significant areas of debate and disagreement, rather
+        than leading with "broad consensus." For example: "The expert consultation on the Special Educational Needs and Disabilities
+        (SEN) crisis reveals significant areas of debate and lingering uncertainties alongside points of agreement."'
+      - 'Explicitly frame the counter-argument of Expert_01 (and similar views) as a fundamental challenge to the "crisis"
+        narrative, rather than just another point of debate. For instance: "A significant counter-perspective, articulated
+        by Expert_01, challenges the very notion of a "crisis," framing the situation instead as a predictable outcome of
+        deliberate policy neglect and exploitation of vulnerable individuals."'
+      - 'When discussing drivers like funding and systemic failures, directly link the points of contention to the "divided"
+        or "contested" claims from the synthesis, e.g., "While many acknowledge funding challenges, significant divisions
+        emerge: some experts point to chronic underfunding and resource scarcity (C1), others argue the primary issue is inequitable
+        distribution driven by vested interests and policy neglect (C2, C15)."'
+      - Ensure that the language used to describe disagreements ("divergence of opinion," "debate exists") is consistently
+        applied and not overshadowed by terms indicating strong agreement ("concur," "agree").
+      - Consider explicitly stating that the precise weighting and interplay of drivers remain subjects of varied interpretation,
+        as noted in the uncertainty section of the synthesis.
+    faithfulness:
+      dimension: faithfulness
+      rationale: ''
+      score: 4
+      suggestions:
+      - The phrase "are also widely recognized as contributing to the crisis" in the first paragraph, while generally supported
+        by the synthesis, could be slightly more precise by indicating which specific claims make this recognition "wide"
+        or "broad" if possible, or by softening the certainty if the aggregate view is not uniformly "wide" across all cited
+        claims for those specific factors.
+      - The phrase "Ultimately, there is a consensus that the SEN crisis is a symptom of systemic neglect and a deficit in
+        understanding the fundamental requirements for nurturing every child's potential, a societal disconnect between stated
+        values of equity and inclusion and actual investment or capability" in the first paragraph synthesizes multiple claims.
+        While accurate, ensuring that the "societal disconnect" aspect is clearly linked to established claims about values
+        versus investment is important. It's a good summary, but the strict mapping must hold.
+      - The sentence "Experts concur that the traditional model of schooling struggles to accommodate the flexibility and
+        individualized approaches essential for SEN learners" in the first paragraph is well-supported by multiple claims
+        ([C11], [C36], [C41]).
+      - The sentence "and that a perceived lack of genuine parental and family partnership in policy formulation exacerbates
+        the problem" in the first paragraph is directly supported by [C12].
+      - The sentence "The complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading to
+        bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are also points
+        of widespread agreement" in the first paragraph synthesizes multiple claims ([C13], [C14], [C15]), accurately reflecting
+        the synthesis.
+      - The second paragraph's discussion of divisions aligns well with the "Areas of Agreement/Disagreement" and "contested"
+        claims in the synthesis.
+      - The mention of Expert_01 explicitly rejecting the term "crisis" and framing it as "deliberate policy neglect and an
+        exploitation of the vulnerable" is accurately reflected as a specific contention, supported by claims like [C8], [C10_new],
+        [C11_new], [C14_new], and [C15_new].
+      - The sentence "This contention extends to the legal and policy frameworks, with some arguing for their fundamental
+        inadequacy and others suggesting issues lie in implementation or accountability" directly reflects [C4] and [C38].
+      - The sentence "The precise weighting and interplay of these various drivers remain subjects of varied interpretation,
+        leading to uncertainty about the most effective interventions" accurately captures the synthesis's "Uncertainties"
+        section, particularly the point about "precise weighting and interplay" not being fully elucidated.
+      - The sentence "Furthermore, the extent to which increased identification of SEN needs reflects a genuine rise in prevalence
+        versus improved diagnostic practices and reduced stigma is also a point of debate" is directly supported by [C22]
+        and the "Uncertainties" regarding prevalence vs. identification.
+    neutrality:
+      dimension: neutrality
+      rationale: ''
+      score: 3
+      suggestions:
+      - Reword passages that directly attribute negative qualities like "neglect", "inertia", and "exploitation" as agreed-upon
+        factors to clearly frame them as specific expert viewpoints. For example, instead of "A majority of experts agree
+        that the current situation is... a predictable outcome of decades of systemic neglect...", use "A majority of experts
+        indicated that the current situation, in their view, represents a predictable outcome of..."
+      - Avoid using evaluative adjectives like "genuine" when describing concepts like partnerships or rises in need when
+        reporting on expert views. Instead, report the expert's assertion. For example, instead of "a perceived lack of genuine
+        parental and family partnership", use "a perceived lack of parental and family partnership".
+      - Ensure that all differing expert opinions are presented with equivalent linguistic framing. For example, if one view
+        is described as "deliberate policy neglect, exploitation...", the counter-view should be presented with similar descriptive
+        weight, not just "issues lie in implementation or accountability".
+      - The strong concluding summary statement should be broken down to attribute these overarching claims to specific groups
+        of experts or to indicate it's a synthesis of multiple, potentially conflicting, viewpoints, rather than a definitive
+        statement from the narrative.
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: ''
+      score: 3
+      suggestions:
+      - 'Reorganize the narrative into distinct sections: one for widely agreed-upon drivers, another for areas of significant
+        debate and uncertainty, and a third for specific dissenting views that challenge the framing of the overall situation.'
+      - Clearly signal transitions between sections. For example, use phrases like "While there is broad agreement on several
+        core issues, significant divisions emerge regarding..." or "In contrast to the consensus on X, experts debate the
+        nature of Y..."
+      - Consolidate all points related to a particular theme (e.g., funding, workforce, parental involvement) within the relevant
+        section (agreement or disagreement), rather than scattering them across paragraphs.
+      - Ensure that expert-specific opinions, like that of Expert_01, are clearly contextualized within the broader discussion
+        of disagreement or dissent.
+    traceability:
+      dimension: traceability
+      rationale: ''
+      score: 3
+      suggestions:
+      - In the first paragraph, ensure every distinct driving factor mentioned (e.g., "insufficient funding," "workforce shortages,"
+        "increasing complexity and prevalence," "de-professionalisation," "loss of momentum," "traditional model of schooling,"
+        "parental and family partnership," "complexity of diagnostic and support pathways," "proliferation of diagnostic labels,"
+        "disconnect between the language of inclusion and its material reality") is followed by relevant claim IDs.
+      - For the second paragraph, explicitly cite each point of division or debate. For example, when introducing the divergence
+        on funding ("whether the primary issue is chronic underfunding... or deliberate inequitable distribution..."), add
+        relevant claim IDs like [C2].
+      - The mention of "Expert_01" is crucial. Ensure all specific points attributed to Expert_01 are directly linked to their
+        corresponding synthesis claim IDs (e.g., [C10], [C11], [C14_new], [C15_new]).
+      - When discussing "legal and policy frameworks," punctuate this with relevant claim IDs such as [C4] or [C13].
+      - The closing sentence of the second paragraph discusses "increased identification of SEN needs" and the reasons behind
+        it. Ensure this is followed by claim IDs such as [C1], [C17], or [C22], or [C1] from the last provided synthesis list.
+      - Every substantive sentence or clause should ideally have a citation or be a direct continuation of a cited clause
+        within the same sentence or paragraph.
+    type: synthesis
+  gaps_identified:
+  - The narrative states, "A majority of experts agree that the current situation is not an isolated event but a predictable
+    outcome of decades of systemic neglect, institutional inertia, and misplaced priorities." This presents the "predictable
+    outcome of decades of systemic neglect, institutional inertia, and misplaced priorities" as a majority agreement. While
+    many claims support this framing, some experts, like Expert_01, actively reject the "crisis" framing and attribute it
+    to deliberate policy neglect and exploitation, which is a more specific and critical interpretation than general "systemic
+    neglect." The narrative should more clearly attribute this specific framing to a subset of experts or present it as one
+    interpretation of the "systemic neglect" rather than a universally agreed-upon conclusion of the majority.
+  - The narrative mentions "insufficient funding" as a widely recognized factor. However, it does not fully elaborate on the
+    divergence of opinion regarding funding, specifically the distinction between chronic underfunding/resource scarcity and
+    deliberate inequitable distribution driven by vested interests, as indicated in the source data [C2, C11, C15, C50].
+  - The narrative states that "the traditional model of schooling struggles to accommodate the flexibility and individualized
+    approaches essential for SEN learners." While true, the source data also mentions that this struggle is due to the model's
+    emphasis on standardized testing and homogenous learning [C12, C30]. This nuance is missing.
+  - The narrative states, "a perceived lack of genuine parental and family partnership in policy formulation exacerbates the
+    problem." The word "genuine" should be removed to maintain neutrality, as per the feedback [C28].
+  - The narrative mentions "the complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading
+    to bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are also points
+    of widespread agreement." The source data also notes that the proliferation of diagnostic labels can lead to a bureaucratic,
+    tick-box approach rather than genuine support [C5]. This specific consequence of diagnostic labels is not fully captured.
+  - The narrative states, "Ultimately, there is a consensus that the SEN crisis is a symptom of systemic neglect and a deficit
+    in understanding the fundamental requirements for nurturing every child's potential, a societal disconnect between stated
+    values of equity and inclusion and actual investment or capability." This broad consensus statement should be qualified
+    to indicate that this is *one* perspective or a synthesis of multiple viewpoints, rather than a definitive, universally
+    agreed-upon conclusion, especially given the dissenting views presented later.
+  - The narrative states, "However, significant divisions emerge regarding the precise nature and causality of these systemic
+    issues." It then elaborates on funding and the nature of systemic failures. However, it does not explicitly detail the
+    debate regarding the legal and policy frameworks, specifically the differing views on whether they are fundamentally inadequate
+    or if the issues lie in implementation and accountability, as indicated in the source data [C4, C6, C38, C44, C7, C17].
+  - The narrative mentions, "The precise weighting and interplay of these various drivers remain subjects of varied interpretation,
+    leading to uncertainty about the most effective interventions." It also states, "Lingering uncertainties also surround
+    the long-term effectiveness of current policy directions and the precise causal relationships between identified drivers
+    and their impact on the SEN system." The source data also notes uncertainty regarding whether increased identification
+    of SEN needs reflects a genuine rise in prevalence versus improved diagnostic practices and reduced stigma [C22, C10_new,
+    C17]. This specific point of debate is not explicitly mentioned in the narrative.
+  - The narrative mentions Expert_01's view that the situation is "a predictable outcome of deliberate policy neglect and
+    an exploitation of the vulnerable." The source data also indicates that Expert_01 rejects the framing of the situation
+    as a "crisis" and views it as a deliberate policy outcome and an exploitation of the vulnerable [C10_new, C11_new, C14_new,
+    C15_new]. The narrative could more strongly highlight Expert_01's rejection of the term "crisis" itself.
+  - The narrative does not explicitly mention the critique of accountability frameworks, league tables, and quantifiable metrics,
+    and how they may not adequately capture SEN needs or incentivize a narrow focus, as a point of disagreement or concern
+    raised by some experts [C11_new, C16_new].
+  - The narrative does not explicitly mention the "ideological dismantling of established support structures" as a significant
+    driver or point of contention discussed in the synthesis [C14_new, C32_new].
+  - The narrative does not include the claim about the substantial return on investment for early intervention in SEN, noting
+    its impact on human potential and societal well-being [C17, C29, C35_new]. While not a point of disagreement, it is a
+    significant positive claim about SEN support that is missing from the overview.
+  - The narrative uses the phrase "genuine rise in prevalence" when discussing the debate on increased SEN identification.
+    To maintain neutrality, this should be rephrased to reflect the expert's assertion without evaluative language, e.g.,
+    "a rise in prevalence" or "a genuine rise in prevalence, as argued by some."
+  - The narrative states, "The precise weighting and interplay of these various drivers remain subjects of varied interpretation,
+    leading to uncertainty about the most effective interventions." This could be strengthened by explicitly stating that
+    the effectiveness of interventions like increased funding or training is questioned if fundamental issues of legal clarity
+    and accountability are not addressed [C38].
+  retrieval_queries:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  retrieved_items: []
+  step_number: 0
+  timestamp: '2026-01-15T08:41:08.846770'
+- changes_summary: 'Step 1: resolved 14 gaps using 0 retrieved items; addressed weak dimensions: structural_clarity, traceability'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: ''
+      score: 4
+      suggestions:
+      - Explicitly incorporate the claim that the SEN system can be perceived as designed to wear down parents through protracted
+        legal battles, exploiting vulnerability and financial limitations, as highlighted in several synthesis claims (e.g.,
+        C27, C45, C57).
+      - Prominently state the synthesis claim regarding "systemic amnesia" and the failure to reassess past lessons as a driver
+        (C14), which is currently only indirectly hinted at through 'institutional inertia'.
+      - Strengthen the representation of the claim concerning the proliferation of diagnostic labels leading to a bureaucratic,
+        tick-box approach rather than genuine support (C14), as it's currently less emphasized than the general complexity
+        of pathways.
+      - While the return on investment for early intervention is mentioned, consider making it a more distinct point in the
+        narrative, reflecting its significance in the synthesis (C17, C35_new, C29).
+      - The idea of "ideological dismantling of established support structures" (C14_new, C32_new) could be more explicitly
+        detailed in its implications as suggested by the synthesis.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: ''
+      score: 4
+      suggestions:
+      - Rephrase the opening statement to more clearly signal that the "broad consensus" itself contains significant internal
+        divisions and differing interpretations, rather than presenting it as a unified starting point.
+      - Ensure that counterarguments to the "agreed-upon factors" are presented as directly opposing these factors, rather
+        than as additional points of debate found later.
+      - Explicitly state that disagreement exists on the drivers of increased SEN identification, framing it as a clear division
+        rather than a subtle nuance.
+      - Amplify the contrasting views on funding, clearly presenting the "underfunding vs. inequitable distribution" as a
+        significant fork in expert opinion from the outset.
+      - Incorporate the dissent regarding the "traditional model of schooling" as a point of contention, not just an agreed-upon
+        factor.
+      - Ensure that the detailed disagreements regarding the framing of the "crisis" (e.g., Expert_01's view) are given more
+        weight as a direct rebuttal to the general understanding of the situation.
+    faithfulness:
+      dimension: faithfulness
+      rationale: ''
+      score: 4
+      suggestions:
+      - In the first paragraph, the phrases "broad consensus" and "Key agreed-upon factors" might be slightly stronger than
+        what is strictly supported by the synthesis for *all* points listed. Consider softening this to "many experts identify"
+        or "factors widely recognized include" to more precisely reflect the distribution of agreement in the synthesis, where
+        many items are "majority" rather than "consensus."
+      - The phrase "significant divisions emerge" and "debate exists" in the second paragraph accurately reflects the synthesis
+        but could be framed slightly more neutrally, e.g., "differences of opinion exist regarding..." to avoid implying a
+        more active debate than the synthesis might suggest for every point.
+    neutrality:
+      dimension: neutrality
+      rationale: ''
+      score: 4
+      suggestions:
+      - Rephrase "predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities" to
+        "experts identify the current ... situation as a predictable outcome, with many pointing to factors such as systemic
+        neglect, institutional inertia, and misplaced priorities."
+      - Replace "key agreed-upon factors" with "factors frequently identified".
+      - Replace "widely recognized contributors" with "other contributors also identified".
+      - Replace "widespread agreement" with "agreement among many experts" or "a common point of agreement".
+      - Rephrase "significant divisions emerge regarding the precise nature and causality" to "expert views diverge on the
+        precise nature and causality".
+      - Rephrase "This overarching perspective frames the SEN situation as a symptom of systemic neglect and a societal disconnect
+        between stated values of equity and inclusion and actual investment or capability" to "This perspective is positioned
+        by some experts as a symptom of systemic neglect and a societal disconnect between stated values of equity and inclusion
+        and actual investment or capability."
+      - Replace "This contention extends to" with "This divergence extends to".
+      - Rephrase "substantial return on investment" to "a substantial return on investment is claimed" or "experts note a
+        substantial return on investment".
+      - Ensure that any contrasting expert views are presented with parallel linguistic structures and vocabulary choice,
+        avoiding differing levels of intensity (e.g., "some experts argue" vs. "others forcefully contend").
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: ''
+      score: 3
+      suggestions:
+      - Reorganize the narrative to more explicitly separate broad consensus, specific areas of disagreement, and unresolved
+        uncertainties. This could involve dedicated paragraphs or clearly delineated sections within paragraphs.
+      - Strengthen signposting between the consensus section and the disagreement section. Use phrases that clearly signal
+        the shift in the nature of the claims (e.g., "While a consensus exists on X, significant divergence emerges regarding
+        Y").
+      - Consolidate discussions on similar themes, such as "deliberate policy neglect" and "vested interests," to avoid repetition
+        and ensure a coherent presentation of these points.
+      - Break down the second paragraph to address each major point of contention (funding distribution vs. scarcity, intentional
+        neglect vs. breakdown, legal frameworks) in separate, clearly focused parts, perhaps even distinct sub-paragraphs.
+      - Clarify the relationship between the third paragraph's points (increased identification drivers, intervention effectiveness,
+        critique of metrics) and the preceding discussions on consensus and disagreement.
+    traceability:
+      dimension: traceability
+      rationale: ''
+      score: 3
+      suggestions:
+      - Ensure every substantive claim made in the narrative prose, especially in the introductory paragraphs, is directly
+        linked to a specific synthesis claim ID.
+      - When referring to "expert consensus," back this up with the relevant aggregation of citations (e.g., "A broad consensus
+        among experts identifies... [C1, C2, C3, C7, C11]").
+      - Review the first paragraph and add specific [Cx] citations for claims like "decades of systemic neglect, institutional
+        inertia, and misplaced priorities" and "insufficient funding, workforce shortages, and an increasing complexity and
+        prevalence of SEN needs."
+      - Continue to use specific citation IDs ([C10_new, C11_new]) as demonstrated for Expert_01's views.
+    type: synthesis
+  gaps_identified:
+  - The narrative states, "A broad consensus among experts identifies the current Special Educational Needs and Disabilities
+    (SEN) situation as a predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities."
+    While many claims support systemic neglect and inertia, the explicit framing of it as a "predictable outcome" and the
+    aggregation of "decades of systemic neglect, institutional inertia, and misplaced priorities" as a broad consensus needs
+    specific citation. The narrative also claims "insufficient funding, workforce shortages, and an increasing complexity
+    and prevalence of SEN needs" are "key agreed-upon factors." While these are present in the source data, they need to be
+    explicitly linked to a consensus view with citations.
+  - The narrative states, "The de-professionalisation or devaluing of specialist expertise, alongside a loss of momentum,
+    are also widely recognized contributors." This needs to be supported by citations to demonstrate it's a widely recognized
+    contributor, not just a point made by some.
+  - The narrative states, "Experts concur that the traditional model of schooling struggles with the flexibility and individualized
+    approaches essential for SEN learners, and that a perceived lack of parental and family partnership in policy formulation
+    exacerbates the problem." The "experts concur" framing needs to be substantiated with citations to show this is a point
+    of agreement across multiple sources, not just a general observation.
+  - The narrative states, "The complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading
+    to bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are further
+    points of widespread agreement." Similar to previous points, the "widespread agreement" needs to be backed by specific
+    citations.
+  - The narrative states, "This overarching perspective frames the SEN situation as a symptom of systemic neglect and a societal
+    disconnect between stated values of equity and inclusion and actual investment or capability." This broad framing needs
+    to be supported by citations demonstrating this is a consensus view.
+  - The narrative states, "Regarding funding, some experts point to chronic underfunding and resource scarcity, while others
+    argue the primary issue is deliberate inequitable distribution driven by vested interests." The citations [C2, C11, C15,
+    C50] are provided, but the narrative could be more precise about which sources support which side of the argument if the
+    citations allow for this granularity.
+  - The narrative states, "Similarly, while systemic failures are broadly accepted, debate exists on whether these stem from
+    unintentional breakdown, bureaucratic inertia, and governance failures, or from deliberate policy neglect and exploitation."
+    This statement is not directly supported by the provided citations [C10_new, C11_new, C14_new, C15_new] which focus on
+    Expert_01's views. The broader acceptance of systemic failures needs to be cited.
+  - The narrative states, "This contention extends to legal and policy frameworks, with differing views on whether they are
+    fundamentally inadequate or if issues lie in implementation and accountability." The citations [C4, C6, C38, C44, C7,
+    C17] are provided, but it would be beneficial to clarify which sources support each side of this debate if possible.
+  - The narrative states, "Uncertainties persist regarding the drivers of increased SEN identification; some attribute it
+    to a rise in prevalence, while others suggest improved diagnostic practices and reduced stigma." The citations [C22, C10_new,
+    C17] are provided, but the narrative could benefit from explicitly linking which citation supports which perspective if
+    the source data allows.
+  - The narrative states, "The effectiveness of interventions like increased funding or training is questioned if fundamental
+    issues of legal clarity and accountability are not addressed." The citation [C38] is provided, but it would be stronger
+    to include other relevant citations if they exist to support this point.
+  - The narrative states, "Furthermore, some experts critique accountability frameworks, league tables, and quantifiable metrics
+    for potentially failing to capture SEN needs or incentivizing a narrow focus." The citations [C11_new, C16_new] are provided,
+    but it would be beneficial to include any other supporting citations.
+  - The narrative states, "The 'ideological dismantling of established support structures' is also highlighted as a significant
+    driver or point of contention." The citations [C14_new, C32_new] are provided, but it would be stronger to include any
+    other supporting citations.
+  - The narrative states, "Notably, the substantial return on investment for early intervention in SEN, impacting human potential
+    and societal well-being, is also a key claim within the expert discourse." The citations [C17, C29, C35_new] are provided,
+    but it would be beneficial to include any other supporting citations.
+  - The narrative states, "The precise weighting and interplay of these drivers remain subjects of varied interpretation,
+    leading to uncertainty about the most effective interventions and the long-term effectiveness of current policy directions."
+    This is a concluding statement about uncertainty, but it lacks direct citation support from the source data. While it's
+    a reasonable inference from the preceding discussion of disagreements, it should ideally be linked to claims that explicitly
+    discuss this uncertainty or complexity.
+  retrieval_queries:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  retrieved_items: []
+  step_number: 1
+  timestamp: '2026-01-15T08:41:28.682095'
+- changes_summary: 'Step 2: resolved 17 gaps using 0 retrieved items; addressed weak dimensions: faithfulness, neutrality'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: ''
+      score: 4
+      suggestions:
+      - 'Explicitly incorporate the uncertainty regarding the increase in SEN complexity: whether it''s a genuine rise in
+        prevalence/severity or a consequence of delayed/inadequate early support and detection. Refer to synthesis claims
+        [C1, C17] and [C17_new].'
+      - Expand on the disagreement concerning accountability frameworks, league tables, and quantifiable metrics to include
+        the specific concern that they may fail to capture SEN needs or incentivize a narrow focus (as per [C11_new, C16_new]).
+      - Strengthen the representation of the disagreement on funding by explicitly mentioning the point that some experts
+        argue the problem is *deliberate inequitable distribution driven by vested interests* (Synthesis C2, C11, C15, C50).
+      - More clearly articulate the claim regarding the "ideological dismantling of established support structures" as a distinct
+        driver or point of contention (Synthesis C14_new, C32_new).
+      - Emphasize the claim about the "societal disconnect between stated values of equity and inclusion and actual investment
+        or capability" as a significant point of agreement and a driver, as noted in [C11, C17, C38].
+      - Ensure the claim about the substantial return on investment for early intervention in SEN ([C17, C29, C35_new]) is
+        clearly presented as a key aspect of the expert discourse, even if not directly a "driver" of the crisis itself, it's
+        a substantive claim from the synthesis.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: ''
+      score: 4
+      suggestions:
+      - The opening sentence, "A broad consensus among experts identifies the current Special Educational Needs and Disabilities
+        (SEN) situation as a predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities,"
+        could be softened to acknowledge that while this is a dominant view, significant counterarguments exist regarding
+        the precise nature of the causality (e.g., deliberate neglect vs. unintentional breakdown, or the framing of 'crisis'
+        itself).
+      - 'Ensure that the distinction between "underfunding" and "inequitable distribution driven by vested interests" regarding
+        funding is made more explicit and early in the narrative, as this is a significant point of contention (Synthesis
+        Areas of Disagreement re: funding).'
+      - The perspective that the situation is *not* a crisis but a "deliberate policy neglect and an exploitation of the vulnerable"
+        (Expert_01, C8, C10_new, C11_new, C14_new, C15_new, C19) is crucial dissenting information. Integrate this more prominently,
+        perhaps by stating it as a strong alternative framing that challenges the very notion of "crisis" from the outset
+        or very early on.
+      - 'When discussing drivers like insufficient funding and workforce shortages, immediately follow with the counterpoint
+        that some experts argue the primary problem is inequitable distribution and deliberate neglect, not just scarcity
+        of resources (Synthesis Areas of Disagreement re: funding and causality).'
+      - The debate on whether legal and policy frameworks are "fundamentally inadequate or if issues lie in their implementation
+        and accountability" needs to be more explicitly stated as a division, rather than just a point of discussion.
+      - Ensure that claims derived from 'contested' or 'minority' synthesis categories are given proportional visibility to
+        'consensus' or 'majority' claims, especially in the opening and thematic sections. The current narrative leans heavily
+        on majority views to establish the initial framing.
+      - 'The uncertainty regarding the drivers of increased SEN identification is mentioned, but expand on the nuance that
+        some attribute it to genuine rise versus improved diagnostics/reduced stigma, as highlighted in Synthesis Areas of
+        Disagreement re: increased identification.'
+    faithfulness:
+      dimension: faithfulness
+      rationale: ''
+      score: 3
+      suggestions:
+      - Refine the opening sentence and similar statements to more accurately reflect the level of consensus presented in
+        the source synthesis (e.g., "A majority of experts identify..." or "Experts widely acknowledge...") instead of "broad
+        consensus."
+      - Ensure that nuanced disagreements are more clearly articulated when summarizing points. For example, when discussing
+        funding, explicitly mention the divergence between scarcity arguments and inequitable distribution arguments as presented
+        in claim [C2] and [C15].
+      - Review phrases that express certainty. For instance, if the synthesis states a claim "may be" or "is viewed as," ensure
+        the narrative doesn't present it as a definitive fact without qualification.
+      - In instances where the "traditional model of schooling struggles" is mentioned, ensure it reflects the specific nuance
+        from claims like [C11], [C36], and [C41] that it "struggles with the flexibility and individualized approaches," rather
+        than a broader statement of struggle.
+    neutrality:
+      dimension: neutrality
+      rationale: ''
+      score: 3
+      suggestions:
+      - Rephrase "predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities" to
+        "experts noted that the situation has developed over decades, with contributing factors including perceived systemic
+        neglect, institutional inertia, and shifts in priorities".
+      - Rephrase "The traditional model of schooling struggles with the flexibility and individualized approaches essential
+        for SEN learners" to "Experts described the traditional model of schooling as presenting challenges in adapting to
+        the flexibility and individualized approaches needed for SEN learners."
+      - Rephrase "This overarching perspective frames the SEN situation as a symptom of systemic neglect and a societal disconnect
+        between stated values of equity and inclusion and actual investment or capability" to "This perspective from some
+        experts frames the SEN situation as reflective of systemic issues and a disconnect between stated values of equity
+        and inclusion and actual investment or capability."
+      - Consider removing or de-emphasizing phrases like "substantial return on investment" unless framed purely as a claim
+        made by specific experts regarding its potential impact.
+      - Ensure that any framing of expert disagreements is balanced and does not implicitly lend more weight to one viewpoint
+        through sentence structure or introductory language.
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: ''
+      score: 4
+      suggestions:
+      - Consider restructuring the third paragraph to more clearly delineate between different types of uncertainty or areas
+        of debate, rather than presenting them as a single block.
+      - Strengthen transition phrases to explicitly link related points, especially when a factor mentioned in the consensus
+        section (e.g., funding) is revisited with more nuance or division.
+      - Group claims related to legal and policy frameworks more cohesively, perhaps dedicating a subsection within the disagreement
+        section to this. Currently, C4, C6, C38, C44, C7, C17 are spread across paragraphs.
+      - Address the critique of "accountability frameworks, league tables, and quantifiable metrics" (C11_new, C16_new) in
+        a dedicated point within the 'uncertainty/disagreement' section, as it seems to be a specific critique of evaluation
+        methods.
+    traceability:
+      dimension: traceability
+      rationale: ''
+      score: 5
+      suggestions:
+      - Ensure that any direct quotes or paraphrases that are very specific and not immediately following a citation are also
+        explicitly linked to the most precise synthesis claim ID or adjacent cited claims.
+      - Review the final sentence regarding "precisely weighting and interplay of these drivers" to see if a more specific
+        citation can be added, as it currently relies on the broader preceding citations.
+    type: synthesis
+  gaps_identified:
+  - The narrative states "A broad consensus among experts identifies the current Special Educational Needs and Disabilities
+    (SEN) situation as a predictable outcome of decades of systemic neglect, institutional inertia, and misplaced priorities."
+    The source data, while frequently mentioning these factors, does not establish a "broad consensus" for this specific phrasing.
+    It's more accurate to say that *some* experts or *a perspective* frames it this way, or that these are widely acknowledged
+    contributing factors. The feedback specifically asks to refine this to reflect the level of consensus more accurately,
+    suggesting phrases like "A majority of experts identify..." or "Experts widely acknowledge..." or to rephrase to indicate
+    it's a perspective held by some.
+  - The narrative states, "Key agreed-upon factors contributing to this situation include insufficient funding, workforce
+    shortages, and an increasing complexity and prevalence of SEN needs." While these are frequently mentioned, the source
+    data does not definitively establish them as "agreed-upon" across all experts without nuance. For instance, the nature
+    of funding issues is debated (scarcity vs. inequitable distribution). The feedback asks to ensure nuanced disagreements
+    are more clearly articulated and to avoid presenting claims as definitive facts without qualification.
+  - The narrative states, "The de-professionalisation or devaluing of specialist expertise, alongside a loss of momentum,
+    are also widely recognized contributors." Similar to the previous point, "widely recognized" might overstate the consensus.
+    The source data presents these as significant factors, but the level of explicit agreement across all experts is not as
+    strong as "widely recognized."
+  - The narrative states, "Experts concur that the traditional model of schooling struggles with the flexibility and individualized
+    approaches essential for SEN learners..." The feedback specifically addresses this, asking to rephrase it to reflect that
+    the traditional model "presents challenges in adapting to the flexibility and individualized approaches needed for SEN
+    learners," rather than stating it as a direct concurrence of struggle.
+  - The narrative states, "...and that a perceived lack of genuine parental and family partnership in policy formulation exacerbates
+    the problem." The source data mentions this as a noted issue, but "exacerbates the problem" might be too strong a statement
+    of consensus or direct causality without qualification. The feedback asks to ensure phrases expressing certainty are reviewed.
+  - The narrative states, "The complexity of diagnostic and support pathways, the proliferation of diagnostic labels leading
+    to bureaucratic approaches, and the disconnect between the language of inclusion and its material reality are further
+    points of widespread agreement." Again, "widespread agreement" might overstate the consensus. The source data indicates
+    these are points raised by some experts or perspectives.
+  - The narrative states, "This overarching perspective frames the SEN situation as a symptom of systemic neglect and a societal
+    disconnect between stated values of equity and inclusion and actual investment or capability." The feedback explicitly
+    asks to rephrase this to indicate it's a perspective held by *some* experts, rather than an overarching, universally accepted
+    framing.
+  - The narrative states, "On the issue of funding, some experts point to chronic underfunding and resource scarcity, while
+    others argue the primary problem is deliberate inequitable distribution driven by vested interests." While this accurately
+    reflects the divergence, the feedback asks to ensure that nuanced disagreements are *more clearly articulated* and to
+    review phrases that express certainty. The current phrasing is good but could be slightly refined to emphasize the *divergence*
+    more explicitly.
+  - The narrative states, "Similarly, while systemic failures are broadly accepted, debate exists on whether these stem from
+    unintentional breakdown, bureaucratic inertia, and governance failures, or from deliberate policy neglect and exploitation."
+    The feedback asks to rephrase "predictable outcome of decades of systemic neglect, institutional inertia, and misplaced
+    priorities" to reflect that these are *perceived* factors and that the situation *has developed* over decades, rather
+    than presenting it as a definitive, agreed-upon outcome.
+  - The narrative states, "Expert_01, for instance, explicitly rejects the framing of the situation as a "crisis," viewing
+    it instead as a predictable outcome of deliberate policy neglect and an exploitation of the vulnerable." While accurate,
+    the feedback asks to ensure that any framing of expert disagreements is balanced and does not implicitly lend more weight
+    to one viewpoint through sentence structure or introductory language. The current phrasing is acceptable but could be
+    slightly softened to maintain maximum neutrality.
+  - The narrative states, "This contention extends to legal and policy frameworks, with differing views on whether they are
+    fundamentally inadequate or if issues lie in their implementation and accountability." The feedback asks to review phrases
+    that express certainty. While "differing views" is good, the overall sentence could be slightly more cautious in its certainty.
+  - The narrative states, "Further uncertainties persist regarding the drivers of increased SEN identification; some attribute
+    it to a rise in prevalence, while others suggest improved diagnostic practices and reduced stigma." The feedback asks
+    to review phrases that express certainty. "Uncertainties persist" is good, but the overall phrasing could be slightly
+    refined to maintain neutrality and avoid presenting this as a settled area of debate.
+  - The narrative states, "The effectiveness of interventions such as increased funding or training is questioned if fundamental
+    issues of legal clarity and accountability are not addressed." The feedback asks to review phrases that express certainty.
+    "Is questioned" is good, but the sentence could be framed slightly more neutrally, e.g., "Some experts question the effectiveness..."
+  - The narrative states, "Some experts also critique accountability frameworks, league tables, and quantifiable metrics for
+    potentially failing to capture SEN needs or incentivizing a narrow focus." The feedback asks to review phrases that express
+    certainty. "Potentially failing" is good, but the overall sentence could be slightly more cautious.
+  - The narrative states, "The "ideological dismantling of established support structures" is highlighted as a significant
+    driver or point of contention." The feedback asks to review phrases that express certainty. "Highlighted as a significant
+    driver or point of contention" is acceptable, but could be slightly more neutral by framing it as "Some experts highlight..."
+  - The narrative states, "Notably, the substantial return on investment for early intervention in SEN, impacting human potential
+    and societal well-being, is also a key claim within the expert discourse." The feedback suggests removing or de-emphasizing
+    phrases like "substantial return on investment" unless framed purely as a claim made by specific experts regarding its
+    potential impact. While the narrative does attribute it to "expert discourse," the phrasing "substantial return on investment"
+    could be seen as carrying an implicit endorsement. Rephrasing to "Experts highlight that early intervention in SEN has
+    the potential for substantial returns..." might be more neutral.
+  - The narrative states, "The precise weighting and interplay of these drivers remain subjects of varied interpretation,
+    leading to uncertainty about the most effective interventions and the long-term effectiveness of current policy directions."
+    The feedback asks to review phrases that express certainty. "Leading to uncertainty" is appropriate, but the overall sentence
+    could be slightly refined to ensure maximum neutrality.
+  retrieval_queries:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  retrieved_items: []
+  step_number: 2
+  timestamp: '2026-01-15T08:41:46.652171'
+total_steps: 3
+trajectory_id: traj_05

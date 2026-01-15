@@ -19,12 +19,16 @@ class LLMResponse:
         model: The model that generated the response.
         prompt_tokens: Number of tokens in the prompt (if available).
         completion_tokens: Number of tokens in the completion (if available).
+        truncated: True if the response was cut off due to max_tokens limit.
+        finish_reason: Raw finish_reason from API (e.g., "stop", "length").
     """
 
     content: str
     model: str
     prompt_tokens: Optional[int] = None
     completion_tokens: Optional[int] = None
+    truncated: bool = False
+    finish_reason: Optional[str] = None
 
 
 class LLMClient(ABC):

@@ -27,7 +27,7 @@ class LLMConfig:
     model: str
     timeout_seconds: int = 60
     max_retries: int = 3
-    max_tokens: int = 120000
+    max_tokens: int = 126000
     openrouter_api_key: Optional[str] = None
 
     @classmethod

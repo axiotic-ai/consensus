@@ -176,7 +176,10 @@ class OpenRouterClient(LLMClient):
             logger.error("LLM Empty response: %s", data)
             raise OpenRouterError("No choices in response")
 
-        content = choices[0].get("message", {}).get("content", "")
+        choice = choices[0]
+        content = choice.get("message", {}).get("content", "")
+        finish_reason = choice.get("finish_reason")
+        truncated = finish_reason == "length"
         usage = data.get("usage", {})
         model_used = data.get("model", self._config.model)
 
@@ -201,9 +204,18 @@ class OpenRouterClient(LLMClient):
         # truncated = truncate_response(content, max_lines=20)
         # logger.info("%s Response:\n%s", ctx_prefix, truncated)
 
+        if truncated:
+            logger.warning(
+                "%s Response TRUNCATED (finish_reason=length, %d completion tokens)",
+                ctx_prefix,
+                usage.get("completion_tokens", 0),
+            )
+
         return LLMResponse(
             content=content,
             model=model_used,
             prompt_tokens=usage.get("prompt_tokens"),
             completion_tokens=usage.get("completion_tokens"),
+            truncated=truncated,
+            finish_reason=finish_reason,
         )

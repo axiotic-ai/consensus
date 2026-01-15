@@ -25,7 +25,7 @@ from consensus.domain.models import (
     SourceReference,
     SCHEMA_VERSION,
 )
-from consensus.io.xml_io import extract_xml_block, parse_xml
+from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_resolution_xml
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
@@ -412,87 +412,77 @@ class GraphDraftGenerator:
         return self._apply_resolution(graph, llm_response.content)
 
     def _apply_resolution(self, graph: ArgumentationGraph, llm_output: str) -> ArgumentationGraph:
-        """Apply the resolution edges and merges to the graph."""
-        try:
-            xml_content = extract_xml_block(llm_output)
-            root = parse_xml(xml_content)
-        except Exception as e:
-            ctx = format_llm_context()
-            logger.warning("%s HEURISTIC FALLBACK: resolution parse failed (%s), returning unresolved graph", ctx, e)
-            return graph  # Fail safe, return original
-
+        """Apply the resolution edges and merges to the graph.
+        
+        Uses partial XML recovery to salvage results from truncated output.
+        """
+        ctx = format_llm_context()
+        
+        # Use partial recovery parser - handles both complete and truncated XML
+        result = parse_partial_resolution_xml(llm_output)
+        
+        if result.error:
+            logger.warning(
+                "%s HEURISTIC FALLBACK: resolution parse failed (%s), returning unresolved graph",
+                ctx, result.error
+            )
+            return graph
+        
+        if result.was_truncated:
+            logger.warning(
+                "%s PARTIAL RECOVERY: resolution XML was truncated, recovered %d edges and %d merges",
+                ctx, len(result.edges), len(result.merges)
+            )
+        
         new_edges = list(graph.edges)
         
-        # 1. Parse Edges (Cross-expert)
-        edges_elem = root.find("edges")
-        if edges_elem is not None:
-            added_edges = 0
-            for edge_elem in edges_elem.findall("edge"):
-                from_id = edge_elem.get("from", "").strip()
-                to_id = edge_elem.get("to", "").strip()
-                etype = edge_elem.get("type", "supports")
-                reasoning = ""
-                reason_elem = edge_elem.find("reasoning")
-                if reason_elem is not None and reason_elem.text:
-                    reasoning = reason_elem.text.strip()
-
-                if from_id and to_id:
-                    new_edges.append(GraphEdge(
-                        edge_id=f"res_{uuid.uuid4().hex[:6]}",
-                        edge_type=etype, # type: ignore
-                        from_node=from_id,
-                        to_node=to_id,
-                        sources=("system_resolution",),
-                        evidence=(SourceReference(source_id="system", quote=reasoning),)
-                    ))
-                    added_edges += 1
+        # 1. Apply Edges (Cross-expert)
+        added_edges = 0
+        for from_id, to_id, etype, reasoning in result.edges:
+            new_edges.append(GraphEdge(
+                edge_id=f"res_{uuid.uuid4().hex[:6]}",
+                edge_type=etype,  # type: ignore
+                from_node=from_id,
+                to_node=to_id,
+                sources=("system_resolution",),
+                evidence=(SourceReference(source_id="system", quote=reasoning),)
+            ))
+            added_edges += 1
+        if added_edges:
             logger.info("  Added %d cross-expert edges", added_edges)
 
         # 2. Handle Merges
-        merges_elem = root.find("merges")
         node_map = {n.node_id: n for n in graph.nodes}
-        remap = {} # old_id -> new_id
+        remap: dict[str, str] = {}  # old_id -> new_id
 
-        if merges_elem is not None:
-            merge_count = 0
-            for merge_elem in merges_elem.findall("merge"):
-                canonical_id = ""
-                cid_elem = merge_elem.find("canonical_id")
-                if cid_elem is not None and cid_elem.text:
-                    canonical_id = cid_elem.text.strip()
-                
-                if not canonical_id or canonical_id not in node_map:
-                    continue
+        merge_count = 0
+        for canonical_id, merge_ids, _reasoning in result.merges:
+            if not canonical_id or canonical_id not in node_map:
+                continue
 
-                merge_ids = []
-                mids_elem = merge_elem.find("merge_ids")
-                if mids_elem is not None:
-                    for id_elem in mids_elem.findall("id"):
-                        if id_elem.text:
-                            merge_ids.append(id_elem.text.strip())
-
-                canonical_node = node_map[canonical_id]
-                
-                for mid in merge_ids:
-                    if mid in node_map and mid != canonical_id:
-                        target = node_map[mid]
-                        logger.debug("  Merging node %s into %s", mid, canonical_id)
-                        # Merge metadata into canonical
-                        new_sources = tuple(set(canonical_node.sources + target.sources))
-                        new_evidence = canonical_node.evidence + target.evidence
-                        
-                        canonical_node = GraphNode(
-                            node_id=canonical_node.node_id,
-                            node_type=canonical_node.node_type,
-                            text=canonical_node.text,
-                            sources=new_sources,
-                            evidence=new_evidence
-                        )
-                        node_map[canonical_id] = canonical_node
-                        remap[mid] = canonical_id
-                        if mid in node_map:
-                            del node_map[mid]
-                        merge_count += 1
+            canonical_node = node_map[canonical_id]
+            
+            for mid in merge_ids:
+                if mid in node_map and mid != canonical_id:
+                    target = node_map[mid]
+                    logger.debug("  Merging node %s into %s", mid, canonical_id)
+                    # Merge metadata into canonical
+                    new_sources = tuple(set(canonical_node.sources + target.sources))
+                    new_evidence = canonical_node.evidence + target.evidence
+                    
+                    canonical_node = GraphNode(
+                        node_id=canonical_node.node_id,
+                        node_type=canonical_node.node_type,
+                        text=canonical_node.text,
+                        sources=new_sources,
+                        evidence=new_evidence
+                    )
+                    node_map[canonical_id] = canonical_node
+                    remap[mid] = canonical_id
+                    if mid in node_map:
+                        del node_map[mid]
+                    merge_count += 1
+        if merge_count:
             logger.info("  Merged %d duplicate claims", merge_count)
 
         # Rebuild graph with remapped edges
