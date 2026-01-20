@@ -191,3 +191,14 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
         )
 
     raise ValueError(f"Unknown expected_type: {expected_type}")
+
+
+def serialize_stage_state(state: "TTDStageState[object]") -> dict[str, Any]:
+    """Serialize a stage state to a dict."""
+    return state.to_dict()
+
+
+def deserialize_stage_state(data: dict[str, Any]) -> "TTDStageState[object]":
+    """Deserialize a stage state from a dict."""
+    from consensus.diffusion.state import TTDStageState
+    return TTDStageState.from_dict(data)

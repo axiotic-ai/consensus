@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal, Protocol, Sequence, runtime_checkable
 
-from consensus.config import LLMConfig
+from consensus.config import EmbeddingConfig, LLMConfig
 from consensus.diffusion.graph_tasks import (
     GraphDenoiser,
     GraphDraftGenerator,
@@ -26,7 +26,7 @@ from consensus.diffusion.narrative_tasks import (
     NarrativeDraftGenerator,
     NarrativeMerger,
 )
-from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever
+from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever, SemanticRetriever
 from consensus.diffusion.runner import TTDConfig, TTDRunner
 from consensus.diffusion.synthesis_tasks import (
     SynthesisDenoiser,
@@ -92,6 +92,9 @@ class DiffusionStrategy:
     1. Graph extraction: Use TTD to extract argumentation graph
     2. Synthesis generation: Use TTD to generate synthesis from graph
     3. Narrative generation: Use TTD to generate narrative
+
+    Supports optional semantic retrieval via Jina embeddings for improved
+    retrieval quality over the default keyword-based approach.
     """
 
     def __init__(
@@ -100,11 +103,35 @@ class DiffusionStrategy:
         prompts_dir: Path,
         ttd_config: TTDConfig,
         artefacts_dir: Path,
+        embedding_config: EmbeddingConfig | None = None,
     ) -> None:
+        """Initialize the diffusion strategy.
+
+        Args:
+            llm_client: Client for LLM calls.
+            prompts_dir: Base directory for prompts.
+            ttd_config: Configuration for TTD.
+            artefacts_dir: Directory for output artefacts.
+            embedding_config: Optional embedding config for semantic retrieval.
+                If provided with a valid Jina API key, uses SemanticRetriever.
+                Otherwise falls back to keyword-based HybridRetriever.
+        """
         self._llm_client = llm_client
         self._prompts_dir = prompts_dir
         self._ttd_config = ttd_config
         self._artefacts_dir = artefacts_dir
+        self._embedding_config = embedding_config
+
+        # Initialize embedding client if config provided
+        self._embedding_client = None
+        if embedding_config and embedding_config.jina_api_key:
+            try:
+                from consensus.llm.embedding import JinaEmbeddingClient
+                self._embedding_client = JinaEmbeddingClient(embedding_config)
+                logger.info("Semantic retrieval enabled (Jina embeddings)")
+            except Exception as e:
+                logger.warning("Failed to initialize embedding client: %s", e)
+                logger.warning("Falling back to keyword-based retrieval")
 
     async def run(
         self,
@@ -205,7 +232,17 @@ class DiffusionStrategy:
             llm_client=self._llm_client,
             prompt_renderer=graph_renderer,
         )
-        retriever = ResponseOnlyRetriever()
+
+        # Use semantic retrieval if embedding client available
+        retriever: ResponseOnlyRetriever | SemanticRetriever
+        if self._embedding_client is not None:
+            retriever = SemanticRetriever(self._embedding_client)
+            # Index responses for retrieval during graph extraction
+            await retriever.index_responses(responses)
+            logger.info("Indexed %d responses for semantic retrieval", len(responses))
+        else:
+            retriever = ResponseOnlyRetriever()
+
         merger = GraphMerger()
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, GraphFitnessEvaluation
@@ -266,7 +303,22 @@ class DiffusionStrategy:
             llm_client=self._llm_client,
             prompt_renderer=synthesis_renderer,
         )
-        retriever = HybridRetriever()
+
+        # Use semantic retrieval if embedding client available
+        retriever: HybridRetriever | SemanticRetriever
+        if self._embedding_client is not None:
+            retriever = SemanticRetriever(self._embedding_client)
+            # Index both responses and graph for synthesis stage
+            await retriever.index_responses(responses)
+            await retriever.index_graph(graph)
+            logger.info(
+                "Indexed %d responses and %d graph nodes for semantic retrieval",
+                len(responses),
+                len(graph.nodes),
+            )
+        else:
+            retriever = HybridRetriever()
+
         merger = SynthesisMerger()
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation

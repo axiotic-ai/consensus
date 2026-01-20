@@ -2,14 +2,21 @@
 
 Provides retrieval from the argumentation graph, raw expert responses,
 or both (hybrid retrieval) for use during denoising steps.
+
+Includes:
+- HybridRetriever: Keyword-based (Jaccard similarity)
+- SemanticRetriever: Embedding-based (cosine similarity via Jina)
 """
 
 from __future__ import annotations
 
-from typing import Sequence
+import logging
+from typing import Any, Sequence
 
 from consensus.diffusion.protocols import RetrievalResult
 from consensus.domain.models import ArgumentationGraph, ExpertResponse
+
+logger = logging.getLogger(__name__)
 
 
 class HybridRetriever:
@@ -304,3 +311,233 @@ class ResponseOnlyRetriever:
         return hybrid._retrieve_from_responses(query, list(responses))[:top_k]
 
 
+class SemanticRetriever:
+    """Embedding-based semantic retrieval using Jina embeddings.
+
+    Maintains two indices:
+    - response_index: Chunked expert responses (indexed once at pipeline start)
+    - graph_index: Graph nodes (indexed after graph extraction completes)
+
+    Results from both indices are merged and ranked by cosine similarity.
+
+    Example:
+        >>> from consensus.llm.embedding import JinaEmbeddingClient
+        >>> from consensus.config import EmbeddingConfig
+        >>>
+        >>> client = JinaEmbeddingClient(EmbeddingConfig.from_env())
+        >>> retriever = SemanticRetriever(client)
+        >>> await retriever.index_responses(responses)
+        >>> results = await retriever.retrieve("query", top_k=10)
+    """
+
+    def __init__(
+        self,
+        embedding_client: Any,  # EmbeddingClient - use Any to avoid circular import
+        chunk_size: int = 300,
+        graph_weight: float = 0.5,
+    ) -> None:
+        """Initialize the semantic retriever.
+
+        Args:
+            embedding_client: Client for generating embeddings.
+            chunk_size: Target token count for response chunks.
+            graph_weight: Weight for graph results when merging (0-1).
+                Response weight is (1 - graph_weight).
+        """
+        from consensus.diffusion.embedding_index import EmbeddingIndex
+
+        self._client = embedding_client
+        self._chunk_size = chunk_size
+        self._graph_weight = graph_weight
+
+        # Two separate indices
+        self._response_index = EmbeddingIndex(embedding_client)
+        self._graph_index = EmbeddingIndex(embedding_client)
+
+        # Track indexed state
+        self._responses_indexed = False
+        self._graph_indexed = False
+
+    @property
+    def responses_indexed(self) -> bool:
+        """Whether responses have been indexed."""
+        return self._responses_indexed
+
+    @property
+    def graph_indexed(self) -> bool:
+        """Whether the graph has been indexed."""
+        return self._graph_indexed
+
+    async def index_responses(
+        self,
+        responses: Sequence[Any],
+    ) -> int:
+        """Index expert responses with chunking.
+
+        Clears any existing response index and rebuilds from scratch.
+        Handles both ProseResponse and ExpertResponse objects.
+
+        Args:
+            responses: Expert responses to index.
+
+        Returns:
+            Number of chunks indexed.
+        """
+        from consensus.diffusion.chunking import chunk_responses
+
+        self._response_index.clear()
+
+        if not responses:
+            self._responses_indexed = True
+            return 0
+
+        # Chunk responses
+        chunks = chunk_responses(
+            list(responses),
+            target_tokens=self._chunk_size,
+        )
+
+        if not chunks:
+            self._responses_indexed = True
+            return 0
+
+        # Build texts and metadata for indexing
+        texts = [c.text for c in chunks]
+        metadata = [
+            {
+                "source_id": c.source_id,
+                "source_type": c.metadata.get("source_type", "response_chunk"),
+                "chunk_index": c.chunk_index,
+            }
+            for c in chunks
+        ]
+
+        await self._response_index.add(texts, metadata)
+        self._responses_indexed = True
+
+        logger.info(
+            "Indexed %d response chunks from %d responses",
+            len(chunks),
+            len(responses),
+        )
+
+        return len(chunks)
+
+    async def index_graph(
+        self,
+        graph: ArgumentationGraph,
+    ) -> int:
+        """Index graph nodes for retrieval.
+
+        Clears any existing graph index and rebuilds from scratch.
+        Indexes claim nodes, evidence quotes, and counterclaims.
+
+        Args:
+            graph: Argumentation graph to index.
+
+        Returns:
+            Number of nodes indexed.
+        """
+        self._graph_index.clear()
+
+        if not graph.nodes:
+            self._graph_indexed = True
+            return 0
+
+        texts = []
+        metadata = []
+
+        for node in graph.nodes:
+            texts.append(node.text)
+            metadata.append({
+                "source_id": node.node_id,
+                "source_type": f"graph_{node.node_type}",
+                "node_type": node.node_type,
+                "sources": list(node.sources),
+            })
+
+            # Also index evidence quotes attached to nodes
+            for i, evidence in enumerate(node.evidence):
+                texts.append(evidence.quote)
+                metadata.append({
+                    "source_id": f"{node.node_id}:evidence_{i}",
+                    "source_type": "graph_evidence",
+                    "node_id": node.node_id,
+                    "evidence_source": evidence.source_id,
+                })
+
+        await self._graph_index.add(texts, metadata)
+        self._graph_indexed = True
+
+        logger.info(
+            "Indexed %d items from graph (%d nodes)",
+            len(texts),
+            len(graph.nodes),
+        )
+
+        return len(texts)
+
+    async def retrieve(
+        self,
+        query: str,
+        top_k: int,
+        graph: ArgumentationGraph | None = None,
+        responses: Sequence[ExpertResponse] | None = None,
+    ) -> list[RetrievalResult]:
+        """Retrieve semantically similar content.
+
+        Searches whichever indices are populated. If both are populated,
+        results are merged with weighting.
+
+        Note: The graph and responses parameters are accepted for protocol
+        compatibility but are ignored - use index_responses() and index_graph()
+        to populate the indices before calling retrieve().
+
+        Args:
+            query: The retrieval query.
+            top_k: Maximum results to return.
+            graph: Ignored (for protocol compatibility).
+            responses: Ignored (for protocol compatibility).
+
+        Returns:
+            Ranked list of retrieval results.
+        """
+        results: list[RetrievalResult] = []
+
+        # Search response index
+        if self._responses_indexed and self._response_index.size > 0:
+            response_results = await self._response_index.search(query, top_k)
+            response_weight = 1.0 - self._graph_weight if self._graph_indexed else 1.0
+
+            for r in response_results:
+                results.append(
+                    RetrievalResult(
+                        content=r.content,
+                        source_id=r.metadata.get("source_id", "unknown"),
+                        source_type=r.metadata.get("source_type", "response_chunk"),
+                        relevance_score=r.similarity * response_weight,
+                    )
+                )
+
+        # Search graph index
+        if self._graph_indexed and self._graph_index.size > 0:
+            graph_results = await self._graph_index.search(query, top_k)
+            graph_weight = self._graph_weight if self._responses_indexed else 1.0
+
+            for r in graph_results:
+                results.append(
+                    RetrievalResult(
+                        content=r.content,
+                        source_id=r.metadata.get("source_id", "unknown"),
+                        source_type=r.metadata.get("source_type", "graph_node"),
+                        relevance_score=r.similarity * graph_weight,
+                    )
+                )
+
+        # Sort by relevance and return top_k
+        results.sort(
+            key=lambda r: r.relevance_score if r.relevance_score else 0,
+            reverse=True,
+        )
+
+        return results[:top_k]

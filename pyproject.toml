@@ -39,6 +39,9 @@ test = [
     "pytest-cov>=4.0",
     "pytest-asyncio>=0.21",
 ]
+neo4j = [
+    "neo4j>=5.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -57,7 +60,7 @@ no_implicit_optional = true
 show_error_codes = true
 
 [[tool.mypy.overrides]]
-module = ["chevron"]
+module = ["chevron", "neo4j"]
 ignore_missing_imports = true
 
 [tool.ruff]

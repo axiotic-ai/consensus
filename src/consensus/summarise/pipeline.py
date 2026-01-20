@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Sequence
 
-from consensus.config import LLMConfig, OutputConfig
+from consensus.config import EmbeddingConfig, LLMConfig, OutputConfig
 from consensus.diffusion.runner import TTDConfig
 from consensus.domain.models import (
     ArgumentationGraph,
@@ -69,6 +69,7 @@ class SynthesisPipeline:
         prompts_dir: Path | None = None,
         output_config: OutputConfig | None = None,
         ttd_config: TTDConfig | None = None,
+        embedding_config: EmbeddingConfig | None = None,
         method: Literal["diffusion", "single_prompt", "committee"] = "diffusion",
     ) -> None:
         """Initialize the pipeline.
@@ -81,12 +82,15 @@ class SynthesisPipeline:
                 For 'single_prompt', defaults to prompts/.
             output_config: Output path configuration.
             ttd_config: Configuration for TTD (drafts, steps, retrieval).
+            embedding_config: Optional embedding config for semantic retrieval.
+                If provided with Jina API key, enables embedding-based retrieval.
             method: Synthesis strategy to use.
         """
         self._llm_client = llm_client
         self._llm_config = llm_config
         self._output_config = output_config or OutputConfig()
         self._ttd_config = ttd_config or TTDConfig()
+        self._embedding_config = embedding_config
         self._method = method
 
         self._strategy: SynthesisStrategy
@@ -99,6 +103,7 @@ class SynthesisPipeline:
                 prompts_dir=p_dir,
                 ttd_config=self._ttd_config,
                 artefacts_dir=Path(self._output_config.artefacts_dir),
+                embedding_config=embedding_config,
             )
         elif method == "single_prompt":
             # Default for single_prompt is root prompts dir (strategy handles subpath)

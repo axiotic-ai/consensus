@@ -6,6 +6,7 @@ OpenRouter provides a unified gateway to multiple LLM providers
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import time
@@ -167,6 +168,14 @@ class OpenRouterClient(LLMClient):
         except urllib.error.URLError as e:
             logger.error("LLM Network error: %s", e)
             raise OpenRouterError(f"Network error: {e.reason}") from e
+        except http.client.IncompleteRead as e:
+            # Connection dropped mid-stream (transient, will be retried)
+            logger.warning("LLM Connection dropped: %s", e)
+            raise OpenRouterError(f"Connection dropped: {e}") from e
+        except (ConnectionResetError, BrokenPipeError) as e:
+            # Other transient connection errors
+            logger.warning("LLM Connection error: %s", e)
+            raise OpenRouterError(f"Connection error: {e}") from e
 
         duration = time.perf_counter() - start_time
 

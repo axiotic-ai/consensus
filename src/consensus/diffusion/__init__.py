@@ -34,6 +34,14 @@ from consensus.diffusion.resolver import (
     PassthroughGapIdentifier,
     PassthroughGapResolver,
 )
+from consensus.diffusion.embedding_index import (
+    EmbeddingIndex,
+    SemanticDeduplicator,
+)
+from consensus.diffusion.retrieval import (
+    HybridRetriever,
+    SemanticRetriever,
+)
 from consensus.diffusion.runner import TTDConfig, TTDRunner
 from consensus.diffusion.state import DenoiseStep, DiffusionState
 
@@ -57,6 +65,12 @@ __all__ = [
     "LLMGapResolver",
     "PassthroughGapIdentifier",
     "PassthroughGapResolver",
+    # Retrievers
+    "HybridRetriever",
+    "SemanticRetriever",
+    # Embeddings
+    "EmbeddingIndex",
+    "SemanticDeduplicator",
     # Runner
     "TTDConfig",
     "TTDRunner",
