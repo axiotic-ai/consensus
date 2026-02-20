@@ -76,7 +76,7 @@ Address these issues in your refinement.
 
 Produce a refined synthesis that:
 1. **Fills the identified gaps** using the retrieved content
-2. **Maintains faithfulness** - no novel claims; accurately represent sources
+2. **Maintains faithfulness** - no novel claims; accurately represent sources. **All quotes must be exact verbatim substrings of the source text — no paraphrasing, synonym substitution, or grammar cleanup.**
 3. **Preserves neutrality** - no evaluative language or advocacy
 4. **Ensures traceability** - cite source_ids for all claims
 5. **Keeps existing valid content** - only add/modify what's needed
@@ -94,7 +94,7 @@ Output the complete refined synthesis in XML:
       <text>Claim text</text>
       <sources>
         <source id="source_id">
-          <quote>Verbatim quote</quote>
+          <quote>Exact verbatim substring from the source (must match character-for-character — no paraphrasing)</quote>
         </source>
       </sources>
       <counterarguments>
@@ -123,7 +123,7 @@ Output the complete refined synthesis in XML:
 
 **XML Formatting Rules**:
 1. Output MUST be valid XML within `<synthesis>` tags.
-2. Agreement levels: consensus, majority, minority, contested.
+2. Agreement levels: consensus, majority, divided, minority.
 3. Ensure all tags are properly closed.
 
 Include ALL claims and sections (existing + new). Use consistent IDs.

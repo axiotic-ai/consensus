@@ -220,8 +220,8 @@ Weighting: 60% graph, 40% responses (configurable)
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `n_initial_drafts` | 3 | Number of parallel candidate trajectories |
-| `n_denoise_steps` | 5 | Refinement steps per trajectory |
-| `retrieval_top_k` | 5 | Max gaps to query; max results per query |
+| `n_denoise_steps` | 3 | Refinement steps per trajectory |
+| `retrieval_top_k` | 25 | Max gaps to query; max results per query |
 | `parallel_execution` | False | Reserved for future parallel trajectories |
 | `use_fitness_feedback` | True | Include fitness feedback in denoising |
 | `use_nsga2_selection` | True | Use Pareto selection (needs >1 candidate) |
@@ -229,7 +229,7 @@ Weighting: 60% graph, 40% responses (configurable)
 | `randomize_sampling` | True | Vary LLM params per trajectory |
 | `temp_range` | (0.5, 1.2) | Temperature range for randomization |
 | `top_p_range` | (0.8, 1.0) | Top-p range for randomization |
-| `top_k_choices` | (0, 20, 40, 100) | Top-k choices for randomization |
+| `top_k_choices` | (40,) | Top-k choices for randomization |
 
 ### LLMConfig (Environment Variables)
 

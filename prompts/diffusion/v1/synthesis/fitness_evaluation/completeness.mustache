@@ -52,7 +52,7 @@ Your role: ensure the synthesis addresses all aspects of the question and repres
 {{/claims.length}}
 {{^claims.length}}
 **Response:**
-{{response}}
+<expert_response id="{{response_id}}">{{response}}</expert_response>
 {{/claims.length}}
 
 {{#evidence.length}}

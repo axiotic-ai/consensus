@@ -9,12 +9,13 @@ cohesive prose summary.
 from __future__ import annotations
 
 import logging
+import re
 from typing import Sequence
 
 from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
-from consensus.domain.models import Synthesis
+from consensus.domain.models import NarrativeStatement, ProvenanceSummary, Synthesis
 from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
@@ -70,7 +71,13 @@ class NarrativeDraftGenerator:
                 synthesis=format_synthesis_for_template(synthesis)
             )
             response = await self._llm_client.a_generate(prompt, sampling=sampling)
-            return response.content.strip()
+            content = response.content.strip()
+            if not content:
+                raise RuntimeError(
+                    f"LLM returned empty response for narrative draft {i+1}/{n_drafts}"
+                )
+            logger.info("Narrative draft: %d chars", len(content))
+            return content
 
         # Create tasks with isolated context for each draft
         tasks = [
@@ -110,6 +117,10 @@ class NarrativeDenoiser:
         )
         
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
+        if not response.content or not response.content.strip():
+            ctx = format_llm_context()
+            logger.warning("%s LLM returned empty response for narrative critique", ctx)
+            return []
         
         # Parse gaps from XML response
         gaps = []
@@ -151,15 +162,26 @@ class NarrativeDenoiser:
         )
         
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
-        return response.content.strip()
+        content = response.content.strip()
+        if not content:
+            raise RuntimeError(
+                "LLM returned empty response during narrative refinement"
+            )
+        return content
 
 
 class NarrativeMerger:
     """Merges multiple narrative candidates."""
 
-    def __init__(self, llm_client: LLMClient, prompt_renderer: PromptRenderer) -> None:
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompt_renderer: PromptRenderer,
+        context_synthesis: Synthesis | None = None,
+    ) -> None:
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
+        self._context_synthesis = context_synthesis
 
     async def merge(self, candidates: Sequence[DiffusionState[str]]) -> str:
         """Merge multiple narrative drafts into a final version."""
@@ -171,9 +193,127 @@ class NarrativeMerger:
         
         narratives = [s.current_draft for s in candidates]
         
-        prompt = renderer.render(narratives=narratives)
+        synthesis_data = (
+            format_synthesis_for_template(self._context_synthesis)
+            if self._context_synthesis is not None
+            else None
+        )
+        prompt = renderer.render(narratives=narratives, synthesis=synthesis_data)
         set_llm_context(phase="narr_merge")
         response = await self._llm_client.a_generate(prompt)
-        
-        return response.content.strip()
+        content = response.content.strip()
+        if not content:
+            raise RuntimeError(
+                "LLM returned empty response during narrative merge"
+            )
+        return content
+
+
+# ---------------------------------------------------------------------------
+# Citation parsing and provenance extraction
+# ---------------------------------------------------------------------------
+
+_CITATION_PATTERN = re.compile(r"\[(C\d+(?:,\s*C\d+)*)\]")
+
+
+def parse_citation_markers(text: str) -> tuple[str, ...]:
+    """Extract claim ID references from citation markers in text.
+
+    Handles formats like [C1], [C1, C3], [C1,C3].
+
+    Returns:
+        Tuple of individual claim IDs found (e.g. ('C1', 'C3')).
+    """
+    ids: list[str] = []
+    for match in _CITATION_PATTERN.finditer(text):
+        inner = match.group(1)
+        for part in inner.split(","):
+            part = part.strip()
+            if part:
+                ids.append(part)
+    return tuple(ids)
+
+
+def parse_narrative_to_statements(
+    narrative: str,
+    synthesis: Synthesis,
+) -> tuple[tuple[NarrativeStatement, ...], ProvenanceSummary]:
+    """Parse a narrative string into NarrativeStatement objects with provenance.
+
+    Splits narrative into sentences, extracts citation markers, validates
+    against the synthesis claims, and builds provenance summary.
+
+    Args:
+        narrative: The narrative text with inline citation markers.
+        synthesis: The source synthesis for validation.
+
+    Returns:
+        Tuple of (narrative_statements, provenance_summary).
+    """
+    # Build claim lookup
+    claim_map: dict[str, tuple[str, ...]] = {}
+    for claim in synthesis.claims:
+        source_ids = tuple(s.source_id for s in claim.sources)
+        claim_map[claim.claim_id] = source_ids
+
+    # Split into sentences (simple approach: split on sentence-ending punctuation)
+    sentences = re.split(r"(?<=[.!?])\s+", narrative.strip())
+    sentences = [s.strip() for s in sentences if s.strip()]
+
+    statements: list[NarrativeStatement] = []
+    all_invalid: list[str] = []
+    cited_count = 0
+
+    for sentence in sentences:
+        refs = parse_citation_markers(sentence)
+        valid_refs: list[str] = []
+        expert_refs: list[str] = []
+
+        for ref in refs:
+            if ref in claim_map:
+                valid_refs.append(ref)
+                expert_refs.extend(claim_map[ref])
+            else:
+                all_invalid.append(ref)
+
+        stmt = NarrativeStatement(
+            text=sentence,
+            claim_refs=tuple(valid_refs),
+            expert_refs=tuple(dict.fromkeys(expert_refs)),  # dedupe, preserve order
+        )
+        statements.append(stmt)
+        if valid_refs:
+            cited_count += 1
+
+    total = len(statements)
+    summary = ProvenanceSummary(
+        total_statements=total,
+        cited_count=cited_count,
+        uncited_count=total - cited_count,
+        invalid_citations=tuple(dict.fromkeys(all_invalid)),
+    )
+
+    logger.info(
+        "Citations: %d cited, %d uncited statements, %d invalid refs",
+        cited_count, total - cited_count, len(all_invalid),
+    )
+
+    # Issue #3: Warn on hallucinated claim IDs (references to non-existent claims)
+    if all_invalid:
+        logger.warning(
+            "Hallucinated citation IDs detected (referenced but not in synthesis): %s",
+            list(dict.fromkeys(all_invalid)),
+        )
+
+    # Issue #2: Warn when citation rate is below quality threshold
+    if total > 0:
+        rate = cited_count / total
+        if rate < 0.5:
+            logger.warning(
+                "Low citation rate: %.1f%% (%d/%d statements cited). "
+                "Consider rejecting or revising this narrative.",
+                rate * 100, cited_count, total,
+            )
+
+    return tuple(statements), summary
 

@@ -1,7 +1,7 @@
 """Fitness evaluation for Test-Time Diffusion using LLM-as-judge.
 
 Implements multi-objective fitness scoring with rubric-based LLM evaluation
-and NSGA-II Pareto selection for candidate ranking.
+and weighted-sum selection for candidate ranking.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ class FitnessScore:
         """Create from dictionary."""
         return cls(
             dimension=str(data["dimension"]),
-            score=int(data["score"]),
+            score=max(1, min(5, int(data["score"]))),
             rationale=str(data["rationale"]),
             suggestions=tuple(str(s) for s in data.get("suggestions", [])),
         )
@@ -82,8 +82,8 @@ class GraphFitnessEvaluation:
     dissent_preservation: FitnessScore
 
     def is_valid(self) -> bool:
-        """Check hard constraint: groundedness must be 5."""
-        return self.groundedness.score == 5
+        """Check hard constraint: groundedness must be ≥4."""
+        return self.groundedness.score >= 4
 
     def all_scores(self) -> tuple[FitnessScore, ...]:
         """Return all fitness scores as a tuple."""
@@ -103,16 +103,6 @@ class GraphFitnessEvaluation:
     def weakest_dimensions(self, threshold: int = 3) -> list[FitnessScore]:
         """Return dimensions scoring at or below threshold."""
         return [s for s in self.all_scores() if s.is_weak(threshold)]
-
-    def dominates(self, other: GraphFitnessEvaluation) -> bool:
-        """Return True if self Pareto-dominates other."""
-        self_scores = self.score_vector()
-        other_scores = other.score_vector()
-
-        at_least_as_good = all(s >= o for s, o in zip(self_scores, other_scores))
-        strictly_better = any(s > o for s, o in zip(self_scores, other_scores))
-
-        return at_least_as_good and strictly_better
 
     def to_feedback(self) -> str:
         """Generate evolutionary feedback document."""
@@ -185,16 +175,6 @@ class SynthesisFitnessEvaluation:
     def weakest_dimensions(self, threshold: int = 3) -> list[FitnessScore]:
         """Return dimensions scoring at or below threshold."""
         return [s for s in self.all_scores() if s.is_weak(threshold)]
-
-    def dominates(self, other: SynthesisFitnessEvaluation) -> bool:
-        """Return True if self Pareto-dominates other."""
-        self_scores = self.score_vector()
-        other_scores = other.score_vector()
-
-        at_least_as_good = all(s >= o for s, o in zip(self_scores, other_scores))
-        strictly_better = any(s > o for s, o in zip(self_scores, other_scores))
-
-        return at_least_as_good and strictly_better
 
     def to_feedback(self) -> str:
         """Generate evolutionary feedback document."""
@@ -331,92 +311,101 @@ FitnessEvaluation = Union[GraphFitnessEvaluation, SynthesisFitnessEvaluation]
 
 
 # ---------------------------------------------------------------------------
-# NSGA-II Selection
+# Weighted-Sum Selection
 # ---------------------------------------------------------------------------
 
+# Stage-specific default weight profiles.
+# Keys are dimension names matching FitnessScore.dimension fields.
+# Weights must sum to 1.0.
 
-def compute_pareto_fronts(
-    evaluated: Sequence[tuple[DiffusionState[T], FitnessEvaluation]],
-) -> list[list[tuple[DiffusionState[T], FitnessEvaluation]]]:
-    """Compute Pareto fronts via non-dominated sorting.
-
-    Front 0 contains non-dominated solutions.
-    Front 1 contains solutions dominated only by front 0.
-    And so on.
-
-    Args:
-        evaluated: List of (state, fitness) tuples.
-
-    Returns:
-        List of fronts, each front is a list of (state, fitness) tuples.
-    """
-    if not evaluated:
-        return []
-
-    remaining = list(evaluated)
-    fronts: list[list[tuple[DiffusionState[T], FitnessEvaluation]]] = []
-
-    while remaining:
-        # Find non-dominated solutions in remaining
-        front: list[tuple[DiffusionState[T], FitnessEvaluation]] = []
-
-        for candidate in remaining:
-            _, candidate_fitness = candidate
-            is_dominated = False
-
-            for other in remaining:
-                if other is candidate:
-                    continue
-                _, other_fitness = other
-                if other_fitness.dominates(candidate_fitness):
-                    is_dominated = True
-                    break
-
-            if not is_dominated:
-                front.append(candidate)
-
-        fronts.append(front)
-        remaining = [x for x in remaining if x not in front]
-
-    return fronts
+DEFAULT_SELECTION_WEIGHTS: dict[str, dict[str, float]] = {
+    "graph": {
+        "groundedness": 0.30,
+        "coverage": 0.25,
+        "atomicity": 0.15,
+        "non_redundancy": 0.10,
+        "relation_coherence": 0.10,
+        "dissent_preservation": 0.10,
+    },
+    "synthesis": {
+        "faithfulness": 0.25,
+        "completeness": 0.20,
+        "traceability": 0.15,
+        "neutrality": 0.15,
+        "dissent_visibility": 0.15,
+        "structural_clarity": 0.10,
+    },
+    "narrative": {
+        "structural_clarity": 0.25,
+        "dissent_visibility": 0.20,
+        "faithfulness": 0.15,
+        "completeness": 0.15,
+        "neutrality": 0.15,
+        "traceability": 0.10,
+    },
+}
 
 
-def nsga2_select(
+def weighted_select(
     candidates: Sequence[DiffusionState[T]],
     evaluations: Sequence[FitnessEvaluation],
-    n_select: int | None = None,
-) -> list[tuple[DiffusionState[T], FitnessEvaluation]]:
-    """Select candidates from Pareto fronts using NSGA-II ranking.
+    weights: dict[str, float],
+) -> list[DiffusionState[T]]:
+    """Select candidates by weighted sum of fitness scores.
+
+    Returns all candidates sorted best-first by weighted sum. Candidates
+    failing the hard constraint gate (``is_valid() == False``) are sorted
+    to the end, preserving relative weighted-sum order among themselves.
 
     Args:
         candidates: Evolved candidate states.
         evaluations: Corresponding fitness evaluations.
-        n_select: Number to select (default: all from front 0).
+        weights: Mapping of dimension name → weight. Must sum to 1.0 (±0.001).
 
     Returns:
-        Selected (state, evaluation) tuples from best fronts.
+        All candidates sorted by descending weighted sum, invalid last.
+
+    Raises:
+        ValueError: If candidates/evaluations lengths differ or weights
+            don't sum to 1.0.
     """
     if len(candidates) != len(evaluations):
         raise ValueError("Candidates and evaluations must have same length")
 
-    evaluated = list(zip(candidates, evaluations))
-    fronts = compute_pareto_fronts(evaluated)
+    if not all(w >= 0 for w in weights.values()):
+        raise ValueError("All weights must be non-negative")
 
-    if not fronts:
-        return []
+    weight_sum = sum(weights.values())
+    if abs(weight_sum - 1.0) > 0.001:
+        raise ValueError(
+            f"Weights must sum to 1.0 (got {weight_sum:.4f})"
+        )
 
-    # Select from fronts in order
-    selected: list[tuple[DiffusionState[T], FitnessEvaluation]] = []
+    # Warn on weight keys that don't match any evaluation dimension
+    if evaluations:
+        eval_dims = {s.dimension for s in evaluations[0].all_scores()}
+        unmatched = set(weights.keys()) - eval_dims
+        if unmatched:
+            logger.warning(
+                "Weight config contains dimension names not present in fitness evaluation "
+                "(scores will default to 0): %s. Valid dimensions: %s",
+                sorted(unmatched), sorted(eval_dims),
+            )
 
-    for front in fronts:
-        if n_select is not None and len(selected) >= n_select:
-            break
-        selected.extend(front)
+    scored: list[tuple[bool, float, int, DiffusionState[T]]] = []
+    for idx, (cand, ev) in enumerate(zip(candidates, evaluations)):
+        total = sum(
+            s.score * weights.get(s.dimension, 0.0)
+            for s in ev.all_scores()
+        )
+        valid = ev.is_valid()
+        # Sort key: valid first (True > False when negated), then by score desc
+        scored.append((valid, total, idx, cand))
 
-    if n_select is not None:
-        selected = selected[:n_select]
+    # Sort: valid candidates first, then by weighted sum descending
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
 
-    return selected
+    return [cand for _, _, _, cand in scored]
 
 
 # ---------------------------------------------------------------------------
@@ -540,7 +529,15 @@ class LLMFitnessEvaluator(Generic[T]):
         dimension_scores = dict(zip(self._dimensions, results))
 
         # Assemble into specified evaluation class
-        return self._evaluation_class(**dimension_scores)  # type: ignore
+        evaluation = self._evaluation_class(**dimension_scores)  # type: ignore
+
+        # Log full score vector at INFO
+        scores_str = " ".join(
+            f"{s.dimension}={s.score}" for s in evaluation.all_scores()
+        )
+        logger.info("Fitness: %s", scores_str)
+
+        return evaluation
 
     async def _evaluate_single_dimension(
         self,

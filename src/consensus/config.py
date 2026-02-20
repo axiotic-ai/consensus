@@ -66,6 +66,48 @@ class OutputConfig:
 
 
 @dataclass(frozen=True)
+class EmbeddingConfig:
+    """Configuration for embedding providers.
+
+    Attributes:
+        model: Model identifier (e.g., "jina-embeddings-v3").
+        timeout_seconds: Request timeout in seconds.
+        max_retries: Maximum number of retry attempts.
+        batch_size: Maximum texts per API request.
+        similarity_threshold: Default threshold for deduplication (0-1).
+        jina_api_key: API key for Jina (loaded from env).
+    """
+
+    model: str = "jina-embeddings-v3"
+    timeout_seconds: int = 30
+    max_retries: int = 3
+    batch_size: int = 128
+    similarity_threshold: float = 0.85
+    jina_api_key: Optional[str] = None
+
+    @classmethod
+    def from_env(cls) -> EmbeddingConfig:
+        """Load configuration from environment variables.
+
+        Environment variables:
+            JINA_EMBEDDING_MODEL: Model identifier (default: jina-embeddings-v3).
+            JINA_EMBEDDING_TIMEOUT: Timeout in seconds (default: 30).
+            JINA_EMBEDDING_BATCH_SIZE: Batch size (default: 128).
+            JINA_SIMILARITY_THRESHOLD: Deduplication threshold (default: 0.85).
+            JINA_API_KEY: Jina API key.
+        """
+        return cls(
+            model=os.environ.get("JINA_EMBEDDING_MODEL", "jina-embeddings-v3"),
+            timeout_seconds=int(os.environ.get("JINA_EMBEDDING_TIMEOUT", "30")),
+            batch_size=int(os.environ.get("JINA_EMBEDDING_BATCH_SIZE", "128")),
+            similarity_threshold=float(
+                os.environ.get("JINA_SIMILARITY_THRESHOLD", "0.85")
+            ),
+            jina_api_key=os.environ.get("JINA_API_KEY"),
+        )
+
+
+@dataclass(frozen=True)
 class SamplingConfig:
     """Sampling parameters for LLM generation.
 

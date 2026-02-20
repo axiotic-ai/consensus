@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import TYPE_CHECKING, Generic, TypeVar
+from typing import TYPE_CHECKING, Generic, TypeVar, cast
 
 from consensus.diffusion.protocols import RetrievalResult
 
@@ -108,11 +108,26 @@ class DiffusionState(Generic[T]):
     total_steps: int = 0
     is_complete: bool = False
     sampling_config: SamplingConfig | None = None
+    _final_fitness: FitnessEvaluation | None = field(default=None, repr=False)
 
     @property
     def current_step(self) -> int:
         """Return the current step number (0-indexed)."""
         return len(self.steps)
+
+    @property
+    def last_fitness_evaluation(self) -> FitnessEvaluation | None:
+        """Return the final fitness evaluation if available, else the most recent step's."""
+        if self._final_fitness is not None:
+            return self._final_fitness
+        for step in reversed(self.steps):
+            if step.fitness_evaluation is not None:
+                return step.fitness_evaluation
+        return None
+
+    def record_final_fitness(self, evaluation: FitnessEvaluation) -> None:
+        """Record a post-refinement fitness evaluation for selection."""
+        self._final_fitness = evaluation
 
     def record_step(
         self,
@@ -254,3 +269,81 @@ class DiffusionState(Generic[T]):
         state.steps = [DenoiseStep.from_dict(s) for s in data.get("steps", [])]  # type: ignore
         state.is_complete = bool(data.get("is_complete", False))
         return state
+
+
+@dataclass
+class TTDStageState(Generic[T]):
+    """Tracks the state of an entire TTD stage.
+
+    Captures the current artefact version, the trajectory states, and
+    stage-level metadata needed for audit and resumption.
+
+    Attributes:
+        stage: Stage identifier (e.g., "graph_extraction").
+        artefact_type: "graph", "synthesis", or "narrative".
+        prompt_version: Prompt/template version used for the stage.
+        current_artefact: Latest artefact snapshot (may be None until completion).
+        trajectories: Per-trajectory evolution state.
+        updated_at: Last update timestamp.
+        is_complete: Whether the stage finished and merged.
+    """
+
+    stage: str
+    artefact_type: str
+    prompt_version: str
+    current_artefact: T | None
+    trajectories: list[DiffusionState[T]] = field(default_factory=list)
+    updated_at: datetime = field(default_factory=datetime.now)
+    is_complete: bool = False
+
+    def to_dict(self) -> dict[str, object]:
+        """Convert to dictionary for serialization."""
+        from consensus.diffusion.state_io import serialize_artefact
+        return {
+            "stage": self.stage,
+            "artefact_type": self.artefact_type,
+            "prompt_version": self.prompt_version,
+            "current_artefact": (
+                serialize_artefact(self.current_artefact)
+                if self.current_artefact is not None
+                else None
+            ),
+            "trajectories": [t.to_dict() for t in self.trajectories],
+            "updated_at": self.updated_at.isoformat(),
+            "is_complete": self.is_complete,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> TTDStageState[T]:
+        """Create from dictionary."""
+        from consensus.diffusion.state_io import deserialize_artefact
+
+        artefact_type = str(data.get("artefact_type", "unknown"))
+        current_data = data.get("current_artefact")
+        current_artefact: T | None = None
+        if isinstance(current_data, dict):
+            current_artefact = cast(T, deserialize_artefact(current_data, artefact_type))
+
+        trajectories_raw = data.get("trajectories", [])
+        trajectories: list[DiffusionState[T]] = []
+        if isinstance(trajectories_raw, list):
+            trajectories = [
+                DiffusionState.from_dict(t, artefact_type)
+                for t in trajectories_raw
+                if isinstance(t, dict)
+            ]
+
+        updated_at_raw = data.get("updated_at")
+        updated_at = datetime.now()
+        if updated_at_raw:
+            updated_at = datetime.fromisoformat(str(updated_at_raw))
+
+        return cls(
+            stage=str(data.get("stage", "")),
+            artefact_type=artefact_type,
+            prompt_version=str(data.get("prompt_version", "")),
+            current_artefact=current_artefact,
+            trajectories=trajectories,
+            updated_at=updated_at,
+            is_complete=bool(data.get("is_complete", False)),
+        )

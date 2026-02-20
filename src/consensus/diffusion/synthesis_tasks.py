@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any, Sequence, Literal
+import logging
 import uuid
 
 from consensus.config import SamplingConfig
@@ -96,6 +97,10 @@ class SynthesisDraftGenerator:
                 response_count=len(responses),
             )
             llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
+            if not llm_response.content or not llm_response.content.strip():
+                raise RuntimeError(
+                    f"LLM returned empty response for synthesis draft {i+1}/{n_drafts}"
+                )
 
             # Parse LLM output into synthesis structure
             return self._parse_synthesis(
@@ -123,8 +128,33 @@ class SynthesisDraftGenerator:
 
         Uses XML parsing to extract structured content.
         """
-        xml_content = extract_xml_block(llm_output)
-        root = parse_xml(xml_content)
+        try:
+            xml_content = extract_xml_block(llm_output)
+            root = parse_xml(xml_content)
+        except Exception as e:
+            ctx = format_llm_context()
+            logger = logging.getLogger(__name__)
+            logger.warning(
+                "%s HEURISTIC FALLBACK: synthesis XML parse failed (%s), returning empty synthesis",
+                ctx,
+                e,
+            )
+            logger.debug("Raw synthesis output (truncated): %s", llm_output[:500])
+            return Synthesis(
+                schema_version=SCHEMA_VERSION,
+                study_id="",
+                round_id="",
+                question_id="",
+                generated_at=datetime.now(timezone.utc),
+                model=model,
+                prompt_version=self._prompt_renderer.version,
+                code_version=self._code_version,
+                claims=(),
+                areas_of_agreement=(),
+                areas_of_disagreement=(),
+                uncertainties=(),
+                narrative="",
+            )
 
         # Parse Narrative
         narrative = ""
@@ -217,7 +247,7 @@ class SynthesisDraftGenerator:
                 if unc.text and unc.text.strip():
                     uncertainties.append(unc.text.strip())
 
-        return Synthesis(
+        synthesis = Synthesis(
             schema_version=SCHEMA_VERSION,
             study_id="",  # Filled by pipeline
             round_id="",
@@ -232,6 +262,17 @@ class SynthesisDraftGenerator:
             uncertainties=tuple(uncertainties),
             narrative=narrative,
         )
+
+        _logger = logging.getLogger(__name__)
+        _logger.info(
+            "Synthesis draft: %d claims, %d agreements, %d disagreements, %d uncertainties",
+            len(claims),
+            len(areas_of_agreement),
+            len(areas_of_disagreement),
+            len(uncertainties),
+        )
+
+        return synthesis
 
 
 class SynthesisDenoiser:

@@ -7,9 +7,9 @@ Identify any weaknesses, inaccuracies, or hallucinations in the narrative.
 ### Source Data
 {{#synthesis}}
 Claims:
-{{#claims}}
-- {{text}}
-{{/claims}}
+{{#claims_with_ids}}
+- {{labelled_text}}
+{{/claims_with_ids}}
 {{/synthesis}}
 
 ### Draft Narrative
@@ -25,6 +25,7 @@ Claims:
 2. **Completeness**: Does it miss any MAJOR agreed-upon claims? (Minor omissions are fine)
 3. **Neutrality**: Does it use biased language or take sides inappropriately?
 4. **Clarity**: Is the flow logical?
+5. **Citation accuracy**: Are inline citations [Cx] present and accurate? Do citation markers reference valid claim IDs from the source data? Are substantive statements missing citations?
 
 ## Output Format
 Return a list of gaps in XML format. If the narrative is perfect, return an empty <gaps> list.
@@ -33,5 +34,5 @@ Example:
 <gaps>
   <gap>The narrative claims X, but this is not in the source claims.</gap>
   <gap>The major agreement about Y is missing.</gap>
+  <gap>The statement about Z lacks inline citation markers.</gap>
 </gaps>
-

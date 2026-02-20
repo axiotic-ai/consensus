@@ -6,8 +6,10 @@ OpenRouter provides a unified gateway to multiple LLM providers
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -82,11 +84,17 @@ class OpenRouterClient(LLMClient):
                 return await asyncio.to_thread(self._make_request, prompt, sampling)
             except OpenRouterError as e:
                 last_error = e
-                # Don't retry on client errors (4xx)
-                if e.status_code and 400 <= e.status_code < 500:
+                # Don't retry on client errors (4xx) — except 429 (rate limit)
+                if e.status_code and 400 <= e.status_code < 500 and e.status_code != 429:
                     raise
-                # Exponential backoff for retryable errors
-                if attempt < self._config.max_retries - 1:
+                # Longer backoff for 429 rate limiting
+                if e.status_code == 429 and attempt < self._config.max_retries - 1:
+                    import random
+                    retry_after = 30 + random.uniform(0, 10)
+                    logger.warning("Rate limited (429), backing off %.1fs (attempt %d)", retry_after, attempt + 1)
+                    await asyncio.sleep(retry_after)
+                # Exponential backoff for other retryable errors
+                elif attempt < self._config.max_retries - 1:
                     await asyncio.sleep(2**attempt)
 
         raise OpenRouterError(
@@ -159,6 +167,11 @@ class OpenRouterClient(LLMClient):
                 request, timeout=self._config.timeout_seconds
             ) as response:
                 data: dict[str, Any] = json.loads(response.read().decode("utf-8"))
+        except (TimeoutError, socket.timeout) as e:
+            logger.warning("LLM Request timed out: %s", e)
+            raise OpenRouterError(
+                f"Request timed out after {self._config.timeout_seconds}s"
+            ) from e
         except urllib.error.HTTPError as e:
             logger.error("LLM Request failed: %s", e)
             raise OpenRouterError(
@@ -167,6 +180,14 @@ class OpenRouterClient(LLMClient):
         except urllib.error.URLError as e:
             logger.error("LLM Network error: %s", e)
             raise OpenRouterError(f"Network error: {e.reason}") from e
+        except http.client.IncompleteRead as e:
+            # Connection dropped mid-stream (transient, will be retried)
+            logger.warning("LLM Connection dropped: %s", e)
+            raise OpenRouterError(f"Connection dropped: {e}") from e
+        except (ConnectionResetError, BrokenPipeError) as e:
+            # Other transient connection errors
+            logger.warning("LLM Connection error: %s", e)
+            raise OpenRouterError(f"Connection error: {e}") from e
 
         duration = time.perf_counter() - start_time
 

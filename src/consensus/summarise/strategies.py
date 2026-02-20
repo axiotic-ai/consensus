@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal, Protocol, Sequence, runtime_checkable
 
-from consensus.config import LLMConfig
+from consensus.config import EmbeddingConfig, LLMConfig
 from consensus.diffusion.graph_tasks import (
     GraphDenoiser,
     GraphDraftGenerator,
@@ -26,7 +26,7 @@ from consensus.diffusion.narrative_tasks import (
     NarrativeDraftGenerator,
     NarrativeMerger,
 )
-from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever
+from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever, SemanticRetriever
 from consensus.diffusion.runner import TTDConfig, TTDRunner
 from consensus.diffusion.synthesis_tasks import (
     SynthesisDenoiser,
@@ -49,8 +49,76 @@ from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
+from consensus.llm.cost_tracker import CostTracker
+from consensus.verification.quote_verifier import verify_quote
 
 logger = logging.getLogger(__name__)
+
+def _get_response_text(response: ExpertResponse) -> str:
+    """Extract full text from a response (handles ProseResponse duck-typing)."""
+    if hasattr(response, "response"):  # ProseResponse
+        return response.response  # type: ignore
+    return "\n".join(list(response.claims) + list(response.evidence))
+
+
+def _verify_synthesis_quotes(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+) -> Synthesis:
+    """Verify all source quotes in synthesis claims against expert responses.
+
+    Returns a new Synthesis with updated verification_status, match_score,
+    and matched_text fields on each SourceReference.
+    """
+    # Build source_id -> response text map
+    response_map: dict[str, str] = {}
+    for r in responses:
+        rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
+        response_map[rid] = _get_response_text(r)
+
+    new_claims: list[Claim] = []
+    for claim in synthesis.claims:
+        new_sources: list[SourceReference] = []
+        for ref in claim.sources:
+            source_text = response_map.get(ref.source_id, "")
+            if ref.source_id in ("system", "system_resolution") or not source_text:
+                new_sources.append(ref)
+                continue
+
+            result = verify_quote(ref.quote, source_text)
+            new_sources.append(SourceReference(
+                source_id=ref.source_id,
+                quote=ref.quote,
+                confidence=ref.confidence,
+                verification_status=result.status,
+                match_score=result.match_score,
+                matched_text=result.matched_text,
+            ))
+
+        new_claims.append(Claim(
+            claim_id=claim.claim_id,
+            text=claim.text,
+            sources=tuple(new_sources),
+            agreement_level=claim.agreement_level,
+            counterarguments=claim.counterarguments,
+        ))
+
+    return Synthesis(
+        schema_version=synthesis.schema_version,
+        study_id=synthesis.study_id,
+        round_id=synthesis.round_id,
+        question_id=synthesis.question_id,
+        generated_at=synthesis.generated_at,
+        model=synthesis.model,
+        prompt_version=synthesis.prompt_version,
+        code_version=synthesis.code_version,
+        claims=tuple(new_claims),
+        areas_of_agreement=synthesis.areas_of_agreement,
+        areas_of_disagreement=synthesis.areas_of_disagreement,
+        uncertainties=synthesis.uncertainties,
+        narrative=synthesis.narrative,
+        narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
+    )
 
 
 @runtime_checkable
@@ -92,6 +160,9 @@ class DiffusionStrategy:
     1. Graph extraction: Use TTD to extract argumentation graph
     2. Synthesis generation: Use TTD to generate synthesis from graph
     3. Narrative generation: Use TTD to generate narrative
+
+    Supports optional semantic retrieval via Jina embeddings for improved
+    retrieval quality over the default keyword-based approach.
     """
 
     def __init__(
@@ -100,11 +171,35 @@ class DiffusionStrategy:
         prompts_dir: Path,
         ttd_config: TTDConfig,
         artefacts_dir: Path,
+        embedding_config: EmbeddingConfig | None = None,
     ) -> None:
+        """Initialize the diffusion strategy.
+
+        Args:
+            llm_client: Client for LLM calls.
+            prompts_dir: Base directory for prompts.
+            ttd_config: Configuration for TTD.
+            artefacts_dir: Directory for output artefacts.
+            embedding_config: Optional embedding config for semantic retrieval.
+                If provided with a valid Jina API key, uses SemanticRetriever.
+                Otherwise falls back to keyword-based HybridRetriever.
+        """
         self._llm_client = llm_client
         self._prompts_dir = prompts_dir
         self._ttd_config = ttd_config
         self._artefacts_dir = artefacts_dir
+        self._embedding_config = embedding_config
+
+        # Initialize embedding client if config provided
+        self._embedding_client = None
+        if embedding_config and embedding_config.jina_api_key:
+            try:
+                from consensus.llm.embedding import JinaEmbeddingClient
+                self._embedding_client = JinaEmbeddingClient(embedding_config)
+                logger.info("Semantic retrieval enabled (Jina embeddings)")
+            except Exception as e:
+                logger.warning("Failed to initialize embedding client: %s", e)
+                logger.warning("Falling back to keyword-based retrieval")
 
     async def run(
         self,
@@ -117,6 +212,9 @@ class DiffusionStrategy:
             context.round_id,
             context.question_id,
         )
+
+        # Initialize cost tracker for the full pipeline run
+        self._cost_tracker = CostTracker()
 
         # Initialize checkpoint manager
         checkpoint_manager = CheckpointManager(
@@ -162,6 +260,18 @@ class DiffusionStrategy:
             len(synthesis.areas_of_disagreement),
         )
 
+        # Verify synthesis quotes against original expert responses
+        synthesis = _verify_synthesis_quotes(synthesis, responses)
+        verified_count = sum(
+            1 for c in synthesis.claims for s in c.sources
+            if s.verification_status in ("verified", "near_match")
+        )
+        total_quotes = sum(len(c.sources) for c in synthesis.claims)
+        logger.info(
+            "Quote verification: %d/%d quotes verified or near-match",
+            verified_count, total_quotes,
+        )
+
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
         narrative = await self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
@@ -184,7 +294,21 @@ class DiffusionStrategy:
             narrative=narrative,
         )
 
-        return PipelineResult(graph=graph, synthesis=synthesis)
+        # Log cost summary
+        cost_summary = self._cost_tracker.summary() if self._cost_tracker else None
+        if cost_summary:
+            logger.info(
+                "Pipeline cost: %d calls, %d input tokens, %d output tokens",
+                cost_summary["total_calls"],
+                cost_summary["total_input_tokens"],
+                cost_summary["total_output_tokens"],
+            )
+
+        return PipelineResult(
+            graph=graph,
+            synthesis=synthesis,
+            cost_summary=cost_summary,
+        )
 
     async def _extract_graph(
         self,
@@ -205,7 +329,17 @@ class DiffusionStrategy:
             llm_client=self._llm_client,
             prompt_renderer=graph_renderer,
         )
-        retriever = ResponseOnlyRetriever()
+
+        # Use semantic retrieval if embedding client available
+        retriever: ResponseOnlyRetriever | SemanticRetriever
+        if self._embedding_client is not None:
+            retriever = SemanticRetriever(self._embedding_client)
+            # Index responses for retrieval during graph extraction
+            await retriever.index_responses(responses)
+            logger.info("Indexed %d responses for semantic retrieval", len(responses))
+        else:
+            retriever = ResponseOnlyRetriever()
+
         merger = GraphMerger()
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, GraphFitnessEvaluation
@@ -235,6 +369,7 @@ class DiffusionStrategy:
             merger=merger,
             config=self._ttd_config,
             fitness_evaluator=fitness_evaluator,
+            cost_tracker=getattr(self, "_cost_tracker", None),
         )
 
         return await ttd.run(
@@ -266,7 +401,22 @@ class DiffusionStrategy:
             llm_client=self._llm_client,
             prompt_renderer=synthesis_renderer,
         )
-        retriever = HybridRetriever()
+
+        # Use semantic retrieval if embedding client available
+        retriever: HybridRetriever | SemanticRetriever
+        if self._embedding_client is not None:
+            retriever = SemanticRetriever(self._embedding_client)
+            # Index both responses and graph for synthesis stage
+            await retriever.index_responses(responses)
+            await retriever.index_graph(graph)
+            logger.info(
+                "Indexed %d responses and %d graph nodes for semantic retrieval",
+                len(responses),
+                len(graph.nodes),
+            )
+        else:
+            retriever = HybridRetriever()
+
         merger = SynthesisMerger()
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
@@ -296,6 +446,7 @@ class DiffusionStrategy:
             merger=merger,
             config=self._ttd_config,
             fitness_evaluator=fitness_evaluator,
+            cost_tracker=getattr(self, "_cost_tracker", None),
         )
 
         return await ttd.run(
@@ -330,6 +481,7 @@ class DiffusionStrategy:
         merger = NarrativeMerger(
             llm_client=self._llm_client,
             prompt_renderer=narrative_renderer,
+            context_synthesis=synthesis,
         )
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
@@ -359,6 +511,7 @@ class DiffusionStrategy:
             merger=merger,
             config=self._ttd_config,
             fitness_evaluator=fitness_evaluator,
+            cost_tracker=getattr(self, "_cost_tracker", None),
         )
 
         return await ttd.run(
@@ -406,6 +559,8 @@ class SinglePromptStrategy:
             synthesis = self._parse_synthesis_xml(root, context, llm_response.model)
             graph = self._create_empty_graph(context, llm_response.model)
             
+            # Verify synthesis quotes
+            synthesis = _verify_synthesis_quotes(synthesis, responses)
             return PipelineResult(graph=graph, synthesis=synthesis)
             
         except Exception as e:

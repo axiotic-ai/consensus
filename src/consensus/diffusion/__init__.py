@@ -17,8 +17,8 @@ from consensus.diffusion.fitness import (
     FitnessEvaluator,
     FitnessScore,
     LLMFitnessEvaluator,
-    compute_pareto_fronts,
-    nsga2_select,
+    DEFAULT_SELECTION_WEIGHTS,
+    weighted_select,
 )
 from consensus.diffusion.protocols import (
     DraftGenerator,
@@ -33,6 +33,14 @@ from consensus.diffusion.resolver import (
     LLMGapResolver,
     PassthroughGapIdentifier,
     PassthroughGapResolver,
+)
+from consensus.diffusion.embedding_index import (
+    EmbeddingIndex,
+    SemanticDeduplicator,
+)
+from consensus.diffusion.retrieval import (
+    HybridRetriever,
+    SemanticRetriever,
 )
 from consensus.diffusion.runner import TTDConfig, TTDRunner
 from consensus.diffusion.state import DenoiseStep, DiffusionState
@@ -57,11 +65,17 @@ __all__ = [
     "LLMGapResolver",
     "PassthroughGapIdentifier",
     "PassthroughGapResolver",
+    # Retrievers
+    "HybridRetriever",
+    "SemanticRetriever",
+    # Embeddings
+    "EmbeddingIndex",
+    "SemanticDeduplicator",
     # Runner
     "TTDConfig",
     "TTDRunner",
-    # NSGA-II
-    "compute_pareto_fronts",
-    "nsga2_select",
+    # Selection
+    "DEFAULT_SELECTION_WEIGHTS",
+    "weighted_select",
 ]
 

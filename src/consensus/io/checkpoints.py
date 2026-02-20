@@ -126,6 +126,27 @@ class CheckpointManager:
         save_yaml(state.to_dict(), path)
         logger.debug("Saved trajectory checkpoint: %s (stage=%s)", state.trajectory_id, stage)
 
+    def save_trajectory_step(self, stage: str, state: DiffusionState[Any]) -> None:
+        """Save trajectory state at current step for evolution tracking.
+
+        Creates per-step checkpoint files to allow inspection of how each
+        candidate evolved across iterations. Files are saved as:
+        trajectories/<trajectory_id>/step_<N>.yaml
+
+        Args:
+            stage: Stage identifier.
+            state: DiffusionState to persist (uses current_step for naming).
+        """
+        traj_step_dir = self._get_trajectories_dir(stage) / state.trajectory_id
+        traj_step_dir.mkdir(parents=True, exist_ok=True)
+        step_num = state.current_step
+        path = traj_step_dir / f"step_{step_num:02d}.yaml"
+        save_yaml(state.to_dict(), path)
+        logger.debug(
+            "Saved trajectory step checkpoint: %s step %d (stage=%s)",
+            state.trajectory_id, step_num, stage
+        )
+
     def load_trajectory(self, stage: str, trajectory_id: str, artefact_type: str) -> DiffusionState[Any] | None:
         """Load a trajectory state if it exists.
 
@@ -150,6 +171,29 @@ class CheckpointManager:
             return state
         except Exception as e:
             logger.warning("Failed to load trajectory %s from %s: %s", trajectory_id, path, e)
+            return None
+
+    def save_stage_state(self, stage: str, state: "TTDStageState[Any]") -> None:
+        """Save the stage-level TTD state."""
+        path = self._get_stage_dir(stage) / "state.yaml"
+        save_yaml(state.to_dict(), path)
+        logger.debug("Saved stage state: %s (stage=%s)", path, stage)
+
+    def load_stage_state(self, stage: str) -> "TTDStageState[Any] | None":
+        """Load the stage-level TTD state if it exists."""
+        from consensus.diffusion.state import TTDStageState
+
+        path = self._get_stage_dir(stage) / "state.yaml"
+        if not path.exists():
+            return None
+
+        try:
+            data = load_yaml(path)
+            state = TTDStageState.from_dict(data)
+            logger.debug("Loaded stage state: %s (stage=%s)", path, stage)
+            return state
+        except Exception as e:
+            logger.warning("Failed to load stage state from %s: %s", path, e)
             return None
 
     def list_trajectories(self, stage: str) -> list[str]:

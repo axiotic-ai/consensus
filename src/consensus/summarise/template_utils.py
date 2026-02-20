@@ -222,6 +222,13 @@ def format_synthesis_for_template(synthesis: Synthesis) -> dict[str, Any]:
         "prompt_version": synthesis.prompt_version,
         "code_version": synthesis.code_version,
         "claims": [format_claim(c) for c in synthesis.claims],
+        "claims_with_ids": [
+            {
+                **format_claim(c),
+                "labelled_text": f"[{c.claim_id}] {c.text}",
+            }
+            for c in synthesis.claims
+        ],
         "areas_of_agreement": list(synthesis.areas_of_agreement),
         "areas_of_disagreement": list(synthesis.areas_of_disagreement),
         "uncertainties": list(synthesis.uncertainties),

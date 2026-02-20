@@ -58,7 +58,7 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 {{/claims.length}}
 {{^claims.length}}
 **Response:**
-{{response}}
+<expert_response id="{{response_id}}">{{response}}</expert_response>
 {{/claims.length}}
 
 ---
@@ -86,10 +86,10 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 - ✓ "Areas of disagreement" section is substantive, not empty
 - ✓ Minority views have same evidence quality/quantity as majority
 - ✓ "Explicit conflicts" section is populated
-- ✓ Counterarguments are listed for contested claims
+- ✓ Counterarguments are listed for divided claims
 - ✗ Disagreement sections are empty or trivial
 - ✗ Language like "experts agree..." when they don't
-- ✗ Counterarguments missing for clearly contested claims
+- ✗ Counterarguments missing for clearly divided claims
 
 ---
 

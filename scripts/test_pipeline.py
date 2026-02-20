@@ -11,6 +11,14 @@ Usage:
         --output tests/fixtures/outputs/ai_education_test \
         --method diffusion
 
+    # Custom TTD parameters (fewer drafts/steps for faster iteration)
+    PYTHONPATH=src python scripts/test_pipeline.py \
+        --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+        --question tests/fixtures/experts/ai_education_q1/question.yaml \
+        --output artefacts/test_run \
+        --method diffusion \
+        --n-drafts 2 --n-steps 2
+
     # Single Prompt Method
     PYTHONPATH=src python scripts/test_pipeline.py \
         --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
@@ -35,7 +43,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from consensus import configure_logging
-from consensus.config import LLMConfig, SamplingConfig, OutputConfig
+from consensus.config import EmbeddingConfig, LLMConfig, SamplingConfig, OutputConfig
 from consensus.domain.models import ArgumentationGraph, Synthesis
 from consensus.llm.openrouter import OpenRouterClient
 from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
@@ -207,13 +215,19 @@ async def main_async() -> int:
     )
 
     parser.add_argument(
-        "--temperature", "-t", type=float, default=0.7,
-        help="Sampling temperature (default: 0.7)",
+        "--force-restart", action="store_true",
+        help="Force restart by clearing existing checkpoints",
+    )
+
+    # TTD configuration (only used for diffusion method)
+    parser.add_argument(
+        "--n-drafts", type=int, default=None,
+        help="Number of parallel drafts for TTD (default: from TTDConfig)",
     )
 
     parser.add_argument(
-        "--force-restart", action="store_true",
-        help="Force restart by clearing existing checkpoints",
+        "--n-steps", type=int, default=None,
+        help="Number of denoising steps per draft for TTD (default: from TTDConfig)",
     )
 
     args = parser.parse_args()
@@ -243,8 +257,25 @@ async def main_async() -> int:
         logger.error("Make sure OPENROUTER_API_KEY and CONSENSUS_MODEL are set")
         return 1
 
-    # Configure TTD
-    ttd_config = TTDConfig()
+    # Configure TTD (use CLI args if provided, else defaults from TTDConfig)
+    ttd_kwargs: dict[str, Any] = {}
+    if args.n_drafts is not None:
+        ttd_kwargs["n_initial_drafts"] = args.n_drafts
+    if args.n_steps is not None:
+        ttd_kwargs["n_denoise_steps"] = args.n_steps
+    
+    ttd_config = TTDConfig(**ttd_kwargs)
+
+    # Configure embeddings (optional - enabled if JINA_API_KEY is set)
+    embedding_config: EmbeddingConfig | None = None
+    try:
+        embedding_config = EmbeddingConfig.from_env()
+        if embedding_config.jina_api_key:
+            logger.info("Semantic retrieval enabled (JINA_API_KEY found)")
+        else:
+            embedding_config = None
+    except Exception:
+        pass  # No embedding config available
 
     # Initialize Pipeline
     pipeline = SynthesisPipeline(
@@ -252,6 +283,7 @@ async def main_async() -> int:
         llm_config=config,
         output_config=OutputConfig(artefacts_dir=str(args.output)),
         ttd_config=ttd_config,
+        embedding_config=embedding_config,
         method=args.method,
     )
 
@@ -312,7 +344,6 @@ async def main_async() -> int:
         "question_id": question.question_id,
         "num_responses": len(responses),
         "model": config.model,
-        "temperature": args.temperature,
         "graph_nodes": len(graph.nodes) if graph else 0,
         "graph_edges": len(graph.edges) if graph else 0,
         "synthesis_claims": len(synthesis.claims) if synthesis else 0,

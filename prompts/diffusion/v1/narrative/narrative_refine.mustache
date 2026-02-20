@@ -15,9 +15,9 @@ Rewrite the narrative to address the provided critique.
 ### Source Data
 {{#synthesis}}
 Claims:
-{{#claims}}
-- {{text}}
-{{/claims}}
+{{#claims_with_ids}}
+- {{labelled_text}}
+{{/claims_with_ids}}
 {{/synthesis}}
 
 ### Current Draft
@@ -28,7 +28,7 @@ Claims:
 2. Maintain the parts that were already good.
 3. Ensure the tone remains neutral and professional.
 4. Do not exceed 500 words.
+5. Preserve and correct all inline citation markers [Cx]. Every substantive statement should reference the relevant claim IDs.
 
 ## Output Format
-Return ONLY the rewritten narrative text.
-
+Return ONLY the rewritten narrative text with inline citation markers.

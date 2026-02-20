@@ -15,7 +15,7 @@ You are extracting an argumentation graph from a single expert's response for a 
 
 ### Response from {{expert_id}}
 
-{{{response}}}
+<expert_response id="{{expert_id}}">{{{response}}}</expert_response>
 
 ---
 
@@ -54,7 +54,7 @@ Provide your extraction in the following XML format:
         <source>{{expert_id}}</source>
       </sources>
       <evidence>
-        <quote source="{{expert_id}}">Verbatim excerpt from the response supporting this claim</quote>
+        <quote source="{{expert_id}}">EXACT verbatim substring copied from the response (must match character-for-character)</quote>
       </evidence>
     </node>
 
@@ -83,11 +83,11 @@ Provide your extraction in the following XML format:
 ## Guidelines
 
 1. **Atomicity**: Each claim should express exactly one proposition. Break complex arguments into multiple claims.
-2. **Groundedness**: Every claim must have at least one verbatim quote from the source response.
+2. **Groundedness**: Every claim must have at least one verbatim quote from the source response. **Quotes MUST be exact substrings of the expert's response — copy-paste, do not paraphrase, reorder, or clean up.** A quote that cannot be found character-for-character in the source text is a failure.
 3. **Internal Consistency**: Focus on how the expert's own arguments hang together.
 4. **Completeness**: Extract all substantive claims - don't cherry-pick.
 5. **Neutrality**: Do not evaluate or judge claims, just extract them faithfully.
-6. **Preserve Voice**: Use the expert's own words where possible; paraphrase only for clarity.
+6. **Preserve Voice**: Use the expert's own words in quotes. Never substitute synonyms, fix grammar, or rephrase.
 
 ## Node ID Conventions
 

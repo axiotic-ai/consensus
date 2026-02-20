@@ -26,6 +26,7 @@ classifiers = [
 dependencies = [
     "pyyaml>=6.0",
     "chevron>=0.14",  # Mustache template rendering
+    "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
@@ -38,6 +39,9 @@ test = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "pytest-asyncio>=0.21",
+]
+neo4j = [
+    "neo4j>=5.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -57,7 +61,7 @@ no_implicit_optional = true
 show_error_codes = true
 
 [[tool.mypy.overrides]]
-module = ["chevron"]
+module = ["chevron", "neo4j"]
 ignore_missing_imports = true
 
 [tool.ruff]
