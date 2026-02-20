@@ -1,7 +1,8 @@
 """Unit tests for synthesis strategies."""
 
+import asyncio
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, AsyncMock, patch
 from pathlib import Path
 from dataclasses import dataclass
 from typing import Sequence
@@ -69,12 +70,12 @@ class TestStrategies(unittest.TestCase):
         </synthesis>
         """
         
-        self.mock_client.generate.return_value = LLMResponse(
+        self.mock_client.a_generate = AsyncMock(return_value=LLMResponse(
             content=xml_content,
             model="test-model",
             prompt_tokens=50,
             completion_tokens=50
-        )
+        ))
         
         # Initialize strategy directly
         strategy = SinglePromptStrategy(
@@ -82,8 +83,8 @@ class TestStrategies(unittest.TestCase):
             prompts_dir=Path("prompts"),
         )
         
-        # Run strategy
-        result = strategy.run(self.context, self.responses)
+        # Run strategy (async)
+        result = asyncio.run(strategy.run(self.context, self.responses))
         
         # Verify result
         self.assertIsInstance(result, PipelineResult)
@@ -136,7 +137,7 @@ class TestStrategies(unittest.TestCase):
         )
         
         with self.assertRaises(NotImplementedError):
-            pipeline.run(self.context, self.responses)
+            asyncio.run(pipeline.run(self.context, self.responses))
 
 if __name__ == "__main__":
     unittest.main()

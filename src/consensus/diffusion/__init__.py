@@ -17,8 +17,8 @@ from consensus.diffusion.fitness import (
     FitnessEvaluator,
     FitnessScore,
     LLMFitnessEvaluator,
-    compute_pareto_fronts,
-    nsga2_select,
+    DEFAULT_SELECTION_WEIGHTS,
+    weighted_select,
 )
 from consensus.diffusion.protocols import (
     DraftGenerator,
@@ -74,8 +74,8 @@ __all__ = [
     # Runner
     "TTDConfig",
     "TTDRunner",
-    # NSGA-II
-    "compute_pareto_fronts",
-    "nsga2_select",
+    # Selection
+    "DEFAULT_SELECTION_WEIGHTS",
+    "weighted_select",
 ]
 

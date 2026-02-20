@@ -64,7 +64,7 @@ Address these issues in your refinement.
 
 Produce a refined argumentation graph that:
 1. **Fills the identified gaps** using the retrieved content
-2. **Maintains strict grounding** - every claim must have verbatim evidence
+2. **Maintains strict grounding** - every claim must have verbatim evidence (quotes must be exact substrings of source text — no paraphrasing)
 3. **Preserves provenance** - cite source_ids for all content
 4. **Keeps existing valid content** - only add/modify what's needed
 
@@ -83,7 +83,7 @@ Output the complete refined graph in XML:
         <source>source_id</source>
       </sources>
       <evidence>
-        <quote source="source_id">Verbatim quote</quote>
+        <quote source="source_id">Exact verbatim substring from source (must match character-for-character)</quote>
       </evidence>
     </node>
   </nodes>

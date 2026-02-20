@@ -5,10 +5,11 @@ from __future__ import annotations
 import pytest
 
 from consensus.diffusion.fitness import (
+    DEFAULT_SELECTION_WEIGHTS,
     GraphFitnessEvaluation,
+    SynthesisFitnessEvaluation,
     FitnessScore,
-    compute_pareto_fronts,
-    nsga2_select,
+    weighted_select,
 )
 from consensus.diffusion.state import DiffusionState
 
@@ -84,8 +85,8 @@ class TestFitnessEvaluation:
         assert evaluation.is_valid() is True
 
     def test_is_invalid_with_low_groundedness(self) -> None:
-        """Evaluation is invalid when groundedness < 5."""
-        evaluation = make_evaluation(groundedness=4)
+        """Evaluation is invalid when groundedness < 4."""
+        evaluation = make_evaluation(groundedness=3)
         assert evaluation.is_valid() is False
 
     def test_score_vector(self) -> None:
@@ -154,135 +155,115 @@ class TestFitnessEvaluation:
 
 
 # ---------------------------------------------------------------------------
-# Pareto dominance tests
+# Weighted-sum selection tests
 # ---------------------------------------------------------------------------
 
 
-class TestParetoDominance:
-    """Tests for Pareto dominance."""
+class TestWeightedSelect:
+    """Tests for weighted_select."""
 
-    def test_dominates_when_strictly_better(self) -> None:
-        """A dominates B if A >= B on all and A > B on at least one."""
-        a = make_evaluation(5, 5, 5, 5, 5, 5)
-        b = make_evaluation(5, 4, 5, 5, 5, 5)
+    @staticmethod
+    def _equal_weights() -> dict[str, float]:
+        """Return equal weights for graph evaluation dimensions."""
+        dims = [
+            "groundedness", "coverage", "atomicity",
+            "non_redundancy", "relation_coherence", "dissent_preservation",
+        ]
+        return {d: 1.0 / len(dims) for d in dims}
 
-        assert a.dominates(b) is True
-        assert b.dominates(a) is False
-
-    def test_not_dominates_when_equal(self) -> None:
-        """Equal evaluations don't dominate each other."""
-        a = make_evaluation(4, 4, 4, 4, 4, 4)
-        b = make_evaluation(4, 4, 4, 4, 4, 4)
-
-        assert a.dominates(b) is False
-        assert b.dominates(a) is False
-
-    def test_not_dominates_when_tradeoff(self) -> None:
-        """Neither dominates when there's a tradeoff."""
-        a = make_evaluation(5, 3, 4, 4, 4, 4)  # Better groundedness
-        b = make_evaluation(4, 4, 4, 4, 4, 4)  # Better coverage
-
-        assert a.dominates(b) is False
-        assert b.dominates(a) is False
-
-
-# ---------------------------------------------------------------------------
-# NSGA-II selection tests
-# ---------------------------------------------------------------------------
-
-
-class TestNSGA2Selection:
-    """Tests for NSGA-II Pareto selection."""
-
-    def test_compute_pareto_fronts_single_front(self) -> None:
-        """All non-dominated candidates form front 0."""
-        # Three candidates with tradeoffs (none dominates others)
+    def test_sorts_by_weighted_sum(self) -> None:
+        """Candidates are sorted best-first by weighted sum."""
         states = [
-            DiffusionState("a", "draft_a", "draft_a", total_steps=1),
-            DiffusionState("b", "draft_b", "draft_b", total_steps=1),
-            DiffusionState("c", "draft_c", "draft_c", total_steps=1),
+            DiffusionState("low", "d", "d", total_steps=1),
+            DiffusionState("high", "d", "d", total_steps=1),
+            DiffusionState("mid", "d", "d", total_steps=1),
         ]
         evals = [
-            make_evaluation(5, 3, 4, 4, 4, 4),  # High groundedness
-            make_evaluation(4, 5, 4, 4, 4, 4),  # High coverage
-            make_evaluation(4, 4, 5, 5, 4, 4),  # High atomicity + non-redundancy
+            make_evaluation(3, 3, 3, 3, 3, 3),  # sum=18
+            make_evaluation(5, 5, 5, 5, 5, 5),  # sum=30
+            make_evaluation(4, 4, 4, 4, 4, 4),  # sum=24
+        ]
+        weights = self._equal_weights()
+
+        result = weighted_select(states, evals, weights)
+        ids = [s.trajectory_id for s in result]
+        assert ids == ["high", "mid", "low"]
+
+    def test_weights_affect_ranking(self) -> None:
+        """Different weights produce different rankings."""
+        states = [
+            DiffusionState("a", "d", "d", total_steps=1),
+            DiffusionState("b", "d", "d", total_steps=1),
+        ]
+        # a: high groundedness, low coverage (both valid: groundedness ≥ 4)
+        # b: high coverage, lower groundedness (still valid)
+        evals = [
+            make_evaluation(groundedness=5, coverage=3, atomicity=4, non_redundancy=4, relation_coherence=4, dissent_preservation=4),
+            make_evaluation(groundedness=4, coverage=5, atomicity=4, non_redundancy=4, relation_coherence=4, dissent_preservation=4),
         ]
 
-        evaluated = list(zip(states, evals))
-        fronts = compute_pareto_fronts(evaluated)
+        # Weight groundedness heavily → a wins
+        w_ground = {"groundedness": 0.50, "coverage": 0.10, "atomicity": 0.10,
+                     "non_redundancy": 0.10, "relation_coherence": 0.10, "dissent_preservation": 0.10}
+        result = weighted_select(states, evals, w_ground)
+        assert result[0].trajectory_id == "a"
 
-        # All should be in front 0 (non-dominated)
-        assert len(fronts) == 1
-        assert len(fronts[0]) == 3
+        # Weight coverage heavily → b wins
+        w_cover = {"groundedness": 0.10, "coverage": 0.50, "atomicity": 0.10,
+                    "non_redundancy": 0.10, "relation_coherence": 0.10, "dissent_preservation": 0.10}
+        result = weighted_select(states, evals, w_cover)
+        assert result[0].trajectory_id == "b"
 
-    def test_compute_pareto_fronts_multiple_fronts(self) -> None:
-        """Dominated candidates go to later fronts."""
+    def test_hard_constraint_gate(self) -> None:
+        """Invalid candidates sort below valid ones regardless of score."""
         states = [
-            DiffusionState("best", "draft", "draft", total_steps=1),
-            DiffusionState("mid", "draft", "draft", total_steps=1),
-            DiffusionState("worst", "draft", "draft", total_steps=1),
+            DiffusionState("invalid_high", "d", "d", total_steps=1),
+            DiffusionState("valid_low", "d", "d", total_steps=1),
         ]
         evals = [
-            make_evaluation(5, 5, 5, 5, 5, 5),  # Dominates all
-            make_evaluation(4, 4, 4, 4, 4, 4),  # Dominated by best
-            make_evaluation(3, 3, 3, 3, 3, 3),  # Dominated by both
+            # groundedness=3 → is_valid()=False, but high other scores
+            make_evaluation(groundedness=3, coverage=5, atomicity=5, non_redundancy=5, relation_coherence=5, dissent_preservation=5),
+            # groundedness=4 → is_valid()=True, but low other scores
+            make_evaluation(groundedness=4, coverage=2, atomicity=2, non_redundancy=2, relation_coherence=2, dissent_preservation=2),
         ]
+        weights = self._equal_weights()
 
-        evaluated = list(zip(states, evals))
-        fronts = compute_pareto_fronts(evaluated)
+        result = weighted_select(states, evals, weights)
+        assert result[0].trajectory_id == "valid_low"
+        assert result[1].trajectory_id == "invalid_high"
 
-        assert len(fronts) == 3
-        assert fronts[0][0][0].trajectory_id == "best"
-        assert fronts[1][0][0].trajectory_id == "mid"
-        assert fronts[2][0][0].trajectory_id == "worst"
-
-    def test_nsga2_select_returns_front_0(self) -> None:
-        """nsga2_select returns candidates from front 0."""
+    def test_returns_all_candidates(self) -> None:
+        """All candidates are returned (sorted), not a subset."""
         states = [
-            DiffusionState("a", "draft", "draft", total_steps=1),
-            DiffusionState("b", "draft", "draft", total_steps=1),
-            DiffusionState("c", "draft", "draft", total_steps=1),
+            DiffusionState(f"t{i}", "d", "d", total_steps=1)
+            for i in range(5)
         ]
-        evals = [
-            make_evaluation(5, 5, 5, 5, 5, 5),  # Best (front 0)
-            make_evaluation(4, 4, 4, 4, 4, 4),  # Dominated (front 1)
-            make_evaluation(5, 4, 5, 4, 5, 4),  # Also front 0 (tradeoff with a)
-        ]
+        evals = [make_evaluation(groundedness=5-i, coverage=4) for i in range(5)]
+        weights = self._equal_weights()
 
-        selected = nsga2_select(states, evals, n_select=None)
+        result = weighted_select(states, evals, weights)
+        assert len(result) == 5
 
-        # Should get 2 from front 0
-        selected_ids = {s.trajectory_id for s, _ in selected}
-        assert "a" in selected_ids
-        assert "c" in selected_ids
-
-    def test_nsga2_select_respects_n_select(self) -> None:
-        """nsga2_select respects n_select limit."""
-        states = [
-            DiffusionState("a", "draft", "draft", total_steps=1),
-            DiffusionState("b", "draft", "draft", total_steps=1),
-            DiffusionState("c", "draft", "draft", total_steps=1),
-        ]
-        evals = [
-            make_evaluation(5, 5, 5, 5, 5, 5),
-            make_evaluation(5, 5, 5, 5, 5, 5),
-            make_evaluation(5, 5, 5, 5, 5, 5),
-        ]
-
-        selected = nsga2_select(states, evals, n_select=2)
-
-        assert len(selected) == 2
-
-    def test_nsga2_select_empty_input(self) -> None:
-        """nsga2_select handles empty input."""
-        selected = nsga2_select([], [])
-        assert selected == []
-
-    def test_nsga2_select_mismatched_lengths_raises(self) -> None:
-        """nsga2_select raises on mismatched lengths."""
-        states = [DiffusionState("a", "draft", "draft", total_steps=1)]
-        evals = [make_evaluation(), make_evaluation()]  # Wrong length
+    def test_mismatched_lengths_raises(self) -> None:
+        """Mismatched candidates/evaluations raises ValueError."""
+        states = [DiffusionState("a", "d", "d", total_steps=1)]
+        evals = [make_evaluation(), make_evaluation()]
 
         with pytest.raises(ValueError, match="same length"):
-            nsga2_select(states, evals)
+            weighted_select(states, evals, self._equal_weights())
+
+    def test_weights_must_sum_to_one(self) -> None:
+        """Weights not summing to 1.0 raises ValueError."""
+        states = [DiffusionState("a", "d", "d", total_steps=1)]
+        evals = [make_evaluation()]
+        bad_weights = {"groundedness": 0.5, "coverage": 0.1}
+
+        with pytest.raises(ValueError, match="sum to 1.0"):
+            weighted_select(states, evals, bad_weights)
+
+    def test_default_weight_profiles_sum_to_one(self) -> None:
+        """All default weight profiles sum to 1.0."""
+        for stage, weights in DEFAULT_SELECTION_WEIGHTS.items():
+            total = sum(weights.values())
+            assert abs(total - 1.0) < 0.001, f"{stage} weights sum to {total}"
 

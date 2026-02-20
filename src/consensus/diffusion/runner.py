@@ -2,7 +2,7 @@
 
 Implements the main TTD loop: generate parallel drafts, evolve each
 through denoising steps with retrieval and fitness evaluation, then
-merge into final artefact using NSGA-II selection.
+merge into final artefact using weighted-sum selection.
 
 Uses the agentic pipeline:
 1. FitnessEvaluator - score draft on 6 dimensions
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
@@ -37,6 +38,8 @@ if TYPE_CHECKING:
     from consensus.diffusion.fitness import FitnessEvaluator, FitnessEvaluation
     from consensus.io.checkpoints import CheckpointManager
 
+from consensus.llm.cost_tracker import CostTracker
+
 logger = logging.getLogger(__name__)
 
 # Type variable for the artefact being refined
@@ -53,7 +56,9 @@ class TTDConfig:
         retrieval_top_k: Number of items to retrieve per denoising step.
         parallel_execution: Whether to execute trajectories in parallel.
         use_fitness_feedback: Whether to include fitness feedback in denoising.
-        use_nsga2_selection: Whether to use NSGA-II for candidate selection.
+        selection_weights: Per-stage weight overrides for weighted-sum selection.
+            Keys are stage names (e.g. "graph"), values are dimension→weight dicts.
+            When None, uses DEFAULT_SELECTION_WEIGHTS from fitness module.
         fitness_threshold: Minimum score (1-5) to consider a dimension "weak".
         randomize_sampling: Whether to use random sampling params per trajectory.
         temp_range: (min, max) temperature for random sampling.
@@ -66,13 +71,17 @@ class TTDConfig:
     retrieval_top_k: int = 25
     parallel_execution: bool = False  # Sequential by default for simplicity
     use_fitness_feedback: bool = True
-    use_nsga2_selection: bool = True
+    selection_weights: dict[str, dict[str, float]] | None = None
     fitness_threshold: int = 3  # Dimensions scoring <= this get feedback
     # Sampling parameter randomization (as per TTD-DR paper)
     randomize_sampling: bool = True
     temp_range: tuple[float, float] = (0.5, 1.2)
     top_p_range: tuple[float, float] = (0.8, 1.0)
     top_k_choices: tuple[int, ...] = (40,)
+    max_stage_seconds: int = 1800
+    max_llm_calls: int = 1000
+    cost_budget_usd: float | None = None
+    fitness_final_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -176,13 +185,16 @@ class TTDManager(Generic[T]):
         tasks: TTDStageTasks[T],
         config: TTDConfig | None = None,
         services: TTDServices | None = None,
+        cost_tracker: CostTracker | None = None,
     ) -> None:
         self._tasks = tasks
         self._config = config or TTDConfig()
         self._services = services or NoOpTTDServices()
+        self._cost_tracker = cost_tracker
         self._stage_state: TTDStageState[T] | None = None
         self._trajectories: list[DiffusionState[T]] = []
         self._state_lock = asyncio.Lock()
+        self._stage_start_time: float | None = None
 
     @property
     def stage_state(self) -> TTDStageState[T] | None:
@@ -201,6 +213,7 @@ class TTDManager(Generic[T]):
         """Execute the full TTD loop for a single stage."""
         stage_id = stage or "unknown"
         artefact_id = artefact_type or "unknown"
+        self._stage_start_time = time.monotonic()
 
         if checkpoint_manager and stage:
             loaded_stage = checkpoint_manager.load_stage_state(stage)
@@ -227,10 +240,10 @@ class TTDManager(Generic[T]):
         )
 
         logger.info(
-            "Starting TTD run: %d drafts, %d steps each, fitness=%s",
+            "Stage %s: starting with %d trajectories, %d denoise steps",
+            stage_id,
             self._config.n_initial_drafts,
             self._config.n_denoise_steps,
-            self._tasks.fitness_evaluator is not None,
         )
 
         # Generate sampling configs upfront
@@ -294,7 +307,7 @@ class TTDManager(Generic[T]):
             states.append(state)
 
             if sampling:
-                logger.debug(
+                logger.info(
                     "Initialized trajectory %d: %s (temp=%.2f, top_p=%.2f, top_k=%d)",
                     i,
                     state.trajectory_id,
@@ -303,7 +316,7 @@ class TTDManager(Generic[T]):
                     sampling.top_k,
                 )
             else:
-                logger.debug("Initialized trajectory %d: %s", i, state.trajectory_id)
+                logger.info("Initialized trajectory %d: %s", i, state.trajectory_id)
 
         self._trajectories = states
         await self._update_stage_state(
@@ -338,19 +351,51 @@ class TTDManager(Generic[T]):
         if trajectory_tasks:
             await asyncio.gather(*trajectory_tasks)
 
-        # Stage 3: NSGA-II selection
+        # Re-evaluate fitness on final refined drafts so selection uses
+        # post-refinement scores rather than stale mid-step scores.
         if (
             self._tasks.fitness_evaluator is not None
-            and self._config.use_nsga2_selection
+            and self._config.use_fitness_feedback
             and len(states) > 1
         ):
-            states = await self._nsga2_select(states, question, responses)
+            logger.info("Re-evaluating fitness on %d final drafts", len(states))
+            for state in states:
+                set_llm_context(trajectory=state.trajectory_id, phase="fitness_final")
+                final_eval = await self._tasks.fitness_evaluator.evaluate(
+                    draft=state.current_draft,
+                    responses=responses,
+                    question=question,
+                )
+                state.record_final_fitness(final_eval)
+                clear_llm_context()
+
+        # Stage 3: Weighted-sum selection (sort candidates best-first)
+        if (
+            self._tasks.fitness_evaluator is not None
+            and len(states) > 1
+        ):
+            states = self._weighted_select(states, stage=stage_id)
 
         # Stage 4: Merge final candidates
         logger.info("Merging %d final candidates", len(states))
         set_llm_context(trajectory="final", phase="merge")
         final_artefact = await self._tasks.merger.merge(states)
         clear_llm_context()
+
+        # Log merge result stats
+        self._log_merge_result(stage_id, final_artefact)
+
+        # Log stage completion with timing
+        stage_elapsed = time.monotonic() - self._stage_start_time if self._stage_start_time else 0
+        llm_calls = self._cost_tracker.calls_by_stage.get(stage_id, 0) if self._cost_tracker else 0
+        logger.info(
+            "Stage %s complete in %.1fs (%d LLM calls)",
+            stage_id, stage_elapsed, llm_calls,
+        )
+
+        # Log cost tracker stage summary if available
+        if self._cost_tracker is not None and hasattr(self._cost_tracker, 'log_stage_summary'):
+            self._cost_tracker.log_stage_summary(stage_id)
 
         await self._update_stage_state(
             current_artefact=final_artefact,
@@ -361,6 +406,31 @@ class TTDManager(Generic[T]):
         await self._services.on_stage_complete(stage_id, artefact_id, final_artefact)
 
         return final_artefact
+
+    def _log_merge_result(self, stage: str, artefact: Any) -> None:
+        """Log merge result statistics based on artefact type."""
+        from consensus.domain.models import ArgumentationGraph, Synthesis
+        if isinstance(artefact, ArgumentationGraph):
+            logger.info(
+                "[%s] Merge complete: %d nodes, %d edges",
+                stage, len(artefact.nodes), len(artefact.edges),
+            )
+        elif isinstance(artefact, Synthesis):
+            agreements = sum(
+                1 for c in artefact.claims if c.agreement_level in ("consensus", "majority")
+            )
+            logger.info(
+                "[%s] Merge complete: %d claims, %d agreements",
+                stage, len(artefact.claims), agreements,
+            )
+        elif isinstance(artefact, str):
+            # Narrative
+            import re
+            citations = len(re.findall(r'\[C\d+(?:,\s*C\d+)*\]', artefact))
+            logger.info(
+                "[%s] Merge complete: %d chars, %d citations",
+                stage, len(artefact), citations,
+            )
 
     async def _update_stage_state(
         self,
@@ -388,7 +458,7 @@ class TTDManager(Generic[T]):
         checkpoint_manager: CheckpointManager | None = None,
         stage: str | None = None,
     ) -> None:
-        logger.debug(
+        logger.info(
             "Evolving trajectory %s from step %d to %d",
             state.trajectory_id,
             state.current_step,
@@ -396,12 +466,28 @@ class TTDManager(Generic[T]):
         )
 
         for step in range(state.current_step, state.total_steps):
+            # Wall-clock timeout check
+            if self._stage_start_time is not None:
+                elapsed = time.monotonic() - self._stage_start_time
+                if elapsed > self._config.max_stage_seconds:
+                    logger.warning(
+                        "Wall-clock timeout (%.0fs > %ds) reached during trajectory %s step %d; "
+                        "stopping early and returning best result so far",
+                        elapsed, self._config.max_stage_seconds,
+                        state.trajectory_id, step,
+                    )
+                    return
+
             set_llm_context(trajectory=state.trajectory_id, step=step)
 
             fitness_feedback: str | None = None
             fitness_evaluation: FitnessEvaluation | None = None
 
-            if self._tasks.fitness_evaluator is not None and self._config.use_fitness_feedback:
+            if (
+                self._tasks.fitness_evaluator is not None
+                and self._config.use_fitness_feedback
+                and not self._config.fitness_final_only
+            ):
                 set_llm_context(phase="fitness_eval")
                 fitness_evaluation = await self._tasks.fitness_evaluator.evaluate(
                     draft=state.current_draft,
@@ -412,9 +498,12 @@ class TTDManager(Generic[T]):
 
                 scores_str = ", ".join(
                     f"{s.dimension}={s.score}"
-                    for s in fitness_evaluation.all_scores()[:3]
+                    for s in fitness_evaluation.all_scores()
                 )
-                logger.debug("Step %d fitness: %s", step, scores_str)
+                logger.info(
+                    "[%s] Step %d/%d fitness: [%s]",
+                    state.trajectory_id, step + 1, state.total_steps, scores_str,
+                )
 
             set_llm_context(phase="gap_identify")
             identified_gaps = await self._tasks.gap_identifier.identify(
@@ -422,7 +511,10 @@ class TTDManager(Generic[T]):
                 fitness_feedback=fitness_feedback,
                 sampling=state.sampling_config,
             )
-            logger.debug("Step %d: identified %d gaps", step, len(identified_gaps))
+            logger.info(
+                "[%s] Step %d/%d: %d gaps found",
+                state.trajectory_id, step + 1, state.total_steps, len(identified_gaps),
+            )
             for gap in identified_gaps:
                 logger.debug("  Gap: %s | Query: %s", gap.description, gap.query)
 
@@ -452,11 +544,10 @@ class TTDManager(Generic[T]):
                     seen_sources.add(item.source_id)
                     unique_retrieved.append(item)
 
-            logger.debug(
-                "Step %d: retrieved %d unique items from sources: %s",
-                step,
-                len(unique_retrieved),
-                sorted(list(seen_sources)),
+            logger.info(
+                "[%s] Step %d/%d: retrieved %d unique items from %d queries",
+                state.trajectory_id, step + 1, state.total_steps,
+                len(unique_retrieved), len(retrieval_tasks),
             )
 
             set_llm_context(phase="gap_resolve")
@@ -514,54 +605,88 @@ class TTDManager(Generic[T]):
                 changes_summary,
             )
 
-        clear_llm_context()
-        logger.debug("Trajectory %s evolution complete", state.trajectory_id)
+            # Budget gate: check after each step's LLM calls
+            if self._cost_tracker is not None:
+                within_budget = self._cost_tracker.check_budget(
+                    max_calls=self._config.max_llm_calls,
+                    cost_budget_usd=self._config.cost_budget_usd,
+                )
+                if not within_budget:
+                    logger.warning(
+                        "Budget exceeded during trajectory %s step %d; "
+                        "returning best result so far",
+                        state.trajectory_id, step,
+                    )
+                    return
 
-    async def _nsga2_select(
+        clear_llm_context()
+        logger.info("Trajectory %s evolution complete (%d steps)", state.trajectory_id, state.total_steps)
+
+    def _weighted_select(
         self,
         states: list[DiffusionState[T]],
-        question: str,
-        responses: Sequence[ExpertResponse],
+        stage: str,
     ) -> list[DiffusionState[T]]:
-        from consensus.diffusion.fitness import nsga2_select
+        """Sort candidates by weighted sum of their last fitness evaluation.
 
-        if self._tasks.fitness_evaluator is None:
-            return states
-
-        async def eval_candidate(state: DiffusionState[T]) -> FitnessEvaluation:
-            set_llm_context(trajectory=state.trajectory_id, phase="nsga2_fitness")
-            return await self._tasks.fitness_evaluator.evaluate(
-                draft=state.current_draft,
-                responses=responses,
-                question=question,
-            )
-
-        eval_tasks = []
-        for state in states:
-            task = asyncio.create_task(
-                eval_candidate(state),
-                name=f"nsga2_eval_{state.trajectory_id}",
-            )
-            eval_tasks.append(task)
-
-        evaluations = await asyncio.gather(*eval_tasks)
-        clear_llm_context()
-
-        selected = nsga2_select(
-            candidates=states,
-            evaluations=evaluations,
-            n_select=None,
+        Reuses fitness scores from the final denoising step rather than
+        making fresh LLM evaluation calls.
+        """
+        from consensus.diffusion.fitness import (
+            DEFAULT_SELECTION_WEIGHTS,
+            weighted_select,
         )
+
+        # Collect last fitness evaluation from each trajectory's step history
+        evaluations: list[FitnessEvaluation] = []
+        for state in states:
+            last_eval = state.last_fitness_evaluation
+            if last_eval is None:
+                logger.warning(
+                    "Trajectory %s has no fitness evaluation; skipping selection",
+                    state.trajectory_id,
+                )
+                return states
+            evaluations.append(last_eval)
+
+        # Resolve weights: config override → stage default → equal weights
+        weight_overrides = self._config.selection_weights or {}
+        if stage in weight_overrides:
+            weights = weight_overrides[stage]
+        elif stage in DEFAULT_SELECTION_WEIGHTS:
+            weights = DEFAULT_SELECTION_WEIGHTS[stage]
+        else:
+            # Equal weights fallback
+            dims = [s.dimension for s in evaluations[0].all_scores()]
+            n = len(dims)
+            weights = {d: 1.0 / n for d in dims}
+
+        sorted_states = weighted_select(states, evaluations, weights)
+
+        # Log selected trajectory with weighted score
+        if sorted_states and evaluations:
+            best_idx = states.index(sorted_states[0]) if sorted_states[0] in states else 0
+            best_eval = evaluations[best_idx] if best_idx < len(evaluations) else evaluations[0]
+            best_score = sum(
+                s.score * weights.get(s.dimension, 0.0)
+                for s in best_eval.all_scores()
+            )
+            logger.info(
+                "[%s] Selected trajectory %s (weighted score: %.3f)",
+                stage,
+                sorted_states[0].trajectory_id,
+                best_score,
+            )
 
         logger.info(
-            "NSGA-II selection: %d candidates -> %d from Pareto front",
-            len(states),
-            len(selected),
+            "Weighted-sum selection (%s): sorted %d candidates",
+            stage,
+            len(sorted_states),
         )
-        for s, _ in selected:
-            logger.debug("  Selected trajectory: %s", s.trajectory_id)
+        for s in sorted_states:
+            logger.debug("  Candidate: %s", s.trajectory_id)
 
-        return [s for s, _ in selected]
+        return sorted_states
 
     async def run_single_trajectory(
         self,
@@ -605,6 +730,26 @@ class TTDManager(Generic[T]):
         return state.current_draft, state
 
 
+def log_run_manifest(
+    config: TTDConfig,
+    model: str,
+    strategy: str,
+    n_experts: int,
+    question_id: str,
+    estimated_calls: int,
+) -> None:
+    """Log a human-readable run manifest at pipeline start."""
+    logger.info("=== Pipeline Run Manifest ===")
+    logger.info("Model: %s", model)
+    logger.info("Strategy: %s", strategy)
+    logger.info(
+        "TTD Config: N=%d, S=%d, retrieval_top_k=%d",
+        config.n_initial_drafts, config.n_denoise_steps, config.retrieval_top_k,
+    )
+    logger.info("Input: %d experts, question_id=%s", n_experts, question_id)
+    logger.info("Estimated calls: %d", estimated_calls)
+
+
 class TTDRunner(Generic[T]):
     """Test-Time Diffusion runner for iterative refinement.
 
@@ -619,7 +764,7 @@ class TTDRunner(Generic[T]):
        b. GapIdentifier finds gaps and generates queries
        c. Retriever executes queries
        d. GapResolver synthesizes content into draft
-    3. Final candidates are ranked via NSGA-II and merged
+    3. Final candidates are ranked via weighted-sum selection and merged
 
     The class is generic over the artefact type T (ArgumentationGraph
     or Synthesis), with task-specific behavior provided by the
@@ -635,6 +780,7 @@ class TTDRunner(Generic[T]):
         merger: Merger[T],
         config: TTDConfig | None = None,
         fitness_evaluator: FitnessEvaluator[T] | None = None,
+        cost_tracker: CostTracker | None = None,
     ) -> None:
         """Initialize the TTD runner (thin wrapper over TTDManager)."""
         self._config = config or TTDConfig()
@@ -652,7 +798,7 @@ class TTDRunner(Generic[T]):
             prompt_version=prompt_version,
             fitness_evaluator=fitness_evaluator,
         )
-        self._manager = TTDManager(tasks=tasks, config=self._config)
+        self._manager = TTDManager(tasks=tasks, config=self._config, cost_tracker=cost_tracker)
 
     @property
     def config(self) -> TTDConfig:

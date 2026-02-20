@@ -55,7 +55,9 @@ Provide your synthesis in the following XML format:
       <text>The synthesised claim statement</text>
       <agreement_level>consensus|majority|divided|minority</agreement_level>
       <sources>
-        <source id="response_id">Direct quote or close paraphrase supporting this claim</source>
+        <source id="response_id">
+          <quote>Exact verbatim substring from the expert's response (must match character-for-character — no paraphrasing)</quote>
+        </source>
       </sources>
       <counterarguments>
         <counterargument>Any dissenting view on this claim</counterargument>
@@ -79,7 +81,7 @@ Provide your synthesis in the following XML format:
 
 ## Guidelines
 
-1. **Traceability**: Every claim MUST cite at least one source_id with a supporting quote
+1. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote. **Quotes MUST be exact substrings of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.**
 2. **Agreement levels**:
    - consensus: All or nearly all experts agree
    - majority: Most experts agree, some dissent

@@ -108,11 +108,26 @@ class DiffusionState(Generic[T]):
     total_steps: int = 0
     is_complete: bool = False
     sampling_config: SamplingConfig | None = None
+    _final_fitness: FitnessEvaluation | None = field(default=None, repr=False)
 
     @property
     def current_step(self) -> int:
         """Return the current step number (0-indexed)."""
         return len(self.steps)
+
+    @property
+    def last_fitness_evaluation(self) -> FitnessEvaluation | None:
+        """Return the final fitness evaluation if available, else the most recent step's."""
+        if self._final_fitness is not None:
+            return self._final_fitness
+        for step in reversed(self.steps):
+            if step.fitness_evaluation is not None:
+                return step.fitness_evaluation
+        return None
+
+    def record_final_fitness(self, evaluation: FitnessEvaluation) -> None:
+        """Record a post-refinement fitness evaluation for selection."""
+        self._final_fitness = evaluation
 
     def record_step(
         self,

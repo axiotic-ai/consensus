@@ -91,7 +91,7 @@ They should include provenance fields such as `schema_version`, `generated_at`, 
 
 ## Status
 
-This repo currently provides the **scaffolded library structure** (models, I/O, prompt versioning, LLM adapter, test skeleton). The end-to-end synthesis parsing/validation/emission logic is the next step.
+The core pipeline is **functional and tested**. The diffusion strategy runs end-to-end: graph extraction from expert responses, structured synthesis generation, and narrative generation via TTD critique/refine loop. Single-prompt strategy also works as a fast baseline. The committee strategy remains planned.
 
 ## License
 

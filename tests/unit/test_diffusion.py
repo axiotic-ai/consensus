@@ -108,8 +108,8 @@ class TestTTDConfig:
         """Default config has sensible values."""
         config = TTDConfig()
         assert config.n_initial_drafts == 3
-        assert config.n_denoise_steps == 5
-        assert config.retrieval_top_k == 5
+        assert config.n_denoise_steps == 3
+        assert config.retrieval_top_k == 25
         assert config.parallel_execution is False
 
     def test_custom_config(self) -> None:
@@ -405,7 +405,7 @@ class TestTTDConfigSampling:
         assert config.randomize_sampling is True
         assert config.temp_range == (0.5, 1.2)
         assert config.top_p_range == (0.8, 1.0)
-        assert config.top_k_choices == (0, 20, 40, 100)
+        assert config.top_k_choices == (40,)
 
     def test_disable_sampling_randomization(self) -> None:
         """Can disable sampling randomization."""

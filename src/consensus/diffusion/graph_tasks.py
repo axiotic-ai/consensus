@@ -23,8 +23,10 @@ from consensus.domain.models import (
     GraphEdge,
     GraphNode,
     SourceReference,
+    VerificationSummary,
     SCHEMA_VERSION,
 )
+from consensus.verification.quote_verifier import verify_quote
 from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_resolution_xml
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
@@ -32,6 +34,140 @@ from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
 
 logger = logging.getLogger(__name__)
+
+
+def _get_response_text(response: ExpertResponse) -> str:
+    """Extract full text from an ExpertResponse."""
+    if hasattr(response, "response"):  # ProseResponse
+        return response.response  # type: ignore
+    return "\n".join(list(response.claims) + list(response.evidence))
+
+
+def verify_graph_quotes(
+    graph: ArgumentationGraph,
+    responses: Sequence[ExpertResponse],
+) -> tuple[ArgumentationGraph, VerificationSummary]:
+    """Verify all evidence quotes in a graph against source expert responses.
+
+    For each SourceReference in every node and edge, runs deterministic
+    substring/Levenshtein verification against the corresponding expert's
+    response text. Updates verification fields and flags nodes where ALL
+    evidence quotes failed as ungrounded.
+
+    Args:
+        graph: The argumentation graph to verify.
+        responses: Original expert responses (source of truth).
+
+    Returns:
+        Tuple of (verified graph with updated SourceReferences, summary).
+    """
+    # Build expert_id -> response text map
+    response_map: dict[str, str] = {}
+    for r in responses:
+        rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
+        response_map[rid] = _get_response_text(r)
+
+    total = 0
+    verified = 0
+    near_match = 0
+    failed = 0
+
+    def _verify_refs(
+        refs: tuple[SourceReference, ...],
+    ) -> tuple[tuple[SourceReference, ...], bool]:
+        """Verify a tuple of SourceReferences. Returns (updated_refs, any_passed)."""
+        nonlocal total, verified, near_match, failed
+        new_refs: list[SourceReference] = []
+        any_passed = False
+
+        for ref in refs:
+            source_text = response_map.get(ref.source_id, "")
+            # Skip system-generated references
+            if ref.source_id == "system" or ref.source_id == "system_resolution":
+                new_refs.append(ref)
+                continue
+
+            result = verify_quote(ref.quote, source_text)
+            total += 1
+
+            if result.status == "verified":
+                verified += 1
+                any_passed = True
+            elif result.status == "near_match":
+                near_match += 1
+                any_passed = True
+            else:
+                failed += 1
+
+            new_refs.append(SourceReference(
+                source_id=ref.source_id,
+                quote=ref.quote,
+                confidence=ref.confidence,
+                verification_status=result.status,
+                match_score=result.match_score,
+                matched_text=result.matched_text,
+            ))
+
+        return tuple(new_refs), any_passed
+
+    # Verify nodes
+    new_nodes: list[GraphNode] = []
+    for node in graph.nodes:
+        new_evidence, any_passed = _verify_refs(node.evidence)
+        # Flag as ungrounded if ALL evidence quotes failed and there is evidence
+        node_type = node.node_type
+        if node.evidence and not any_passed and node.node_type == "claim":
+            logger.warning(
+                "Node %s flagged as ungrounded: all %d evidence quotes failed verification",
+                node.node_id, len(node.evidence),
+            )
+        new_nodes.append(GraphNode(
+            node_id=node.node_id,
+            node_type=node_type,
+            text=node.text,
+            sources=node.sources,
+            evidence=new_evidence,
+        ))
+
+    # Verify edges
+    new_edges: list[GraphEdge] = []
+    for edge in graph.edges:
+        new_evidence, _ = _verify_refs(edge.evidence)
+        new_edges.append(GraphEdge(
+            edge_id=edge.edge_id,
+            edge_type=edge.edge_type,
+            from_node=edge.from_node,
+            to_node=edge.to_node,
+            sources=edge.sources,
+            evidence=new_evidence,
+        ))
+
+    verified_graph = ArgumentationGraph(
+        schema_version=graph.schema_version,
+        study_id=graph.study_id,
+        round_id=graph.round_id,
+        question_id=graph.question_id,
+        generated_at=graph.generated_at,
+        model=graph.model,
+        prompt_version=graph.prompt_version,
+        code_version=graph.code_version,
+        nodes=tuple(new_nodes),
+        edges=tuple(new_edges),
+    )
+
+    summary = VerificationSummary(
+        total_quotes=total,
+        verified_count=verified,
+        near_match_count=near_match,
+        failed_count=failed,
+    )
+
+    logger.info(
+        "Quote verification: %d total, %d verified, %d near_match, %d failed (%.0f%% pass rate)",
+        total, verified, near_match, failed, summary.verification_rate * 100,
+    )
+
+    return verified_graph, summary
 
 
 class GraphDraftGenerator:
@@ -148,7 +284,7 @@ class GraphDraftGenerator:
         # Log results
         for j, graph in enumerate(expert_graphs):
             expert_id = getattr(responses[j], "expert_id", getattr(responses[j], "response_id", f"expert_{j+1}"))
-            logger.debug("  [draft_%d] Extracted %d nodes and %d edges for %s", draft_num, len(graph.nodes), len(graph.edges), expert_id)
+            logger.info("Extracted %d nodes, %d edges from expert %s", len(graph.nodes), len(graph.edges), expert_id)
 
         # Phase 2: Merge
         logger.info("[draft_%d] Merging %d individual graphs", draft_num, len(expert_graphs))
@@ -159,10 +295,21 @@ class GraphDraftGenerator:
         # Only resolve if we have multiple experts
         if len(responses) > 1:
             logger.info("[draft_%d] Resolving cross-expert relationships...", draft_num)
+            pre_resolution_edges = len(merged_graph.edges)
             final_graph = await self._resolve_relationships(question, merged_graph, sampling)
+            cross_expert_edges = len(final_graph.edges) - pre_resolution_edges
+            logger.info("Resolution added %d cross-expert edges", cross_expert_edges)
             logger.info("[draft_%d] Resolution complete: %d nodes, %d edges", draft_num, len(final_graph.nodes), len(final_graph.edges))
         else:
             final_graph = merged_graph
+
+        # Phase 4: Verify quotes against original expert responses
+        logger.info("[draft_%d] Verifying evidence quotes against source text...", draft_num)
+        final_graph, verification_summary = verify_graph_quotes(final_graph, responses)
+        logger.info(
+            "[draft_%d] Verification complete: %.0f%% pass rate",
+            draft_num, verification_summary.verification_rate * 100,
+        )
 
         return final_graph
 
@@ -203,6 +350,21 @@ class GraphDraftGenerator:
         last_error: Exception | None = None
         for attempt in range(max_retries):
             llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
+            if not llm_response.content or not llm_response.content.strip():
+                ctx = format_llm_context()
+                logger.warning("%s LLM returned empty response for expert %s extraction", ctx, expert_id)
+                # Treat as empty graph — retry logic will handle
+                result = self._parse_extraction(
+                    llm_output="<graph><nodes/><edges/></graph>",
+                    model=llm_response.model,
+                    draft_index=draft_index,
+                    expert_id=expert_id,
+                    suppress_warning=True,
+                )
+                if attempt < max_retries - 1:
+                    backoff = 2 ** attempt
+                    await asyncio.sleep(backoff)
+                continue
             
             result = self._parse_extraction(
                 llm_output=llm_response.content,

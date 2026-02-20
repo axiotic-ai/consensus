@@ -97,6 +97,10 @@ class SynthesisDraftGenerator:
                 response_count=len(responses),
             )
             llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
+            if not llm_response.content or not llm_response.content.strip():
+                raise RuntimeError(
+                    f"LLM returned empty response for synthesis draft {i+1}/{n_drafts}"
+                )
 
             # Parse LLM output into synthesis structure
             return self._parse_synthesis(
@@ -243,7 +247,7 @@ class SynthesisDraftGenerator:
                 if unc.text and unc.text.strip():
                     uncertainties.append(unc.text.strip())
 
-        return Synthesis(
+        synthesis = Synthesis(
             schema_version=SCHEMA_VERSION,
             study_id="",  # Filled by pipeline
             round_id="",
@@ -258,6 +262,17 @@ class SynthesisDraftGenerator:
             uncertainties=tuple(uncertainties),
             narrative=narrative,
         )
+
+        _logger = logging.getLogger(__name__)
+        _logger.info(
+            "Synthesis draft: %d claims, %d agreements, %d disagreements, %d uncertainties",
+            len(claims),
+            len(areas_of_agreement),
+            len(areas_of_disagreement),
+            len(uncertainties),
+        )
+
+        return synthesis
 
 
 class SynthesisDenoiser:

@@ -6,7 +6,8 @@
 
 The system accepts a set of **Expert Responses** (textual answers to a specific question) and produces:
 1.  An **Argumentation Graph** (structured map of claims, evidence, and relations).
-2.  A **Synthesis** (narrative summary, areas of agreement/disagreement, and uncertainties).
+2.  A **Synthesis** (structured claims, areas of agreement/disagreement, and uncertainties).
+3.  A **Narrative** (cohesive prose generated from the synthesis via TTD critique/refine loop).
 
 ## High-Level Architecture
 
@@ -53,7 +54,7 @@ The system is layered to separate domain logic, control flow, and external integ
 ## Key Modules
 
 ### 1. Domain (`src/consensus/domain/`)
-Defines the core data structures used throughout the system. These are Pydantic models enforcing strict schema validation.
+Defines the core data structures used throughout the system. These are Python dataclasses with type annotations.
 - `ArgumentationGraph`: Nodes (Claims, Evidence) and Edges (Support, Attack).
 - `Synthesis`: The final output structure (Narrative + structured lists).
 - `ExpertResponse`: Input data wrapper.
@@ -98,7 +99,7 @@ Abstracts the LLM provider (e.g., OpenRouter, OpenAI, Anthropic). Handles rate l
 
 ## Design Principles
 
-- **Type Safety**: Heavy use of Python type hints, Protocols, and Pydantic.
+- **Type Safety**: Heavy use of Python type hints, Protocols, and dataclasses.
 - **Immutability**: Domain models are largely immutable; mutations happen via creating new versions (functional style).
 - **Auditability**: The TTD process records every step (gaps found, queries run, fitness scores) to provide a transparent "chain of thought" for the final output.
 - **Modularity**: Strategies and LLM backends are swappable via dependency injection.

@@ -164,6 +164,15 @@ class CheckpointManager:
         if not path.exists():
             return None
 
+        try:
+            data = load_yaml(path)
+            state = DiffusionState.from_dict(data, artefact_type)
+            logger.debug("Loaded trajectory checkpoint: %s (stage=%s)", trajectory_id, stage)
+            return state
+        except Exception as e:
+            logger.warning("Failed to load trajectory %s from %s: %s", trajectory_id, path, e)
+            return None
+
     def save_stage_state(self, stage: str, state: "TTDStageState[Any]") -> None:
         """Save the stage-level TTD state."""
         path = self._get_stage_dir(stage) / "state.yaml"
@@ -185,15 +194,6 @@ class CheckpointManager:
             return state
         except Exception as e:
             logger.warning("Failed to load stage state from %s: %s", path, e)
-            return None
-
-        try:
-            data = load_yaml(path)
-            state = DiffusionState.from_dict(data, artefact_type)
-            logger.debug("Loaded trajectory checkpoint: %s (stage=%s)", trajectory_id, stage)
-            return state
-        except Exception as e:
-            logger.warning("Failed to load trajectory %s from %s: %s", trajectory_id, path, e)
             return None
 
     def list_trajectories(self, stage: str) -> list[str]:

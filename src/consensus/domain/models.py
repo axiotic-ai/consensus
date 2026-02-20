@@ -32,6 +32,9 @@ class SourceReference:
     source_id: str
     quote: str
     confidence: Optional[Literal["low", "medium", "high"]] = None
+    verification_status: str = "unverified"  # verified | near_match | failed | unverified
+    match_score: float = -1.0
+    matched_text: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,45 @@ class ExpertResponse:
 
 
 @dataclass(frozen=True)
+class NarrativeStatement:
+    """A single statement in the narrative with provenance back-links.
+
+    Attributes:
+        text: The statement text (may include inline citation markers).
+        claim_refs: Claim IDs referenced by this statement (e.g. ('C1', 'C3')).
+        expert_refs: Expert/source IDs derived from the claim→source chain.
+    """
+
+    text: str
+    claim_refs: tuple[str, ...] = field(default_factory=tuple)
+    expert_refs: tuple[str, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class ProvenanceSummary:
+    """Summary statistics for narrative provenance coverage.
+
+    Attributes:
+        total_statements: Total narrative statements parsed.
+        cited_count: Statements with at least one valid claim reference.
+        uncited_count: Statements with no claim references.
+        citation_rate: Fraction of statements that are cited.
+        invalid_citations: Citation IDs that don't map to real claims.
+    """
+
+    total_statements: int = 0
+    cited_count: int = 0
+    uncited_count: int = 0
+    invalid_citations: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def citation_rate(self) -> float:
+        if self.total_statements == 0:
+            return 0.0
+        return self.cited_count / self.total_statements
+
+
+@dataclass(frozen=True)
 class Synthesis:
     """A complete synthesis artefact with provenance.
 
@@ -110,6 +152,7 @@ class Synthesis:
     areas_of_disagreement: tuple[str, ...]
     uncertainties: tuple[str, ...] = field(default_factory=tuple)
     narrative: str = ""
+    narrative_statements: tuple[NarrativeStatement, ...] = field(default_factory=tuple)
 
 
 
@@ -195,6 +238,31 @@ class ArgumentationGraph:
 
 
 @dataclass(frozen=True)
+class VerificationSummary:
+    """Summary of quote verification across a graph or pipeline run.
+
+    Attributes:
+        total_quotes: Total number of quotes checked.
+        verified_count: Exact substring matches.
+        near_match_count: Within 10% edit distance.
+        failed_count: Beyond 10% edit distance.
+        verification_rate: Fraction verified or near_match.
+    """
+
+    total_quotes: int = 0
+    verified_count: int = 0
+    near_match_count: int = 0
+    failed_count: int = 0
+
+    @property
+    def verification_rate(self) -> float:
+        """Fraction of quotes that are verified or near_match."""
+        if self.total_quotes == 0:
+            return 0.0
+        return (self.verified_count + self.near_match_count) / self.total_quotes
+
+
+@dataclass(frozen=True)
 class PipelineResult:
     """Result from a full pipeline run.
 
@@ -212,3 +280,6 @@ class PipelineResult:
     synthesis: Synthesis
     graph_path: Path | None = None
     synthesis_path: Path | None = None
+    verification_summary: Optional[VerificationSummary] = None
+    provenance_summary: Optional[ProvenanceSummary] = None
+    cost_summary: Optional[dict] = None

@@ -232,9 +232,9 @@ Expert Responses
 @dataclass(frozen=True)
 class TTDConfig:
     n_initial_drafts: int = 3           # Parallel candidates
-    n_denoise_steps: int = 2            # Refinement iterations
-    retrieval_top_k: int = 5            # Items retrieved per step
-    parallel_execution: bool = False    # Future: async execution
+    n_denoise_steps: int = 3            # Refinement iterations
+    retrieval_top_k: int = 25           # Items retrieved per step
+    parallel_execution: bool = False    # Sequential by default for simplicity
     use_fitness_feedback: bool = True   # Include fitness in denoising
     use_nsga2_selection: bool = True    # Use Pareto selection at merge
     fitness_threshold: int = 3          # Scores <= this get feedback

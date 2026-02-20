@@ -41,9 +41,11 @@ Provide your resolution in the following XML format:
     <!-- Edge types: supports | attacks | refines | about | depends_on -->
     <edge from="c001" to="c002" type="attacks">
       <reasoning>Claim c001 directly contradicts the premise of c002 regarding...</reasoning>
+      <quote source="c001">Exact verbatim substring from the claim's source text (must match character-for-character)</quote>
     </edge>
     <edge from="c003" to="c004" type="supports">
       <reasoning>Claim c003 provides data that backs up the assertion in c004</reasoning>
+      <quote source="c003">Exact verbatim substring from the claim's source text (must match character-for-character)</quote>
     </edge>
   </edges>
 
@@ -66,7 +68,8 @@ Provide your resolution in the following XML format:
 1. **Conservative Merging**: Only merge claims that are truly identical in meaning. If there is nuance, use a 'refines' edge instead.
 2. **Explicit Disagreement**: Actively look for contradictions. If experts hold opposing views, link them with an 'attacks' edge.
 3. **Justify**: Provide brief reasoning for every edge or merge to ensure auditability.
-4. **Cross-Expert Focus**: Prioritize relationships between claims from *different* sources.
+4. **Evidence Required**: Every edge must include a `<quote>` element containing an exact verbatim substring from the source claim text that justifies the relationship. **Quotes must match the source character-for-character — no paraphrasing, synonym substitution, reordering, or grammar cleanup.** Do not propose edges without textual evidence.
+5. **Cross-Expert Focus**: Prioritize relationships between claims from *different* sources.
 
 Begin your resolution:
 
