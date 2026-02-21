@@ -193,6 +193,7 @@ class JinaEmbeddingClient(EmbeddingClient):
         )
 
         headers = {
+            "User-Agent": "consensus/1.0",
             "Authorization": f"Bearer {self._config.jina_api_key}",
             "Content-Type": "application/json",
         }
