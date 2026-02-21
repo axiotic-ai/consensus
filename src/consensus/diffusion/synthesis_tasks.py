@@ -435,6 +435,19 @@ class SynthesisDenoiser:
         if not retrieved:
             return draft
         
+        # Try patch-based resolution first if enabled (preserves verification status)
+        if self._incremental_resolve:
+            try:
+                result = await self._resolve_patch(draft, gaps, retrieved, fitness_feedback, sampling)
+                return result
+            except Exception as e:
+                ctx = format_llm_context()
+                logger.warning(
+                    "%s PATCH FALLBACK: patch resolution failed (%s), falling back to full regeneration",
+                    ctx, e,
+                )
+                logger.debug("Patch error details: %s", str(e)[:2000])
+
         template_path = self._prompt_renderer.template_path.parent / "gap_resolve.mustache"
         renderer = PromptRenderer(template_path)
         
