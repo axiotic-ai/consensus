@@ -1,0 +1,326 @@
+- areas_of_agreement:
+  - The current level of funding is insufficient to meet the statutory obligations set out in the 2014 Act.
+  - There is a critical shortage of educational psychologists and speech and language therapists.
+  - Early intervention is being neglected in favour of crisis management at the "heavy end" of the system.
+  areas_of_disagreement:
+  - Whether the EHCP threshold should be raised to manage demand or if the focus should be on "ordinarily available" provision.
+  - The extent to which school accountability measures (like league tables) are responsible for the exclusion of SEN pupils.
+  - Whether the increase in EHCP requests is driven by genuine clinical need or "parental anxiety" and systemic distrust.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Some argue that the crisis is more about inefficient resource allocation than absolute funding levels.
+    sources:
+    - confidence: null
+      quote: the 2014 reforms increased the age of eligibility to 25 without a corresponding increase in the high-needs block
+        funding
+      source_id: expert_01
+    - confidence: null
+      quote: expanded statutory duties were never fully costed or funded by central government
+      source_id: expert_04
+    text: The 2014 legislative reforms expanded eligibility without providing commensurate funding.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - High identification rates may be a result of "diagnostic overshadowing" or a lack of lower-level support making a diagnosis
+      the only way to access help.
+    sources:
+    - confidence: null
+      quote: unprecedented rise in autism and ADHD diagnoses over the last decade
+      source_id: expert_03
+    - confidence: null
+      quote: greater awareness and better diagnostic tools have led to a surge in identified need
+      source_id: expert_07
+    text: A significant increase in the prevalence and diagnosis of neurodevelopmental conditions is driving demand.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Statutory plans provide essential legal protections for vulnerable children that would otherwise be ignored.
+    sources:
+    - confidence: null
+      quote: the system has become a legal arms race where only the most persistent or wealthy parents succeed
+      source_id: expert_02
+    - confidence: null
+      quote: EHCPs are now seen as the only 'currency' that guarantees support in a cash-strapped system
+      source_id: expert_09
+    text: The EHCP process has become an adversarial gateway to resources rather than a collaborative planning tool.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Many mainstream schools are highly inclusive but are undermined by the lack of external therapeutic support.
+    sources:
+    - confidence: null
+      quote: mainstream schools are increasingly incentivised to off-roll pupils who impact their performance metrics
+      source_id: expert_05
+    - confidence: null
+      quote: lack of specialist training for early career teachers leaves them ill-equipped for diverse classrooms
+      source_id: expert_08
+    text: Mainstream schools lack the capacity and inclusive culture to support pupils with complex needs.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - The crisis was already at a breaking point prior to 2020; the pandemic was a catalyst rather than a primary cause.
+    sources:
+    - confidence: null
+      quote: lockdowns resulted in a lost generation of early intervention opportunities for speech and language
+      source_id: expert_06
+    - confidence: null
+      quote: sharp increase in school refusal and anxiety-related non-attendance since 2020
+      source_id: expert_11
+    text: The post-pandemic environment has exacerbated developmental delays and mental health challenges.
+  - agreement_level: minority
+    claim_id: C6
+    counterarguments:
+    - Parents often choose special schools because mainstream environments are physically or sensory-unfriendly, not due to
+      financial incentives.
+    sources:
+    - confidence: null
+      quote: funding formulas often make it more financially viable for a local authority to pay for an out-of-county placement
+        than to properly resource a local mainstream school
+      source_id: expert_12
+    text: A "perverse incentive" structure encourages special school placement over mainstream inclusion.
+  code_version: test_script
+  generated_at: '2026-02-21T21:48:04.067636+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a multifaceted crisis driven by a combination of systemic underfunding, shifting
+    diagnostic patterns, and structural misalignments within the educational and legal frameworks. There is a strong consensus
+    that the demand for Special Educational Needs (SEN) support has outpaced available resources, creating a "funding gap"
+    that affects both mainstream and specialist provision. Experts frequently highlight the role of the 2014 reforms, noting
+    that while they expanded the age range of eligibility, they were not accompanied by sufficient financial backing. Furthermore,
+    the rise in neurodevelopmental diagnoses, particularly Autism and ADHD, is identified as a primary driver of demand. However,
+    there is significant disagreement regarding the "adversarial" nature of the system; some experts view the legalistic Education,
+    Health and Care Plan (EHCP) process as a necessary protection for parental rights, while others see it as a driver of
+    inequity and administrative paralysis. Uncertainties remain regarding the long-term impact of the COVID-19 pandemic on
+    developmental delays and whether current trends in "identification" reflect a genuine increase in prevalence or a change
+    in societal and clinical awareness.
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The degree to which "social contagion" or digital media influences the rising rates of self-identification for neurodivergence.
+  - The long-term economic impact of failing to provide adequate SEN support versus the immediate cost of funding the system.
+- areas_of_agreement:
+  - The current system for funding and delivering SEND support is financially unsustainable for local authorities.
+  - The 2014 reforms increased parental expectations and legal entitlements without providing the infrastructure to meet them.
+  - The decline in "early help" services has directly contributed to the surge in requests for statutory assessments.
+  areas_of_disagreement:
+  - Whether the crisis is primarily caused by a lack of total funding or by the inefficient allocation of existing resources.
+  - The extent to which "adversarial" parental behavior is a cause of the crisis versus a symptom of a failing system.
+  - The degree to which mainstream inclusion is still a viable or desirable goal for all children with EHCPs.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Some argue the legislation itself was sound but failed due to poor local implementation rather than inherent flaws.
+    sources:
+    - confidence: null
+      quote: The 2014 Children and Families Act significantly widened the scope of support but was not matched by the requisite
+        long-term financial settlement.
+      source_id: expert_01
+    - confidence: null
+      quote: legislative changes in 2014 created a system where demand for Education, Health and Care Plans (EHCPs) was incentivised
+        without a sustainable funding mechanism.
+      source_id: expert_04
+    text: The 2014 legislative reforms expanded eligibility and expectations without corresponding increases in funding or
+      capacity.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - Early intervention may not significantly reduce the demand for specialist provision for children with the most complex
+      neurological conditions.
+    sources:
+    - confidence: null
+      quote: The erosion of early-years support and 'targeted' funding has forced parents to seek EHCPs as the only way to
+        guarantee any level of support.
+      source_id: expert_03
+    - confidence: null
+      quote: Failure to intervene at the 'SEN Support' level results in needs escalating until they require expensive specialist
+        placements.
+      source_id: expert_07
+    text: A "vicious cycle" exists where a lack of early intervention leads to higher costs and more intensive support requirements
+      later on.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Many mainstream schools remain highly inclusive despite these pressures, suggesting leadership culture is a more significant
+      factor than accountability metrics.
+    sources:
+    - confidence: null
+      quote: The current performance table regime disincentivises mainstream schools from being inclusive, as high numbers
+        of SEND pupils can negatively impact progress scores.
+      source_id: expert_02
+    - confidence: null
+      quote: Mainstream schools often lack the 'notional budget' to meet the first £6,000 of support costs, leading to 'soft'
+        exclusions.
+      source_id: expert_06
+    text: Mainstream schools are becoming less inclusive due to high-stakes accountability measures and budgetary pressures.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Parental advocacy is a necessary response to a system that routinely and unlawfully denies entitled support.
+    sources:
+    - confidence: null
+      quote: We have moved toward a 'litigation-led' model where those with the social capital to navigate tribunals secure
+        the best resources.
+      source_id: expert_05
+    - confidence: null
+      quote: The high success rate of parents at tribunal suggests that local authorities are making initial decisions based
+        on budgets rather than the law.
+      source_id: expert_10
+    text: The system is increasingly driven by legal conflict and parental advocacy rather than clinical or educational need.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - The crisis was already at a breaking point in 2019; the pandemic merely accelerated an existing trajectory.
+    sources:
+    - confidence: null
+      quote: The pandemic exacerbated underlying issues, particularly in speech and language development and social anxiety,
+        creating a 'bulge' in demand.
+      source_id: expert_08
+    - confidence: null
+      quote: Schools are now acting as the fourth emergency service for mental health, a role they are neither funded nor
+        trained for.
+      source_id: expert_12
+    text: Post-pandemic societal shifts have led to a surge in mental health needs and developmental delays that the system
+      was not designed to handle.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments:
+    - Staffing shortages are a symptom of underfunding and poor retention rather than a primary driver of the crisis.
+    sources:
+    - confidence: null
+      quote: Workforce shortages mean that even when funding is available, the professional expertise to deliver interventions
+        is missing.
+      source_id: expert_09
+    text: There is a critical shortage of specialist staff, including educational psychologists and speech and language therapists.
+  code_version: test_script
+  generated_at: '2026-02-21T21:47:57.327696+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a multifaceted crisis driven by a combination of systemic, financial, and societal
+    factors. There is a broad consensus that the current funding model is inadequate and fails to keep pace with the rising
+    complexity of student needs. Experts frequently cited the 2014 reforms as a turning point that increased demand without
+    providing the necessary structural support or resources. While there is agreement on the existence of a "vicious cycle"
+    involving late intervention and escalating costs, experts are divided on the primary catalyst of the crisis. Some point
+    to a "culture of litigation" and the role of parental advocacy in straining resources, while others focus on the systemic
+    failure of mainstream schools to remain inclusive under current accountability frameworks. Disagreement also exists regarding
+    whether the crisis is primarily one of funding volume or of inefficient resource allocation. Uncertainties remain regarding
+    the long-term impact of post-pandemic developmental delays and the efficacy of proposed "safety valve" interventions in
+    stabilizing local authority budgets.
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of "Safety Valve" and "Delivering Better Value" programs on the quality of provision for children.
+  - Whether the recent rise in autism and ADHD diagnoses reflects a genuine increase in prevalence or a change in diagnostic
+    thresholds and societal awareness.
+- areas_of_agreement:
+  - The demand for Education, Health and Care Plans (EHCPs) has increased at an unsustainable rate relative to current funding
+    levels.
+  - Early intervention is critical for long-term outcomes but is currently being deprioritized in favor of crisis management.
+  - There is a significant shortage of educational psychologists and specialist therapists across the sector.
+  areas_of_disagreement:
+  - Whether the increase in SEN identification is due to better awareness or "diagnostic inflation."
+  - The extent to which the 2014 reforms are responsible for the current systemic failures.
+  - Whether the solution lies in increasing the number of special school places or reforming mainstream inclusion.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Some argue that the issue is not the number of diagnoses, but the lack of support available post-diagnosis.
+    sources:
+    - confidence: null
+      quote: significant increase in the identification of neurodivergent conditions
+      source_id: expert_01
+    - confidence: null
+      quote: rise in autism and ADHD diagnoses has outpaced the capacity of local authorities
+      source_id: expert_04
+    text: The current crisis is primarily driven by a significant increase in the identification of neurodivergent conditions
+      such as Autism and ADHD.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - A minority of experts suggest that the problem is inefficient allocation of existing resources rather than an absolute
+      lack of funds.
+    sources:
+    - confidence: null
+      quote: Funding for SEN provision has failed to keep pace with the rising costs
+      source_id: expert_02
+    - confidence: null
+      quote: notional SEN budget is often insufficient to cover the actual costs of support
+      source_id: expert_08
+    text: Funding for SEN provision has failed to keep pace with the rising costs and complexity of needs.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - The legal framework is seen by some as the only protection for vulnerable children in a resource-constrained environment.
+    sources:
+    - confidence: null
+      quote: legalistic nature of the EHCP process encourages a confrontational relationship
+      source_id: expert_03
+    - confidence: null
+      quote: parents feel they have to 'battle' the system to get the support their child is legally entitled to
+      source_id: expert_10
+    text: The legalistic nature of the EHCP process encourages a confrontational relationship between parents and local authorities.
+  - agreement_level: divided
+    claim_id: C4
+    counterarguments:
+    - Some experts believe the issue is the rigid accountability and testing culture rather than a lack of staff skill.
+    sources:
+    - confidence: null
+      quote: Mainstream schools lack the specialist staff and infrastructure
+      source_id: expert_05
+    - confidence: null
+      quote: teachers are not sufficiently trained to manage complex behavioral needs
+      source_id: expert_07
+    text: Mainstream schools lack the specialist staff and infrastructure to deliver true inclusion.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - The crisis was already at a breaking point prior to 2020; the pandemic was a catalyst rather than a primary driver.
+    sources:
+    - confidence: null
+      quote: exacerbated existing vulnerabilities in the SEN system by disrupting early intervention
+      source_id: expert_06
+    - confidence: null
+      quote: long-term impact of school closures on social and emotional development
+      source_id: expert_12
+    text: The COVID-19 pandemic exacerbated existing vulnerabilities in the SEN system by disrupting early intervention.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments:
+    - Variation is often due to differing socio-economic profiles of regions rather than just administrative performance.
+    sources:
+    - confidence: null
+      quote: postcode lottery where the quality of support depends heavily on local authority performance
+      source_id: expert_09
+    text: A "postcode lottery" exists where the quality of support depends heavily on local authority performance.
+  code_version: test_script
+  generated_at: '2026-02-21T21:47:55.254341+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a multifaceted crisis driven by a misalignment between increasing demand and
+    the structural capacity of the education and healthcare systems. There is a broad consensus that the rise in identified
+    needs is not a transient phenomenon but a structural shift driven by improved diagnostic capabilities and changing societal
+    awareness, particularly regarding neurodiversity. However, experts are divided on whether this represents an "over-identification"
+    of needs or a necessary correction of historical under-diagnosis. A significant theme across the responses is the systemic
+    failure of funding mechanisms and the "postcode lottery" of service provision, which experts argue has created a litigious
+    environment where parents must fight for statutory support. Furthermore, the consultation highlights a critical tension
+    between inclusive education policies and the practical realities of under-resourced mainstream schools, leading to a "hollowing
+    out" of support for children with moderate needs. While some experts point to the long-term impact of the COVID-19 pandemic
+    on developmental milestones, others emphasize that the crisis was already entrenched due to a decade of austerity-driven
+    policy.
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term economic impact of the current "lost generation" of children not receiving adequate SEN support.
+  - The degree to which private diagnostic assessments are distorting the equity of the statutory assessment process.
