@@ -60,6 +60,8 @@ class OpenRouterClient(LLMClient):
 
         self._config = config
         self._cost_tracker = cost_tracker
+        if self._cost_tracker is not None and not self._cost_tracker.model_name:
+            self._cost_tracker.model_name = config.model
 
     async def a_generate(
         self,
