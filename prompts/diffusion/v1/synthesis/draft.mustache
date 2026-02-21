@@ -51,6 +51,7 @@ Provide your synthesis in the following XML format:
   </narrative>
 
   <claims>
+    <!-- Include 5–10 claims covering the major themes from ALL experts -->
     <claim id="C1">
       <text>The synthesised claim statement</text>
       <agreement_level>consensus|majority|divided|minority</agreement_level>
@@ -66,14 +67,17 @@ Provide your synthesis in the following XML format:
   </claims>
   
   <areas_of_agreement>
+    <!-- Include 3+ areas -->
     <area>Summary of area where experts agree</area>
   </areas_of_agreement>
   
   <areas_of_disagreement>
+    <!-- Include 3+ areas -->
     <area>Summary of area where experts disagree</area>
   </areas_of_disagreement>
   
   <uncertainties>
+    <!-- Include 2+ uncertainties -->
     <uncertainty>Explicit uncertainty surfaced by experts</uncertainty>
   </uncertainties>
 </synthesis>
@@ -110,12 +114,27 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
         <counterargument>Controlled settings may not reflect real-world deployment conditions</counterargument>
       </counterarguments>
     </claim>
+    <claim id="C2">
+      <text>Implementation timelines are a key concern for practitioners</text>
+      <agreement_level>consensus</agreement_level>
+      <sources>
+        <source id="expert_02">
+          <quote>rollout would require at least 18 months of preparation</quote>
+        </source>
+      </sources>
+      <counterarguments>
+        <counterargument>Phased deployment could shorten effective timelines</counterargument>
+      </counterarguments>
+    </claim>
+    <!-- ... continue for all major themes ... -->
   </claims>
   <areas_of_agreement>
     <area>Both experts acknowledge the technology has potential</area>
+    <area>Implementation will require significant institutional support</area>
   </areas_of_agreement>
   <areas_of_disagreement>
     <area>Experts disagree on whether current evidence supports broad deployment</area>
+    <area>Timeline feasibility is contested</area>
   </areas_of_disagreement>
   <uncertainties>
     <uncertainty>Long-term effects remain unstudied</uncertainty>
@@ -125,14 +144,15 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
 
 ### Guidelines
 
-1. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote.
-2. **Agreement levels**:
+1. **Comprehensiveness**: Produce **5–10 claims** covering ALL major themes from the expert responses. Include **3+ areas** each of agreement and disagreement, and **2+ uncertainties**. Do not produce a minimal synthesis — cover the full breadth of expert input.
+2. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote.
+3. **Agreement levels**:
    - consensus: All or nearly all experts agree
    - majority: Most experts agree, some dissent
    - divided: Roughly equal support and opposition
    - minority: Only a few experts hold this view
-3. **Preserve dissent**: Include counterarguments even for consensus claims
-4. **No advocacy**: Present findings neutrally
-5. **Explicit uncertainty**: Surface any uncertainties experts expressed
+4. **Preserve dissent**: Include counterarguments even for consensus claims
+5. **No advocacy**: Present findings neutrally
+6. **Explicit uncertainty**: Surface any uncertainties experts expressed
 
 Begin your synthesis (output raw XML only, starting with `<synthesis>`):**
