@@ -100,31 +100,40 @@ Your role: ensure the synthesis accurately represents source material without in
 
 ## Required Output Format
 
-```yaml
-dimension: faithfulness
-band: <1-9>
-score: <1-5>
-rationale: |
-  <Multi-line analysis:
-  - What proportion of claims trace accurately to sources?
-  - Cite specific claim IDs that introduce novel content
-  - Note any misattributions or distortions
-  - Identify dropped qualifications or added inferences>
-suggestions:
-  - "<Actionable correction, e.g., 'Claim C3 states \"X clearly leads to Y\" but source only suggests correlation; revise to match source hedging'>"
-  - "<E.g., 'Claim C7 not found in any source; remove or find supporting evidence'>"
-novel_claims:
-  - "<List claim IDs that introduce content not in sources>"
-misattributions:
-  - claim_id: "C5"
-    synthesis_text: "<What the synthesis says>"
-    problem: "<Why it's inaccurate>"
-    correction: "<How to fix it>"
-exemplars:
-  - "<List 1-2 claim IDs that are perfectly faithful (for next generation to emulate)>"
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
+```xml
+<fitness_evaluation>
+  <score>3</score>
+  <rationale>Multi-line analysis of faithfulness: what proportion of claims trace accurately to sources, which claim IDs introduce novel content, any misattributions or distortions, dropped qualifications or added inferences.</rationale>
+  <suggestions>
+    <suggestion>Claim C3 states "X clearly leads to Y" but source only suggests correlation; revise to match source hedging</suggestion>
+    <suggestion>Claim C7 not found in any source; remove or find supporting evidence</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+### ⚠️ CRITICAL CONSTRAINTS
+
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference specific claim IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the claim ID and what to change.
+
+### Concrete Example
+
+```xml
+<fitness_evaluation>
+  <score>4</score>
+  <rationale>Most claims (C1, C2, C4, C5) trace accurately to expert responses with correct attribution. C3 adds evaluative language ("clearly demonstrates") not present in the source, which only states correlation. C6 combines two expert views in a way that creates an implication neither expert made individually.</rationale>
+  <suggestions>
+    <suggestion>C3: Replace "clearly demonstrates" with "suggests a correlation" to match expert_02's hedging</suggestion>
+    <suggestion>C6: Split into two separate claims to avoid implying a connection the experts did not make</suggestion>
+  </suggestions>
+</fitness_evaluation>
 ```
 
 **Remember**: Your feedback guides the next generation toward accurate, grounded synthesis. Be specific about what is unfaithful and how to correct it.
 
-Begin your evaluation:
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):**
 
