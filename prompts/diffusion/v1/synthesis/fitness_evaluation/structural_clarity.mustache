@@ -110,51 +110,39 @@ Your role: ensure the synthesis is logically organized to facilitate expert comp
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>structural_clarity</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      Multi-line analysis:
-      - Are sections well-defined and appropriate?
-      - Which claims are misplaced?
-      - Are related claims scattered or grouped?
-      - Is thematic organization clear?
-    </analysis>
-  </rationale>
+  <score>4</score>
+  <rationale>Claims are generally well-organised with clear agreement levels. However, claims C5-C8 form a thematic cluster on methodology that would benefit from explicit grouping. The disagreement between C3 and C9 is not surfaced through adjacency or cross-referencing, making it easy to miss.</rationale>
   <suggestions>
-    <suggestion>Move claim C4 from commonly-raised to divergent - it only appears in one source.</suggestion>
-    <suggestion>Group claims C2, C5, C8 together as subsection on topic X.</suggestion>
+    <suggestion>Group claims C5-C8 under an explicit methodology theme to improve navigability</suggestion>
+    <suggestion>Cross-reference C3 and C9 to make their disagreement visible — currently they appear in separate sections with no link</suggestion>
   </suggestions>
-  <misplaced_claims>
-    <claim>
-      <claim_id>C4</claim_id>
-      <current_section>commonly-raised</current_section>
-      <should_be>divergent</should_be>
-      <reason>Why it's misplaced</reason>
-    </claim>
-  </misplaced_claims>
-  <thematic_clusters>
-    <cluster>
-      <theme>Topic name</theme>
-      <claims>C2, C5, C8</claims>
-      <suggestion>How to group them</suggestion>
-    </cluster>
-  </thematic_clusters>
-  <exemplars>
-    <exemplar>List well-structured sections or claim groupings.</exemplar>
-  </exemplars>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward clear, logical organization. Be specific about what to reorganize.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference claim IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific claim IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>4</score>
+  <rationale>Claims are generally well-organised with clear agreement levels. However, claims C5-C8 form a thematic cluster on methodology that would benefit from explicit grouping. The disagreement between C3 and C9 is not surfaced through adjacency or cross-referencing, making it easy to miss.</rationale>
+  <suggestions>
+    <suggestion>Group claims C5-C8 under an explicit methodology theme to improve navigability</suggestion>
+    <suggestion>Cross-reference C3 and C9 to make their disagreement visible — currently they appear in separate sections with no link</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

@@ -91,42 +91,39 @@ Your role: ensure the narrative prose summary addresses all substantive content 
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>completeness</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      Multi-line analysis:
-      - Which major synthesis claims are addressed vs missing?
-      - Are disagreements and uncertainties represented?
-      - What thematic gaps exist in the prose?
-    </analysis>
-  </rationale>
+  <score>3</score>
+  <rationale>The narrative covers the main agreement areas well but drops several synthesis claims entirely. Claims C7, C11, and C14 from the synthesis have no corresponding content in the narrative. The uncertainties section from the synthesis is compressed into a single sentence, losing important nuance about methodological limitations.</rationale>
   <suggestions>
-    <suggestion>Actionable addition, e.g., 'The narrative misses the major disagreement regarding X (Claim C4); add a paragraph summarizing the divergent views.'</suggestion>
-    <suggestion>E.g., 'Include the uncertainty about Y from the synthesis to ensure a balanced view.'</suggestion>
+    <suggestion>Claims C7, C11, and C14 are absent from the narrative; incorporate their content in the relevant sections</suggestion>
+    <suggestion>Expand the uncertainties discussion — the synthesis flags three distinct types of uncertainty that are collapsed into one sentence</suggestion>
   </suggestions>
-  <missing_claims>
-    <claim>
-      <id>ID of missing claim</id>
-      <reason>Why its omission matters</reason>
-    </claim>
-  </missing_claims>
-  <missing_themes>
-    <theme_gap>
-      <theme>Thematic gap</theme>
-      <suggested_addition>What content to add from the synthesis</suggested_addition>
-    </theme_gap>
-  </missing_themes>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-Begin your evaluation:
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference claim IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific claim IDs and what to change.
 
+### Concrete Example
+
+```xml
+<fitness_evaluation>
+  <score>3</score>
+  <rationale>The narrative covers the main agreement areas well but drops several synthesis claims entirely. Claims C7, C11, and C14 from the synthesis have no corresponding content in the narrative. The uncertainties section from the synthesis is compressed into a single sentence, losing important nuance about methodological limitations.</rationale>
+  <suggestions>
+    <suggestion>Claims C7, C11, and C14 are absent from the narrative; incorporate their content in the relevant sections</suggestion>
+    <suggestion>Expand the uncertainties discussion — the synthesis flags three distinct types of uncertainty that are collapsed into one sentence</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

@@ -98,39 +98,39 @@ Your role: ensure all expert voices and substantive content are proportionally r
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>coverage</dimension>
-  <band>1-9</band>
-  <score>1-5</score>
-  <rationale>
-    Multi-line analysis structured by source:
-    - For each source_id, summarize: major claims, what's captured, what's missing
-    - Note if any source is over/underrepresented
-    - Identify themes or content types that are systematically missing
-    - Be specific with examples
-  </rationale>
+  <score>3</score>
+  <rationale>The graph captures approximately 70% of substantive content from expert responses. Response r1_s03 has minimal representation — only one claim extracted from a response containing four distinct substantive points. The methodological concerns raised by r1_s04 are entirely absent from the graph.</rationale>
   <suggestions>
-    <suggestion>Source r1_s03 discusses X extensively but no nodes capture this; add claim node for X with evidence from r1_s03</suggestion>
-    <suggestion>Source r1_s01 expresses uncertainty about Y; add uncertainty node</suggestion>
+    <suggestion>Extract additional claims from r1_s03 — at least three substantive points are not represented in the graph</suggestion>
+    <suggestion>Add nodes for the methodological concerns raised by r1_s04, which are currently absent</suggestion>
   </suggestions>
-  <missing_content>
-    <content>Missing claim about X from source r1_s03</content>
-  </missing_content>
-  <representation_balance>
-    <source id="r1_s01">well-represented</source>
-    <source id="r1_s02">underrepresented</source>
-  </representation_balance>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation. Be specific about what's missing and where to find it in the source responses.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference source IDs and node IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific source IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>3</score>
+  <rationale>The graph captures approximately 70% of substantive content from expert responses. Response r1_s03 has minimal representation — only one claim extracted from a response containing four distinct substantive points. The methodological concerns raised by r1_s04 are entirely absent from the graph.</rationale>
+  <suggestions>
+    <suggestion>Extract additional claims from r1_s03 — at least three substantive points are not represented in the graph</suggestion>
+    <suggestion>Add nodes for the methodological concerns raised by r1_s04, which are currently absent</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

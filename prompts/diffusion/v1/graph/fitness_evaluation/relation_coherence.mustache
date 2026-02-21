@@ -107,51 +107,39 @@ Your role: ensure edges accurately reflect relationships stated in source text, 
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>relation_coherence</dimension>
-  <band>1-9</band>
-  <score>1-5</score>
-  <rationale>
-    Multi-line analysis:
-    - What proportion of edges are well-justified?
-    - Cite specific edge IDs with weak/missing justification
-    - Note edges with incorrect type labels
-    - Identify missing edges between obviously related nodes
-  </rationale>
+  <score>4</score>
+  <rationale>Most edges have clear textual justification. However, the support edge between c001 and c007 lacks justification — the two claims address different aspects and the support relationship is not evident from the text. The attack edge between c004 and c011 is well-justified with contrasting evidence.</rationale>
   <suggestions>
-    <suggestion>Edge x002 (c001 --supports--> c003): justification quote does not show support; retype as --refines-- or remove</suggestion>
-    <suggestion>Add edge: c004 --attacks--> c006 (both claim opposite causal directions; quote from r1_s02 shows contradiction)</suggestion>
+    <suggestion>Review the support edge c001→c007 — the textual basis for this relationship is unclear; consider removing or adding an intermediate node</suggestion>
+    <suggestion>Add explicit justification text to edges that currently lack it, particularly in the methodology cluster</suggestion>
   </suggestions>
-  <unjustified_edges>
-    <edge>x001</edge>
-  </unjustified_edges>
-  <mistyped_edges>
-    <edge>
-      <id>x005</id>
-      <current_type>supports</current_type>
-      <should_be>refines</should_be>
-      <reason>Justification shows qualification, not support</reason>
-    </edge>
-  </mistyped_edges>
-  <missing_edges>
-    <edge>
-      <from_node>c004</from_node>
-      <to_node>c006</to_node>
-      <edge_type>attacks</edge_type>
-      <justification>Quote from sources showing this relationship</justification>
-    </edge>
-  </missing_edges>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward accurate graph structure. Be specific about which edges to fix, remove, or add.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference node IDs and edge relationships** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific node IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>4</score>
+  <rationale>Most edges have clear textual justification. However, the support edge between c001 and c007 lacks justification — the two claims address different aspects and the support relationship is not evident from the text. The attack edge between c004 and c011 is well-justified with contrasting evidence.</rationale>
+  <suggestions>
+    <suggestion>Review the support edge c001→c007 — the textual basis for this relationship is unclear; consider removing or adding an intermediate node</suggestion>
+    <suggestion>Add explicit justification text to edges that currently lack it, particularly in the methodology cluster</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

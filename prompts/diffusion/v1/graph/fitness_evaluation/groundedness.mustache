@@ -105,38 +105,39 @@ Think of this as communicating with future iterations: your critique shapes how 
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>groundedness</dimension>
-  <band>1-9</band>
-  <score>1-5</score>
-  <rationale>
-    Multi-line detailed analysis:
-    - How many nodes are well-grounded vs problematic?
-    - Cite specific node IDs with issues
-    - Quote examples of good grounding and failures
-    - Be specific and concrete
-  </rationale>
+  <score>4</score>
+  <rationale>Most nodes have clear provenance to source responses. Node c006 claims 'widespread agreement' but only two of five experts express this view. Node c010 introduces a synthesis interpretation not directly stated by any expert. All other nodes trace well to verbatim or close-paraphrase evidence.</rationale>
   <suggestions>
-    <suggestion>Node c003: claim states X but evidence only says Y; revise claim to match quote or find supporting evidence</suggestion>
-    <suggestion>Node c005: Add evidence from source S2.</suggestion>
+    <suggestion>Node c006: Revise from 'widespread agreement' to 'some experts noted' — only r1_s01 and r1_s03 express this view</suggestion>
+    <suggestion>Node c010: Provide direct source attribution or remove — current text appears to be an interpretation not found in any expert response</suggestion>
   </suggestions>
-  <critical_issues>
-    <issue>Node c001 has NO evidence (validity failure)</issue>
-  </critical_issues>
-  <exemplars>
-    <exemplar>c004 is excellent</exemplar>
-  </exemplars>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback is part of an evolutionary optimization. Be specific, actionable, and constructive. The next generation will use your critique to refine the graph.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference node IDs and source IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific node IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>4</score>
+  <rationale>Most nodes have clear provenance to source responses. Node c006 claims 'widespread agreement' but only two of five experts express this view. Node c010 introduces a synthesis interpretation not directly stated by any expert. All other nodes trace well to verbatim or close-paraphrase evidence.</rationale>
+  <suggestions>
+    <suggestion>Node c006: Revise from 'widespread agreement' to 'some experts noted' — only r1_s01 and r1_s03 express this view</suggestion>
+    <suggestion>Node c010: Provide direct source attribution or remove — current text appears to be an interpretation not found in any expert response</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):
