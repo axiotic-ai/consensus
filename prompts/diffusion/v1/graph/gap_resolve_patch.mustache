@@ -1,0 +1,114 @@
+You are resolving gaps in an argumentation graph by producing a PATCH — not a full graph.
+
+## Your Role in the Agentic Pipeline
+
+You are part of an iterative refinement process. Previous steps have:
+1. Identified gaps in the graph
+2. Generated queries to find relevant content
+3. Retrieved content from expert responses
+
+Your task is to produce a **patch document** that adds, modifies, or removes specific elements. Do NOT reproduce the entire graph.
+
+---
+
+## Current Argumentation Graph
+
+### Nodes
+
+{{#draft.nodes}}
+- **[{{node_id}}]** ({{node_type}}): "{{text}}"
+  Sources: {{#sources}}{{.}}{{^last}}, {{/last}}{{/sources}}
+  {{#evidence}}
+  Evidence: "{{quote}}" (from {{source_id}})
+  {{/evidence}}
+
+{{/draft.nodes}}
+
+### Edges
+
+{{#draft.edges}}
+- **[{{edge_id}}]** {{from_node}} --[{{edge_type}}]--> {{to_node}}
+{{/draft.edges}}
+
+---
+
+## Identified Gaps
+
+{{#gaps}}
+### Gap: {{description}}
+**Query used**: "{{query}}"
+
+{{/gaps}}
+
+---
+
+## Retrieved Content
+
+{{#retrieved}}
+- **[{{source_id}}]** ({{source_type}}): "{{content}}"
+{{/retrieved}}
+
+---
+
+{{#fitness_feedback}}
+## Fitness Evaluation Feedback
+
+{{{fitness_feedback}}}
+
+Address these issues in your refinement.
+{{/fitness_feedback}}
+
+---
+
+## Your Task
+
+Produce a `<patch>` XML document that resolves the identified gaps. You MUST:
+1. **Only output changes** — do NOT reproduce existing nodes/edges
+2. **Use existing node IDs** when modifying existing nodes
+3. **Use `new_` prefix** for new node/edge IDs (e.g. `new_n1`, `new_e1`)
+4. **Maintain strict grounding** — all quotes must be exact verbatim substrings of source text
+5. **Preserve provenance** — cite source_ids for all content
+
+## Patch Schema
+
+```xml
+<patch>
+  <add>
+    <node id="new_n1" type="claim">
+      <text>New claim text</text>
+      <sources>
+        <source>source_id</source>
+      </sources>
+      <evidence>
+        <quote source="source_id">Exact verbatim quote from source</quote>
+      </evidence>
+    </node>
+    <edge id="new_e1" type="supports" from="new_n1" to="existing_node_id"/>
+  </add>
+  <modify>
+    <node id="existing_node_id">
+      <add_evidence>
+        <quote source="source_id">Additional verbatim quote</quote>
+      </add_evidence>
+      <update_text>Replacement text if needed</update_text>
+      <add_source>additional_source_id</add_source>
+    </node>
+    <edge id="existing_edge_id">
+      <update_type>new_edge_type</update_type>
+    </edge>
+  </modify>
+  <remove>
+    <node id="redundant_node_id"/>
+    <edge id="redundant_edge_id"/>
+  </remove>
+</patch>
+```
+
+**Rules**:
+- Output ONLY a `<patch>` document. Do NOT output a full `<graph>`.
+- Include only the sections you need (`<add>`, `<modify>`, `<remove>`). Omit empty sections.
+- If no changes are needed, output `<patch/>`.
+- Node types: claim, evidence_quote, counterclaim.
+- Edge types: supports, attacks, refines, about, depends_on.
+
+Begin your patch:

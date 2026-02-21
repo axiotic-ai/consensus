@@ -1,0 +1,123 @@
+You are resolving gaps in a synthesis artefact by producing a PATCH — not a full synthesis.
+
+## Your Role in the Agentic Pipeline
+
+You are part of an iterative refinement process. Previous steps have:
+1. Identified gaps in the synthesis
+2. Generated queries to find relevant content
+3. Retrieved content from the argumentation graph and expert responses
+
+Your task is to produce a **patch document** that adds, modifies, or removes specific claims. Do NOT reproduce the entire synthesis.
+
+---
+
+## Current Synthesis
+
+### Claims
+
+{{#draft.claims}}
+- **[{{claim_id}}]** ({{agreement_level}}): "{{text}}"
+  Sources: {{#sources}}{{source_id}}{{^last}}, {{/last}}{{/sources}}
+  {{#counterarguments.length}}
+  Counterarguments: {{#counterarguments}}"{{.}}"{{^last}}, {{/last}}{{/counterarguments}}
+  {{/counterarguments.length}}
+
+{{/draft.claims}}
+
+### Areas of Agreement
+
+{{#draft.areas_of_agreement}}
+- "{{.}}"
+{{/draft.areas_of_agreement}}
+
+### Areas of Disagreement
+
+{{#draft.areas_of_disagreement}}
+- "{{.}}"
+{{/draft.areas_of_disagreement}}
+
+### Uncertainties
+
+{{#draft.uncertainties}}
+- "{{.}}"
+{{/draft.uncertainties}}
+
+---
+
+## Identified Gaps
+
+{{#gaps}}
+### Gap: {{description}}
+**Query used**: "{{query}}"
+
+{{/gaps}}
+
+---
+
+## Retrieved Content
+
+{{#retrieved}}
+- **[{{source_id}}]** ({{source_type}}): "{{content}}"
+{{/retrieved}}
+
+---
+
+{{#fitness_feedback}}
+## Fitness Evaluation Feedback
+
+{{{fitness_feedback}}}
+
+Address these issues in your refinement.
+{{/fitness_feedback}}
+
+---
+
+## Your Task
+
+Produce a `<patch>` XML document that resolves the identified gaps. You MUST:
+1. **Only output changes** — do NOT reproduce existing claims
+2. **Use existing claim IDs** when modifying existing claims
+3. **Use `new_` prefix** for new claim IDs (e.g. `new_C1`)
+4. **Maintain faithfulness** — all quotes must be exact verbatim substrings of source text
+5. **Preserve neutrality** — no evaluative language
+
+## Patch Schema
+
+```xml
+<patch>
+  <add>
+    <claim id="new_C1">
+      <text>New claim text</text>
+      <sources>
+        <source id="source_id">Exact verbatim quote from source</source>
+      </sources>
+      <counterarguments>
+        <counterargument>Dissenting view if relevant</counterargument>
+      </counterarguments>
+      <evidence>
+        <quote source="source_id">Additional verbatim quote</quote>
+      </evidence>
+    </claim>
+  </add>
+  <modify>
+    <claim id="existing_claim_id">
+      <add_evidence>
+        <quote source="source_id">Additional verbatim quote</quote>
+      </add_evidence>
+      <update_text>Replacement claim text if needed</update_text>
+      <add_counterargument>New dissenting view</add_counterargument>
+    </claim>
+  </modify>
+  <remove>
+    <claim id="redundant_claim_id"/>
+  </remove>
+</patch>
+```
+
+**Rules**:
+- Output ONLY a `<patch>` document. Do NOT output a full `<synthesis>`.
+- Include only the sections you need (`<add>`, `<modify>`, `<remove>`). Omit empty sections.
+- If no changes are needed, output `<patch/>`.
+- Agreement levels: consensus, majority, divided, minority.
+
+Begin your patch:

@@ -82,6 +82,7 @@ class TTDConfig:
     max_llm_calls: int = 1000
     cost_budget_usd: float | None = None
     fitness_final_only: bool = False
+    incremental_resolve: bool = True
 
 
 @dataclass(frozen=True)
