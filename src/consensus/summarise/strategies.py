@@ -285,7 +285,7 @@ class DiffusionStrategy:
 
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
-        narrative = await self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
+        narrative = await self._generate_narrative_ttd(context, synthesis, responses, checkpoint_manager)
         logger.info("Narrative generation complete. Length=%d", len(narrative))
 
         # Parse narrative into statements with provenance tracking
@@ -484,6 +484,7 @@ class DiffusionStrategy:
         self,
         context: SynthesisContext,
         synthesis: Synthesis,
+        responses: Sequence[ExpertResponse],
         checkpoint_manager: CheckpointManager | None = None,
     ) -> str:
         """Generate narrative using TTD with synthesis as context."""
@@ -498,7 +499,14 @@ class DiffusionStrategy:
             prompt_renderer=narrative_renderer,
             context_synthesis=synthesis,
         )
-        retriever = ResponseOnlyRetriever()
+        # Use semantic retrieval if embedding client available (matching graph/synthesis pattern)
+        if self._embedding_client is not None:
+            retriever: ResponseOnlyRetriever | SemanticRetriever = SemanticRetriever(self._embedding_client)
+            # Index expert responses for narrative retrieval
+            await retriever.index_responses(responses)
+            logger.info("Indexed %d responses for narrative semantic retrieval", len(responses))
+        else:
+            retriever = ResponseOnlyRetriever()
         
         merger = NarrativeMerger(
             llm_client=self._llm_client,

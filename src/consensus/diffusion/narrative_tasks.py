@@ -128,10 +128,21 @@ class NarrativeDenoiser:
             xml = extract_xml_block(response.content)
             root = parse_xml(xml)
             for gap in root.findall("gap"):
-                if gap.text:
+                # Support both structured (<description>+<query>) and flat text gaps
+                desc_elem = gap.find("description")
+                query_elem = gap.find("query")
+                if desc_elem is not None and desc_elem.text:
+                    description = desc_elem.text.strip()
+                    query = query_elem.text.strip() if query_elem is not None and query_elem.text else description
+                elif gap.text:
+                    description = gap.text.strip()
+                    query = description  # Use description as fallback query
+                else:
+                    continue
+                if description and query:
                     gaps.append(IdentifiedGap(
-                        description=gap.text.strip(),
-                        query=""  # No external retrieval needed, context is fixed
+                        description=description,
+                        query=query,
                     ))
         except Exception as e:
             ctx = format_llm_context()
@@ -154,11 +165,22 @@ class NarrativeDenoiser:
         template_path = self._prompt_renderer.template_path.parent / "narrative_refine.mustache"
         renderer = PromptRenderer(template_path)
         
+        # Format retrieved results for template
+        retrieved_data = [
+            {
+                "source_id": r.source_id,
+                "source_type": r.source_type,
+                "content": r.content,
+            }
+            for r in retrieved
+        ]
+
         prompt = renderer.render(
             narrative=draft,
             critique="\n".join([f"- {g.description}" for g in gaps]),
             synthesis=format_synthesis_for_template(self._context_synthesis),
-            fitness_feedback=fitness_feedback
+            fitness_feedback=fitness_feedback,
+            retrieved=retrieved_data,
         )
         
         response = await self._llm_client.a_generate(prompt, sampling=sampling)
