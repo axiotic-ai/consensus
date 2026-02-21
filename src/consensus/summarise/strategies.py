@@ -26,6 +26,7 @@ from consensus.diffusion.narrative_tasks import (
     NarrativeDenoiser,
     NarrativeDraftGenerator,
     NarrativeMerger,
+    parse_narrative_to_statements,
 )
 from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever, SemanticRetriever
 from consensus.diffusion.runner import TTDConfig, TTDRunner
@@ -286,6 +287,14 @@ class DiffusionStrategy:
         narrative = await self._generate_narrative_ttd(context, synthesis, checkpoint_manager)
         logger.info("Narrative generation complete. Length=%d", len(narrative))
 
+        # Parse narrative into statements with provenance tracking
+        narrative_statements, provenance = parse_narrative_to_statements(narrative, synthesis)
+        logger.info(
+            "Provenance: %d/%d statements cited, %d invalid refs",
+            provenance.cited_count, provenance.total_statements,
+            len(provenance.invalid_citations),
+        )
+
         # Fill in context fields and narrative
         synthesis = Synthesis(
             schema_version=synthesis.schema_version,
@@ -301,6 +310,7 @@ class DiffusionStrategy:
             areas_of_disagreement=synthesis.areas_of_disagreement,
             uncertainties=synthesis.uncertainties,
             narrative=narrative,
+            narrative_statements=narrative_statements,
         )
 
         # Log cost summary

@@ -213,16 +213,21 @@ class NarrativeMerger:
 # Citation parsing and provenance extraction
 # ---------------------------------------------------------------------------
 
-_CITATION_PATTERN = re.compile(r"\[(C\d+(?:,\s*C\d+)*)\]")
+# Matches claim IDs: C1, new_C2, claim_005, merged_claim_01, etc.
+_CLAIM_ID = r"(?:(?:new_|merged_)?C\d+|claim_\d+)"
+_CITATION_PATTERN = re.compile(
+    r"\[(" + _CLAIM_ID + r"(?:,\s*" + _CLAIM_ID + r")*)\]"
+)
 
 
 def parse_citation_markers(text: str) -> tuple[str, ...]:
     """Extract claim ID references from citation markers in text.
 
-    Handles formats like [C1], [C1, C3], [C1,C3].
+    Handles formats like [C1], [C1, C3], [new_C2, new_C3], [claim_005],
+    [C1, new_C2], [merged_claim_01].
 
     Returns:
-        Tuple of individual claim IDs found (e.g. ('C1', 'C3')).
+        Tuple of individual claim IDs found (e.g. ('C1', 'new_C2')).
     """
     ids: list[str] = []
     for match in _CITATION_PATTERN.finditer(text):
