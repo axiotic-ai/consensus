@@ -216,6 +216,10 @@ class DiffusionStrategy:
         # Initialize cost tracker for the full pipeline run
         self._cost_tracker = CostTracker()
 
+        # Wire cost tracker into LLM client for automatic call recording
+        if hasattr(self._llm_client, '_cost_tracker'):
+            self._llm_client._cost_tracker = self._cost_tracker
+
         # Initialize checkpoint manager
         checkpoint_manager = CheckpointManager(
             base_dir=self._artefacts_dir / ".checkpoints",

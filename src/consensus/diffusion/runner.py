@@ -215,6 +215,9 @@ class TTDManager(Generic[T]):
         artefact_id = artefact_type or "unknown"
         self._stage_start_time = time.monotonic()
 
+        # Set stage in LLM context for cost tracking
+        set_llm_context(stage=stage_id)
+
         if checkpoint_manager and stage:
             loaded_stage = checkpoint_manager.load_stage_state(stage)
             if loaded_stage is not None:

@@ -16,6 +16,7 @@ import urllib.request
 from typing import Any
 
 from consensus.config import LLMConfig, SamplingConfig
+from consensus.llm.cost_tracker import CostTracker
 from consensus.domain.errors import ConsensusError
 from consensus.llm.client import LLMClient, LLMResponse
 
@@ -40,11 +41,16 @@ class OpenRouterClient(LLMClient):
 
     API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-    def __init__(self, config: LLMConfig) -> None:
+    def __init__(
+        self,
+        config: LLMConfig,
+        cost_tracker: "CostTracker | None" = None,
+    ) -> None:
         """Initialize the OpenRouter client.
 
         Args:
             config: LLM configuration including API key and model.
+            cost_tracker: Optional cost tracker for recording token usage.
 
         Raises:
             ValueError: If API key is not provided.
@@ -53,6 +59,7 @@ class OpenRouterClient(LLMClient):
             raise ValueError("OpenRouter API key is required")
 
         self._config = config
+        self._cost_tracker = cost_tracker
 
     async def a_generate(
         self,
@@ -230,6 +237,17 @@ class OpenRouterClient(LLMClient):
                 "%s Response TRUNCATED (finish_reason=length, %d completion tokens)",
                 ctx_prefix,
                 usage.get("completion_tokens", 0),
+            )
+
+        # Record call in cost tracker if available
+        if self._cost_tracker is not None:
+            from consensus.logging_utils import get_llm_context
+            ctx = get_llm_context()
+            stage = ctx.get("stage", "unknown")
+            self._cost_tracker.record_call(
+                stage=stage,
+                input_tokens=usage.get("prompt_tokens", 0) or 0,
+                output_tokens=usage.get("completion_tokens", 0) or 0,
             )
 
         return LLMResponse(

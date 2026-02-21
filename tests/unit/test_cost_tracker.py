@@ -141,3 +141,37 @@ class TestEstimatePipelineCalls:
         # Per stage: 3 + 0 + 1 = 4
         assert result["stages"]["graph"] == 4
         assert result["total"] == 12
+
+
+class TestCostTrackerWiring:
+    """Tests for CostTracker integration with OpenRouterClient."""
+
+    def test_openrouter_client_accepts_cost_tracker(self) -> None:
+        """OpenRouterClient.__init__ accepts optional cost_tracker parameter."""
+        from consensus.llm.openrouter import OpenRouterClient
+        from consensus.config import LLMConfig
+
+        tracker = CostTracker()
+        config = LLMConfig(openrouter_api_key="test-key", model="test/model")
+        client = OpenRouterClient(config, cost_tracker=tracker)
+        assert client._cost_tracker is tracker
+
+    def test_openrouter_client_default_no_tracker(self) -> None:
+        """OpenRouterClient defaults to no cost tracker."""
+        from consensus.llm.openrouter import OpenRouterClient
+        from consensus.config import LLMConfig
+
+        config = LLMConfig(openrouter_api_key="test-key", model="test/model")
+        client = OpenRouterClient(config)
+        assert client._cost_tracker is None
+
+    def test_stage_context_in_logging_utils(self) -> None:
+        """set_llm_context supports stage parameter."""
+        from consensus.logging_utils import set_llm_context, get_llm_context, clear_llm_context
+
+        set_llm_context(stage="graph_extraction")
+        ctx = get_llm_context()
+        assert ctx["stage"] == "graph_extraction"
+        clear_llm_context()
+        ctx = get_llm_context()
+        assert "stage" not in ctx

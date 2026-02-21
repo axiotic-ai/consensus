@@ -24,12 +24,16 @@ _phase_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
 _step_ctx: contextvars.ContextVar[int | None] = contextvars.ContextVar(
     "step", default=None
 )
+_stage_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
+    "stage", default=None
+)
 
 
 def set_llm_context(
     trajectory: str | None = None,
     phase: str | None = None,
     step: int | None = None,
+    stage: str | None = None,
 ) -> None:
     """Set context for LLM logging.
 
@@ -44,6 +48,8 @@ def set_llm_context(
         _phase_ctx.set(phase)
     if step is not None:
         _step_ctx.set(step)
+    if stage is not None:
+        _stage_ctx.set(stage)
 
 
 def clear_llm_context() -> None:
@@ -51,6 +57,7 @@ def clear_llm_context() -> None:
     _trajectory_ctx.set(None)
     _phase_ctx.set(None)
     _step_ctx.set(None)
+    _stage_ctx.set(None)
 
 
 def get_llm_context() -> dict[str, Any]:
@@ -70,6 +77,9 @@ def get_llm_context() -> dict[str, Any]:
         ctx["phase"] = phase
     if step is not None:
         ctx["step"] = step
+    stage = _stage_ctx.get()
+    if stage:
+        ctx["stage"] = stage
 
     return ctx
 
