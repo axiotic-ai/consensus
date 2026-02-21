@@ -216,7 +216,8 @@ class DiffusionStrategy:
         )
 
         # Initialize cost tracker for the full pipeline run
-        self._cost_tracker = CostTracker()
+        model_name = getattr(getattr(self._llm_client, "_config", None), "model", "")
+        self._cost_tracker = CostTracker(model_name=model_name)
 
         # Wire cost tracker into LLM client for automatic call recording
         if hasattr(self._llm_client, '_cost_tracker'):

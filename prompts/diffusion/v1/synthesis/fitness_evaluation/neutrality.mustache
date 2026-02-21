@@ -99,50 +99,24 @@ Your role: ensure the synthesis maintains strict neutrality—no evaluative lang
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>neutrality</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      Multi-line analysis:
-      - What evaluative language is present?
-      - Are there implicit recommendations?
-      - Is there linguistic imbalance favoring one view?
-      - Cite specific phrases or claims.
-    </analysis>
-  </rationale>
+  <score>3</score>
+  <rationale>Multi-line analysis of neutrality: identify specific issues, cite claim IDs where relevant, assess overall quality against the rubric.</rationale>
   <suggestions>
-    <suggestion>Claim C2: remove 'significant' (evaluative); change to 'Several sources noted X'.</suggestion>
-    <suggestion>Claim C5: 'compelling argument' implies endorsement; reword to neutral 'argument presented by r1_s01'.</suggestion>
+    <suggestion>Specific actionable improvement with claim ID reference</suggestion>
+    <suggestion>Another specific improvement</suggestion>
   </suggestions>
-  <non_neutral_language>
-    <instance>
-      <claim_id>C3</claim_id>
-      <problematic_phrase>Quote the evaluative language</problematic_phrase>
-      <issue>Why it's non-neutral</issue>
-      <neutral_alternative>Suggested rewording</neutral_alternative>
-    </instance>
-  </non_neutral_language>
-  <implicit_recommendations>
-    <recommendation>List any claims that imply what should be done.</recommendation>
-  </implicit_recommendations>
-  <linguistic_imbalance>
-    <imbalance>Note if opposing views are treated with different language quality.</imbalance>
-  </linguistic_imbalance>
-  <exemplars>
-    <exemplar>List claims that are perfectly neutral.</exemplar>
-  </exemplars>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward strict neutrality. Be specific about non-neutral language and provide neutral alternatives.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must be plain text** (no nested XML tags inside rationale).
+- **Each `<suggestion>` must be actionable** — cite the claim ID and what to change.
 
-Begin your evaluation:
-
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

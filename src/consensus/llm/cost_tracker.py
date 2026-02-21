@@ -22,6 +22,32 @@ class BudgetExceeded(Exception):
     """Raised when the LLM call budget is exceeded."""
 
 
+# ---------------------------------------------------------------------------
+# Model Pricing Lookup
+# ---------------------------------------------------------------------------
+# Prices per 1K tokens.  Add new models here as needed.
+# Source: OpenRouter pricing pages, retrieved 2026-02-21.
+
+MODEL_PRICING: dict[str, tuple[float, float]] = {
+    # (input_price_per_1k, output_price_per_1k)
+    "google/gemini-2.5-flash-preview": (0.0005, 0.003),
+    "google/gemini-2.5-flash": (0.00015, 0.0006),
+    "google/gemini-2.5-flash:thinking": (0.00015, 0.0035),
+    "google/gemini-2.5-pro": (0.00125, 0.01),
+    "google/gemini-2.5-pro-preview": (0.00125, 0.01),
+    "anthropic/claude-sonnet-4": (0.003, 0.015),
+    "google/gemini-3-flash-preview": (0.0005, 0.003),
+}
+
+
+def get_model_pricing(model_name: str) -> tuple[float, float]:
+    """Look up (input_price_per_1k, output_price_per_1k) for a model.
+
+    Falls back to (0.0, 0.0) for unknown models.
+    """
+    return MODEL_PRICING.get(model_name, (0.0, 0.0))
+
+
 @dataclass
 class CostTracker:
     """Tracks LLM call counts and token usage across pipeline stages.
@@ -32,6 +58,7 @@ class CostTracker:
     without synchronisation.
     """
 
+    model_name: str = ""
     total_calls: int = 0
     total_input_tokens: int = 0
     total_output_tokens: int = 0
@@ -73,18 +100,27 @@ class CostTracker:
 
     def estimated_cost_usd(
         self,
-        input_price_per_1k: float = 0.0,
-        output_price_per_1k: float = 0.0,
+        input_price_per_1k: float | None = None,
+        output_price_per_1k: float | None = None,
     ) -> float:
         """Estimate total cost in USD based on token counts and prices.
 
+        When prices are not supplied explicitly, looks up the model pricing
+        table using ``self.model_name``.
+
         Args:
-            input_price_per_1k: Price per 1,000 input tokens.
-            output_price_per_1k: Price per 1,000 output tokens.
+            input_price_per_1k: Price per 1,000 input tokens (overrides lookup).
+            output_price_per_1k: Price per 1,000 output tokens (overrides lookup).
 
         Returns:
             Estimated cost in USD.
         """
+        if input_price_per_1k is None or output_price_per_1k is None:
+            lookup_in, lookup_out = get_model_pricing(self.model_name)
+            if input_price_per_1k is None:
+                input_price_per_1k = lookup_in
+            if output_price_per_1k is None:
+                output_price_per_1k = lookup_out
         return (
             self.total_input_tokens * input_price_per_1k / 1000.0
             + self.total_output_tokens * output_price_per_1k / 1000.0
@@ -94,8 +130,8 @@ class CostTracker:
         self,
         max_calls: int | None = None,
         cost_budget_usd: float | None = None,
-        input_price_per_1k: float = 0.0,
-        output_price_per_1k: float = 0.0,
+        input_price_per_1k: float | None = None,
+        output_price_per_1k: float | None = None,
     ) -> bool:
         """Check whether budget limits have been exceeded.
 
@@ -138,6 +174,8 @@ class CostTracker:
             "total_calls": self.total_calls,
             "total_input_tokens": self.total_input_tokens,
             "total_output_tokens": self.total_output_tokens,
+            "estimated_cost_usd": round(self.estimated_cost_usd(), 4),
+            "model_name": self.model_name,
             "calls_by_stage": dict(self.calls_by_stage),
             "input_tokens_by_stage": dict(self.input_tokens_by_stage),
             "output_tokens_by_stage": dict(self.output_tokens_by_stage),
