@@ -89,43 +89,24 @@ Your role: ensure disagreement, minority views, and uncertainty are prominently 
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>dissent_visibility</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      Multi-line analysis:
-      - What disagreements in the synthesis are missing or downplayed?
-      - Does the prose imply false consensus?
-      - Are minority views and counterarguments given appropriate weight?
-    </analysis>
-  </rationale>
+  <score>3</score>
+  <rationale>Multi-line analysis of dissent visibility: identify specific issues, cite claim IDs where relevant, assess overall quality against the rubric.</rationale>
   <suggestions>
-    <suggestion>Actionable improvement, e.g., 'The narrative presents Claim C2 as consensus, but the synthesis shows significant counterarguments; rephrase to "While most experts agreed X, some raised concerns regarding Y".'</suggestion>
-    <suggestion>E.g., 'Ensure the uncertainty regarding Z is mentioned in the opening section rather than buried.'</suggestion>
+    <suggestion>Specific actionable improvement with claim ID reference</suggestion>
+    <suggestion>Another specific improvement</suggestion>
   </suggestions>
-  <hidden_conflicts>
-    <conflict>
-      <synthesis_claim_id>ID</synthesis_claim_id>
-      <issue>What disagreement is not visible in the prose</issue>
-      <suggested_fix>How to rephrase for visibility</suggested_fix>
-    </conflict>
-  </hidden_conflicts>
-  <underrepresented_nuance>
-    <nuance>
-      <theme>Thematic area</theme>
-      <missing_dissent>What conflicting view was omitted</missing_dissent>
-    </nuance>
-  </underrepresented_nuance>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-Begin your evaluation:
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must be plain text** (no nested XML tags inside rationale).
+- **Each `<suggestion>` must be actionable** — cite the claim ID and what to change.
 
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

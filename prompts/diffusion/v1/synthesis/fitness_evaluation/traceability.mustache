@@ -93,52 +93,24 @@ Your role: ensure every statement can be traced to specific sources via explicit
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>traceability</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      Multi-line analysis:
-      - What proportion of claims have specific citations?
-      - Which claims lack source attribution?
-      - Are there vague attributions?
-      - Is the audit trail complete?
-    </analysis>
-  </rationale>
+  <score>3</score>
+  <rationale>Multi-line analysis of traceability: identify specific issues, cite claim IDs where relevant, assess overall quality against the rubric.</rationale>
   <suggestions>
-    <suggestion>Claim C6: add source_id citation (appears to come from r1_s02 based on content).</suggestion>
-    <suggestion>Replace 'multiple experts' in C3 with specific source_ids: r1_s01, r1_s03, r1_s05.</suggestion>
+    <suggestion>Specific actionable improvement with claim ID reference</suggestion>
+    <suggestion>Another specific improvement</suggestion>
   </suggestions>
-  <missing_citations>
-    <claim>
-      <claim_id>C6</claim_id>
-      <claim_text>Quote the claim</claim_text>
-      <likely_source>If identifiable from context</likely_source>
-      <action>Add citation to source_id</action>
-    </claim>
-  </missing_citations>
-  <vague_attributions>
-    <attribution>
-      <claim_id>C3</claim_id>
-      <current_attribution>several experts</current_attribution>
-      <specific_sources>r1_s01, r1_s03, r1_s05</specific_sources>
-      <action>Replace vague attribution with specific IDs</action>
-    </attribution>
-  </vague_attributions>
-  <exemplars>
-    <exemplar>List claims with perfect traceability.</exemplar>
-  </exemplars>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward complete auditability. Be specific about missing or vague citations.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must be plain text** (no nested XML tags inside rationale).
+- **Each `<suggestion>` must be actionable** — cite the claim ID and what to change.
 
-Begin your evaluation:
-
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):
