@@ -28,11 +28,22 @@ Claims:
 5. **Citation accuracy**: Are inline citations [Cx] present and accurate? Do citation markers reference valid claim IDs from the source data? Are substantive statements missing citations?
 
 ## Output Format
-Return a list of gaps in XML format. If the narrative is perfect, return an empty <gaps> list.
+Return a list of gaps in XML format. Each gap must include a description and a search query that could retrieve relevant source material to address it. If the narrative is perfect, return an empty <gaps> list.
 
 Example:
 <gaps>
-  <gap>The narrative claims X, but this is not in the source claims.</gap>
-  <gap>The major agreement about Y is missing.</gap>
-  <gap>The statement about Z lacks inline citation markers.</gap>
+  <gap>
+    <description>The narrative claims X, but this is not in the source claims.</description>
+    <query>claim X specific topic evidence</query>
+  </gap>
+  <gap>
+    <description>The major agreement about Y is missing.</description>
+    <query>expert agreement consensus on Y</query>
+  </gap>
+  <gap>
+    <description>The statement about Z lacks inline citation markers.</description>
+    <query>Z supporting evidence sources</query>
+  </gap>
 </gaps>
+
+Generate 3-5 gaps, prioritized by importance. Each query should be specific enough to retrieve targeted content from the synthesis claims and expert responses.
