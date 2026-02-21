@@ -137,6 +137,24 @@ class TestCitationRegex:
     def test_multiple_separate_citations(self) -> None:
         assert parse_citation_markers("[C1] and [C2]") == ("C1", "C2")
 
+    def test_new_prefix_citation(self) -> None:
+        assert parse_citation_markers("[new_C2]") == ("new_C2",)
+
+    def test_new_prefix_multiple(self) -> None:
+        assert parse_citation_markers("[new_C2, new_C3]") == ("new_C2", "new_C3")
+
+    def test_claim_underscore_format(self) -> None:
+        assert parse_citation_markers("[claim_005]") == ("claim_005",)
+
+    def test_mixed_formats(self) -> None:
+        assert parse_citation_markers("[C1, new_C2]") == ("C1", "new_C2")
+
+    def test_mixed_claim_format(self) -> None:
+        assert parse_citation_markers("[C1, claim_005, claim_022]") == ("C1", "claim_005", "claim_022")
+
+    def test_merged_claim_format(self) -> None:
+        assert parse_citation_markers("[merged_C1]") == ("merged_C1",)
+
 
 # ---------------------------------------------------------------------------
 # Budget gate integration

@@ -430,7 +430,7 @@ class TTDManager(Generic[T]):
         elif isinstance(artefact, str):
             # Narrative
             import re
-            citations = len(re.findall(r'\[C\d+(?:,\s*C\d+)*\]', artefact))
+            citations = len(re.findall(r'\[(?:(?:new_|merged_)?C\d+|claim_\d+)(?:,\s*(?:(?:new_|merged_)?C\d+|claim_\d+))*\]', artefact))
             logger.info(
                 "[%s] Merge complete: %d chars, %d citations",
                 stage, len(artefact), citations,
