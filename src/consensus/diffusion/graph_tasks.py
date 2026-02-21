@@ -12,6 +12,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence, Literal, Any
+import copy
 import uuid
 
 from consensus.config import SamplingConfig
@@ -690,15 +691,18 @@ class GraphDenoiser:
         self,
         llm_client: LLMClient,
         prompt_renderer: PromptRenderer,
+        incremental_resolve: bool = True,
     ) -> None:
         """Initialize the denoiser.
 
         Args:
             llm_client: Client for LLM calls.
             prompt_renderer: Renderer for denoising prompts.
+            incremental_resolve: If True, use patch-based resolution (preserves verification).
         """
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
+        self._incremental_resolve = incremental_resolve
 
     async def identify(
         self,
@@ -802,6 +806,215 @@ class GraphDenoiser:
         # Wrap as IdentifiedGap objects (using description as query for now)
         return [IdentifiedGap(description=g, query=g) for g in gaps]
 
+
+    def _apply_patch(
+        self,
+        draft: ArgumentationGraph,
+        patch_xml: str,
+    ) -> ArgumentationGraph:
+        """Apply a patch XML to the graph, preserving existing verification status.
+
+        Operates on a deep copy — the original draft is not mutated.
+        All operations are atomic: if any fails validation, the entire patch is rejected.
+
+        Args:
+            draft: Current argumentation graph.
+            patch_xml: XML string containing patch operations.
+
+        Returns:
+            New ArgumentationGraph with patch applied.
+
+        Raises:
+            ValueError: If patch references non-existent nodes/edges or is malformed.
+        """
+        import xml.etree.ElementTree as ET
+
+        root = ET.fromstring(patch_xml)
+
+        # Deep copy to avoid mutating original
+        nodes = list(copy.deepcopy(draft.nodes))
+        edges = list(copy.deepcopy(draft.edges))
+        node_map = {n.node_id: i for i, n in enumerate(nodes)}
+        edge_map = {e.edge_id: i for i, e in enumerate(edges)}
+
+        # Collect new node IDs from <add> section for edge validation
+        add_elem = root.find("add")
+        new_node_ids: set[str] = set()
+        if add_elem is not None:
+            for node_elem in add_elem.findall("node"):
+                nid = node_elem.get("id", "")
+                if nid:
+                    new_node_ids.add(nid)
+
+        # --- ADD operations ---
+        if add_elem is not None:
+            for node_elem in add_elem.findall("node"):
+                node_id = node_elem.get("id", f"new_{uuid.uuid4().hex[:6]}")
+                node_type = node_elem.get("type", "claim")
+                text_elem = node_elem.find("text")
+                text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+
+                sources: list[str] = []
+                sources_elem = node_elem.find("sources")
+                if sources_elem is not None:
+                    for s in sources_elem.findall("source"):
+                        if s.text:
+                            sources.append(s.text.strip())
+
+                evidence: list[SourceReference] = []
+                evidence_elem = node_elem.find("evidence")
+                if evidence_elem is not None:
+                    for qt in evidence_elem.findall("quote"):
+                        source_id = qt.get("source", "")
+                        quote_text = (qt.text or "").strip()
+                        if source_id and quote_text:
+                            evidence.append(SourceReference(
+                                source_id=source_id,
+                                quote=quote_text,
+                                verification_status="unverified",
+                                match_score=-1.0,
+                            ))
+
+                new_node = GraphNode(
+                    node_id=node_id,
+                    node_type=node_type,  # type: ignore
+                    text=text,
+                    sources=tuple(sources),
+                    evidence=tuple(evidence),
+                )
+                nodes.append(new_node)
+                node_map[node_id] = len(nodes) - 1
+
+            for edge_elem in add_elem.findall("edge"):
+                edge_id = edge_elem.get("id", f"new_e_{uuid.uuid4().hex[:6]}")
+                edge_type = edge_elem.get("type", "supports")
+                from_node = edge_elem.get("from", "")
+                to_node = edge_elem.get("to", "")
+
+                # Validate references: must exist in current graph or in this patch's adds
+                if from_node not in node_map and from_node not in new_node_ids:
+                    raise ValueError(f"Edge references non-existent from_node: {from_node}")
+                if to_node not in node_map and to_node not in new_node_ids:
+                    raise ValueError(f"Edge references non-existent to_node: {to_node}")
+
+                new_edge = GraphEdge(
+                    edge_id=edge_id,
+                    edge_type=edge_type,  # type: ignore
+                    from_node=from_node,
+                    to_node=to_node,
+                    sources=(),
+                    evidence=(),
+                )
+                edges.append(new_edge)
+                edge_map[edge_id] = len(edges) - 1
+
+        # --- MODIFY operations ---
+        modify_elem = root.find("modify")
+        if modify_elem is not None:
+            for node_elem in modify_elem.findall("node"):
+                node_id = node_elem.get("id", "")
+                if node_id not in node_map:
+                    raise ValueError(f"Modify references non-existent node: {node_id}")
+
+                idx = node_map[node_id]
+                node = nodes[idx]
+                new_evidence = list(node.evidence)
+                new_text = node.text
+                new_sources = list(node.sources)
+
+                # Check for unrecognised modify: must have known sub-operations
+                known_tags = {"add_evidence", "update_text", "add_source"}
+                child_tags = {child.tag for child in node_elem}
+                if child_tags and not child_tags & known_tags:
+                    raise ValueError(f"Modify node {node_id} has no recognised sub-operations: {child_tags}")
+
+                # add_evidence
+                for ae in node_elem.findall("add_evidence"):
+                    for qt in ae.findall("quote"):
+                        source_id = qt.get("source", "")
+                        quote_text = (qt.text or "").strip()
+                        if source_id and quote_text:
+                            new_evidence.append(SourceReference(
+                                source_id=source_id,
+                                quote=quote_text,
+                                verification_status="unverified",
+                                match_score=-1.0,
+                            ))
+
+                # update_text
+                ut = node_elem.find("update_text")
+                if ut is not None and ut.text:
+                    new_text = ut.text.strip()
+
+                # add_source
+                for as_elem in node_elem.findall("add_source"):
+                    if as_elem.text:
+                        new_sources.append(as_elem.text.strip())
+
+                nodes[idx] = GraphNode(
+                    node_id=node.node_id,
+                    node_type=node.node_type,
+                    text=new_text,
+                    sources=tuple(new_sources),
+                    evidence=tuple(new_evidence),
+                )
+
+            for edge_elem in modify_elem.findall("edge"):
+                edge_id = edge_elem.get("id", "")
+                if edge_id not in edge_map:
+                    raise ValueError(f"Modify references non-existent edge: {edge_id}")
+
+                idx = edge_map[edge_id]
+                edge = edges[idx]
+
+                ut = edge_elem.find("update_type")
+                if ut is not None and ut.text:
+                    edges[idx] = GraphEdge(
+                        edge_id=edge.edge_id,
+                        edge_type=ut.text.strip(),  # type: ignore
+                        from_node=edge.from_node,
+                        to_node=edge.to_node,
+                        sources=edge.sources,
+                        evidence=edge.evidence,
+                    )
+
+        # --- REMOVE operations ---
+        remove_elem = root.find("remove")
+        removed_node_ids: set[str] = set()
+        removed_edge_ids: set[str] = set()
+        if remove_elem is not None:
+            for node_elem in remove_elem.findall("node"):
+                node_id = node_elem.get("id", "")
+                if node_id and node_id not in node_map:
+                    raise ValueError(f"Remove references non-existent node: {node_id}")
+                removed_node_ids.add(node_id)
+
+            for edge_elem in remove_elem.findall("edge"):
+                edge_id = edge_elem.get("id", "")
+                if edge_id and edge_id not in edge_map:
+                    raise ValueError(f"Remove references non-existent edge: {edge_id}")
+                removed_edge_ids.add(edge_id)
+
+        # Apply removals: remove nodes and any edges referencing removed nodes
+        nodes = [n for n in nodes if n.node_id not in removed_node_ids]
+        edges = [e for e in edges
+                 if e.edge_id not in removed_edge_ids
+                 and e.from_node not in removed_node_ids
+                 and e.to_node not in removed_node_ids]
+
+        return ArgumentationGraph(
+            schema_version=draft.schema_version,
+            study_id=draft.study_id,
+            round_id=draft.round_id,
+            question_id=draft.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=draft.model,
+            prompt_version=draft.prompt_version,
+            code_version=draft.code_version,
+            nodes=tuple(nodes),
+            edges=tuple(edges),
+        )
+
     async def resolve(
         self,
         draft: ArgumentationGraph,
@@ -812,8 +1025,8 @@ class GraphDenoiser:
     ) -> ArgumentationGraph:
         """Perform one denoising step on the graph using LLM synthesis.
 
-        Uses gap_resolve.mustache to intelligently integrate retrieved content
-        into the graph structure.
+        Uses patch-based resolution when incremental_resolve is enabled,
+        falling back to full regeneration on failure or when disabled.
 
         Args:
             draft: Current graph draft.
@@ -832,6 +1045,19 @@ class GraphDenoiser:
         # If no retrieved content, return draft unchanged
         if not retrieved:
             return draft
+        
+        # Try patch-based resolution first if enabled
+        if self._incremental_resolve:
+            try:
+                result = await self._resolve_patch(draft, gaps, retrieved, fitness_feedback, sampling)
+                return result
+            except Exception as e:
+                ctx = format_llm_context()
+                logger.warning(
+                    "%s PATCH FALLBACK: patch resolution failed (%s), falling back to full regeneration",
+                    ctx, e,
+                )
+                logger.debug("Patch error details: %s", str(e)[:2000])
         
         template_path = self._prompt_renderer.template_path.parent / "gap_resolve.mustache"
         renderer = PromptRenderer(template_path)
@@ -952,6 +1178,74 @@ class GraphDenoiser:
             logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     
+
+    async def _resolve_patch(
+        self,
+        draft: ArgumentationGraph,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
+        fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
+    ) -> ArgumentationGraph:
+        """Resolve gaps using patch-based approach (preserves verification status).
+
+        Args:
+            draft: Current graph draft.
+            gaps: Identified gaps.
+            retrieved: Retrieved content.
+            fitness_feedback: Optional fitness feedback.
+            sampling: Optional sampling config.
+
+        Returns:
+            Patched graph with existing verification preserved.
+
+        Raises:
+            Exception: On any patch failure (caller falls back to full regen).
+        """
+        from consensus.io.xml_io import extract_xml_block
+        from consensus.summarise.template_utils import format_graph_for_template
+        import xml.etree.ElementTree as ET
+
+        template_path = self._prompt_renderer.template_path.parent / "gap_resolve_patch.mustache"
+        renderer = PromptRenderer(template_path)
+
+        retrieved_data = [
+            {"source_id": r.source_id, "source_type": r.source_type, "content": r.content}
+            for r in retrieved
+        ]
+        gaps_data = [{"description": g.description, "query": g.query} for g in gaps]
+
+        context: dict[str, Any] = {
+            "draft": format_graph_for_template(draft),
+            "gaps": gaps_data,
+            "retrieved": retrieved_data,
+        }
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+
+        xml_content = extract_xml_block(response.content)
+        root = ET.fromstring(xml_content)
+
+        # If LLM returned full <graph> instead of <patch>, fall back
+        if root.tag == "graph":
+            ctx = format_llm_context()
+            logger.warning("%s LLM returned <graph> instead of <patch>, falling back to full-regen parser", ctx)
+            raise ValueError("LLM returned full graph instead of patch")
+
+        if root.tag != "patch":
+            raise ValueError(f"Expected <patch> root element, got <{root.tag}>")
+
+        # Empty patch = no-op
+        if len(root) == 0:
+            ctx = format_llm_context()
+            logger.info("%s Empty patch — no changes needed", ctx)
+            return draft
+
+        return self._apply_patch(draft, xml_content)
+
     def _heuristic_resolve(
         self,
         draft: ArgumentationGraph,

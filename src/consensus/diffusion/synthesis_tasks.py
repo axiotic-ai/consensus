@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any, Sequence, Literal
+import copy
 import logging
 import uuid
 
@@ -286,15 +287,18 @@ class SynthesisDenoiser:
         self,
         llm_client: LLMClient,
         prompt_renderer: PromptRenderer,
+        incremental_resolve: bool = True,
     ) -> None:
         """Initialize the denoiser.
 
         Args:
             llm_client: Client for LLM calls.
             prompt_renderer: Renderer for denoising prompts.
+            incremental_resolve: If True, use patch-based resolution (preserves verification).
         """
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
+        self._incremental_resolve = incremental_resolve
 
     async def identify(
         self,
@@ -431,6 +435,19 @@ class SynthesisDenoiser:
         if not retrieved:
             return draft
         
+        # Try patch-based resolution first if enabled (preserves verification status)
+        if self._incremental_resolve:
+            try:
+                result = await self._resolve_patch(draft, gaps, retrieved, fitness_feedback, sampling)
+                return result
+            except Exception as e:
+                ctx = format_llm_context()
+                logger.warning(
+                    "%s PATCH FALLBACK: patch resolution failed (%s), falling back to full regeneration",
+                    ctx, e,
+                )
+                logger.debug("Patch error details: %s", str(e)[:2000])
+
         template_path = self._prompt_renderer.template_path.parent / "gap_resolve.mustache"
         renderer = PromptRenderer(template_path)
         
@@ -550,6 +567,227 @@ class SynthesisDenoiser:
             logger.debug("XML content was: %s", response.content[:500])
             return self._heuristic_resolve(draft, retrieved)
     
+
+    def _apply_patch(
+        self,
+        draft: Synthesis,
+        patch_xml: str,
+    ) -> Synthesis:
+        """Apply a patch XML to the synthesis, preserving existing verification status.
+
+        Operates on a deep copy — the original draft is not mutated.
+        All operations are atomic: if any fails, the entire patch is rejected.
+
+        Args:
+            draft: Current synthesis.
+            patch_xml: XML string containing patch operations.
+
+        Returns:
+            New Synthesis with patch applied.
+
+        Raises:
+            ValueError: If patch references non-existent claims or is malformed.
+        """
+        import xml.etree.ElementTree as ET
+
+        root = ET.fromstring(patch_xml)
+
+        claims = list(copy.deepcopy(draft.claims))
+        claim_map = {c.claim_id: i for i, c in enumerate(claims)}
+
+        # --- ADD operations ---
+        add_elem = root.find("add")
+        if add_elem is not None:
+            for claim_elem in add_elem.findall("claim"):
+                claim_id = claim_elem.get("id", f"new_C{uuid.uuid4().hex[:6]}")
+                text_elem = claim_elem.find("text")
+                text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+
+                sources: list[SourceReference] = []
+                sources_elem = claim_elem.find("sources")
+                if sources_elem is not None:
+                    for s in sources_elem.findall("source"):
+                        source_id = s.get("id", "")
+                        quote_text = (s.text or "").strip()
+                        if source_id:
+                            sources.append(SourceReference(
+                                source_id=source_id,
+                                quote=quote_text,
+                                verification_status="unverified",
+                                match_score=-1.0,
+                            ))
+
+                evidence: list[SourceReference] = []
+                evidence_elem = claim_elem.find("evidence")
+                if evidence_elem is not None:
+                    for qt in evidence_elem.findall("quote"):
+                        source_id = qt.get("source", "")
+                        quote_text = (qt.text or "").strip()
+                        if source_id and quote_text:
+                            evidence.append(SourceReference(
+                                source_id=source_id,
+                                quote=quote_text,
+                                verification_status="unverified",
+                                match_score=-1.0,
+                            ))
+
+                counterarguments: list[str] = []
+                ca_elem = claim_elem.find("counterarguments")
+                if ca_elem is not None:
+                    for ca in ca_elem.findall("counterargument"):
+                        if ca.text and ca.text.strip():
+                            counterarguments.append(ca.text.strip())
+
+                all_sources = sources + evidence
+                new_claim = Claim(
+                    claim_id=claim_id,
+                    text=text,
+                    sources=tuple(all_sources),
+                    agreement_level="divided",  # Default for new claims
+                    counterarguments=tuple(counterarguments),
+                )
+                claims.append(new_claim)
+                claim_map[claim_id] = len(claims) - 1
+
+        # --- MODIFY operations ---
+        modify_elem = root.find("modify")
+        if modify_elem is not None:
+            for claim_elem in modify_elem.findall("claim"):
+                claim_id = claim_elem.get("id", "")
+                if claim_id not in claim_map:
+                    raise ValueError(f"Modify references non-existent claim: {claim_id}")
+
+                idx = claim_map[claim_id]
+                claim = claims[idx]
+                new_sources = list(claim.sources)
+                new_text = claim.text
+                new_counterarguments = list(claim.counterarguments)
+
+                # Check for recognised sub-operations
+                known_tags = {"add_evidence", "update_text", "add_counterargument"}
+                child_tags = {child.tag for child in claim_elem}
+                if child_tags and not child_tags & known_tags:
+                    raise ValueError(f"Modify claim {claim_id} has no recognised sub-operations: {child_tags}")
+
+                # add_evidence
+                for ae in claim_elem.findall("add_evidence"):
+                    for qt in ae.findall("quote"):
+                        source_id = qt.get("source", "")
+                        quote_text = (qt.text or "").strip()
+                        if source_id and quote_text:
+                            new_sources.append(SourceReference(
+                                source_id=source_id,
+                                quote=quote_text,
+                                verification_status="unverified",
+                                match_score=-1.0,
+                            ))
+
+                # update_text
+                ut = claim_elem.find("update_text")
+                if ut is not None and ut.text:
+                    new_text = ut.text.strip()
+
+                # add_counterargument
+                for ac in claim_elem.findall("add_counterargument"):
+                    if ac.text and ac.text.strip():
+                        new_counterarguments.append(ac.text.strip())
+
+                claims[idx] = Claim(
+                    claim_id=claim.claim_id,
+                    text=new_text,
+                    sources=tuple(new_sources),
+                    agreement_level=claim.agreement_level,
+                    counterarguments=tuple(new_counterarguments),
+                )
+
+        # --- REMOVE operations ---
+        remove_elem = root.find("remove")
+        removed_ids: set[str] = set()
+        if remove_elem is not None:
+            for claim_elem in remove_elem.findall("claim"):
+                claim_id = claim_elem.get("id", "")
+                if claim_id and claim_id not in claim_map:
+                    raise ValueError(f"Remove references non-existent claim: {claim_id}")
+                removed_ids.add(claim_id)
+
+        claims = [c for c in claims if c.claim_id not in removed_ids]
+
+        return Synthesis(
+            schema_version=draft.schema_version,
+            study_id=draft.study_id,
+            round_id=draft.round_id,
+            question_id=draft.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=draft.model,
+            prompt_version=draft.prompt_version,
+            code_version=draft.code_version,
+            claims=tuple(claims),
+            areas_of_agreement=draft.areas_of_agreement,
+            areas_of_disagreement=draft.areas_of_disagreement,
+            uncertainties=draft.uncertainties,
+            narrative=draft.narrative,
+        )
+
+    async def _resolve_patch(
+        self,
+        draft: Synthesis,
+        gaps: list[IdentifiedGap],
+        retrieved: list[RetrievalResult],
+        fitness_feedback: str | None = None,
+        sampling: SamplingConfig | None = None,
+    ) -> Synthesis:
+        """Resolve gaps using patch-based approach (preserves verification status).
+
+        Raises:
+            Exception: On any patch failure (caller falls back to full regen).
+        """
+        from consensus.io.xml_io import extract_xml_block
+        from consensus.logging_utils import format_llm_context
+        import xml.etree.ElementTree as ET
+        import logging
+
+        logger = logging.getLogger(__name__)
+
+        template_path = self._prompt_renderer.template_path.parent / "gap_resolve_patch.mustache"
+        renderer = PromptRenderer(template_path)
+
+        retrieved_data = [
+            {"source_id": r.source_id, "source_type": r.source_type, "content": r.content}
+            for r in retrieved
+        ]
+        gaps_data = [{"description": g.description, "query": g.query} for g in gaps]
+
+        context: dict[str, Any] = {
+            "draft": format_synthesis_for_template(draft),
+            "gaps": gaps_data,
+            "retrieved": retrieved_data,
+        }
+        if fitness_feedback:
+            context["fitness_feedback"] = fitness_feedback
+
+        prompt = renderer.render(**context)
+        response = await self._llm_client.a_generate(prompt, sampling=sampling)
+
+        xml_content = extract_xml_block(response.content)
+        root = ET.fromstring(xml_content)
+
+        # If LLM returned full <synthesis> instead of <patch>, fall back
+        if root.tag == "synthesis":
+            ctx = format_llm_context()
+            logger.warning("%s LLM returned <synthesis> instead of <patch>, falling back", ctx)
+            raise ValueError("LLM returned full synthesis instead of patch")
+
+        if root.tag != "patch":
+            raise ValueError(f"Expected <patch> root element, got <{root.tag}>")
+
+        # Empty patch = no-op
+        if len(root) == 0:
+            ctx = format_llm_context()
+            logger.info("%s Empty patch — no changes needed", ctx)
+            return draft
+
+        return self._apply_patch(draft, xml_content)
+
     def _heuristic_resolve(
         self,
         draft: Synthesis,

@@ -20,6 +20,7 @@ from consensus.diffusion.graph_tasks import (
     GraphDenoiser,
     GraphDraftGenerator,
     GraphMerger,
+    verify_graph_quotes,
 )
 from consensus.diffusion.narrative_tasks import (
     NarrativeDenoiser,
@@ -216,6 +217,10 @@ class DiffusionStrategy:
         # Initialize cost tracker for the full pipeline run
         self._cost_tracker = CostTracker()
 
+        # Wire cost tracker into LLM client for automatic call recording
+        if hasattr(self._llm_client, '_cost_tracker'):
+            self._llm_client._cost_tracker = self._cost_tracker
+
         # Initialize checkpoint manager
         checkpoint_manager = CheckpointManager(
             base_dir=self._artefacts_dir / ".checkpoints",
@@ -234,6 +239,10 @@ class DiffusionStrategy:
             # This should be unreachable if await works, but helps diagnose partial awaits
             graph = await graph # type: ignore
 
+        # Belt-and-suspenders: re-verify graph quotes after extraction+denoise
+        #   The patch-based resolver preserves verification status, but full-regen
+        #   fallback or merge may have lost it. Re-verify to be safe.
+        graph, _post_extract_verification = verify_graph_quotes(graph, responses)
         logger.info("Graph extraction complete. Nodes=%d, Edges=%d", len(graph.nodes), len(graph.edges))
 
         # Fill in context fields
@@ -328,6 +337,7 @@ class DiffusionStrategy:
         denoiser = GraphDenoiser(
             llm_client=self._llm_client,
             prompt_renderer=graph_renderer,
+            incremental_resolve=self._ttd_config.incremental_resolve,
         )
 
         # Use semantic retrieval if embedding client available
@@ -400,6 +410,7 @@ class DiffusionStrategy:
         denoiser = SynthesisDenoiser(
             llm_client=self._llm_client,
             prompt_renderer=synthesis_renderer,
+            incremental_resolve=self._ttd_config.incremental_resolve,
         )
 
         # Use semantic retrieval if embedding client available

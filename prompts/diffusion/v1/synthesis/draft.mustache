@@ -79,9 +79,53 @@ Provide your synthesis in the following XML format:
 </synthesis>
 ```
 
-## Guidelines
+### ⚠️ CRITICAL CONSTRAINTS
 
-1. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote. **Quotes MUST be exact substrings of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.**
+- **Output ONLY the `<synthesis>` XML block.** Do NOT include any preamble, commentary, introduction, or explanation before or after the XML.
+- **Do NOT wrap the XML in a markdown code block** (no \`\`\`xml). Output raw XML directly.
+- **Every `<quote>` must be an exact verbatim substring** of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.
+- **Every claim MUST have at least one `<source>`** with a verbatim quote.
+- **Agreement levels must be exactly one of**: `consensus`, `majority`, `divided`, `minority`.
+- **Do NOT introduce novel claims** not present in expert responses.
+
+### Concrete Example
+
+Given two experts where expert_01 discusses benefits and expert_02 raises concerns:
+
+```xml
+<synthesis>
+  <narrative>
+    Experts broadly agree that the technology shows promise, though significant concerns remain about implementation timelines and equity of access.
+  </narrative>
+  <claims>
+    <claim id="C1">
+      <text>The technology demonstrates measurable benefits in controlled settings</text>
+      <agreement_level>majority</agreement_level>
+      <sources>
+        <source id="expert_01">
+          <quote>controlled trials showed a 23% improvement in outcomes</quote>
+        </source>
+      </sources>
+      <counterarguments>
+        <counterargument>Controlled settings may not reflect real-world deployment conditions</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
+  <areas_of_agreement>
+    <area>Both experts acknowledge the technology has potential</area>
+  </areas_of_agreement>
+  <areas_of_disagreement>
+    <area>Experts disagree on whether current evidence supports broad deployment</area>
+  </areas_of_disagreement>
+  <uncertainties>
+    <uncertainty>Long-term effects remain unstudied</uncertainty>
+  </uncertainties>
+</synthesis>
+```
+
+### Guidelines
+
+1. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote.
 2. **Agreement levels**:
    - consensus: All or nearly all experts agree
    - majority: Most experts agree, some dissent
@@ -91,4 +135,4 @@ Provide your synthesis in the following XML format:
 4. **No advocacy**: Present findings neutrally
 5. **Explicit uncertainty**: Surface any uncertainties experts expressed
 
-Begin your synthesis:
+Begin your synthesis (output raw XML only, starting with `<synthesis>`):**

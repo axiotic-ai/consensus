@@ -82,6 +82,7 @@ class TTDConfig:
     max_llm_calls: int = 1000
     cost_budget_usd: float | None = None
     fitness_final_only: bool = False
+    incremental_resolve: bool = True
 
 
 @dataclass(frozen=True)
@@ -214,6 +215,9 @@ class TTDManager(Generic[T]):
         stage_id = stage or "unknown"
         artefact_id = artefact_type or "unknown"
         self._stage_start_time = time.monotonic()
+
+        # Set stage in LLM context for cost tracking
+        set_llm_context(stage=stage_id)
 
         if checkpoint_manager and stage:
             loaded_stage = checkpoint_manager.load_stage_state(stage)
