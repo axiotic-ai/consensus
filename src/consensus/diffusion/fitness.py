@@ -30,13 +30,13 @@ class FitnessScore:
     """
 
     dimension: str
-    score: int  # 1-5 scale
+    score: int | None  # 1-5 scale, None if parsing truly failed
     rationale: str
     suggestions: tuple[str, ...] = field(default_factory=tuple)
 
     def is_weak(self, threshold: int = 3) -> bool:
-        """Return True if score is at or below threshold."""
-        return self.score <= threshold
+        """Return True if score is at or below threshold or unparseable."""
+        return self.score is None or self.score <= threshold
 
     def to_dict(self) -> dict[str, object]:
         """Convert to dictionary for serialization."""
@@ -47,12 +47,17 @@ class FitnessScore:
             "suggestions": list(self.suggestions),
         }
 
+    @property
+    def effective_score(self) -> int:
+        """Return score for arithmetic, treating None as 0."""
+        return self.score if self.score is not None else 0
+
     @classmethod
     def from_dict(cls, data: dict[str, object]) -> FitnessScore:
         """Create from dictionary."""
         return cls(
             dimension=str(data["dimension"]),
-            score=max(1, min(5, int(data["score"]))),
+            score=max(1, min(5, int(data["score"]))) if data.get("score") is not None else None,
             rationale=str(data["rationale"]),
             suggestions=tuple(str(s) for s in data.get("suggestions", [])),
         )
@@ -83,7 +88,7 @@ class GraphFitnessEvaluation:
 
     def is_valid(self) -> bool:
         """Check hard constraint: groundedness must be ≥4."""
-        return self.groundedness.score >= 4
+        return self.groundedness.score is not None and self.groundedness.score >= 4
 
     def all_scores(self) -> tuple[FitnessScore, ...]:
         """Return all fitness scores as a tuple."""
@@ -96,7 +101,7 @@ class GraphFitnessEvaluation:
             self.dissent_preservation,
         )
 
-    def score_vector(self) -> tuple[int, ...]:
+    def score_vector(self) -> tuple[int | None, ...]:
         """Return scores as a numeric vector for Pareto comparison."""
         return tuple(s.score for s in self.all_scores())
 
@@ -155,7 +160,7 @@ class SynthesisFitnessEvaluation:
 
     def is_valid(self) -> bool:
         """Check hard constraint: faithfulness must be high."""
-        return self.faithfulness.score >= 4
+        return self.faithfulness.score is not None and self.faithfulness.score >= 4
 
     def all_scores(self) -> tuple[FitnessScore, ...]:
         """Return all fitness scores as a tuple."""
@@ -168,7 +173,7 @@ class SynthesisFitnessEvaluation:
             self.traceability,
         )
 
-    def score_vector(self) -> tuple[int, ...]:
+    def score_vector(self) -> tuple[int | None, ...]:
         """Return scores as a numeric vector for Pareto comparison."""
         return tuple(s.score for s in self.all_scores())
 
@@ -244,7 +249,7 @@ def _generate_feedback(evaluation: Union[GraphFitnessEvaluation, SynthesisFitnes
     ])
 
     for score in evaluation.all_scores():
-        status = "✓ Good" if score.score >= 4 else ("⚠️  Needs Work" if score.score == 3 else "❌ Weak")
+        status = "? Parse fail" if score.score is None else ("✓ Good" if score.score >= 4 else ("⚠️  Needs Work" if score.score == 3 else "❌ Weak"))
         dim_name = score.dimension.replace("_", " ").title()
         lines.append(f"| {dim_name} | {score.score}/5 | {status} |")
 
@@ -277,7 +282,7 @@ def _generate_feedback(evaluation: Union[GraphFitnessEvaluation, SynthesisFitnes
                 lines.append("")
 
     # Strengths to preserve
-    strong = [s for s in evaluation.all_scores() if s.score >= 4]
+    strong = [s for s in evaluation.all_scores() if s.score is not None and s.score >= 4]
     if strong:
         lines.extend([
             "## Strengths to Preserve",
@@ -394,10 +399,25 @@ def weighted_select(
 
     scored: list[tuple[bool, float, int, DiffusionState[T]]] = []
     for idx, (cand, ev) in enumerate(zip(candidates, evaluations)):
-        total = sum(
-            s.score * weights.get(s.dimension, 0.0)
-            for s in ev.all_scores()
-        )
+        # Skip dimensions with None scores; redistribute over scored dims
+        scored_dims = [s for s in ev.all_scores() if s.score is not None]
+        none_dims = [s for s in ev.all_scores() if s.score is None]
+        if none_dims:
+            logger.warning(
+                "Candidate %d has %d unparseable dimensions: %s",
+                idx, len(none_dims),
+                [s.dimension for s in none_dims],
+            )
+        if scored_dims:
+            raw_total = sum(
+                s.score * weights.get(s.dimension, 0.0)
+                for s in scored_dims
+            )
+            scored_weight = sum(weights.get(s.dimension, 0.0) for s in scored_dims)
+            # Normalise so missing dims don't deflate the total
+            total = raw_total / scored_weight if scored_weight > 0 else 0.0
+        else:
+            total = 0.0
         valid = ev.is_valid()
         # Sort key: valid first (True > False when negated), then by score desc
         scored.append((valid, total, idx, cand))
@@ -442,6 +462,7 @@ class FitnessEvaluator(Protocol[T]):
 
 import asyncio
 import logging
+import re
 import xml.etree.ElementTree as ET
 
 from consensus.llm.client import LLMClient
@@ -566,7 +587,7 @@ class LLMFitnessEvaluator(Generic[T]):
         score = self._parse_dimension_result(llm_response.content, dimension)
 
         logger.debug(
-            "Dimension %s: score=%d/5",
+            "Dimension %s: score=%s/5",
             dimension,
             score.score,
         )
@@ -575,52 +596,69 @@ class LLMFitnessEvaluator(Generic[T]):
     def _parse_dimension_result(self, llm_output: str, dimension: str) -> FitnessScore:
         """Parse LLM XML output for a single dimension.
 
+        Tries ET.fromstring first, then regex fallback for score/rationale.
+        Uses None score (not 1) when parsing truly fails — callers must
+        handle None via effective_score or skip the dimension.
+
         Args:
             llm_output: Raw LLM response text.
             dimension: Name of the dimension being evaluated.
 
         Returns:
-            FitnessScore for the dimension.
+            FitnessScore for the dimension. score may be None on total failure.
         """
         xml_content = self._extract_xml(llm_output)
 
+        root = None
         try:
             root = ET.fromstring(xml_content)
         except ET.ParseError as e:
             ctx = format_llm_context()
-            logger.warning("%s HEURISTIC FALLBACK: fitness %s parse failed (%s), using default score", ctx, dimension, e)
+            logger.warning(
+                "%s REGEX FALLBACK: fitness %s ET parse failed (%s), trying regex",
+                ctx, dimension, e,
+            )
             logger.debug("Failed XML content: %s", xml_content)
-            return self._default_score(dimension, f"Parse error: {e}")
 
-        # Extract fields
+        if root is not None:
+            return self._extract_from_tree(root, dimension)
+
+        # --- Regex fallback: extract score and rationale from raw text ---
+        return self._extract_via_regex(xml_content, dimension)
+
+    def _extract_from_tree(self, root: ET.Element, dimension: str) -> FitnessScore:
+        """Extract FitnessScore fields from a parsed XML tree."""
         try:
-            # Score
+            # Score — robust to non-integer text
             score_elem = root.find("score")
-            try:
-                score = int(score_elem.text.strip()) if score_elem is not None and score_elem.text else 1
-            except (ValueError, AttributeError):
-                score = 1
+            score = self._parse_score_text(
+                score_elem.text if score_elem is not None else None
+            )
 
-            # Rationale
+            # Rationale — recursive text handles nested <analysis> etc.
             rationale_elem = root.find("rationale")
-            rationale = rationale_elem.text.strip() if rationale_elem is not None and rationale_elem.text else "No rationale provided"
+            if rationale_elem is not None:
+                rationale = ''.join(rationale_elem.itertext()).strip()
+            else:
+                rationale = "No rationale provided"
+            if not rationale:
+                rationale = "No rationale provided"
 
             # Suggestions
-            suggestions = []
+            suggestions: list[str] = []
             suggestions_elem = root.find("suggestions")
             if suggestions_elem is not None:
                 for s in suggestions_elem.findall("suggestion"):
-                    if s.text:
-                        suggestions.append(s.text.strip())
-            
-            # Fallback if suggestions were parsed but empty list found in XML
-            if not suggestions and suggestions_elem is None:
-                # Sometimes LLMs might put direct text if confused, but we expect <suggestions><suggestion>...
-                pass
+                    text = ''.join(s.itertext()).strip()
+                    if text:
+                        suggestions.append(text)
 
         except Exception as e:
             ctx = format_llm_context()
-            logger.warning("%s HEURISTIC FALLBACK: fitness %s extraction failed (%s), using default score", ctx, dimension, e)
+            logger.warning(
+                "%s HEURISTIC FALLBACK: fitness %s extraction failed (%s)",
+                ctx, dimension, e,
+            )
             return self._default_score(dimension, f"Extraction error: {e}")
 
         return FitnessScore(
@@ -630,19 +668,72 @@ class LLMFitnessEvaluator(Generic[T]):
             suggestions=tuple(suggestions),
         )
 
+    @staticmethod
+    def _parse_score_text(text: str | None) -> int | None:
+        """Parse a score from element text, with regex fallback.
+
+        Returns an int in [1,5] or None if truly unparseable.
+        """
+        if not text:
+            return None
+        text = text.strip()
+        try:
+            val = int(text)
+            return max(1, min(5, val))
+        except ValueError:
+            pass
+        # Regex fallback: find first digit 1-5
+        m = re.search(r'\b([1-5])\b', text)
+        if m:
+            return int(m.group(1))
+        return None
+
+    def _extract_via_regex(self, raw: str, dimension: str) -> FitnessScore:
+        """Last-resort regex extraction from raw text."""
+        # Score
+        score_match = re.search(r'<score>\s*(\d+)\s*</score>', raw)
+        if score_match:
+            score: int | None = max(1, min(5, int(score_match.group(1))))
+        else:
+            # Try bare digit pattern
+            bare = re.search(r'\b([1-5])\b', raw[:200])
+            score = int(bare.group(1)) if bare else None
+
+        # Rationale
+        rat_match = re.search(r'<rationale>(.*?)</rationale>', raw, re.DOTALL)
+        rationale = rat_match.group(1).strip() if rat_match else "No rationale (regex fallback)"
+
+        # Suggestions
+        suggestions = re.findall(r'<suggestion>(.*?)</suggestion>', raw, re.DOTALL)
+        suggestions = [s.strip() for s in suggestions if s.strip()]
+
+        if score is None:
+            ctx = format_llm_context()
+            logger.warning(
+                "%s SENTINEL FALLBACK: fitness %s — no score extracted, using None",
+                ctx, dimension,
+            )
+
+        return FitnessScore(
+            dimension=dimension,
+            score=score,
+            rationale=rationale,
+            suggestions=tuple(suggestions),
+        )
+
     def _extract_xml(self, text: str) -> str:
-        """Extract XML block from LLM response."""
+        """Extract XML block from LLM response.
+
+        Strips markdown code fences before searching for the XML envelope.
+        """
+        # Strip markdown code fences before searching
+        text = re.sub(r'`{3}(?:xml)?\s*\n?', '', text)
+
         start_tag = "<fitness_evaluation>"
         end_tag = "</fitness_evaluation>"
         
         start = text.find(start_tag)
         if start == -1:
-            # Try finding xml code block
-            if "```xml" in text:
-                s = text.find("```xml") + 6
-                e = text.find("```", s)
-                if e > s:
-                    return text[s:e].strip()
             return text.strip()
 
         end = text.find(end_tag, start)
@@ -654,10 +745,10 @@ class LLMFitnessEvaluator(Generic[T]):
         return text[start : end + len(end_tag)].strip()
 
     def _default_score(self, dimension: str, reason: str) -> FitnessScore:
-        """Return a default low score for a dimension that failed to parse."""
+        """Return a sentinel score (None) for a dimension that failed to parse."""
         return FitnessScore(
             dimension=dimension,
-            score=1,
+            score=None,
             rationale=f"Evaluation failed: {reason}",
             suggestions=tuple(["Check LLM output format and prompt."]),
         )
