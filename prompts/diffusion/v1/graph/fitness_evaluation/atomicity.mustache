@@ -71,37 +71,39 @@ Your role: ensure each claim can be independently evaluated, accepted, or reject
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>atomicity</dimension>
-  <band>1-9</band>
-  <score>1-5</score>
-  <rationale>
-    Multi-line analysis:
-    - What proportion of claims are atomic vs compound?
-    - Cite specific node IDs that are problematic
-    - Quote the text and explain what separate propositions are bundled
-    - Note common patterns (e.g., many causal chains, conjunctions)
-  </rationale>
+  <score>3</score>
+  <rationale>Several nodes bundle multiple propositions. Node c002 contains both a causal claim and a scope qualifier ('X causes Y and is particularly relevant in Z'). Node c008 conjoins two separate mechanisms. Approximately 30% of nodes contain compound claims that should be split for independent evaluation.</rationale>
   <suggestions>
-    <suggestion>Node c002 ("X causes Y and also leads to Z") should split into: c002a "X causes Y" and c002b "X causes Z"</suggestion>
+    <suggestion>Node c002 ('X causes Y and is particularly relevant in Z') should split into: c002a 'X causes Y' and c002b 'X is particularly relevant in Z'</suggestion>
+    <suggestion>Node c008 conjoins two mechanisms; split into separate nodes for each mechanism</suggestion>
   </suggestions>
-  <compound_nodes>
-    <node>c002</node>
-  </compound_nodes>
-  <exemplars>
-    <exemplar>c005 is perfectly atomic</exemplar>
-  </exemplars>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward independently evaluable claims. Be specific about how to split compound nodes.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference node IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific node IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>3</score>
+  <rationale>Several nodes bundle multiple propositions. Node c002 contains both a causal claim and a scope qualifier ('X causes Y and is particularly relevant in Z'). Node c008 conjoins two separate mechanisms. Approximately 30% of nodes contain compound claims that should be split for independent evaluation.</rationale>
+  <suggestions>
+    <suggestion>Node c002 ('X causes Y and is particularly relevant in Z') should split into: c002a 'X causes Y' and c002b 'X is particularly relevant in Z'</suggestion>
+    <suggestion>Node c008 conjoins two mechanisms; split into separate nodes for each mechanism</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):

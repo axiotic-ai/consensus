@@ -70,47 +70,39 @@ Your role: eliminate wasteful duplication that inflates the graph without adding
 
 ## Required Output Format
 
+Output ONLY the following XML block. Do NOT include preamble, commentary, or markdown code fences.
+
 ```xml
 <fitness_evaluation>
-  <dimension>non_redundancy</dimension>
-  <score>1-5</score>
-  <rationale>
-    <analysis>
-      What proportion of claims are distinct?
-      Identify specific pairs/clusters of redundant nodes.
-      Quote the similar texts and explain why they're redundant or distinct.
-      Note patterns (e.g., same claim from different sources duplicated).
-    </analysis>
-  </rationale>
+  <score>3</score>
+  <rationale>Several node clusters contain semantic duplicates. Nodes c003 and c009 express the same causal relationship with different wording. Nodes c005, c012, and c014 all address the same methodological concern at different granularity levels. Approximately 20% of nodes could be merged without information loss.</rationale>
   <suggestions>
-    <suggestion>Merge c001 and c005: semantically equivalent (Funding vs Resources). Prefer c001 wording.</suggestion>
-    <suggestion>Drop c003 as a duplicate of c002.</suggestion>
+    <suggestion>Merge c003 and c009 — they express the same causal relationship; keep the more precisely worded version</suggestion>
+    <suggestion>Consolidate c005, c012, and c014 into a single node covering the methodological concern, preserving the most specific details</suggestion>
   </suggestions>
-  <redundant_clusters>
-    <cluster>
-      <id>R1</id>
-      <nodes>c001, c005</nodes>
-      <explanation>Both claims address insufficient funding.</explanation>
-    </cluster>
-    <cluster>
-      <id>R2</id>
-      <nodes>c003, c007, c012</nodes>
-      <explanation>All are variations of 'need more training'.</explanation>
-    </cluster>
-  </redundant_clusters>
-  <preserved_distinctions>
-    <distinction>c002 and c004 use similar language but differ in scope (national vs local).</distinction>
-  </preserved_distinctions>
 </fitness_evaluation>
 ```
 
-**XML Formatting Rules**:
-1. Output MUST be valid XML within `<fitness_evaluation>` tags.
-2. Use `<suggestion>` tags for each item in the suggestions list.
-3. Ensure all tags are properly closed.
-4. Do not use Markdown formatting inside the XML content unless necessary for the rationale text.
+### ⚠️ CRITICAL CONSTRAINTS
 
-**Remember**: Your feedback guides the next generation toward concise, non-redundant representation. Be specific about what to merge and what nuance to preserve.
+- **Output ONLY the `<fitness_evaluation>` XML block.** No preamble, no markdown fences, no commentary.
+- **`<score>` must be an integer from 1-5** (use the Score Conversion table in the rubric above).
+- **`<rationale>` must reference node IDs** when identifying issues.
+- **Each `<suggestion>` must be actionable** — cite the specific node IDs and what to change.
 
-Begin your evaluation:
+### Concrete Example
 
+```xml
+<fitness_evaluation>
+  <score>3</score>
+  <rationale>Several node clusters contain semantic duplicates. Nodes c003 and c009 express the same causal relationship with different wording. Nodes c005, c012, and c014 all address the same methodological concern at different granularity levels. Approximately 20% of nodes could be merged without information loss.</rationale>
+  <suggestions>
+    <suggestion>Merge c003 and c009 — they express the same causal relationship; keep the more precisely worded version</suggestion>
+    <suggestion>Consolidate c005, c012, and c014 into a single node covering the methodological concern, preserving the most specific details</suggestion>
+  </suggestions>
+</fitness_evaluation>
+```
+
+**Remember**: Your feedback guides the next generation. Be specific about what to improve and how.
+
+Begin your evaluation (output raw XML only, starting with `<fitness_evaluation>`):
