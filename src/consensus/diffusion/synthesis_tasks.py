@@ -7,7 +7,9 @@ argumentation graph.
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime, timezone
+from statistics import mean, median
 from typing import Any, Sequence, Literal
 import copy
 import logging
@@ -950,6 +952,58 @@ class SynthesisMerger:
             all_agreement.update(synthesis.areas_of_agreement)
             all_disagreement.update(synthesis.areas_of_disagreement)
             all_uncertainties.update(synthesis.uncertainties)
+
+        # Log verification score distribution (Gná audit finding #5)
+        logger = logging.getLogger(__name__)
+        all_sources = [
+            src for claim in all_claims.values() for src in claim.sources
+        ]
+        scores = [s.match_score for s in all_sources if s.match_score >= 0]
+        status_counts = Counter(s.verification_status for s in all_sources)
+
+        logger.info(
+            "Merger: %d claims (%d sources) from %d candidates | "
+            "verification: %s",
+            len(all_claims),
+            len(all_sources),
+            len(candidates),
+            dict(status_counts),
+        )
+        if scores:
+            sorted_scores = sorted(scores)
+            logger.info(
+                "Merger scores: min=%.3f mean=%.3f median=%.3f max=%.3f (n=%d)",
+                sorted_scores[0],
+                mean(scores),
+                median(scores),
+                sorted_scores[-1],
+                len(scores),
+            )
+            # Per-claim detail at DEBUG
+            for key, claim in all_claims.items():
+                claim_scores = [
+                    s.match_score for s in claim.sources if s.match_score >= 0
+                ]
+                if claim_scores:
+                    logger.debug(
+                        "  claim %%s: scores=%s avg=%.3f status=%s",
+                        claim.claim_id,
+                        claim_scores,
+                        mean(claim_scores),
+                        [s.verification_status for s in claim.sources],
+                    )
+        else:
+            logger.info("Merger scores: no verified sources yet")
+
+        dropped_count = sum(
+            1 for s in all_sources if s.verification_status == "failed"
+        )
+        if dropped_count:
+            logger.info(
+                "Merger: %d/%d sources have failed verification",
+                dropped_count,
+                len(all_sources),
+            )
 
         # Construct the interim synthesis object
         return Synthesis(
