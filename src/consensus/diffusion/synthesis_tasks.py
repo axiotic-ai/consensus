@@ -187,7 +187,8 @@ class SynthesisDraftGenerator:
                 if sources_elem is not None:
                     for src in sources_elem.findall("source"):
                         sid = src.get("id", "").strip()
-                        quote = (src.text or "").strip()
+                        quote_elem = src.find("quote")
+                        quote = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else (src.text or "").strip()
                         if sid:
                             sources.append(SourceReference(source_id=sid, quote=quote))
 
@@ -610,7 +611,8 @@ class SynthesisDenoiser:
                 if sources_elem is not None:
                     for s in sources_elem.findall("source"):
                         source_id = s.get("id", "")
-                        quote_text = (s.text or "").strip()
+                        quote_elem = s.find("quote")
+                        quote_text = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else (s.text or "").strip()
                         if source_id:
                             sources.append(SourceReference(
                                 source_id=source_id,

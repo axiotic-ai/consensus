@@ -31,8 +31,9 @@ class VerificationResult:
 
 
 def _normalise(text: str) -> str:
-    """Normalise text: NFC unicode, collapse whitespace, strip, lowercase."""
+    """Normalise text: NFC unicode, strip markdown, collapse whitespace, strip, lowercase."""
     text = unicodedata.normalize("NFC", text)
+    text = re.sub(r"\*{1,2}", "", text)  # strip ** and * markdown markers
     text = re.sub(r"\s+", " ", text).strip().lower()
     return text
 
@@ -103,7 +104,7 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
 
     # Performance guard: Levenshtein sliding window is O(n*m*q).
     # Only attempt for short quotes against short sources.
-    if q_len > 150 or len(norm_source) > 5000 or q_len * len(norm_source) > 200000:
+    if q_len > 500 or len(norm_source) > 50000 or q_len * len(norm_source) > 5000000:
         logger.debug(
             "Near-match skipped (performance cap): quote_len=%d, source_len=%d",
             q_len, len(norm_source),
