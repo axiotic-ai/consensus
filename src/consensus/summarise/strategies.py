@@ -27,6 +27,7 @@ from consensus.diffusion.narrative_tasks import (
     NarrativeDraftGenerator,
     NarrativeMerger,
     parse_narrative_to_statements,
+    sanitise_narrative,
 )
 from consensus.diffusion.retrieval import HybridRetriever, ResponseOnlyRetriever, SemanticRetriever
 from consensus.diffusion.runner import TTDConfig, TTDRunner
@@ -295,6 +296,16 @@ class DiffusionStrategy:
             provenance.cited_count, provenance.total_statements,
             len(provenance.invalid_citations),
         )
+
+        # Sanitise hallucinated citations from narrative
+        if provenance.invalid_citations:
+            narrative, narrative_statements = sanitise_narrative(
+                narrative, narrative_statements, provenance.invalid_citations,
+            )
+            logger.info(
+                "Sanitised %d hallucinated citation(s) from narrative",
+                len(provenance.invalid_citations),
+            )
 
         # Fill in context fields and narrative
         synthesis = Synthesis(

@@ -91,6 +91,7 @@ class NarrativeStatement:
     text: str
     claim_refs: tuple[str, ...] = field(default_factory=tuple)
     expert_refs: tuple[str, ...] = field(default_factory=tuple)
+    sanitised: bool = False
 
 
 @dataclass(frozen=True)

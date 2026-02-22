@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import datetime
 from typing import Any
 
 from consensus.domain.models import (
+    NarrativeStatement,
     ArgumentationGraph,
     Claim,
     GraphEdge,
@@ -15,92 +17,40 @@ from consensus.domain.models import (
 )
 
 
+def _asdict_factory(obj: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Custom dict factory for dataclasses.asdict that handles datetime and tuple."""
+    result = {}
+    for k, v in obj:
+        if isinstance(v, datetime):
+            result[k] = v.isoformat()
+        else:
+            result[k] = v
+    return result
+
+
+def _convert_tuples(obj: Any) -> Any:
+    """Recursively convert tuples to lists for YAML compatibility."""
+    if isinstance(obj, (tuple, list)):
+        return [_convert_tuples(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _convert_tuples(v) for k, v in obj.items()}
+    return obj
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
         return {"type": "narrative", "text": artefact}
 
     if isinstance(artefact, ArgumentationGraph):
-        return {
-            "type": "graph",
-            "schema_version": artefact.schema_version,
-            "study_id": artefact.study_id,
-            "round_id": artefact.round_id,
-            "question_id": artefact.question_id,
-            "generated_at": artefact.generated_at.isoformat(),
-            "model": artefact.model,
-            "prompt_version": artefact.prompt_version,
-            "code_version": artefact.code_version,
-            "nodes": [
-                {
-                    "node_id": n.node_id,
-                    "node_type": n.node_type,
-                    "text": n.text,
-                    "sources": list(n.sources),
-                    "evidence": [
-                        {
-                            "source_id": e.source_id,
-                            "quote": e.quote,
-                            "confidence": e.confidence,
-                        }
-                        for e in n.evidence
-                    ],
-                }
-                for n in artefact.nodes
-            ],
-            "edges": [
-                {
-                    "edge_id": e.edge_id,
-                    "edge_type": e.edge_type,
-                    "from_node": e.from_node,
-                    "to_node": e.to_node,
-                    "sources": list(e.sources),
-                    "evidence": [
-                        {
-                            "source_id": ev.source_id,
-                            "quote": ev.quote,
-                            "confidence": ev.confidence,
-                        }
-                        for ev in e.evidence
-                    ],
-                }
-                for e in artefact.edges
-            ],
-        }
+        d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d["type"] = "graph"
+        return d
 
     if isinstance(artefact, Synthesis):
-        return {
-            "type": "synthesis",
-            "schema_version": artefact.schema_version,
-            "study_id": artefact.study_id,
-            "round_id": artefact.round_id,
-            "question_id": artefact.question_id,
-            "generated_at": artefact.generated_at.isoformat(),
-            "model": artefact.model,
-            "prompt_version": artefact.prompt_version,
-            "code_version": artefact.code_version,
-            "claims": [
-                {
-                    "claim_id": c.claim_id,
-                    "text": c.text,
-                    "sources": [
-                        {
-                            "source_id": s.source_id,
-                            "quote": s.quote,
-                            "confidence": s.confidence,
-                        }
-                        for s in c.sources
-                    ],
-                    "agreement_level": c.agreement_level,
-                    "counterarguments": list(c.counterarguments),
-                }
-                for c in artefact.claims
-            ],
-            "areas_of_agreement": list(artefact.areas_of_agreement),
-            "areas_of_disagreement": list(artefact.areas_of_disagreement),
-            "uncertainties": list(artefact.uncertainties),
-            "narrative": artefact.narrative,
-        }
+        d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d["type"] = "synthesis"
+        return d
 
     raise TypeError(f"Unsupported artefact type: {type(artefact)}")
 
@@ -127,11 +77,7 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     text=n["text"],
                     sources=tuple(n["sources"]),
                     evidence=tuple(
-                        SourceReference(
-                            source_id=e["source_id"],
-                            quote=e["quote"],
-                            confidence=e.get("confidence"),
-                        )
+                        _deserialize_source_reference(e)
                         for e in n["evidence"]
                     ),
                 )
@@ -145,11 +91,7 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     to_node=e["to_node"],
                     sources=tuple(e["sources"]),
                     evidence=tuple(
-                        SourceReference(
-                            source_id=ev["source_id"],
-                            quote=ev["quote"],
-                            confidence=ev.get("confidence"),
-                        )
+                        _deserialize_source_reference(ev)
                         for ev in e["evidence"]
                     ),
                 )
@@ -172,11 +114,7 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     claim_id=c["claim_id"],
                     text=c["text"],
                     sources=tuple(
-                        SourceReference(
-                            source_id=s["source_id"],
-                            quote=s["quote"],
-                            confidence=s.get("confidence"),
-                        )
+                        _deserialize_source_reference(s)
                         for s in c["sources"]
                     ),
                     agreement_level=c["agreement_level"],
@@ -188,9 +126,30 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
             areas_of_disagreement=tuple(data["areas_of_disagreement"]),
             uncertainties=tuple(data.get("uncertainties", [])),
             narrative=data.get("narrative", ""),
+            narrative_statements=tuple(
+                NarrativeStatement(
+                    text=ns["text"],
+                    claim_refs=tuple(ns.get("claim_refs", [])),
+                    expert_refs=tuple(ns.get("expert_refs", [])),
+                    sanitised=ns.get("sanitised", False),
+                )
+                for ns in data.get("narrative_statements", [])
+            ),
         )
 
     raise ValueError(f"Unknown expected_type: {expected_type}")
+
+
+def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:
+    """Deserialize a SourceReference with backward-compatible defaults."""
+    return SourceReference(
+        source_id=data["source_id"],
+        quote=data["quote"],
+        confidence=data.get("confidence"),
+        verification_status=data.get("verification_status", "unverified"),
+        match_score=data.get("match_score", -1.0),
+        matched_text=data.get("matched_text"),
+    )
 
 
 def serialize_stage_state(state: "TTDStageState[object]") -> dict[str, Any]:

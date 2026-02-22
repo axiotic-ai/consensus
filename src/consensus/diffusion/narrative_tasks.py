@@ -236,7 +236,7 @@ class NarrativeMerger:
 # ---------------------------------------------------------------------------
 
 # Matches claim IDs: C1, new_C2, claim_005, merged_claim_01, etc.
-_CLAIM_ID = r"(?:(?:new_|merged_)?C\d+|claim_\d+)"
+_CLAIM_ID = r"(?:(?:new_|merged_)?C\d+(?:-\w+)?|claim_\d+)"
 _CITATION_PATTERN = re.compile(
     r"\[(" + _CLAIM_ID + r"(?:,\s*" + _CLAIM_ID + r")*)\]"
 )
@@ -344,3 +344,58 @@ def parse_narrative_to_statements(
 
     return tuple(statements), summary
 
+
+
+def sanitise_narrative(
+    narrative: str,
+    statements: tuple[NarrativeStatement, ...],
+    invalid_citations: tuple[str, ...],
+) -> tuple[str, tuple[NarrativeStatement, ...]]:
+    """Strip hallucinated citation markers from narrative and statements.
+
+    Removes invalid citation IDs from bracket groups. If a bracket group
+    becomes empty, removes the entire bracket. Marks affected statements
+    with ``sanitised=True``.
+
+    Returns:
+        Tuple of (cleaned_narrative, cleaned_statements).
+    """
+    if not invalid_citations:
+        return narrative, statements
+
+    invalid_set = set(invalid_citations)
+
+    def _clean_bracket(match: re.Match) -> str:
+        inner = match.group(1)
+        ids = [p.strip() for p in inner.split(",") if p.strip()]
+        kept = [i for i in ids if i not in invalid_set]
+        if not kept:
+            return ""
+        return "[" + ", ".join(kept) + "]"
+
+    cleaned_statements: list[NarrativeStatement] = []
+    for stmt in statements:
+        had_invalid = any(r in invalid_set for r in parse_citation_markers(stmt.text))
+        if had_invalid:
+            new_text = _CITATION_PATTERN.sub(_clean_bracket, stmt.text)
+            # Collapse double spaces left by removal
+            new_text = re.sub(r"  +", " ", new_text)
+            new_text = re.sub(r" +([.!?,;:])", r"\1", new_text).strip()
+            cleaned_statements.append(NarrativeStatement(
+                text=new_text,
+                claim_refs=stmt.claim_refs,
+                expert_refs=stmt.expert_refs,
+                sanitised=True,
+            ))
+            logger.warning(
+                "Sanitised statement (stripped invalid refs): %s",
+                new_text[:120],
+            )
+        else:
+            cleaned_statements.append(stmt)
+
+    cleaned_narrative = _CITATION_PATTERN.sub(_clean_bracket, narrative)
+    cleaned_narrative = re.sub(r"  +", " ", cleaned_narrative)
+    cleaned_narrative = re.sub(r" +([.!?,;:])", r"\1", cleaned_narrative).strip()
+
+    return cleaned_narrative, tuple(cleaned_statements)
