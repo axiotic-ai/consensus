@@ -142,11 +142,14 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
 
 def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:
     """Deserialize a SourceReference with backward-compatible defaults."""
+    # Backward compat: map legacy "near_match" status to "paraphrased"
+    raw_status = data.get("verification_status", "unverified")
+    status = "paraphrased" if raw_status == "near_match" else raw_status
     return SourceReference(
         source_id=data["source_id"],
         quote=data["quote"],
         confidence=data.get("confidence"),
-        verification_status=data.get("verification_status", "unverified"),
+        verification_status=status,
         match_score=data.get("match_score", -1.0),
         matched_text=data.get("matched_text"),
     )

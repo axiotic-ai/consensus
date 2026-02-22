@@ -20,12 +20,12 @@ class VerificationResult:
     """Result of verifying a quote against source text.
 
     Attributes:
-        status: verified (exact substring), near_match (≤10% edits), or failed.
+        status: verified (exact or ≤15% edits), paraphrased (≤40% edits), or failed.
         match_score: 0.0 for exact match, edit_distance/len(quote) otherwise.
-        matched_text: The closest matching source substring for near_match.
+        matched_text: The closest matching source substring for paraphrased/verified near-matches.
     """
 
-    status: Literal["verified", "near_match", "failed"]
+    status: Literal["verified", "paraphrased", "failed"]
     match_score: float
     matched_text: str | None = None
 
@@ -72,8 +72,9 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
     1. Normalise both inputs (NFC, collapse whitespace, strip, lowercase).
     2. If normalised quote is a substring of normalised source → verified.
     3. Otherwise, sliding window search with Levenshtein distance.
-    4. If best ratio ≤ 0.10 → near_match with matched substring.
-    5. If ratio > 0.10 → failed.
+    4. If best ratio ≤ 0.15 → verified with matched substring.
+    5. If ratio ≤ 0.40 → paraphrased.
+    6. If ratio > 0.40 → failed.
 
     Args:
         quote: The quote to verify.
@@ -128,9 +129,16 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
 
     ratio = best_dist / q_len if q_len > 0 else 1.0
 
-    if ratio <= 0.10:
+    if ratio <= 0.15:
         return VerificationResult(
-            status="near_match",
+            status="verified",
+            match_score=ratio,
+            matched_text=best_substr,
+        )
+
+    if ratio <= 0.40:
+        return VerificationResult(
+            status="paraphrased",
             match_score=ratio,
             matched_text=best_substr,
         )

@@ -276,11 +276,11 @@ class DiffusionStrategy:
         synthesis = _verify_synthesis_quotes(synthesis, responses)
         verified_count = sum(
             1 for c in synthesis.claims for s in c.sources
-            if s.verification_status in ("verified", "near_match")
+            if s.verification_status in ("verified", "paraphrased")
         )
         total_quotes = sum(len(c.sources) for c in synthesis.claims)
         logger.info(
-            "Quote verification: %d/%d quotes verified or near-match",
+            "Quote verification: %d/%d quotes verified or paraphrased",
             verified_count, total_quotes,
         )
 

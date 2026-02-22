@@ -94,17 +94,17 @@ class TestVerifyQuote:
 
     def test_near_match_small_edit(self):
         source = "The cat sat on the mat."
-        # One character change in a 23-char quote (~4.3%)
+        # One character change in a 23-char quote (~4.3%) → verified (≤15%)
         result = verify_quote("The cat sat on the hat.", source)
-        assert result.status == "near_match"
-        assert 0.0 < result.match_score <= 0.10
+        assert result.status == "verified"
+        assert 0.0 < result.match_score <= 0.15
         assert result.matched_text is not None
 
     def test_failed_paraphrase(self):
         source = "The cat sat on the mat."
         result = verify_quote("A feline was resting on a floor covering.", source)
         assert result.status == "failed"
-        assert result.match_score > 0.10
+        assert result.match_score > 0.40
 
     def test_empty_quote(self):
         result = verify_quote("", "some source text")
@@ -132,12 +132,48 @@ class TestVerifyQuote:
         assert result.match_score == 0.0
 
     def test_near_match_two_edits(self):
-        # 50-char quote with 2 edits = 4%
+        # 50-char quote with 2 edits = 4% → verified (≤15%)
         source = "According to recent studies, the intervention showed significant improvement in outcomes."
         quote = "According to recent studies, the intervention shoved significant improvement in outcomes."
         result = verify_quote(quote, source)
-        assert result.status == "near_match"
-        assert result.match_score <= 0.10
+        assert result.status == "verified"
+        assert result.match_score <= 0.15
+
+
+class TestVerificationTiering:
+    """Tests for three-tier verification: verified / paraphrased / failed."""
+
+    def test_score_008_verified(self):
+        # ~8% edit distance → verified (≤15%)
+        source = "The rapid advancement of artificial intelligence has raised concerns about job displacement."
+        # Introduce small edits (~8% of length)
+        quote =  "The rapid advancement of artificial intelligence has raised concerns about jab displacement."
+        result = verify_quote(quote, source)
+        assert result.status == "verified"
+        assert result.match_score <= 0.15
+
+    def test_score_025_paraphrased(self):
+        # ~34% edit distance → paraphrased (>15%, ≤40%)
+        source = "The cat sat on the mat in the room by the door near the wall"
+        quote = "The dog lay on the rug in the hall by the gate near the fence"
+        result = verify_quote(quote, source)
+        assert result.status == "paraphrased"
+        assert 0.15 < result.match_score <= 0.40
+
+    def test_score_050_failed(self):
+        # ~50% edit distance → failed (>40%)
+        source = "The cat sat on the mat."
+        quote = "A dog ran through the park."
+        result = verify_quote(quote, source)
+        assert result.status == "failed"
+        assert result.match_score > 0.40
+
+    def test_exact_substring_verified(self):
+        source = "In the beginning, the universe was created. This made a lot of people very angry."
+        quote = "the universe was created"
+        result = verify_quote(quote, source)
+        assert result.status == "verified"
+        assert result.match_score == 0.0
 
 
 # ── Unit: VerificationSummary ───────────────────────────────────

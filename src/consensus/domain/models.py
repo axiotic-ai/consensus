@@ -32,7 +32,7 @@ class SourceReference:
     source_id: str
     quote: str
     confidence: Optional[Literal["low", "medium", "high"]] = None
-    verification_status: str = "unverified"  # verified | near_match | failed | unverified
+    verification_status: str = "unverified"  # verified | paraphrased | failed | unverified
     match_score: float = -1.0
     matched_text: Optional[str] = None
 
@@ -245,9 +245,9 @@ class VerificationSummary:
     Attributes:
         total_quotes: Total number of quotes checked.
         verified_count: Exact substring matches.
-        near_match_count: Within 10% edit distance.
-        failed_count: Beyond 10% edit distance.
-        verification_rate: Fraction verified or near_match.
+        near_match_count: Legacy alias for paraphrased (≤40% edit distance).
+        failed_count: Beyond 40% edit distance.
+        verification_rate: Fraction verified or paraphrased.
     """
 
     total_quotes: int = 0
@@ -257,7 +257,7 @@ class VerificationSummary:
 
     @property
     def verification_rate(self) -> float:
-        """Fraction of quotes that are verified or near_match."""
+        """Fraction of quotes that are verified or paraphrased."""
         if self.total_quotes == 0:
             return 0.0
         return (self.verified_count + self.near_match_count) / self.total_quotes
