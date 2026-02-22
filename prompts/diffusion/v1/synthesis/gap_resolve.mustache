@@ -76,7 +76,8 @@ Address these issues in your refinement.
 
 Produce a refined synthesis that:
 1. **Fills the identified gaps** using the retrieved content
-2. **Maintains faithfulness** - no novel claims; accurately represent sources. **All quotes must be exact verbatim substrings of the source text — no paraphrasing, synonym substitution, or grammar cleanup.**
+2. **Maintains faithfulness** - no novel claims; accurately represent sources. **All quotes must be character-for-character identical substrings of the source text — no paraphrasing, synonym substitution, or grammar cleanup.**
+- **If no exact substring can be found** in the source text, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
 3. **Preserves neutrality** - no evaluative language or advocacy
 4. **Ensures traceability** - cite source_ids for all claims
 5. **Keeps existing valid content** - only add/modify what's needed
@@ -94,7 +95,7 @@ Output the complete refined synthesis in XML:
       <text>Claim text</text>
       <sources>
         <source id="source_id">
-          <quote>Exact verbatim substring from the source (must match character-for-character — no paraphrasing)</quote>
+          <quote>Character-for-character identical substring from the source (must match character-for-character — no paraphrasing)</quote>
         </source>
       </sources>
       <counterarguments>
@@ -127,6 +128,9 @@ Output the complete refined synthesis in XML:
 3. Ensure all tags are properly closed.
 
 Include ALL claims and sections (existing + new). Use consistent IDs.
+
+
+⚠️ REMINDER: Every <quote> must be copied character-for-character from the source text. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
 
 Begin your refinement:
 

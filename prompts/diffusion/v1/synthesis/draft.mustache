@@ -57,7 +57,7 @@ Provide your synthesis in the following XML format:
       <agreement_level>consensus|majority|divided|minority</agreement_level>
       <sources>
         <source id="response_id">
-          <quote>Exact verbatim substring from the expert's response (must match character-for-character — no paraphrasing)</quote>
+          <quote>Character-for-character identical substring from the expert's response (must match character-for-character — no paraphrasing)</quote>
         </source>
       </sources>
       <counterarguments>
@@ -87,10 +87,11 @@ Provide your synthesis in the following XML format:
 
 - **Output ONLY the `<synthesis>` XML block.** Do NOT include any preamble, commentary, introduction, or explanation before or after the XML.
 - **Do NOT wrap the XML in a markdown code block** (no \`\`\`xml). Output raw XML directly.
-- **Every `<quote>` must be an exact verbatim substring** of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.
-- **Every claim MUST have at least one `<source>`** with a verbatim quote.
+- **Every `<quote>` must be an character-for-character identical substring** of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.
+- **Every claim MUST have at least one `<source>`** with a character-for-character identical quote.
 - **Agreement levels must be exactly one of**: `consensus`, `majority`, `divided`, `minority`.
 - **Do NOT introduce novel claims** not present in expert responses.
+- **If no exact substring can be found** in the expert's response, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
 
 ### Concrete Example
 
@@ -145,7 +146,7 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
 ### Guidelines
 
 1. **Comprehensiveness**: Produce **5–10 claims** covering ALL major themes from the expert responses. Include **3+ areas** each of agreement and disagreement, and **2+ uncertainties**. Do not produce a minimal synthesis — cover the full breadth of expert input.
-2. **Traceability**: Every claim MUST cite at least one source_id with a verbatim quote.
+2. **Traceability**: Every claim MUST cite at least one source_id with a character-for-character identical quote.
 3. **Agreement levels**:
    - consensus: All or nearly all experts agree
    - majority: Most experts agree, some dissent
@@ -154,5 +155,8 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
 4. **Preserve dissent**: Include counterarguments even for consensus claims
 5. **No advocacy**: Present findings neutrally
 6. **Explicit uncertainty**: Surface any uncertainties experts expressed
+
+
+⚠️ REMINDER: Every <quote> must be copied character-for-character from the expert's response. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
 
 Begin your synthesis (output raw XML only, starting with `<synthesis>`):**
