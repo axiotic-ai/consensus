@@ -1,0 +1,11 @@
+timestamp: '2026-02-22T21:09:26.232099+00:00'
+method: diffusion
+question_id: cbdc_risks_q1
+num_responses: 8
+model: google/gemini-3-flash-preview
+graph_nodes: 228
+graph_edges: 76
+synthesis_claims: 32
+ttd_config:
+  n_initial_drafts: 3
+  n_denoise_steps: 3

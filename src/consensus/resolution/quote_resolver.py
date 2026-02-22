@@ -6,6 +6,7 @@ using a dedicated LLM call that is confined to copy-only operations (MAS §12).
 
 from __future__ import annotations
 
+import html
 import logging
 import re
 from dataclasses import replace
@@ -24,6 +25,20 @@ from consensus.summarise.prompts import PromptRenderer
 logger = logging.getLogger(__name__)
 
 NO_EXACT_QUOTE = "NO_EXACT_QUOTE"
+
+_EXPERT_ID_RE = re.compile(r'^(expert_\d+)')
+
+
+def _extract_expert_id(source_id: str) -> str | None:
+    """Extract base expert ID from a source ID that may be a graph-node ID.
+
+    'expert_01' -> 'expert_01'
+    'expert_01_c009' -> 'expert_01'
+    'new_02_c007_a' -> None (no expert_XX prefix)
+    'merged_agri_moratorium_c001' -> None
+    """
+    m = _EXPERT_ID_RE.match(source_id)
+    return m.group(1) if m else None
 
 
 
@@ -57,7 +72,7 @@ def _parse_quotes_xml(xml_text: str) -> dict[str, dict[str, str]]:
             re.DOTALL,
         ):
             source_id = source_match.group(1)
-            quote = source_match.group(2).strip()
+            quote = html.unescape(source_match.group(2).strip())
             sources[source_id] = quote
 
         result[claim_id] = sources
@@ -102,21 +117,31 @@ class QuoteResolver:
             rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
             response_map[rid] = get_response_text(r)
 
-        # 2. Collect all unique source_ids referenced across claims
-        referenced_source_ids: set[str] = set()
+        # 2. Map source_ids to base expert IDs and collect referenced experts
+        source_to_expert: dict[str, str] = {}  # graph-node-id -> expert_XX
+        referenced_expert_ids: set[str] = set()
         for claim in synthesis.claims:
             for ref in claim.sources:
-                if ref.source_id not in ("system", "system_resolution"):
-                    referenced_source_ids.add(ref.source_id)
+                if ref.source_id in ("system", "system_resolution"):
+                    continue
+                base_id = _extract_expert_id(ref.source_id)
+                if base_id and base_id in response_map:
+                    source_to_expert[ref.source_id] = base_id
+                    referenced_expert_ids.add(base_id)
+                elif ref.source_id in response_map:
+                    # Direct match (source_id is already an expert_id)
+                    source_to_expert[ref.source_id] = ref.source_id
+                    referenced_expert_ids.add(ref.source_id)
+                else:
+                    logger.warning("Source %s cannot be mapped to an expert ID — skipping", ref.source_id)
 
-        # 3. Build template context
+        # 3. Build template context using base expert IDs
         claims_ctx = []
         for claim in synthesis.claims:
-            sources_ctx = [
-                {"source_id": ref.source_id}
-                for ref in claim.sources
-                if ref.source_id not in ("system", "system_resolution")
-            ]
+            sources_ctx = []
+            for ref in claim.sources:
+                if ref.source_id in source_to_expert:
+                    sources_ctx.append({"source_id": source_to_expert[ref.source_id]})
             if sources_ctx:
                 claims_ctx.append({
                     "claim_id": claim.claim_id,
@@ -125,9 +150,8 @@ class QuoteResolver:
                 })
 
         source_texts_ctx = [
-            {"source_id": sid, "text": response_map.get(sid, "")}
-            for sid in sorted(referenced_source_ids)
-            if response_map.get(sid)
+            {"source_id": eid, "text": response_map[eid]}
+            for eid in sorted(referenced_expert_ids)
         ]
 
         if not claims_ctx or not source_texts_ctx:
@@ -149,7 +173,10 @@ class QuoteResolver:
             claim_quotes = resolved.get(claim.claim_id, {})
             new_sources: list[SourceReference] = []
             for ref in claim.sources:
+                # Look up by original source_id first, then by mapped expert_id
                 quote = claim_quotes.get(ref.source_id)
+                if not quote and ref.source_id in source_to_expert:
+                    quote = claim_quotes.get(source_to_expert[ref.source_id])
                 if quote:
                     new_sources.append(replace(ref, quote=quote))
                 else:

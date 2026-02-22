@@ -1,0 +1,11 @@
+timestamp: '2026-02-22T17:17:09.383169+00:00'
+method: diffusion
+question_id: sen_crisis_q1
+num_responses: 12
+model: google/gemini-3-flash-preview
+graph_nodes: 354
+graph_edges: 102
+synthesis_claims: 36
+ttd_config:
+  n_initial_drafts: 3
+  n_denoise_steps: 3

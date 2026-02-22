@@ -1,0 +1,260 @@
+current_draft:
+  text: |-
+    The consultation reveals a high degree of consensus regarding the structural nature of antimicrobial resistance (AMR), identifying it as a threat to the foundations of modern civilization [expert_01]. Experts propose a "One Health" framework to integrate human, animal, and environmental data [T0_C1], noting that current surveillance of the global resistome is insufficient [T1_new_7, T2_new_7]. Material investment in water, sanitation, and hygiene (WASH) infrastructure is identified as a primary preventative strategy to reduce baseline antibiotic demand [T1_new_7, T2_new_7]. Furthermore, there is broad agreement on the need for a phased removal or global moratorium on the non-therapeutic use of medically important antibiotics in livestock to preserve human efficacy [T0_C3, T1_C2, T2_C4].
+
+    Divergent perspectives exist regarding the future of pharmaceutical innovation and governance. While many experts advocate for economic "pull" incentives and subscription models to revitalize the antibiotic pipeline [T0_C2, T1_C1, T2_C3], others characterize the pursuit of new drug classes as an "innovation illusion" or "innovation trap" [T1_C1, T2_C3]. These contributors argue that the "Antibiotic Golden Age" is functionally over and that strategy should pivot toward maintaining existing infrastructure [T1_new_11, T2_new_12]. This debate extends to therapeutic methodology, with some proposing a shift from broad-spectrum agents toward precision ecological interventions, such as bacteriophage consortia and CRISPR-Cas delivery systems [T0_C6, T1_new_8, T2_new_10].
+
+    Experts expressed differing views concerning the balance between centralized global governance and community-led models. Some contributors advocate for a legally binding "Global Convention on Antimicrobial Stewardship" involving blockchain-enabled tracking and trade sanctions [T0_new_7, T1_C5, T2_new_8]. This approach is contrasted by proposals for "community health sovereignty," which emphasize decentralized therapeutic production and the integration of Indigenous knowledge systems [T0_new_8, T1_new_10, T2_C1]. These perspectives differ sharply on resource management: while some experts identify the democratization of rugged point-of-care diagnostics as a fundamental humanitarian right [T0_C4, T1_C4, T2_C2], others suggest a model of "highly regulated allocation" or "militarized rationing" [T0_C5, T2_new_11]. In this view, universal access during resource depletion is characterized as a "humanitarian delusion" that risks the distribution of sub-therapeutic doses [T2_new_14].
+
+    Technical uncertainties remain regarding the implementation of "high-craft" solutions like tailored phages or CRISPR in the Global South [expert_07], and the precise impact of environmental "resistance factories" created by manufacturing discharge [T1_C3]. Ultimately, the consultation reflects a shift from viewing AMR as a purely clinical challenge to a multifaceted crisis. Proposed responses range from the total auditing and securitization of the global supply chain to the decentralization of medical authority [T2_new_9, T2_new_13].
+  type: narrative
+initial_draft:
+  text: |-
+    The consultation reveals a high degree of consensus regarding the systemic and structural nature of antimicrobial resistance (AMR), identifying it as a global economic threat that requires a "One Health" framework to integrate human, animal, and environmental data [T0_C1, Agreement]. Experts largely agree that current surveillance of the global resistome is insufficient [Agreement] and that a "Marshall Plan" for water, sanitation, and hygiene (WASH) infrastructure is a primary preventative necessity to reduce baseline antibiotic demand [T1_new_7, T2_new_7, Agreement]. Furthermore, there is broad agreement on the need for a phased removal or global moratorium on the non-therapeutic use of critically important antibiotics in livestock to preserve human efficacy [T0_C3, T1_C2, T2_C4].
+
+    However, significant tensions emerge regarding the future of pharmaceutical innovation and governance. While a majority of experts advocate for economic "pull" incentives and subscription models to revitalize the antibiotic pipeline [T0_C2, T1_C1, T2_C3], a vocal faction critiques this as an "innovation illusion," arguing that the "Antibiotic Golden Age" is over and that pursuing new drug classes is a "futile innovation trap" compared to maintaining existing infrastructure [T1_C1, T1_new_11, T2_new_12]. This debate extends to therapeutic methodology, with a minority proposing a pivot from broad-spectrum agents toward precision ecological interventions, such as bacteriophage consortia and CRISPR-Cas delivery systems, to impose a metabolic cost on resistant bacteria [T0_C6, T1_new_8, T2_new_10].
+
+    The most profound ideological divide concerns the balance between centralized global governance and community-led models. Some contributors advocate for a legally binding "Global Convention on Antimicrobial Stewardship" involving blockchain-enabled tracking and trade sanctions [T0_new_7, T1_C5, T2_new_8]. This top-down approach is countered by proposals for "community health sovereignty," which emphasize decentralized therapeutic production and the integration of Indigenous knowledge systems into surveillance [T0_new_8, T1_new_10, T2_C1]. These perspectives clash most sharply in the debate over resource management: while some experts champion the democratization of rugged point-of-care diagnostics as a fundamental humanitarian right [T0_C4, T1_C4, T2_C2], others propose "militarized rationing" and "logistical protectionism," arguing that universal access in resource-depleted environments is a "humanitarian delusion" that risks the distribution of sub-therapeutic doses [T0_C5, T1_new_12, T2_new_11, T2_new_14].
+
+    Uncertainties remain regarding the scalability of phage banks, the long-term evolutionary impact of CRISPR interventions, and the precise quantitative contribution of environmental "resistance factories" to clinical outcomes [T1_C3, Uncertainties]. Ultimately, the consultation reflects a shift from viewing AMR as a purely clinical challenge to a multifaceted crisis requiring either a total auditing of the global supply chain or a radical decentralization of medical authority [T2_new_9, T2_new_13].
+  type: narrative
+is_complete: false
+sampling_config:
+  temperature: 0.8943461552851109
+  top_k: 40
+  top_p: 0.9175140661962115
+steps:
+- changes_summary: 'Step 0: resolved 7 gaps using 8 retrieved items; addressed weak dimensions: neutrality, traceability'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: 'The narrative is "Well Complete" (Band 7), covering all major themes including One Health, WASH, agricultural
+        bans, and the innovation vs. maintenance debate. It successfully balances the ideological divide between global governance
+        and community sovereignty. However, it omits several distinct secondary claims: the "Architectural Resistome Strategy"
+        [T0_new_C10], the "Global Antimicrobial Subsidy Fund" [T0_new_C9], and "Zero-Discharge" mandates for manufacturing
+        [T1_C3]. Additionally, while it mentions uncertainties, it omits the specific uncertainty regarding "open-source"
+        IP models [T1_C3/Uncertainties].'
+      score: 4
+      suggestions:
+      - Incorporate the "Architectural Resistome Strategy" [T0_new_C10] to reflect the focus on physical infrastructure redesign
+        as an alternative to clinical interventions.
+      - Add the proposal for a "Global Antimicrobial Subsidy Fund" [T0_new_C9] to the discussion on economic incentives to
+        address revenue loss for local practitioners.
+      - Include "Zero-Discharge" mandates for manufacturing facilities [T1_C3] as a specific strategy for environmental resistance
+        management.
+      - Address the uncertainty regarding the adoption of "open-source" intellectual property models by pharmaceutical stakeholders
+        [T1_C3/Uncertainties].
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: The narrative does a good job of moving beyond simple consensus by structuring the second and third paragraphs
+        around "significant tensions" and "profound ideological divides." It successfully captures the core conflict between
+        economic pull incentives and the "innovation illusion" [T1_C1, T1_new_11], and the sharp divide between "democratized
+        diagnostics" and "militarized rationing" [T0_C5, T2_new_14]. However, the first paragraph is overly "smooth," presenting
+        the "One Health" framework as a high-degree consensus when the source material [T0_C1] notes that some experts critique
+        it as too abstract. Additionally, while it mentions the "Architectural Resistome Strategy" and "Manufacturing Waste"
+        as areas of disagreement in the synthesis, these are largely omitted or collapsed into general "structural" talk,
+        losing the specific counter-position of prioritizing physical infrastructure over clinical intervention [T0_new_10].
+        The uncertainties are present but relegated to a standard concluding sentence rather than integrated as diagnostic
+        drivers of the disagreement.
+      score: 4
+      suggestions:
+      - Qualify the "One Health" consensus in the first paragraph by explicitly mentioning the expert critique that it is
+        too abstract compared to logistical or precision interventions [T0_C1].
+      - Explicitly introduce the "Architectural Resistome Strategy" [T0_new_10] as a specific dissent against the narrative's
+        focus on clinical/behavioral frameworks.
+      - Integrate the uncertainty regarding the scalability of regional phage banks [T1_C6/T2_new_10] directly into the discussion
+        of precision interventions to show why it remains a minority view.
+      - Mention the specific debate regarding "Zero-Discharge" mandates for manufacturing [T1_C3] as a point of tension against
+        the focus on R&D incentives.
+    faithfulness:
+      dimension: faithfulness
+      rationale: The narrative is highly faithful, with almost every sentence mapping directly to specific claim IDs (T0_C1-C6,
+        T1_C1-C5, etc.). It accurately preserves the 'divided' and 'minority' status of controversial claims like 'militarized
+        rationing' (T0_C5) and 'innovation illusion' (T1_C1). However, it introduces 'facilitator gloss' in the final sentence
+        by framing the consultation as a choice between 'total auditing... or radical decentralization.' While these individual
+        components exist (T2_new_9, T1_new_10), the synthesis does not present them as a binary 'either/or' ultimatum or a
+        'shift from viewing AMR as a purely clinical challenge.'
+      score: 4
+      suggestions:
+      - 'Paragraph 4: Revise the final sentence to remove the interpretive ''either/or'' framing. Stick to listing the divergent
+        pathways as separate expert proposals rather than a facilitator-derived conclusion about a ''multifaceted crisis shift.'''
+      - 'Paragraph 1: Ensure the ''high degree of consensus'' regarding One Health (T0_C1) includes the synthesis''s note
+        that some experts critique it as ''too abstract,'' to maintain full nuance.'
+      - 'Paragraph 3: The phrase ''The most profound ideological divide'' is an evaluative framing not present in the synthesis;
+        replace with ''Significant disagreement exists'' to match the source''s neutral tone.'
+    neutrality:
+      dimension: neutrality
+      rationale: The narrative frequently employs highly charged, evaluative, and dramatic vocabulary that violates the requirement
+        for a neutral facilitator posture. Terms such as "profound ideological divide," "vocal faction," "clash most sharply,"
+        and "most profound" frame the consultation as a conflict rather than a technical synthesis. While the text attributes
+        controversial phrases like "innovation illusion" and "humanitarian delusion" to the experts [T1_C1, T2_new_14], the
+        narrative structure itself adopts non-neutral framing by describing certain strategies as a "primary preventative
+        necessity" [T1_new_7] and labeling the shift to decentralization as "radical" [T2_new_13]. The use of "necessity"
+        and the selection of evocative adjectives like "militarized" and "rugged" without consistent distancing creates an
+        editorialized tone. Furthermore, the final sentence presents a "total auditing" or "radical decentralization" as an
+        ultimate requirement, which functions as an implicit recommendation/ultimatum rather than a neutral summary of options.
+      score: 2
+      suggestions:
+      - Replace "primary preventative necessity" with "identified as a primary preventative strategy" to remove the implicit
+        recommendation [T1_new_7, T2_new_7].
+      - Remove evaluative framing such as "profound ideological divide," "vocal faction," and "clash most sharply," replacing
+        them with neutral transitions like "divergent perspectives exist" or "experts expressed differing views" [T2_new_11,
+        T2_new_13].
+      - Qualify or remove adjectives like "radical" and "total" in the conclusion to maintain a facilitator's posture [T2_new_13].
+      - Attribute the claim regarding "militarized rationing" and "humanitarian delusion" more carefully to ensure these are
+        seen as specific expert characterizations rather than narrative fact [T0_C5, T2_new_14].
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: The narrative exhibits exemplary structural clarity, following a highly logical progression from foundational
+        consensus (One Health, WASH, agriculture) to specific strategic tensions (innovation vs. infrastructure) and concluding
+        with deep ideological divides (governance models and resource ethics). Each paragraph maintains a singular thematic
+        focus. Transitions like "However, significant tensions emerge..." and "The most profound ideological divide concerns..."
+        provide excellent signposting that allows an expert reader to distinguish between agreement and disagreement immediately.
+        The grouping of related synthesis claims (e.g., combining phage therapy with CRISPR as 'precision ecological interventions')
+        is handled with sophisticated cohesion.
+      score: 5
+      suggestions:
+      - In the second paragraph, clarify the transition between the 'innovation illusion' debate and the 'therapeutic methodology'
+        (phages/CRISPR) by explicitly stating if these are seen as alternatives to drug discovery or a separate category of
+        the 'innovation trap'.
+      - To further enhance expert utility, consider using sub-headings such as 'Foundational Consensus', 'Strategic Tensions',
+        and 'Governance and Ethics' to mirror the thematic clusters of the synthesis more visibly.
+    traceability:
+      dimension: traceability
+      rationale: The narrative scores in the 'Moderately Traceable' band (Band 5). Approximately 80-90% of substantive claims
+        are supported by synthesis identifiers, but several key assertions lack explicit citations, creating gaps in the audit
+        trail. Specifically, the introductory claim regarding AMR as a 'global economic threat' and the specific 'Agreement'
+        labels throughout the first paragraph lack corresponding claim IDs from the source synthesis. While most technical
+        details (WASH, livestock moratoriums, phage therapy) are well-cited, the concluding sentences of the second and third
+        paragraphs introduce complex synthesis of ideas (e.g., 'total auditing' vs 'radical decentralization') that are only
+        partially attributed to the source IDs [T2_new_9, T2_new_13], leaving the 'ideological shift' framing unverified.
+      score: 3
+      suggestions:
+      - Add specific citations for the 'global economic threat' claim in the first sentence; current [T0_C1] refers to One
+        Health but not economic status.
+      - Replace general '[Agreement]' placeholders with specific IDs such as [T1_new_7] or [T2_new_7] to verify the 'insufficient
+        surveillance' claim.
+      - Explicitly cite [T1_C3] when mentioning 'environmental resistance factories' in the final paragraph to ensure the
+        uncertainty is traceable.
+      - Link the 'militarized rationing' vs 'humanitarian right' debate in paragraph three to [T2_new_14] and [T0_C5] more
+        granularly to support the 'humanitarian delusion' quote.
+    type: synthesis
+  gaps_identified:
+  - The narrative characterizes AMR as a "global economic threat," but the source claims [T0_C1] only discuss it as a health
+    framework, not specifically in economic terms.
+  - The assertion that experts "largely agree that current surveillance of the global resistome is insufficient" lacks a specific
+    source ID and uses a general [Agreement] placeholder.
+  - The narrative uses evaluative and dramatic language ("profound ideological divide," "vocal faction," "clash most sharply")
+    which violates the required neutral facilitator posture.
+  - The term "Marshall Plan" used to describe WASH infrastructure is not present in the source data [T1_new_7, T2_new_7].
+  - The claim that "uncertainties remain regarding the scalability of phage banks" and "long-term evolutionary impact of CRISPR"
+    is not explicitly stated in the provided source claims, though [T1_C3] mentions environmental uncertainties.
+  - The conclusion frames the situation as a choice between "total auditing" or "radical decentralization," which acts as
+    an editorialized ultimatum rather than a neutral summary of options.
+  - The narrative labels WASH infrastructure as a "primary preventative necessity," which shifts from an expert proposal [T1_new_7]
+    to a narrative recommendation.
+  retrieval_queries:
+  - AMR global economic threat evidence
+  - insufficient surveillance global resistome agreement
+  - neutral phrasing for expert disagreement and ideological divide
+  - WASH infrastructure Marshall Plan reference
+  - uncertainties phage bank scalability CRISPR evolutionary impact
+  - neutral summary of supply chain auditing vs decentralization
+  - WASH infrastructure as primary preventative strategy
+  retrieved_items:
+  - content: To look at a map of global antimicrobial resistance is to look at a map of human displacement, broken promises,
+      and the quiet decay of infrastructure. My colleagues in the academy often approach AMR as a sequence of genetic mutations—a
+      fascinating puzzle of horizontal gene transfer and enzymatic degradation. But from where I stand, having spent two decades
+      watching life-saving medicines vanish into the black holes of conflict zones and abandoned clinics, AMR is not a laboratory
+      puzzle. It is a crisis of logistical inertia and moral exhaustion. If we are to combat this threat, we must first strip
+      away the "romanticism" that has plagued global health for thirty years. We act as if a new blockbuster antibiotic will
+      be a silver bullet, ignoring the reality that even the most potent carbapenem is useless if it sits in a shipping container
+      at a port blocked by a civil war, or if it is dispensed by a street vendor in a country where diagnostic labs are literal
+      shells of buildings.
+    relevance_score: 0.588313102722168
+    source_id: expert_03
+    source_type: response_chunk
+  - content: The opportunity lies in a return to the light. We must foster a global network of localized health hubs that
+      share knowledge freely, rather than guarding it behind patents. We must see AMR as a symptom of a planet out of balance.
+      To heal the resistance, we must first heal the relationship between the healer, the patient, and the earth that sustains
+      them both. This is the only path to a sovereignty that lasts.
+    relevance_score: 0.5599040389060974
+    source_id: expert_04
+    source_type: response_chunk
+  - content: We must stop incentivizing "newness" and start incentivizing "stewardship and precision." This requires a shift
+      in our intellectual property models toward the "open-source" framework I championed years ago. Data on the movement
+      of the global resistome must be a common treasury, not a proprietary secret. I recognize that my perspective may be
+      seen as fatalistic. To some, prioritizing long-term evolutionary stability over the immediate development of stop-gap
+      drugs seems cold. It is true that my focus remains on the structural integrity of the human-bacterial interface rather
+      than the immediate, messy fluctuations of clinical demand. There is a risk that such "high-craft" solutions—tailored
+      phage therapies or CRISPR interventions—are currently too expensive for the Global South, where the burden of AMR is
+      heaviest. Yet, if we continue to export the failed model of broad-spectrum reliance to these regions, we are not providing
+      a cure; we are exporting a catastrophe. We must have the courage to enter the "Hermit’s phase" of this crisis—to pull
+      back, observe the fundamental mechanisms of gene flow, and rebuild our infrastructure from the microscopic level upward.
+    relevance_score: 0.5528819561004639
+    source_id: expert_07
+    source_type: response_chunk
+  - content: My research into "Economic Leakage" in manufacturing hubs confirms that the proliferation of sub-standard and
+      falsified (SF) medicines is not a peripheral issue—it is a primary driver of AMR. First, we must prioritize the **hardening
+      of diagnostic and logistical infrastructure at the point of care.** We cannot expect a clinician in a resource-constrained
+      setting to practice "stewardship" if they lack the hardware to differentiate between a viral and bacterial infection.
+      We need a massive, Chariot-led drive to deploy rapid, ruggedized diagnostic tools that function in the heat and dust,
+      not just in Swiss labs. Furthermore, we must implement blockchain-enabled batch tracking from the synthesis plant to
+      the rural dispensary. If we cannot verify the chemical integrity of the material flow, we have no right to call it a
+      healthcare system. We need to eliminate the "dead zones" in the supply chain where moisture and heat turn life-saving
+      chemistry into metabolic training tools for bacteria. Second, we must execute a **centralized global mandate for the
+      "Pull" model of antibiotic procurement.** The current market failure is a result of the "volume-profit" trap.
+    relevance_score: 0.5444740653038025
+    source_id: expert_06
+    source_type: response_chunk
+  - content: "It will not. It will merely buy us six months of hubris before the microbes find the workaround. The opportunity\
+      \ lies in **Ecological Engineering.** We must stop viewing AMR as a medical problem and start viewing it as a breakdown\
+      \ in planetary hygiene. This includes the 'Chariot' approach of aggressive, high-tech phage deployment and the 'Hanged\
+      \ Man' approach of withdrawing our chemical pressure to allow natural, non-resistant populations to out-compete the\
+      \ monsters we have created. We must be precise. We must be disciplined. We must be prepared to do nothing when doing\
+      \ something only feeds the fire. If we do not master this kinetic balance, the silence in our hospitals will eventually\
+      \ match the silence of the monastery—not out of peace, but out of the absence of life. \n\n[A long, rhythmic pause.]\
+      \ \n\nI await the committee’s deconstruction of these points. Let us be rigorous. We do not have the luxury of being\
+      \ wrong."
+    relevance_score: 0.5243517756462097
+    source_id: expert_08
+    source_type: response_chunk
+  - content: 'The threat of antimicrobial resistance is not merely a clinical failure; it is a structural erosion of the very
+      foundations upon which modern civilization is built. For three decades, I have watched the scaffolding of global health
+      weaken as we prioritized the fluidity of the market over the sanctity of the drug supply. We are currently living in
+      a house with a crumbling cellar, yet we continue to argue over the color of the curtains. To combat AMR, we must move
+      beyond the "soft law" of voluntary guidelines and non-binding memoranda. My experience in 2012 taught me a bitter lesson:
+      diplomatic consensus is often a phantom, a Moon-lit illusion that masks a total lack of domestic enforcement. We need
+      a **Global Convention on Antimicrobial Stewardship**, a legally binding "Geneva Convention" for the microbial age. The
+      first pillar of this strategy must be **Mandatory Trans-border Pharmaceutical Tracking**. During the 1990s, I drafted
+      the precursors to these frameworks, but they lacked the "teeth" of international enforcement. We must establish a centralized,
+      blockchain-verified registry for every kilogram of "critically important" antibiotics from manufacture to point-of-sale.'
+    relevance_score: 0.5161019563674927
+    source_id: expert_01
+    source_type: response_chunk
+  - content: 'The current discourse on Antimicrobial Resistance (AMR) is terminally ill with optimism. Most Delphi participants
+      will likely advocate for "Moonshot" R&D initiatives or "One Health" public awareness posters. This is a waste of bandwidth.
+      I have spent twenty-two years watching the physical machinery of biosecurity grind to a halt because we treat antibiotics
+      like consumer commodities rather than finite national security assets. My stance is clinical: We have entered an era
+      of permanent scarcity. The "Ace of Pentacles" of the early 2000s—the promise of a new golden age of drug discovery—has
+      been squandered by venture capital ghouls and pharmaceutical boards who liquidated their antibiotic divisions because
+      the ROI didn''t match the margins of lifestyle drugs. To prioritize "new drug discovery" now is to chase a ghost.'
+    relevance_score: 0.4910500645637512
+    source_id: expert_05
+    source_type: response_chunk
+  - content: Second, we must shift our capital investment away from the "magic bullet" of drug discovery and toward the **Material
+      Infrastructure of the Global South**. Through the lens of the Queen of Pentacles, I argue that the most effective antimicrobial
+      "technology" ever invented is not a new carbapenem, but a functioning sewage system and a secure supply of clean water.
+      In the Lake Victoria basin, I observed that high-risk behaviors—such as the over-the-counter purchase of unregulated
+      antibiotics—are driven by the material reality of resource scarcity. When a mother cannot afford to take three days
+      off work for a sick child and lacks access to clean water to prevent reinfection, the "quick fix" of a broad-spectrum
+      antibiotic is a rational, albeit tragic, choice. We cannot "educate" people out of poverty-driven behaviors; we must
+      build the infrastructure that makes those behaviors unnecessary. Third, we must integrate **Indigenous and Traditional
+      Knowledge Systems** into our surveillance and response frameworks.
+    relevance_score: 0.47170886397361755
+    source_id: expert_02
+    source_type: response_chunk
+  step_number: 0
+  timestamp: '2026-02-22T21:17:17.026031'
+total_steps: 3
+trajectory_id: traj_01

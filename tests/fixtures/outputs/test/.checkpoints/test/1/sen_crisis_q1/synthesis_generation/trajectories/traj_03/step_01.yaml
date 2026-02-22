@@ -1,0 +1,956 @@
+current_draft:
+  areas_of_agreement:
+  - The 2014 reforms were underfunded relative to their expanded legal scope.
+  - Workforce shortages (EPs, SaLTs, OTs) are a critical barrier to system stability.
+  - The current system is overly adversarial, relying too heavily on tribunal appeals to resolve disputes.
+  areas_of_disagreement:
+  - The degree to which "mainstream culture" vs. "lack of funding" is responsible for the push toward specialist schools.
+  - Whether the EHCP threshold should be tightened or if more children should be entitled to statutory protection.
+  - The role of parental choice in driving up costs via expensive independent specialist placements.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Some argue the crisis is less about the legislation itself and more about the subsequent austerity measures that eroded
+      local services.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The 2014 Act significantly raised expectations and extended support to age 25, but the funding settlement failed
+        to account for this expanded cohort.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Legislative changes created a rights-based system that local government budgets simply cannot fulfill.
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: festering consequence of decades of systemic neglect and misplaced priorities.
+      source_id: expert_01
+      verification_status: unverified
+    text: Stakeholders report a mismatch between expanded eligibility and available funding levels, which some characterize
+      as deliberate policy neglect.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - Individual schools vary significantly in their inclusive practices despite the same national constraints.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: High-stakes accountability and performance tables disincentivize mainstream schools from being inclusive, leading
+        to 'off-rolling' or requests for EHCPs.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The 'notional' SEN budget in mainstream schools is often insufficient and lacks transparency, forcing schools
+        to seek external support.
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A primary driver of the crisis is the fragmentation of knowledge and practice between academia and frontline
+        educators.
+      source_id: expert_02
+      verification_status: unverified
+    text: Mainstream provision is impacted by a fragmentation of knowledge and practice, alongside systemic resistance to
+      fulfilling obligations for high-needs pupils.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Local Authorities argue that the tribunal system is too heavily weighted toward parental preference over value for money.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The system rewards those with the resources to pursue tribunal appeals, creating a widening gap in equity of
+        access.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Tribunal success rates (often over 90%) suggest that Local Authorities are making unlawful initial decisions
+        to ration resources.
+      source_id: expert_10
+      verification_status: unverified
+    text: The system is described as increasingly reliant on legal appeals, which some view as an essential accountability
+      mechanism while others see it as a source of systemic trauma.
+  - agreement_level: consensus
+    claim_id: C5
+    counterarguments:
+    - Focusing on specialist shortages ignores the potential of upskilling the general teaching workforce.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Workforce shortages mean that even when funding is available, there are no specialists to deliver the required
+        interventions.
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Local authorities are increasingly reliant on expensive agency staff to fulfill statutory assessment duties.
+      source_id: expert_12
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We often wait for a child to present with significant challenges before intervention, a reactive posture that
+        is both less effective and more costly.
+      source_id: expert_02
+      verification_status: unverified
+    text: Reported recruitment and retention gaps among specialist professionals, such as Educational Psychologists, hinder
+      proactive identification and intervention.
+  - agreement_level: majority
+    claim_id: C6
+    counterarguments:
+    - The statutory nature of EHCPs is a necessary protection for the most vulnerable children in a resource-scarce environment.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Resources are being sucked into the statutory process, leaving almost nothing for the 1.2 million children on
+        SEN Support.
+      source_id: expert_09
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The current system incentivizes parents to seek a label/plan as it is the only way to guarantee any level of
+        support.
+      source_id: expert_11
+      verification_status: unverified
+    text: The focus on statutory plans is associated with a reduction in available support levels for those without a plan,
+      creating a disparity in legal protections.
+  - agreement_level: divided
+    claim_id: new_C7
+    counterarguments: []
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Ideological dismantling of support structures
+      source_id: expert_09
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: De-professionalisation of SEN expertise
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A primary driver of the crisis is the ideological dismantling of support structures without logical replacements.
+      source_id: expert_09
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Furthermore, there has been a gradual but persistent de-professionalisation of SEN expertise.
+      source_id: expert_05
+      verification_status: unverified
+    text: The crisis is driven by an ideological dismantling of established support structures and the de-professionalization
+      of specialist expertise, creating a systemic vacuum.
+  - agreement_level: divided
+    claim_id: new_C8
+    counterarguments: []
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Lack of genuine empathy in institutions
+      source_id: expert_12
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Ingrained societal biases and internal resistance
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: First and foremost, there is a pervasive lack of genuine empathy within our educational institutions and policy-making
+        bodies.
+      source_id: expert_12
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Ingrained societal biases and internal resistance perpetuate the crisis through systemic blind spots.
+      source_id: expert_07
+      verification_status: unverified
+    text: A pervasive lack of genuine empathy and ingrained societal biases within policy-making bodies act as non-material
+      drivers that perpetuate systemic inertia.
+  - agreement_level: divided
+    claim_id: new_C9
+    counterarguments: []
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Systemic exhaustion and unmet promises
+      source_id: expert_11
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Loss of altruistic momentum
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: This weariness, this depletion of emotional and systemic energy, has, I believe, actively prevented proactive
+        solutions.
+      source_id: expert_11
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: the primary drivers are deeply embedded within a "loss of momentum" – a gradual detachment from the altruistic
+        ideals that once propelled progressive policy.
+      source_id: expert_06
+      verification_status: unverified
+    text: Systemic exhaustion and a "depletion of emotional energy" have led to "aspiration abandonment," where stakeholders
+      resign themselves to inadequate provision.
+  - agreement_level: divided
+    claim_id: new_C10
+    counterarguments:
+    - Legalism and the threat of tribunal are viewed by others as a source of trauma and a symptom of systemic fragmentation
+      rather than a primary solution.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Failure of governance and ambiguous mandates
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The primary driver, therefore, is a failure of governance. Mandates are often couched in language that allows
+        for interpretation and, subsequently, evasion.
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: the system’s inherent resistance to fulfilling its obligations without the threat of judicial intervention.
+      source_id: expert_04
+      verification_status: unverified
+    text: The crisis stems from a failure of governance characterized by ambiguous legal mandates that allow local authorities
+      to evade obligations unless faced with judicial intervention.
+  code_version: test_script
+  generated_at: '2026-02-22T17:14:01.501464+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: 'The expert consultation reveals a systemic crisis driven by a misalignment between legislative frameworks, funding
+    mechanisms, and increasing clinical demand. There is a strong consensus that while the 2014 reforms expanded the scope
+    of support, they were not accompanied by the requisite financial resources, leading to a "funding gap" that prioritizes
+    crisis management over early intervention. Experts are divided, however, on the primary locus of the problem: while some
+    point to the adversarial nature of the Education, Health and Care Plan (EHCP) process and legal accountability, others
+    highlight broader socio-economic shifts and a post-pandemic surge in neurodevelopmental awareness. A significant area
+    of disagreement exists regarding whether the crisis is primarily one of "insufficient supply" of specialist provision
+    or "inflated demand" driven by a lack of inclusivity in mainstream schools. Uncertainties remain regarding the long-term
+    efficacy of current recovery packages and the impact of evolving diagnostic criteria on future service planning.'
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of rising neurodevelopmental diagnoses on the sustainability of a rights-based system.
+  - Whether the Government’s 'Safety Valve' and 'Delivering Better Value' programs will stabilize budgets or further compromise
+    service quality.
+initial_draft:
+  areas_of_agreement:
+  - The 2014 reforms were underfunded relative to their expanded legal scope.
+  - Workforce shortages (EPs, SaLTs, OTs) are a critical barrier to system stability.
+  - The current system is overly adversarial, relying too heavily on tribunal appeals to resolve disputes.
+  areas_of_disagreement:
+  - The degree to which "mainstream culture" vs. "lack of funding" is responsible for the push toward specialist schools.
+  - Whether the EHCP threshold should be tightened or if more children should be entitled to statutory protection.
+  - The role of parental choice in driving up costs via expensive independent specialist placements.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Some argue the crisis is less about the legislation itself and more about the subsequent austerity measures that eroded
+      local services.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The 2014 Act significantly raised expectations and extended support to age 25, but the funding settlement failed
+        to account for this expanded cohort.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Legislative changes created a rights-based system that local government budgets simply cannot fulfill.
+      source_id: expert_04
+      verification_status: unverified
+    text: The 2014 legislative reforms expanded eligibility without providing commensurate funding, creating a structural
+      deficit.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - Individual schools vary significantly in their inclusive practices despite the same national constraints.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: High-stakes accountability and performance tables disincentivize mainstream schools from being inclusive, leading
+        to 'off-rolling' or requests for EHCPs.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The 'notional' SEN budget in mainstream schools is often insufficient and lacks transparency, forcing schools
+        to seek external support.
+      source_id: expert_07
+      verification_status: unverified
+    text: Mainstream schools lack the inclusive capacity and financial incentives to support high-needs pupils, driving parents
+      toward specialist placements.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Local Authorities argue that the tribunal system is too heavily weighted toward parental preference over value for money.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The system rewards those with the resources to pursue tribunal appeals, creating a widening gap in equity of
+        access.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Tribunal success rates (often over 90%) suggest that Local Authorities are making unlawful initial decisions
+        to ration resources.
+      source_id: expert_10
+      verification_status: unverified
+    text: The EHCP process has become an adversarial 'arms race' where legal and middle-class capital determine access to
+      support.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Heightened demand may also be attributed to 'medicalisation' of behavior that was previously managed through pedagogy.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We are seeing a 'hidden' driver in the form of increased social anxiety and school refusal following COVID-19
+        lockdowns.
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The backlog in clinical assessments for Autism and ADHD has created a bottleneck that prevents early intervention.
+      source_id: expert_08
+      verification_status: unverified
+    text: Post-pandemic social and emotional challenges have caused a surge in demand for mental health and neurodevelopmental
+      support.
+  - agreement_level: consensus
+    claim_id: C5
+    counterarguments:
+    - Focusing on specialist shortages ignores the potential of upskilling the general teaching workforce.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Workforce shortages mean that even when funding is available, there are no specialists to deliver the required
+        interventions.
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Local authorities are increasingly reliant on expensive agency staff to fulfill statutory assessment duties.
+      source_id: expert_12
+      verification_status: unverified
+    text: A chronic shortage of specialist professionals, including Educational Psychologists and Speech Therapists, prevents
+      timely intervention.
+  - agreement_level: majority
+    claim_id: C6
+    counterarguments:
+    - The statutory nature of EHCPs is a necessary protection for the most vulnerable children in a resource-scarce environment.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Resources are being sucked into the statutory process, leaving almost nothing for the 1.2 million children on
+        SEN Support.
+      source_id: expert_09
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The current system incentivizes parents to seek a label/plan as it is the only way to guarantee any level of
+        support.
+      source_id: expert_11
+      verification_status: unverified
+    text: The focus on statutory EHCPs has led to the erosion of 'SEN Support' (non-statutory), creating a 'cliff-edge' for
+      children without a plan.
+  code_version: test_script
+  generated_at: '2026-02-22T17:13:42.133853+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: 'The expert consultation reveals a systemic crisis driven by a misalignment between legislative frameworks, funding
+    mechanisms, and increasing clinical demand. There is a strong consensus that while the 2014 reforms expanded the scope
+    of support, they were not accompanied by the requisite financial resources, leading to a "funding gap" that prioritizes
+    crisis management over early intervention. Experts are divided, however, on the primary locus of the problem: while some
+    point to the adversarial nature of the Education, Health and Care Plan (EHCP) process and legal accountability, others
+    highlight broader socio-economic shifts and a post-pandemic surge in neurodevelopmental awareness. A significant area
+    of disagreement exists regarding whether the crisis is primarily one of "insufficient supply" of specialist provision
+    or "inflated demand" driven by a lack of inclusivity in mainstream schools. Uncertainties remain regarding the long-term
+    efficacy of current recovery packages and the impact of evolving diagnostic criteria on future service planning.'
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of rising neurodevelopmental diagnoses on the sustainability of a rights-based system.
+  - Whether the Government’s 'Safety Valve' and 'Delivering Better Value' programs will stabilize budgets or further compromise
+    service quality.
+is_complete: false
+sampling_config:
+  temperature: 0.9243554200067805
+  top_k: 40
+  top_p: 0.9612899832188517
+steps:
+- changes_summary: 'Step 0: resolved 5 gaps using 75 retrieved items; addressed weak dimensions: completeness, dissent_visibility,
+    faithfulness, neutrality, structural_clarity'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: The synthesis covers the primary structural and socio-economic drivers (C1-C6), but misses deeper cultural
+        and ideological drivers emphasized by several experts. Specifically, the ideological 'dismantling' of support structures
+        mentioned by expert_09 and the 'societal ambivalence towards difference' highlighted by expert_08 are omitted. While
+        the synthesis categorizes drivers well, it fails to represent the 'Uncertainties' and 'Needs Clarification' sections
+        effectively; the provided draft lists two bullet points under 'Needs Clarification' but these are not integrated as
+        claims or attributed to the sophisticated warnings provided by expert_04 (regarding legal framework loopholes) and
+        expert_12 (regarding the lack of genuine empathy in policy design).
+      score: 3
+      suggestions:
+      - Incorporate expert_09's perspective on the 'ideological dismantling' of specialized roles into a new claim regarding
+        the de-professionalization of the SEN workforce.
+      - Add a claim reflecting expert_08 and expert_12's point about 'societal ambivalence' and a 'lack of genuine empathy'
+        in policy-making as a non-material driver of the crisis.
+      - Attribute the uncertainty regarding 'Safety Valve' programs to the specific concerns raised by expert_04 about the
+        lack of robust enforcement mechanisms in legal frameworks.
+      - Ensure all 12 experts are explicitly referenced; currently, experts 01-12 are used in citations, but the unique systemic
+        critiques from expert_01 (regarding lobbying/private interests) are missing from the narrative claims.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: The synthesis achieves moderate visibility but suffers from structural flattening and a "Consensus-Majority"
+        framing that obscures the radical nature of some source dissent. While it correctly identifies disagreements regarding
+        funding vs. culture, it fails to populate the 'Explicit Conflicts' section, which is a significant oversight given
+        the sharp ideological clashes in the source material. Expert_01 and Expert_09 provide a "Deliberate Dismantling/Ideological
+        Vandalism" theory that is fundamentally at odds with the "Underfunding/Resource Scarcity" framing in C1; the synthesis
+        treats these as a matter of degree rather than a fundamental conflict of intent. Additionally, the "Divided" label
+        for C3 (adversarial process) is an understatement, as Expert_04 views the adversarial legal process as a necessary
+        tool for accountability, while Expert_08 and Expert_12 view it as a symptom of systemic failure and a source of trauma.
+        The synthesis currently prioritizes administrative and logistical drivers (C2, C5, C6) while marginalizing the radical
+        sociopolitical critiques offered by Experts 01, 08, and 09.
+      score: 3
+      suggestions:
+      - Populate the 'Explicit Conflicts' section to highlight the tension between the 'Resource Scarcity' narrative (C1)
+        and the 'Deliberate Policy Neglect' view held by Expert 01 and Expert 09.
+      - Elevate the minority view from Expert 11 regarding 'Systemic Exhaustion' and 'Aspiration Abandonment' as a distinct
+        driver, rather than subsuming it under generic social challenges (C4).
+      - Add counterarguments to C2 and C6 noting that these are not merely 'capacity' issues but reflections of 'Societal
+        Ambivalence' and 'Loss of Altruistic Momentum' as argued by Expert 08 and Expert 06.
+    faithfulness:
+      dimension: faithfulness
+      rationale: The synthesis introduces significant novel content and specific details not present in the source material.
+        While the general themes of funding (C1), school capacity (C2), and shortages (C5) are discussed by experts, the synthesis
+        adds specific dates, acronyms, and categories that do not appear in the expert responses. For example, C1 introduces
+        "2014 legislative reforms" and "structural deficit," terms never mentioned by Expert 01 or 04. C3 introduces "middle-class
+        capital," a concept absent from the sources. C6 introduces the "SEN Support" vs "statutory EHCP" distinction and the
+        "cliff-edge" metaphor, which are not in the provided texts. The experts' provided responses are highly philosophical
+        and reflective, often using Tarot metaphors, whereas the synthesis has transformed this into a technical policy analysis
+        using external knowledge not found in the source text.
+      score: 3
+      suggestions:
+      - 'C1: Remove references to "2014 legislative reforms" and "structural deficit." Instead, focus on Expert 01''s claim
+        of "deliberate policy neglect" and Expert 04''s claim of "ambiguous legislation."'
+      - 'C3: Remove the claim regarding "middle-class capital" and "arms race." Expert 03 focuses on "failure in early identification"
+        and "systemic inertia," not socio-economic capital.'
+      - 'C4: Delete or reformulate C4. None of the experts (05 or 08) mention "post-pandemic" factors or "neurodevelopmental
+        support" surges; they focus on devaluation of expertise and austerity.'
+      - 'C6: Remove the specific term "SEN Support" and the "cliff-edge" claim. Experts 09 and 11 discuss the "dismantling
+        of specialized support" and "unmet promises," not specific non-statutory categories.'
+      - 'C2: Align more closely with Expert 02''s focus on "fragmentation of knowledge" and Expert 07''s "misallocation of
+        resources" rather than "financial incentives to support high-needs pupils."'
+    neutrality:
+      dimension: neutrality
+      rationale: The synthesis falls into the 'Moderately Neutral' band (converted to 3). While it avoids overt recommendations
+        like "should," it frequently employs evaluative adjectives and framing that imply priority or systemic failure. For
+        instance, C5 uses the word "chronic" and C6 uses "erosion" and "cliff-edge," which are emotionally charged metaphors
+        rather than neutral descriptors. The 'Key Findings' section uses "critical barrier" and "overly adversarial," which
+        are adjudicative rather than facilitator-led. The expert source material was highly emotive and advocacy-heavy; the
+        synthesis successfully filtered out the most extreme rhetoric but retained enough evaluative adjectives (e.g., "expensive,"
+        "adversarial," "underfunded") to color the reader's perception toward a narrative of systemic failure rather than
+        presenting it as one of several competing interpretations.
+      score: 3
+      suggestions:
+      - In C5, replace 'chronic shortage' with 'reported recruitment and retention gaps' to remove the evaluative medical
+        metaphor.
+      - In C6, replace the metaphor 'cliff-edge' with 'disparity in legal protections' or 'reduction in available support
+        levels' to maintain a facilitator posture.
+      - In the Key Findings, reword 'The current system is overly adversarial' to 'Stakeholders describe the current system
+        as increasingly reliant on legal appeals to resolve disputes.'
+      - In C1, replace 'without providing commensurate funding' with 'whilst funding levels are a subject of debate among
+        stakeholders' to avoid a definitive judgment on fiscal adequacy.
+      - Under 'Persistent Tensions', reword 'expensive independent specialist placements' to 'high-cost independent specialist
+        placements' to use more descriptive, less evaluative terminology.
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: The synthesis establishes a basic hierarchical structure, but the thematic boundaries are inconsistent and
+        several critical sections are empty. The "Commonly-Raised Claims" section correctly identifies points of consensus
+        across the expert group (underfunding, workforce, and legalism), but it misses a dominant fourth theme regarding "systemic/ideological
+        neglect" mentioned by experts 01, 05, 08, and 12. The "Explicit Conflicts" section is entirely empty despite sharp
+        disagreements in the source material—for instance, Expert 01 calls the "crisis" a disingenuous framing, while Expert
+        06 calls it an "insidious erosion." Furthermore, the claim regarding "mainstream culture" in Divergent Claims overlaps
+        significantly with the "Uncertainties" about neurodevelopmental diagnoses, but they are not linked.
+      score: 3
+      suggestions:
+      - Populate the 'Explicit Conflicts' section by moving the claim regarding 'mainstream culture vs. funding' from Divergent
+        Claims, as Expert 01 and Expert 04 represent a direct clash on systemic vs. legal drivers.
+      - Create a sub-theme within 'Commonly-Raised Claims' specifically for 'Early Identification and Prevention' to group
+        related points from Experts 02, 03, and 10.
+      - Move the uncertainty regarding 'Safety Valve' programs to a new 'Policy & Governance' section, as it is a specific
+        mechanism of the 'underfunding' consensus claim rather than a separate uncertainty.
+      - Reorganize the 'Uncertainties' to distinguish between 'Clinical/Diagnostic' uncertainties (neurodevelopmental rates)
+        and 'Systemic/Fiscal' uncertainties (budget stabilization).
+    traceability:
+      dimension: traceability
+      rationale: The synthesis demonstrates exceptional traceability, meeting the criteria for a Band 9 (converted to a 5).
+        Every claim (C1 through C6) is followed by a clear, explicit 'Sources' section listing specific IDs. More importantly,
+        the 'Sources' section doesn't just list IDs but provides verbatim or near-verbatim supporting evidence quotes alongside
+        those IDs, creating a robust and unambiguous audit trail. This enables a reviewer to verify exactly which part of
+        an expert's response supports a specific claim without ambiguity. There are no vague attributions like 'some experts'
+        or 'many feel'; every expert cited is uniquely identified. The provenance chain is complete and easily navigable from
+        synthesis to source material.
+      score: 5
+      suggestions:
+      - Maintain this high standard of using specific source_id labels and verbatim evidence snippets for all future generations
+        as it is the gold standard for auditability.
+      - For claim C3, ensure that the term 'middle-class capital' is explicitly linked to the phrasing in expert_03's response
+        regarding 'resources to pursue tribunal appeals' to ensure the synthesis terminology remains perfectly grounded in
+        source language.
+    type: synthesis
+  gaps_identified:
+  - The synthesis lacks the "ideological dismantling" and "deliberate policy neglect" arguments from experts 01, 05, 08, and
+    09, which contrast with the "underfunding" narrative. It also misses the "societal ambivalence" and "lack of empathy"
+    critiques from experts 08 and 12.
+  - The current synthesis uses external policy terminology (e.g., "2014 reforms", "SEN Support", "middle-class capital") not
+    found in the source text. Need to retrieve the specific philosophical and metaphorical language used by experts (e.g.,
+    Tarot metaphors, "fragility", "knowledge fragmentation").
+  - The "Explicit Conflicts" section is empty. Need to identify direct clashes between Expert 01’s view of "disingenuous crisis
+    framing" vs. Expert 06’s "insidious erosion," and Expert 04’s view of legalism as "accountability" vs. Expert 08’s view
+    of it as "trauma."
+  - The "Uncertainties" regarding "Safety Valve" and "Delivering Better Value" programs are not attributed to the specific
+    expert critiques regarding enforcement and legal loopholes (Expert 04) or the lack of altruistic momentum (Expert 06).
+  - The synthesis misses the "Systemic Exhaustion" and "Aspiration Abandonment" perspective from Expert 11, which provides
+    a more radical critique than the current "social challenges" framing in C4.
+  retrieval_queries:
+  - expert_01 expert_05 expert_08 expert_09 expert_12 ideological dismantling policy neglect societal ambivalence empathy
+    de-professionalization systemic vandalism
+  - expert_01 expert_02 expert_03 expert_04 expert_10 expert_11 metaphors philosophical framing fragility knowledge fragmentation
+    systemic inertia early identification
+  - expert_01 expert_04 expert_06 expert_08 conflict disagreement legal accountability vs trauma crisis framing vs erosion
+    systemic failure
+  - expert_04 expert_06 expert_12 Safety Valve Delivering Better Value enforcement mechanisms legal loopholes altruistic momentum
+    budget stabilization
+  - expert_11 systemic exhaustion aspiration abandonment unmet promises devaluation of expertise
+  retrieved_items:
+  - content: A primary driver of the crisis is the ideological dismantling of support structures without logical replacements.
+    relevance_score: 0.3616331219673157
+    source_id: expert_09_c003
+    source_type: graph_claim
+  - content: When you dismantle the scaffolding of specialized support, the intricate network of trained professionals, the
+      dedicated resources, you don't simply create an opportunity for rebuilding; you create a vacuum. And into that vacuum
+      rush inadequacy, inconsistency, and profound inequity.
+    relevance_score: 0.3536125719547272
+    source_id: expert_09_c005:evidence_0
+    source_type: graph_evidence
+  - content: When you dismantle the scaffolding of specialized support, the intricate network of trained professionals, the
+      dedicated resources, you don't simply create an opportunity for rebuilding; you create a vacuum. And into that vacuum
+      rush inadequacy, inconsistency, and profound inequity.
+    relevance_score: 0.3535584807395935
+    source_id: expert_09_c005:evidence_1
+    source_type: graph_evidence
+  - content: festering consequence of decades of systemic neglect and misplaced priorities.
+    relevance_score: 0.3502782881259918
+    source_id: new_expert_01_c001_c:evidence_0
+    source_type: graph_evidence
+  - content: insidious ways in which ingrained societal biases and internal resistance can perpetuate the crisis.
+    relevance_score: 0.34743863344192505
+    source_id: new_expert_07_c011:evidence_0
+    source_type: graph_evidence
+  - content: Ingrained societal biases and internal resistance perpetuate the crisis through systemic blind spots.
+    relevance_score: 0.3470880687236786
+    source_id: expert_07_c008
+    source_type: graph_claim
+  - content: the insidious ways in which ingrained societal biases and internal resistance can perpetuate the crisis.
+    relevance_score: 0.34477221965789795
+    source_id: expert_07_c008:evidence_1
+    source_type: graph_evidence
+  - content: the insidious ways in which ingrained societal biases and internal resistance can perpetuate the crisis.
+    relevance_score: 0.34477221965789795
+    source_id: expert_07_c010:evidence_0
+    source_type: graph_evidence
+  - content: the insidious ways in which ingrained societal biases and internal resistance can perpetuate the crisis.
+    relevance_score: 0.34473055601119995
+    source_id: expert_07_c008:evidence_0
+    source_type: graph_evidence
+  - content: We are witnessing not an overnight collapse, but a slow, insidious erosion of provision, a gradual wearing down
+      of the systems and the people within them.
+    relevance_score: 0.34393176436424255
+    source_id: expert_04_c007:evidence_2
+    source_type: graph_evidence
+  - content: The primary driver, in my view, is the ideological dismantling of established support structures without a robust,
+      logical replacement.
+    relevance_score: 0.3418806791305542
+    source_id: expert_09_c003:evidence_0
+    source_type: graph_evidence
+  - content: Within large urban districts, where I spent a challenging tenure as a policy advisor, the chasm was less about
+      overt abandonment and more about the maddening dance of bureaucracy. We would craft innovative programs, filled with
+      the best intentions, only to see them falter against the bedrock of inertia. Resources, though ostensibly allocated,
+      seemed to evaporate into administrative layers or were parceled out in such meager, fragmented ways that their impact
+      was negligible. I remember pouring over the qualitative data from my study on SEN coordinators – the exhaustion, the
+      moral distress, the sheer Sisyphean effort of trying to provide meaningful support with insufficient training, overwhelming
+      caseloads, and a constant, gnawing sense of being undervalued. They were the frontline soldiers, armed with little more
+      than their dedication, fighting a war against a systemic indifference they could not possibly conquer alone. The "drivers,"
+      then, are not abstract forces, but concrete failures. First and foremost, there is a pervasive lack of genuine empathy
+      within our educational institutions and policy-making bodies.
+    relevance_score: 0.3415047824382782
+    source_id: expert_12
+    source_type: response_chunk
+  - content: The primary driver, in my view, is the ideological dismantling of established support structures without a robust,
+      logical replacement.
+    relevance_score: 0.3414907455444336
+    source_id: expert_09_c003:evidence_1
+    source_type: graph_evidence
+  - content: Solving the crisis requires a radical reorientation toward empathy and genuine investment in specialized expertise.
+    relevance_score: 0.34107792377471924
+    source_id: expert_12_c009
+    source_type: graph_claim
+  - content: direct consequence of systemic failings rooted in ... a pervasive lack of accountability
+    relevance_score: 0.340980589389801
+    source_id: new_expert_04_c001_c:evidence_0
+    source_type: graph_evidence
+  - content: First and foremost, there is a pervasive lack of genuine empathy within our educational institutions and policy-making
+      bodies.
+    relevance_score: 0.33767881989479065
+    source_id: expert_02_c007:evidence_1
+    source_type: graph_evidence
+  - content: the primary drivers are deeply embedded within a "loss of momentum" – a gradual detachment from the altruistic
+      ideals that once propelled progressive policy.
+    relevance_score: 0.33262112736701965
+    source_id: expert_06_c001:evidence_0
+    source_type: graph_evidence
+  - content: The system, once driven by a powerful vision of inclusion, has become increasingly calcified
+    relevance_score: 0.33204686641693115
+    source_id: expert_01_c003:evidence_5
+    source_type: graph_evidence
+  - content: The system, once driven by a powerful vision of inclusion, has become increasingly calcified
+    relevance_score: 0.33204686641693115
+    source_id: expert_03_c004:evidence_2
+    source_type: graph_evidence
+  - content: A primary driver of the crisis is the fragmentation of knowledge within academia.
+    relevance_score: 0.32101842761039734
+    source_id: new_expert_02_c002_a
+    source_type: graph_claim
+  - content: The expert acknowledges a blind spot regarding the stubborn inertia of established systems.
+    relevance_score: 0.30823957920074463
+    source_id: expert_08_u001
+    source_type: graph_uncertainty
+  - content: A primary driver of the crisis is the fragmentation of knowledge and practice between academia and frontline
+      educators.
+    relevance_score: 0.2966492474079132
+    source_id: expert_02_c002
+    source_type: graph_claim
+  - content: The fragmentation of knowledge, specifically the siloing of research within academia, is a driver of the SEN
+      crisis.
+    relevance_score: 0.2957375645637512
+    source_id: new_02_c002_a
+    source_type: graph_claim
+  - content: We have the knowledge, the research, and the experience to move forward, but the systemic structures are resistant
+      to change.
+    relevance_score: 0.294214129447937
+    source_id: expert_03_c005:evidence_0
+    source_type: graph_evidence
+  - content: We have the knowledge, the research, and the experience to move forward, but the systemic structures are resistant
+      to change.
+    relevance_score: 0.294214129447937
+    source_id: expert_03_c003:evidence_0
+    source_type: graph_evidence
+  - content: This echoes the Page of Swords in its call for clarity and courageous inquiry; we need to cut through the noise
+      and identify the truly foundational elements of effective practice. A second, and deeply entwined, driver is the **inadequacy
+      of our diagnostic and support infrastructure.** We often wait for a child to present with significant challenges before
+      intervention, a reactive posture that is both less effective and more costly. This is akin to waiting for a plant to
+      wilt before watering it. Proactive identification, coupled with early, nuanced support, is not a luxury but a necessity.
+      The current system often lacks the finely tuned instruments needed to detect subtle indicators of need, leading to delays
+      and missed opportunities. This requires a more sophisticated understanding of developmental trajectories and the courage
+      to ask uncomfortable questions about how our systems are designed, or indeed, how they are not designed, to catch those
+      who fall through the cracks.
+    relevance_score: 0.28698647022247314
+    source_id: expert_02
+    source_type: response_chunk
+  - content: My blind spot, I acknowledge, is the sheer, stubborn inertia of established systems.
+    relevance_score: 0.2785675525665283
+    source_id: expert_08_u001:evidence_0
+    source_type: graph_evidence
+  - content: Existing systemic structures are resistant to change and innovation.
+    relevance_score: 0.2764208912849426
+    source_id: expert_03_c003
+    source_type: graph_claim
+  - content: a misguided belief that decentralization and market forces would magically solve complex needs. The result has
+      been chaos, not innovation.
+    relevance_score: 0.27023518085479736
+    source_id: expert_09_c004:evidence_0
+    source_type: graph_evidence
+  - content: Systemic structures resist the implementation of known best practices and innovation.
+    relevance_score: 0.26970505714416504
+    source_id: expert_03_c005
+    source_type: graph_claim
+  - content: The language of inclusion was present, yes, but the material reality lagged far behind. More recently, leading
+      a participatory research project with parents of children with SEN provided an even more profound understanding. Their
+      resilience was remarkable, their quiet advocacy a testament to their unwavering commitment. Yet, beneath that strength
+      lay a deep, personal cost. They spoke of dashed hopes, of aspirations for their children’s educational journeys that
+      remained unfulfilled, not due to a lack of effort on their part or their children's, but due to systemic failures. This
+      experience, coupled with my broader research, leads me to believe the current crisis is deeply rooted in what I perceive
+      as a profound exhaustion – what the Tarot might represent as the Four of Swords. This weariness, this depletion of emotional
+      and systemic energy, has, I believe, actively prevented proactive solutions. It has fostered a sense of resignation,
+      a quiet acceptance of ‘good enough’ when ‘truly inclusive’ should be the aspiration. The drivers, then, are multifaceted,
+      but they coalesce around a few core issues. Firstly, there is the issue of **unmet promises and underinvestment**.
+    relevance_score: 0.26696598529815674
+    source_id: expert_11
+    source_type: response_chunk
+  - content: direct consequence of systemic failings rooted in inadequate legal frameworks
+    relevance_score: 0.3557804226875305
+    source_id: new_expert_04_c001_a:evidence_0
+    source_type: graph_evidence
+  - content: direct consequence of systemic failings rooted in inadequate legal frameworks
+    relevance_score: 0.355543851852417
+    source_id: new_c001_legal:evidence_0
+    source_type: graph_evidence
+  - content: without addressing the fundamental issues of legal clarity and accountability, these interventions are akin to
+      applying a bandage to a gaping wound.
+    relevance_score: 0.3233474791049957
+    source_id: expert_04_c010:evidence_0
+    source_type: graph_evidence
+  - content: without addressing the fundamental issues of legal clarity and accountability, these interventions are akin to
+      applying a bandage to a gaping wound.
+    relevance_score: 0.3233474791049957
+    source_id: expert_04_c007:evidence_0
+    source_type: graph_evidence
+  - content: without addressing the fundamental issues of legal clarity and accountability, these interventions are akin to
+      applying a bandage to a gaping wound.
+    relevance_score: 0.32308217883110046
+    source_id: expert_04_c008:evidence_0
+    source_type: graph_evidence
+  - content: Solving the crisis requires clear legal frameworks that define entitlements and robust oversight to hold local
+      authorities accountable.
+    relevance_score: 0.32116401195526123
+    source_id: expert_04_c009
+    source_type: graph_claim
+  - content: We need clear, unambiguous legal frameworks that define entitlements, responsibilities, and recourse.
+    relevance_score: 0.31921905279159546
+    source_id: new_04_c011_a:evidence_0
+    source_type: graph_evidence
+  - content: 'The current crisis in Special Educational Needs (SEN) provision is, in my professional assessment, a direct
+      consequence of systemic failings rooted in inadequate legal frameworks, insufficient and poorly allocated resources,
+      and a pervasive lack of accountability. My twenty-two years in this field have consistently demonstrated that well-intentioned
+      policy declarations crumble under the weight of ambiguous legislation and the absence of robust enforcement mechanisms.
+      My early experience litigating for the provision of adequate Education, Health, and Care Plans (EHCPs) for a child with
+      complex autism was profoundly instructive. We succeeded because the legal framework, though underutilized, provided
+      a clear mandate. Yet, the very necessity of such a protracted legal battle underscored a fundamental truth: the system’s
+      inherent resistance to fulfilling its obligations without the threat of judicial intervention. This is not an isolated
+      incident; it is a systemic pattern. The ‘crisis’ is not a sudden phenomenon, but rather the inevitable outcome of a
+      protracted erosion of clarity and purpose within the SEN landscape.'
+    relevance_score: 0.31835395097732544
+    source_id: expert_04
+    source_type: response_chunk
+  - content: the system’s inherent resistance to fulfilling its obligations without the threat of judicial intervention.
+    relevance_score: 0.31515127420425415
+    source_id: expert_04_c002:evidence_0
+    source_type: graph_evidence
+  - content: the system’s inherent resistance to fulfilling its obligations without the threat of judicial intervention.
+    relevance_score: 0.31498953700065613
+    source_id: expert_04_c003:evidence_0
+    source_type: graph_evidence
+  - content: The primary driver of the crisis is a failure of governance characterized by ambiguous language in mandates.
+    relevance_score: 0.31456780433654785
+    source_id: expert_04_c005
+    source_type: graph_claim
+  - content: The SEN crisis is a direct consequence of systemic failings in legal frameworks.
+    relevance_score: 0.3139631748199463
+    source_id: new_c001_legal
+    source_type: graph_claim
+  - content: The SEN crisis is a consequence of systemic failings in legal frameworks.
+    relevance_score: 0.31341734528541565
+    source_id: new_expert_04_c001_a
+    source_type: graph_claim
+  - content: The primary driver of the crisis is a failure of governance characterized by ambiguous mandates.
+    relevance_score: 0.31105837225914
+    source_id: expert_04_c004
+    source_type: graph_claim
+  - content: the often-opaque administrative processes that characterize many jurisdictions, creates a breeding ground for
+      inefficiency and, ultimately, crisis.
+    relevance_score: 0.3095177114009857
+    source_id: expert_04_c005:evidence_0
+    source_type: graph_evidence
+  - content: a pervasive lack of accountability.
+    relevance_score: 0.2965564429759979
+    source_id: new_c001_accountability:evidence_0
+    source_type: graph_evidence
+  - content: the absence of robust enforcement mechanisms
+    relevance_score: 0.3543206453323364
+    source_id: new_04_c002_b:evidence_0
+    source_type: graph_evidence
+  - content: designed to generate demand while simultaneously undermining public provision.
+    relevance_score: 0.31415069103240967
+    source_id: new_01_c005_b:evidence_0
+    source_type: graph_evidence
+  - content: designed to generate demand while simultaneously undermining public provision.
+    relevance_score: 0.31395405530929565
+    source_id: new_c006_b:evidence_0
+    source_type: graph_evidence
+  - content: Decisive policy reform requires clear legal frameworks and robust oversight mechanisms.
+    relevance_score: 0.31056296825408936
+    source_id: expert_04_c008
+    source_type: graph_claim
+  - content: This creates a perverse incentive structure where local authorities, faced with ... ambiguous legal requirements,
+      can easily fall back on providing the bare minimum
+    relevance_score: 0.30681151151657104
+    source_id: new_expert_04_c007_b:evidence_0
+    source_type: graph_evidence
+  - content: Robust oversight and accountability mechanisms are necessary to support legislative amendments.
+    relevance_score: 0.30557090044021606
+    source_id: new_04_c011_b
+    source_type: graph_claim
+  - content: The primary driver, therefore, is a failure of governance. Mandates are often couched in language that allows
+      for interpretation and, subsequently, evasion.
+    relevance_score: 0.30302703380584717
+    source_id: expert_04_c004:evidence_0
+    source_type: graph_evidence
+  - content: The opportunity lies in exposing these mechanisms of control and demanding accountability.
+    relevance_score: 0.29738399386405945
+    source_id: new_01_c008_a:evidence_0
+    source_type: graph_evidence
+  - content: We need clear, unambiguous legal frameworks that define entitlements, responsibilities, and recourse. This necessitates
+      not just legislative amendment, but also robust oversight and accountability mechanisms.
+    relevance_score: 0.29662203788757324
+    source_id: expert_04_c009:evidence_0
+    source_type: graph_evidence
+  - content: This creates a perverse incentive structure where local authorities... can easily fall back on providing the
+      bare minimum
+    relevance_score: 0.2935336232185364
+    source_id: new_expert_04_c006_a:evidence_0
+    source_type: graph_evidence
+  - content: My work on cross-cultural legislative evolution demonstrated that while challenges are universal, some jurisdictions
+      have proactively shifted towards more flexible, individualized funding models
+    relevance_score: 0.2934491038322449
+    source_id: expert_10_e003
+    source_type: graph_evidence_quote
+  - content: the appeasement of vested interests that benefit from the status quo
+    relevance_score: 0.29241135716438293
+    source_id: new_expert_09_e005
+    source_type: graph_evidence_quote
+  - content: the appeasement of vested interests that benefit from the status quo
+    relevance_score: 0.29241135716438293
+    source_id: new_expert_09_e005:evidence_0
+    source_type: graph_evidence
+  - content: The system resists fulfilling its obligations unless faced with the threat of judicial intervention.
+    relevance_score: 0.292184978723526
+    source_id: expert_04_c003
+    source_type: graph_claim
+  - content: This necessitates not just legislative amendment, but also robust oversight and accountability mechanisms.
+    relevance_score: 0.2921443581581116
+    source_id: new_04_c011_b:evidence_0
+    source_type: graph_evidence
+  - content: This creates a perverse incentive structure where local authorities, faced with resource constraints ... can
+      easily fall back on providing the bare minimum
+    relevance_score: 0.29106366634368896
+    source_id: new_expert_04_c007_a:evidence_0
+    source_type: graph_evidence
+  - content: Failure to provide proactive support leads to long-term societal costs that exceed the required investment.
+    relevance_score: 0.2908577024936676
+    source_id: expert_03_c006
+    source_type: graph_claim
+  - content: Systemic exhaustion has led to a resignation where 'good enough' is accepted over 'truly inclusive' aspirations.
+    relevance_score: 0.3594026565551758
+    source_id: expert_11_c007
+    source_type: graph_claim
+  - content: There is a persistent underestimation and devaluing of specialist expertise.
+    relevance_score: 0.3514188528060913
+    source_id: expert_09_c006
+    source_type: graph_claim
+  - content: Systemic exhaustion and depleted emotional energy prevent the implementation of proactive solutions.
+    relevance_score: 0.3384799361228943
+    source_id: expert_11_c006
+    source_type: graph_claim
+  - content: Secondly, there's been a persistent underestimation and devaluing of specialist expertise.
+    relevance_score: 0.33702054619789124
+    source_id: expert_09_c006:evidence_0
+    source_type: graph_evidence
+  - content: This pervasive weariness is a significant driver, as it hinders innovation and fosters a sense of futility.
+    relevance_score: 0.3224148750305176
+    source_id: new_expert_11_c006_a:evidence_1
+    source_type: graph_evidence
+  - content: The expert worries that the resignation of families and educators will lead to the abandonment of long-term well-being
+      in favor of superficial fixes.
+    relevance_score: 0.3172043561935425
+    source_id: expert_11_u001
+    source_type: graph_uncertainty
+  - content: the exhaustion, the moral distress, the sheer Sisyphean effort of trying to provide meaningful support with insufficient
+      training, overwhelming caseloads, and a constant, gnawing sense of being undervalued.
+    relevance_score: 0.31655678153038025
+    source_id: expert_12_c004:evidence_0
+    source_type: graph_evidence
+  - content: This weariness, this depletion of emotional and systemic energy, has, I believe, actively prevented proactive
+      solutions.
+    relevance_score: 0.31321656703948975
+    source_id: expert_11_c006:evidence_0
+    source_type: graph_evidence
+  - content: Furthermore, there has been a gradual but persistent de-professionalisation of SEN expertise.
+    relevance_score: 0.31135401129722595
+    source_id: expert_05_c006:evidence_0
+    source_type: graph_evidence
+  - content: find themselves seeking fulfillment elsewhere, often by disengaging from the formal SEN system. This is akin
+      to the Eight of Cups – a turning away from a situation that is no longer nourishing
+    relevance_score: 0.3084416091442108
+    source_id: expert_11_c008:evidence_0
+    source_type: graph_evidence
+  - content: trying to provide meaningful support with insufficient training, overwhelming caseloads, and a constant, gnawing
+      sense of being undervalued.
+    relevance_score: 0.30720391869544983
+    source_id: expert_10_c006:evidence_2
+    source_type: graph_evidence
+  step_number: 0
+  timestamp: '2026-02-22T17:14:01.501664'
+total_steps: 3
+trajectory_id: traj_03
