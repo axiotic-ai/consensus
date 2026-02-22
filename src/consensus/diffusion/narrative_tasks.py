@@ -236,7 +236,7 @@ class NarrativeMerger:
 # ---------------------------------------------------------------------------
 
 # Matches claim IDs: C1, new_C2, claim_005, merged_claim_01, etc.
-_CLAIM_ID = r"(?:(?:new_|merged_)?C\d+(?:-\w+)?|claim_\d+)"
+_CLAIM_ID = r"(?:T\d+_)?(?:(?:new_|merged_)?C\d+(?:-\w+)?|claim_\d+)"
 _CITATION_PATTERN = re.compile(
     r"\[(" + _CLAIM_ID + r"(?:,\s*" + _CLAIM_ID + r")*)\]"
 )

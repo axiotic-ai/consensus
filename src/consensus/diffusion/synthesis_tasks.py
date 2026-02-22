@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from statistics import mean, median
 from typing import Any, Sequence, Literal
 import copy
+from dataclasses import replace
 import logging
 import uuid
 
@@ -906,13 +907,15 @@ class SynthesisMerger:
         template = candidates[0].current_draft
 
         # Collect all claims, keyed by text
+        # Prefix claim IDs with trajectory index for uniqueness
         all_claims: dict[str, Claim] = {}
-        for state in candidates:
+        for traj_idx, state in enumerate(candidates):
             synthesis = state.current_draft
             for claim in synthesis.claims:
+                prefixed = replace(claim, claim_id=f"T{traj_idx}_{claim.claim_id}")
                 key = claim.text.lower().strip()[:100]
                 if key not in all_claims:
-                    all_claims[key] = claim
+                    all_claims[key] = prefixed
                 else:
                     # Merge: combine sources and counterarguments
                     existing = all_claims[key]
