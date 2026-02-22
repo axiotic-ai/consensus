@@ -32,16 +32,11 @@ from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_reso
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
+from consensus.domain.utils import get_response_text
 from consensus.summarise.template_utils import format_expert_responses
 
 logger = logging.getLogger(__name__)
 
-
-def _get_response_text(response: ExpertResponse) -> str:
-    """Extract full text from an ExpertResponse."""
-    if hasattr(response, "response"):  # ProseResponse
-        return response.response  # type: ignore
-    return "\n".join(list(response.claims) + list(response.evidence))
 
 
 def verify_graph_quotes(
@@ -66,7 +61,7 @@ def verify_graph_quotes(
     response_map: dict[str, str] = {}
     for r in responses:
         rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
-        response_map[rid] = _get_response_text(r)
+        response_map[rid] = get_response_text(r)
 
     total = 0
     verified = 0
