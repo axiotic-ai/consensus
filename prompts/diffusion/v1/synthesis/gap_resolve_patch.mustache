@@ -93,9 +93,9 @@ Produce a `<patch>` XML document that resolves the identified gaps.
   <add>
     <claim id="new_C1">
       <text>Claim text</text>
-      <sources><source id="source_id">Exact quote from source</source></sources>
+      <sources><source id="source_id">Brief reference — exact quote resolved later</source></sources>
       <counterarguments><counterargument>Dissenting view</counterargument></counterarguments>
-      <evidence><quote source="source_id">Character-for-character quote</quote></evidence>
+      <evidence><quote source="source_id">Brief reference — exact quote resolved later</quote></evidence>
     </claim>
   </add>
   <!-- MODIFY existing claims (use IDs from synthesis above) -->
@@ -122,13 +122,13 @@ Given a synthesis with claims `C001`, `C002`, `C003`:
   <add>
     <claim id="new_C1">
       <text>AI-driven assessment tools can reduce teacher workload</text>
-      <sources><source id="expert_04">automated grading reduced teacher marking time by 40% in a year-long trial</source></sources>
-      <evidence><quote source="expert_04">automated grading reduced teacher marking time by 40% in a year-long trial</quote></evidence>
+      <sources><source id="expert_04">Brief reference — exact quote resolved later</source></sources>
+      <evidence><quote source="expert_04">Brief reference — exact quote resolved later</quote></evidence>
     </claim>
   </add>
   <modify>
     <claim id="C002">
-      <add_evidence><quote source="expert_06">three separate longitudinal studies confirm improved retention rates</quote></add_evidence>
+      <add_evidence><quote source="expert_06">Brief reference — exact quote resolved later</quote></add_evidence>
       <add_counterargument>Some educators argue retention improvements may reflect test-teaching rather than genuine understanding</add_counterargument>
     </claim>
   </modify>

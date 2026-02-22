@@ -18,6 +18,7 @@ from consensus.domain.models import (
     Synthesis,
 )
 from consensus.llm.client import LLMClient
+from consensus.domain.utils import get_response_text
 from consensus.summarise.prompts import PromptRenderer
 
 logger = logging.getLogger(__name__)
@@ -25,14 +26,6 @@ logger = logging.getLogger(__name__)
 NO_EXACT_QUOTE = "NO_EXACT_QUOTE"
 
 
-def _get_response_text(response: ExpertResponse) -> str:
-    """Extract full text from a response (handles ProseResponse duck-typing)."""
-    if hasattr(response, "response"):  # ProseResponse
-        return response.response  # type: ignore[attr-defined]
-    parts = list(response.claims) + list(response.evidence)
-    if response.uncertainties:
-        parts.extend(response.uncertainties)
-    return "\n".join(parts)
 
 
 def _parse_quotes_xml(xml_text: str) -> dict[str, dict[str, str]]:
@@ -107,7 +100,7 @@ class QuoteResolver:
         response_map: dict[str, str] = {}
         for r in responses:
             rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
-            response_map[rid] = _get_response_text(r)
+            response_map[rid] = get_response_text(r)
 
         # 2. Collect all unique source_ids referenced across claims
         referenced_source_ids: set[str] = set()
