@@ -133,7 +133,7 @@ class SynthesisDraftGenerator:
         Uses XML parsing to extract structured content.
         """
         try:
-            xml_content = extract_xml_block(llm_output)
+            xml_content = extract_xml_block(llm_output, target_tag="synthesis")
             root = parse_xml(xml_content)
         except Exception as e:
             ctx = format_llm_context()

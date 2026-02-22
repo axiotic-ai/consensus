@@ -155,7 +155,7 @@ def parse_partial_resolution_xml(text: str) -> PartialResolutionResult:
     )
 
 
-def extract_xml_block(text: str) -> str:
+def extract_xml_block(text: str, *, target_tag: str | None = None) -> str:
     """Extract XML content from a text string.
 
     Handles:
@@ -172,6 +172,14 @@ def extract_xml_block(text: str) -> str:
     Raises:
         ValueError: If no XML content is found.
     """
+    # If a specific tag is requested, extract it directly
+    if target_tag:
+        pattern = rf"<{target_tag}[^>]*>.*?</{target_tag}>"
+        match = re.search(pattern, text, re.DOTALL)
+        if match:
+            return match.group(0).strip()
+        raise ValueError(f"No <{target_tag}> block found in text")
+
     # Try finding markdown code block first
     code_block_pattern = r"```xml\s*(.*?)\s*```"
     match = re.search(code_block_pattern, text, re.DOTALL | re.IGNORECASE)

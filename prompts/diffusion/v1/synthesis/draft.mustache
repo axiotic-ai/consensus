@@ -175,4 +175,20 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
 
 ⚠️ REMINDER: Every <quote> must be copied character-for-character from the expert's response. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
 
+## Guided Thinking
+
+Before writing your `<synthesis>` XML, you MUST write a `<thinking>` block containing exactly these steps:
+
+<thinking>
+STEP 1 — QUOTE BANK: For each major theme you plan to cover, locate the strongest supporting quote from the expert responses above. Copy it character-for-character. Format:
+  Theme → expert_ID: "exact substring copied from their response"
+  If no exact quote supports a theme, write: Theme → NO_EXACT_QUOTE
+
+STEP 2 — CLAIM PLAN: List 5-10 claims you will make. For each, note which quote(s) from Step 1 support it.
+
+STEP 3 — PRE-FLIGHT: For each quote in your bank, verify it appears character-for-character in the expert response above. If it doesn't match, correct it now or mark NO_EXACT_QUOTE.
+</thinking>
+
+Then write your `<synthesis>` XML. Use ONLY quotes from your verified quote bank in Step 1.
+
 Begin your synthesis (output raw XML only, starting with `<synthesis>`):**
