@@ -1,0 +1,11 @@
+timestamp: '2026-02-22T21:18:14.302539+00:00'
+method: diffusion
+question_id: antibiotic_resistance_q1
+num_responses: 8
+model: google/gemini-3-flash-preview
+graph_nodes: 192
+graph_edges: 70
+synthesis_claims: 33
+ttd_config:
+  n_initial_drafts: 3
+  n_denoise_steps: 3

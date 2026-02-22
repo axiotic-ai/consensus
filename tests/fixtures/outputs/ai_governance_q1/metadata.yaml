@@ -1,0 +1,11 @@
+timestamp: '2026-02-22T21:44:29.071791+00:00'
+method: diffusion
+question_id: ai_governance_q1
+num_responses: 8
+model: google/gemini-3-flash-preview
+graph_nodes: 167
+graph_edges: 49
+synthesis_claims: 28
+ttd_config:
+  n_initial_drafts: 3
+  n_denoise_steps: 3

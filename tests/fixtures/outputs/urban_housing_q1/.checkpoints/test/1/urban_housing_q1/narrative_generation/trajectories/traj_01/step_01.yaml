@@ -1,0 +1,143 @@
+current_draft:
+  text: |-
+    The expert consultation reveals a consensus that the global housing crisis has evolved beyond a simple supply-and-demand mismatch, with many identifying it as a failure of institutional architecture and a decoupling of housing from its social function [T1_C3, T1_new_C12]. There is broad agreement that housing has been transformed into a high-yield speculative asset class, where global capital flows drive price volatility and displacement [T0_C2, T1_C3, T2_C2]. While experts agree that restrictive zoning and fragmented regulatory frameworks contribute to sprawl and development costs [T0_C1, T1_C1], a significant debate exists regarding the nature of these systems. Some view them as fixable administrative hurdles, while others characterize the crisis as an entrenched system of extraction where resident needs are secondary to capital gains [T2_C1].
+
+    To address these challenges, a majority of experts advocate for direct public investment and the provision of social housing to serve populations ignored by the private market [T0_C3, T1_C5, T2_C5]. However, the proposed methods of delivery highlight a sharp divide. One faction proposes the professionalization of urban planning through centralized state authorities empowered to override local community-based objections to ensure logistical optimization and high-density growth [T0_C5, T0_new_C7, T1_new_C9, T2_new_C8]. Conversely, other experts argue that top-down mandates are surface-level reforms that ignore "relational density." They instead advocate for the de-commodification of land through Community Land Trusts (CLTs) and self-managed resident ecosystems to stabilize costs and protect communal mutual aid networks [T0_new_C6, T1_new_C8, T2_new_C7, T2_new_C9].
+
+    The effectiveness of market-rate interventions remains a primary point of contention. While upzoning is suggested to increase supply, critics warn that without social guardrails, it may lead to increased land speculation rather than lower costs [T1_C2, T2_C3]. Similarly, while streamlining approvals could reduce costs [T1_C6], critics worry industrial "unit" models lack human-centric durability [T1_C6]. Some propose a "Great Pause"—a five-year freeze on luxury development—to break speculative momentum and allow for the implementation of land value capture and vacancy penalties [T0_new_C8, T1_new_C10, T2_C5, T2_new_C10]. Others suggest "defensive fortification" by prioritizing the maintenance of existing stock [T0_new_C9]. Significant uncertainties remain regarding the viability of "Social ROI" metrics against traditional fiduciary duties [T2_new_C12], the impact of modular construction on labor costs [T1_C6], and the dysfunction within Public-Private Partnerships [T1_new_C11, T2_new_C8]. Ultimately, the consultation reflects a fundamental tension between those seeking to restore market efficiency through administrative order and those seeking to insulate housing from market cycles [T1_new_C13, T2_new_C12].
+  type: narrative
+initial_draft:
+  text: |-
+    The expert consultation reveals a consensus that the global housing crisis is no longer a simple supply-and-demand mismatch but a profound failure of institutional architecture and a decoupling of housing from its social function [T1_C3, T1_new_12]. There is broad agreement that housing has been transformed into a high-yield speculative asset class, where global capital flows drive price volatility and displacement [T0_C2, T1_C3, T2_C2]. While most experts agree that restrictive zoning and fragmented regulatory frameworks contribute to sprawl and increased development costs [T0_C1, T1_C1], a significant debate exists regarding the intent of these systems. Some view them as fixable administrative hurdles, while others characterize the crisis as a "functioning extractive apparatus" where residents are treated as obstacles to profit rather than stakeholders [T2_C1].
+
+    To address these challenges, a majority of experts advocate for direct public investment and the provision of social housing to serve populations ignored by the private market [T0_C3, T1_C5, T2_C5]. However, the proposed methods of delivery highlight a sharp divide between centralized and community-led models. One faction proposes the professionalization of urban planning through centralized state authorities empowered to override local vetoes and "sentimentalist" opposition to ensure logistical optimization and high-density growth [T0_C5, T0_new_7, T1_new_9, T2_new_8]. Conversely, other experts argue that such top-down mandates are "aesthetic bandages" that ignore "relational density." They instead advocate for the de-commodification of land through Community Land Trusts (CLTs) and self-managed resident ecosystems to stabilize costs and protect communal mutual aid networks [T0_new_6, T1_new_8, T2_new_7, T2_new_9].
+
+    The effectiveness of market-rate interventions remains a primary point of contention. While upzoning is frequently suggested to increase supply, many experts warn that without social guardrails, it merely triggers land-speculation frenzies [T1_C2, T2_C3]. Similarly, while streamlining approvals could reduce costs, critics worry that industrial "unit" models lack human-centric durability [T1_C6]. Some even propose a "Great Pause"—a five-year freeze on luxury development—to break speculative momentum and allow for the implementation of land value capture and vacancy penalties [T0_new_8, T1_new_10, T2_C5, T2_new_10]. Amidst these debates, significant uncertainties remain regarding the long-term impact of remote work on urban demand, the viability of "Social ROI" metrics against traditional fiduciary duties, and the ability of modular construction to offset rising material and labor costs [T1_new_11, T2_new_12, Uncertainties]. Ultimately, the consultation reflects a fundamental tension between those seeking to repair the market through administrative order and those seeking to insulate housing from the market entirely.
+  type: narrative
+is_complete: false
+sampling_config:
+  temperature: 0.693347013891307
+  top_k: 40
+  top_p: 0.9956741034585421
+steps:
+- changes_summary: 'Step 0: resolved 0 gaps using 0 retrieved items; addressed weak dimensions: neutrality, traceability'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: The narrative is "Well Complete" (Band 7), effectively capturing most consensus and divided claims. It successfully
+        maps the tension between financialization [T1_C3], centralized mandate [T0_new_C7], and community de-commodification
+        [T1_new_C8]. However, it omits substantive secondary claims regarding the functionality of Public-Private Partnerships
+        [T0_C3, T1_new_C11, T2_new_C8], the specific disagreement over Rent Control [T1_C4], and the critique of horizontal
+        governance leading to administrative paralysis [T1_C7]. The uncertainties section mentions remote work and modularity
+        but misses the impact of interest rate fluctuations.
+      score: 4
+      suggestions:
+      - Incorporate the critique of Public-Private Partnerships (PPPs) from [T0_C3, T1_new_C11, T2_new_C8], specifically the
+        "misaligned incentives" and the view that they are "dysfunctional marriages."
+      - Add the specific debate over Rent Control [T1_C4] as a protection vs. a deterrent for construction to the "market-rate
+        interventions" paragraph.
+      - Include the concern from [T1_C7] regarding how horizontal/collaborative governance models can lead to administrative
+        paralysis and lack of accountability.
+      - Expand the "Uncertainties" section to include the impact of interest rate fluctuations and the stability of rapid
+        redistribution vs. incremental precision [T2_new_10].
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: The narrative does a good job of surfacing high-level conceptual friction, such as the divide between centralized
+        and community-led models and the tension over the intent of regulatory frameworks (T2_C1). It successfully identifies
+        the conflict regarding market-rate interventions and upzoning (T1_C2). However, several granular disagreements from
+        the synthesis are missing or "smoothed" into general categories. Specifically, the specific dissent regarding rent
+        control (T1_C4) and the distinct debate over "filtering" effects are absent. While a "minority" view on the "Great
+        Pause" is included, the narrative structure still leads with consensus-heavy framing ("The expert consultation reveals
+        a consensus...") which tends to diminish the weight of the "divided" claims found in the source material. The uncertainties
+        section is present but could be more integrated into the specific policy debates rather than listed at the end.
+      score: 4
+      suggestions:
+      - Explicitly integrate the conflict over rent control measures, specifically the tension between tenant protection and
+        construction incentives (T1_C4).
+      - Incorporate the technical disagreement regarding "filtering"—whether market-rate supply actually reaches low-income
+        tiers or simply triggers speculation (T1_C2, T2_C3).
+      - Replace the opening "consensus" framing with a more balanced statement that acknowledges the fundamental split between
+        those viewing the crisis as a supply-side failure versus those viewing it as an extractive success (T2_C1, T2_new_12).
+      - Detail the specific disagreement on the role of Public-Private Partnerships (PPPs), mentioning the view that they
+        are "dysfunctional marriages" where fiduciary duty limits affordability (T1_new_11, T2_new_8).
+    faithfulness:
+      dimension: faithfulness
+      rationale: The narrative is highly faithful and maps accurately to most claim IDs (T1_C3, T0_C2, T1_C1, T0_C3, T1_new_C13,
+        T1_new_C10). However, it introduces minor 'facilitator gloss' by using the term 'logistical optimization' to describe
+        the centralized model in paragraph 2; while T0_C5 mentions proponents of logistical optimization, applying it as a
+        defining trait of the 'faction' in T1_new_C13 adds a descriptive layer not explicitly linked in that specific debate.
+        Additionally, the narrative characterizes upzoning as 'frequently suggested' which is a slight upgrade from 'proposed'
+        or 'contested' in T1_C2/T2_C3.
+      score: 4
+      suggestions:
+      - 'Paragraph 2: Ensure the term ''logistical optimization'' is specifically attributed to the ''proponents'' mentioned
+        in T0_C5 rather than characterizing the entire centralized faction in the T1_new_C13/T2_new_12 debate.'
+      - 'Paragraph 3: Soften ''frequently suggested'' to ''proposed'' or ''contested'' to better reflect the ''divided'' consensus
+        status of upzoning in T1_C2 and T2_C3.'
+      - 'Paragraph 3: Ensure the mention of ''industrial unit models'' lacking durability is explicitly attributed to ''critics''
+        as per T1_C6 to maintain the source''s hedging.'
+    neutrality:
+      dimension: neutrality
+      rationale: The narrative contains several instances of evaluative and non-neutral language that compromise the facilitator
+        posture. Phrases such as "profound failure" and "functioning extractive apparatus" [T1_new_12, T2_C1], while present
+        in the source claims, are integrated into the prose in a way that adopts the experts' rhetorical intensity rather
+        than describing it neutrally. The use of "sentimentalist" to describe opposition and "aesthetic bandages" to describe
+        top-down mandates [T1_new_13, T2_new_12] uses loaded, pejorative descriptors without sufficient attribution. Furthermore,
+        the term "frenzies" [T1_C2] and describing residents as "obstacles to profit" [T2_C1] move the text from a neutral
+        summary toward an advocate's brief. The framing of the transition from supply-demand to "institutional failure" is
+        presented as a definitive shift rather than a contested perspective among experts.
+      score: 3
+      suggestions:
+      - Change "profound failure of institutional architecture" to "identified by some experts as a failure of institutional
+        architecture" to maintain distance from the evaluative claim [T1_new_12].
+      - Replace "sentimentalist opposition" with "local opposition" or "community-based objections" to remove the pejorative
+        framing [T0_C5, T1_new_13].
+      - Attribute the phrase "functioning extractive apparatus" more clearly as a specific expert's characterization rather
+        than a factual description of the system [T2_C1].
+      - Reword "aesthetic bandages" to a neutral term such as "insufficient interventions" or "surface-level reforms" to avoid
+        loaded metaphors [T2_new_12].
+      - Replace "land-speculation frenzies" with "increased land speculation" to remove the hyperbolic and evaluative tone
+        [T1_C2, T2_C3].
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: 'The narrative demonstrates exemplary structure (Band 9), warranting a converted score of 5. It follows a
+        perfect logical progression: commencing with a foundational consensus on root causes (Paragraph 1), moving into specific
+        intervention models and the centralized vs. community-led divide (Paragraph 2), and concluding with market-rate critiques
+        and future uncertainties (Paragraph 3). Signposting is highly effective, using phrases like "To address these challenges,"
+        "Conversely," and "Amidst these debates" to guide the reader through complex expert disagreements. The thematic clustering
+        is impeccable, grouping related synthesis claims (e.g., de-commodification and CLTs) into single coherent paragraphs.'
+      score: 5
+      suggestions:
+      - In Paragraph 2, consider a stronger signpost when transitioning from general public investment to the 'centralized
+        vs. community' divide—e.g., 'While the need for public funding is a point of agreement, the delivery mechanism remains
+        a core fracture point'—to further sharpen the distinction.
+      - To push the clarity even further, ensure that Paragraph 3's discussion of the 'Great Pause' (T1_new_10) is linked
+        explicitly back to the 'speculative asset class' theme introduced in the first paragraph to create a more cohesive
+        narrative loop.
+    traceability:
+      dimension: traceability
+      rationale: The narrative demonstrates moderate traceability with approximately 80-90% of claims supported by explicit
+        IDs. Key identifiers like [T1_C3], [T2_C2], and the unique identifiers for the "Great Pause" [T0_new_8] are correctly
+        applied. However, several substantive claims lack specific IDs. Specifically, the mention of "Social ROI" metrics
+        and "modular construction" in the final paragraph lacks any citation to the synthesis, making verification impossible
+        for those specific technical points. Additionally, some citations are formatted as [Uncertainties] rather than specific
+        claim IDs. The audit trail is functional for the core arguments but breaks down during the discussion of emerging
+        uncertainties and the final concluding sentence.
+      score: 3
+      suggestions:
+      - Attach explicit claim IDs to the discussion of modular construction and Social ROI metrics; if these are based on
+        T2_new_12 or similar, ensure the ID is clearly mapped to the claim [T2_new_12].
+      - Ensure the concluding sentence, which contrasts 'administrative order' and 'market insulation', is explicitly linked
+        to [T2_new_12] and [T1_new_13] to verify the 'fundamental tension' claim.
+      - Correct the citation for 'defensive fortification' or 'maintaining existing stock' if that thematic element is used,
+        by referencing [T0_new_C9].
+      - Replace the vague citation '[Uncertainties]' with the specific IDs that contain those uncertainty points from the
+        Source Synthesis.
+    type: synthesis
+  gaps_identified: []
+  retrieval_queries: []
+  retrieved_items: []
+  step_number: 0
+  timestamp: '2026-02-22T21:35:56.142792'
+total_steps: 3
+trajectory_id: traj_01

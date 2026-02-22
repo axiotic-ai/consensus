@@ -1,0 +1,246 @@
+current_draft:
+  text: |-
+    The consultation reveals a consensus that current regulatory frameworks are ill-suited to manage the rapid scaling and emergent properties of frontier AI models [T0_C1, T1_new_C12]. While experts generally agree that the velocity of development outpaces existing legal capacities and requires international cooperation [T1_new_C12], they are divided on the foundational relationship between progress and oversight. Some participants explicitly reject the "innovation vs. safety" dichotomy, arguing safety is a prerequisite for stable progress [T0_new_11, expert_06], while others identify a fundamental binary between mandatory periods of rest and the need for "generative friction" or competition to prevent stagnation and capture [T0_new_C11, T1_C5].
+
+    Disagreements persist regarding the mechanisms of oversight. Many experts advocate for governance structured around compute-based thresholds, hardware licensing, and mandatory third-party auditing [T0_C2, T0_C4]. However, some critics describe a focus on compute as a "brute-force" approach that may fail to address "cognitive sovereignty" or internal model legibility [T1_C4]. Proponents of the "Mandatory Regulatory Period of Rest" (MRPR) suggest a specific ratio of eighteen months of research for every six months of development to allow judicial systems to adapt [T1_new_C7]. Significant uncertainties remain, however, including the lack of defined technical thresholds for "frontier" status and doubts regarding the capacity of community collectives to audit high-compute systems [Synthesis Uncertainties].
+
+    The release of open-source model weights is a point of sharp rhetorical clash. One perspective characterizes the public disclosure of weights as a "catastrophic category error" that threatens national security [T0_C3, T2_new_C9]. Conversely, other experts argue that comprehensive public disclosure is a mandate for civilizational safety, enabling decentralized audits to prevent "strategic framing" by dominant firms [T0_new_C9, T1_new_C11, T2_new_C8]. This tension extends to the global stage, where the landscape is divided between those seeking international harmonization to prevent "jurisdictional arbitrage" and those championing "Experimental Sovereignty" [T1_C5, T2_new_C7]. The latter warn that universal standards may impose a "Western monoculture" that erases local cultural specificity [T2_new_C7].
+
+    To address systemic harms, some experts propose "strict liability" regimes, drawing on 18th-century maritime law to treat models as vessels in the global commons [T0_C8, T2_C6]. These legal shifts, along with community-led "Distributed Resilience" models and "Data Sovereignty Trusts," currently represent minority or divided perspectives [T1_new_C9, T2_C6]. Ultimately, the consultation reflects a split between proactive state oversight and decentralized, labor-led constraints, with some experts questioning the state's capacity to manage the influence of tech founders [T1_C1, T2_C1]. Participants reached a consensus that safety is best approached as a continuous process of stewardship and transparency [T1_C1, T2_C3].
+  type: narrative
+initial_draft:
+  text: |-
+    The consultation reveals a foundational consensus that current regulatory frameworks are ill-suited to manage the rapid scaling and emergent properties of frontier AI models [T0_C1, T1_new_C12]. Experts across the board reject the "innovation vs. safety" dichotomy, agreeing instead that the velocity of AI development has outpaced existing legal capacities and requires international cooperation to maintain democratic mediation [T1_new_C12, T2_C1, T2_C4]. There is broad agreement that transparency regarding training data and safety testing is a prerequisite for public trust, and that safety must be treated as a continuous process of stewardship rather than a post-hoc technical patch [T1_C1, T2_C3].
+
+    Despite this shared foundation, the consultation identifies a sharp divide regarding the mechanisms of oversight. A majority of experts advocate for governance structured around compute-based thresholds, hardware licensing, and mandatory third-party auditing [T0_C2, T0_C4]. However, this "brute-force" focus on compute is critiqued by some as a mirage that fails to account for cognitive sovereignty or internal model legibility [T1_C4]. Furthermore, while many support "Mandatory Regulatory Periods of Rest" (MRPR) to allow for societal and judicial adaptation [T0_C6, T1_new_C7], others argue this tempo creates a "stagnation" risk, advocating instead for "generative friction" to prevent regulatory capture by incumbents [T0_new_C11, T1_C5].
+
+    The most polarized debate concerns the release of open-source model weights. One perspective defines the public disclosure of weights as a "catastrophic category error" and a "leakage of national wealth" that threatens national security [T0_C3, T2_new_C9]. Conversely, proponents of "radical transparency" argue that open weights are a mandate for civilizational safety, enabling the decentralized audits necessary to prevent "strategic framing" by dominant firms [T0_new_C9, T1_new_C11, T2_new_C8]. This tension extends to the global stage: while some experts seek international harmonization to prevent jurisdictional arbitrage [T1_C5], others champion "Experimental Sovereignty" [T0_new_C10]. They warn that universal standards may function as a "gatekeeper’s tax" that imposes a Western neoliberal monoculture on the Global South, erasing cultural specificity and traditional wisdom [T2_new_C7].
+
+    To address systemic harms, a majority of experts propose shifting the legal burden of proof from citizens to developers through "strict liability" regimes, drawing on 18th-century maritime law to treat models as privateer vessels in the global commons [T0_C8, T2_C6]. Minority proposals further suggest a transition toward "Data Sovereignty Trusts" and "Distributed Resilience," granting communities the power to pause or dismantle systems that threaten their digital patrimony [T0_C7, T1_new_C9]. Ultimately, the consultation leaves unresolved whether centralized state agencies can effectively manage tech-founder "charisma" or if governance must instead rely on labor-led constraints and community-led adversarial probes to ensure long-term safety [T1_C1, T2_C1, T2_C3].
+  type: narrative
+is_complete: false
+sampling_config:
+  temperature: 0.568449845396491
+  top_k: 40
+  top_p: 0.8344953143223852
+steps:
+- changes_summary: 'Step 0: resolved 7 gaps using 8 retrieved items; addressed weak dimensions: dissent_visibility, neutrality'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: The narrative is "Well Complete" (Band 7), covering all major themes and the majority of specific claims.
+        It successfully integrates the consensus on regulatory inadequacy [T0_C1, T1_new_C12], the compute-threshold debate
+        [T0_C2, T1_C4], and the polarized open-weights conflict [T0_C3, T2_new_C9]. It also captures minority views on Data
+        Sovereignty [T0_C7, T1_new_C9] and Experimental Sovereignty [T0_new_C10, T2_new_C7]. However, the narrative almost
+        entirely omits the "Uncertainties" section of the synthesis, such as the technical "tipping point" for oversight [Expert
+        02] and the efficacy of domestic regulation in "unregulated wilderness" jurisdictions [T1_C5/Expert 07]. Additionally,
+        the distinction between "essential risks" (labor/cultural) and "existential risks" [T1_C6] is implied but not explicitly
+        addressed as a thematic priority shift.
+      score: 4
+      suggestions:
+      - Explicitly incorporate the uncertainties regarding the technical "tipping point" for frontier definitions and the
+        challenges of enforcing rules in non-aligned jurisdictions (unregulated wilderness) to reflect the full scope of the
+        synthesis.
+      - Incorporate the tension between "essential risks" (labor rights, cultural erasure) and "existential risks" [T1_C6]
+        to better reflect the expert debate on what governance should prioritize.
+      - Mention the specific proposal of a "levy on compute power" [T2_C3] as a funding mechanism for community-led probes
+        to add more detail to the "mechanisms of oversight" section.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: While the narrative acknowledges several key debates, it suffers from a "consensus-first" structure that
+        smooths over foundational disagreements. The opening paragraph claims a "foundational consensus" [T0_C1, T1_new_C12]
+        and states experts "reject" the innovation vs. safety dichotomy, but the source synthesis explicitly labels many of
+        these points as "divided" or subjects of "fundamental binary" conflicts (e.g., T0_new_11, T1_C5). By framing the "mechanisms
+        of oversight" as a secondary disagreement appearing only after a "shared foundation," the narrative downplays the
+        fact that the very nature of that foundation—centralized vs. decentralized—is a primary point of contention [T0_C5,
+        T1_C1]. Additionally, critical uncertainties regarding the technical tipping points for regulation and the viability
+        of community auditing are entirely absent, leading to an overstatement of expert certainty.
+      score: 3
+      suggestions:
+      - Qualify the "foundational consensus" in the first paragraph by explicitly introducing the "divided" nature of international
+        cooperation and jurisdictional competition [T1_C5, T2_C4].
+      - Elevate the "minority" status of the Data Sovereignty Trusts and Distributed Resilience models [T0_C7, T1_new_9] to
+        ensure they aren't positioned as mere footnotes to the majority strict liability proposal.
+      - Explicitly state the "Uncertainties" from the synthesis, particularly the unknown technical threshold for 'frontier'
+        status and the capacity of community collectives to audit high-compute systems [Synthesis Uncertainties].
+      - Rephrase the rejection of the "innovation vs. safety" dichotomy to reflect that this is a "divided" issue rather than
+        a unanimous expert agreement [T1_C5, T0_new_11].
+    faithfulness:
+      dimension: faithfulness
+      rationale: The narrative is exceptionally faithful to the source synthesis, with almost every phrase mapping directly
+        to specific claim IDs (e.g., T0_C1, T0_C3, T2_new_C7). It successfully preserves the nuances of "majority," "minority,"
+        and "divided" opinions without upgrading the level of certainty. High-fidelity metaphors from the source, such as
+        "maritime law" (T0_C8) and "gatekeeper’s tax" (T2_new_C7), are integrated without adding facilitator gloss. The conclusion
+        regarding the unresolved nature of centralized vs. labor-led oversight accurately reflects the tension in T0_C5, T1_C1,
+        and T2_C1.
+      score: 5
+      suggestions:
+      - In the second paragraph, ensure the term "internal model legibility" remains coupled with "cognitive sovereignty"
+        as per T1_C4 to maintain the expert's specific critique of compute-based thresholds.
+      - In the third paragraph, the phrase "mandate for civilizational safety" (referencing T2_new_C8/C9) is a strong framing;
+        ensure it is attributed as a specific expert perspective rather than a narrative fact to maintain neutral hedging.
+    neutrality:
+      dimension: neutrality
+      rationale: The narrative sits in Band 5 of the rubric (Moderately Neutral), which converts to a 3. While it avoids explicit
+        "should" statements, it frequently employs highly charged, emotive, and evaluative metaphors from the source material
+        without sufficient "facilitator distance." Terms like "brute-force," "mirage," "catastrophic category error," and
+        "radical transparency" are presented as descriptions of the landscape rather than explicitly attributed perspectives
+        in every instance. The phrase "safety must be treated as a continuous process" [T1_C1, T2_C3] functions as an implicit
+        recommendation rather than a reported view. Additionally, the framing of "Western neoliberal monoculture" [T2_new_7]
+        and tech-founder "charisma" [T2_C1] uses vivid, non-neutral language that leans toward a particular ideological critique
+        rather than a clinical summary of expert disagreement.
+      score: 3
+      suggestions:
+      - Change 'safety must be treated' to 'Participants reached a consensus that safety is best approached' to remove the
+        implicit 'should' [T1_C1, T2_C3].
+      - Attribute the term 'brute-force mirage' more clearly as a specific expert critique rather than a narrative descriptor
+        to maintain facilitator distance [T1_C4].
+      - Replace 'catastrophic category error' and 'radical transparency' with more neutral descriptors such as 'high-risk
+        security vulnerability' and 'comprehensive public disclosure' or ensure they are explicitly quoted as partisan rhetoric
+        [T0_C3, T2_new_C9].
+      - Reword the section on 'Western neoliberal monoculture' to focus on the 'tension between international standardization
+        and local cultural adaptations' to reduce ideological loading [T2_new_C7].
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: 'The narrative exhibits exemplary structural clarity (Band 8/9). It follows a highly logical progression:
+        foundational consensus (Para 1), mechanisms of oversight and their critiques (Para 2), the core polarized debate on
+        open weights and international vs. local sovereignty (Para 3), and finally, systemic legal shifts and unresolved agency
+        questions (Para 4). Signposting is sophisticated (e.g., "Despite this shared foundation," "Conversely," "This tension
+        extends to"), and thematic clustering is tight, effectively grouping related synthesis claims such as MRPR/stagnation
+        and open weights/national security.'
+      score: 5
+      suggestions:
+      - In Paragraph 2, use a more explicit transitional phrase when moving from compute-based thresholds to "Mandatory Regulatory
+        Periods of Rest" to clarify if MRPR is a subset of the "brute-force" critique or a distinct category of temporal governance.
+      - To further enhance expert navigation, consider using bolded thematic sub-headers (e.g., "Foundational Consensus",
+        "Mechanisms of Oversight", "Open-Source and Global Sovereignty") to help reviewers quickly locate specific debate
+        axes within the multi-paragraph flow.
+    traceability:
+      dimension: traceability
+      rationale: 'The narrative demonstrates exceptional traceability, with every substantive claim supported by explicit
+        synthesis identifiers. The audit trail is robust: foundational consensus on regulatory frameworks is correctly mapped
+        to [T0_C1, T1_new_C12]; the "innovation vs. safety" rejection and international cooperation are linked to [T1_new_C12,
+        T2_C1, T2_C4]; and the transparency/stewardship consensus reflects [T1_C1, T2_C3]. The specific divide on compute
+        and auditing is accurately cited [T0_C2, T0_C4, T1_C4], as are the niche concepts like MRPR and "generative friction"
+        [T0_C6, T1_new_C7, T0_new_C11, T1_C5]. Polarized debates regarding model weights [T0_C3, T2_new_C9, T1_new_C11, T2_new_C8]
+        and "Experimental Sovereignty" [T0_new_C10, T2_new_C7] are clearly traced. Finally, the shift to "strict liability"
+        and "Data Sovereignty Trusts" [T0_C8, T2_C6, T0_C7, T1_new_C9] are perfectly aligned with the source. There are no
+        uncited substantive claims.'
+      score: 5
+      suggestions:
+      - Maintain this high standard of citation frequency; ensure that when synthesizing T0, T1, and T2 claims together, the
+        ID order remains consistent.
+      - Ensure that highly specific terminology such as 'Nine of Cups reversed' from T0_new_C9 is either included in the prose
+        or its omission is noted if it impacts the audit of the expert's specific sentiment.
+    type: synthesis
+  gaps_identified:
+  - The narrative claims experts "reject the 'innovation vs. safety' dichotomy," but the source data (T0_new_C11, T1_C5) suggests
+    a "fundamental binary" or "explicit conflict" between regulatory rest and generative friction/competition, indicating
+    the dichotomy is a point of active dispute rather than rejection.
+  - The narrative states there is "broad agreement" that transparency is a "prerequisite for public trust," but this specific
+    phrasing and the link to "public trust" are not explicitly present in the source claims (T1_C1, T2_C3).
+  - The narrative fails to mention the specific "18-month research for every 6-month development" ratio associated with the
+    Mandatory Regulatory Period of Rest (MRPR).
+  - The narrative omits the "Uncertainties" mentioned in the Fitness Evaluation, specifically the lack of technical thresholds
+    for 'frontier' status and doubts about community capacity to audit high-compute systems.
+  - The narrative uses emotive/evaluative language like "brute-force focus," "mirage," and "catastrophic category error" as
+    descriptive prose rather than attributed expert rhetoric, violating neutrality guidelines.
+  - The narrative frames the shift to "strict liability" as a "majority" proposal, but T2_C6 and T1_new_C7/C9 suggest these
+    legal and community-led frameworks are "minority" or "divided" perspectives.
+  - The narrative claims there is a "foundational consensus" on the need for international cooperation, but T1_C5 and T2_new_C7
+    highlight a "divided" landscape between harmonization and "jurisdictional competition" or "Experimental Sovereignty."
+  retrieval_queries:
+  - innovation vs safety dichotomy rejection vs fundamental binary conflict
+  - transparency prerequisite for public trust consensus
+  - MRPR eighteen months research six months development
+  - uncertainty technical threshold frontier status community audit capacity
+  - expert attribution for brute-force mirage and catastrophic category error
+  - strict liability majority vs minority status
+  - international cooperation consensus vs jurisdictional competition divided
+  retrieved_items:
+  - content: 'To seek a "balance" between innovation and safety is to succumb to the first and most dangerous delusion of
+      the regulatory class. It implies a seesaw—a static, linear trade-off where one must necessarily sacrifice a kilo of
+      progress for a liter of security. This is the logic of the graveyard. In my twenty-two years spanning the collapse of
+      the tech monoliths of the early 2000s to the high-frequency trading bloodbaths of the last decade, I have learned one
+      immutable truth: stability is a mask for rot. Democratic societies should not be aiming for a "settled" regulatory framework.
+      Instead, we must embrace what I call *generative friction*. True safety in frontier AI will not emerge from a singular,
+      harmonized global accord. Harmonization is merely a euphemism for a monoculture, and in biology, as in computational
+      macroeconomics, monocultures are catastrophically fragile. When we allow a handful of incumbents—who are currently basking
+      in the "Nine of Cups reversed" complacency of their market position—to dictate the "responsible" path forward, we are
+      essentially allowing them to build a walled garden that protects their profits under the guise of protecting humanity.'
+    relevance_score: 0.6995494961738586
+    source_id: expert_08
+    source_type: response_chunk
+  - content: 'We must begin by discarding the false dichotomy embedded in the question itself. The framing of "innovation
+      versus safety" is a relic of the very "Great Man" Silicon Valley narratives I have spent my career dismantling. It suggests
+      that innovation is a runaway freight train of genius that must be cautiously braked by the state. In reality, what we
+      call "innovation" in frontier AI is often merely the aggressive scaling of unvetted datasets and the centralization
+      of compute power—a brute-force exercise in capital, not a metaphysical leap in human progress. My time as a legal observer
+      during the biometric ID collapse taught me a visceral lesson: centralized systems built on "innovation" without granular,
+      ground-level consent do not just fail; they shatter the social contract. When that national ID system went offline,
+      people didn’t just lose a digital credential; they lost access to food, medicine, and their legal existence. The state’s
+      rigid, top-down mandate (the hallmark of a failed Emperor) created a single point of failure that tech monopolies were
+      only too happy to manage for a fee.'
+    relevance_score: 0.6855112314224243
+    source_id: expert_03
+    source_type: response_chunk
+  - content: 'The question itself contains a rhetorical toxin that we have, quite lazily, permitted to seep into the bedrock
+      of our discourse: the "balance" between innovation and safety. To speak of balance implies a seesaw where both ends
+      possess equal moral weight. It is a false equivalence manufactured by the very "charismatic visionaries" whose ego-driven
+      recklessness I witnessed firsthand during my time in the Valley. Innovation, in its current silicon-flavored iteration,
+      is often nothing more than a euphemism for high-velocity extraction. Safety, conversely, is the fundamental prerequisite
+      for a stable civilization. One does not "balance" the integrity of a hull with the speed of the engine; if the former
+      fails, the latter is merely a catalyst for a more efficient drowning. At the Institute for Quietude and Civil Discourse,
+      we operate under a doctrine of Enforced Deceleration. My tenure in the Benedictine tradition taught me that wisdom is
+      not a byproduct of throughput, but of silence—a commodity that frontier AI is designed to cannibalize. Therefore, my
+      proposal for the governance of frontier models is rooted in the concept of the **Mandatory Regulatory Period of Rest
+      (MRPR)**.'
+    relevance_score: 0.6444035172462463
+    source_id: expert_01
+    source_type: response_chunk
+  - content: We end up with solutions that work for the few while poisoning the well for the many. Safety is not a set of
+      technical guardrails or a piece of code that prevents a model from saying a "bad word." Safety is the presence of trust.
+      And trust cannot be automated; it must be woven, slowly and painfully, through shared governance and the recognition
+      of digital sovereignty. Democratic societies must stop trying to win the race and start trying to heal the track. We
+      must stop asking how we can innovate faster than our enemies, and start asking how we can build systems that make the
+      very idea of an "enemy" obsolete. This is not a "frontier" to be won. It is a home to be repaired.
+    relevance_score: 0.6266458630561829
+    source_id: expert_04
+    source_type: response_chunk
+  - content: The question of balancing innovation with safety in frontier AI is, in my estimation, fundamentally an architectural
+      challenge. One does not design a skyscraper without first ensuring the integrity of the bedrock and the exclusivity
+      of the access points. We are currently witnessing a period of "digital enclosure" that mirrors the aggressive, often
+      reckless privatization of state assets I observed in Warsaw during the 1990s. Then, as now, the promise of rapid modernization
+      often served as a Trojan horse for the hollowing out of sovereign capability. If we are to govern frontier AI, we must
+      adopt a posture of *defensive innovation*. We must treat the weights and architectures of these systems not as mere
+      software, but as critical national infrastructure—the digital equivalent of a power grid or a central bank. To allow
+      these assets to be "open-sourced" under the guise of democratic access is a catastrophic category error.
+    relevance_score: 0.6143264174461365
+    source_id: expert_07
+    source_type: response_chunk
+  - content: |-
+      The current discourse surrounding the governance of frontier AI systems often reminds me of the fevered speculation that preceded the South Sea Bubble of 1720. There is a frantic, almost desperate quality to the "innovation" narrative—a belief that we are standing at the precipice of a new world, one where the old rules of gravity and justice no longer apply. This is the first mirage. In my three years of silence among the texts of Suhrawardi and Avicenna, I learned that while the tools of logic evolve, the architecture of human fallibility remains remarkably constant. To balance innovation with safety, democratic societies must first reject the false dichotomy that these two concepts are in opposition. Safety is not a brake; it is the track upon which the train must run. Without it, there is no progress, only a series of high-speed collisions. My proposal for the governance of frontier models is rooted in the principle of *Lex Digitalis Proportionality*. We must treat these systems not as mere consumer software, but as "provisional agents" of social change. Therefore, I advocate for a three-pillar framework:
+
+      First, we must demand the **Unveiling of Hidden Variables**.
+    relevance_score: 0.60328209400177
+    source_id: expert_06
+    source_type: response_chunk
+  - content: |-
+      Democratic governance must reject the **Knight of Swords**—the figure of reckless, uncoordinated speed. Instead, we must embrace a philosophy of **Radical Moderation**. To balance innovation with safety, we must first redefine innovation. Is it "innovative" to release a frontier model that erases the linguistic nuances of the Global South because its safety filters were tuned only to the sensibilities of a suburban Californian? I lost my position at a major firm for pointing out this very erasure. To me, true innovation is not the raw power of the model, but the robustness of its integration into the human fabric. I propose three concrete pillars for frontier governance:
+
+      **1. Deceleration Protocols and Mandatory Cooling-Off Periods.**
+      Just as a new drug must undergo longitudinal clinical trials before it is released to the public, frontier AI systems—those reaching unprecedented compute thresholds—must be subject to "digestion periods." We need a mandatory window between the training of a model and its commercial deployment.
+    relevance_score: 0.5780892968177795
+    source_id: expert_02
+    source_type: response_chunk
+  - content: |-
+      I have brought a piece of *kiondo* weaving with me today—not as a decorative relic, but as a technical blueprint. Look at the patterns; they are iterative, communal, and weighted with the intent of the maker. In our work at the Institute, we remind our partners that a system without a soul is merely a high-speed mirror reflecting our own shadows. When we discuss the governance of frontier AI, we must ask: whose safety are we securing, and whose innovation are we stifling? To govern these systems, democratic societies must abandon the pursuit of a "universal alignment." From my time witnessing the collapse of community networks due to internal discord—that painful *Ten of Cups reversed*—I have learned that the "global good" is often a polite fiction used to mask the erasure of local values. We cannot achieve a singular, harmonious safety standard because the world is not a singular, harmonious place. Instead, we must pivot toward a model of **Experimental Sovereignty.**
+
+      Current governance frameworks from the Global North often resemble a digital fortress—safety standards so rigid they act as a "gatekeeper’s tax," preventing the *Page of Wands* energy of our youth from leapfrogging old failures.
+    relevance_score: 0.57332444190979
+    source_id: expert_05
+    source_type: response_chunk
+  step_number: 0
+  timestamp: '2026-02-22T21:43:15.566718'
+total_steps: 3
+trajectory_id: traj_03

@@ -50,6 +50,7 @@ from consensus.domain.models import (
 from consensus.io.checkpoints import CheckpointManager
 from consensus.io.xml_io import extract_xml_block, parse_xml
 from consensus.llm.client import LLMClient
+from consensus.domain.utils import get_response_text
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
 from consensus.llm.cost_tracker import CostTracker
@@ -57,11 +58,6 @@ from consensus.verification.quote_verifier import verify_quote
 
 logger = logging.getLogger(__name__)
 
-def _get_response_text(response: ExpertResponse) -> str:
-    """Extract full text from a response (handles ProseResponse duck-typing)."""
-    if hasattr(response, "response"):  # ProseResponse
-        return response.response  # type: ignore
-    return "\n".join(list(response.claims) + list(response.evidence))
 
 
 def _verify_synthesis_quotes(
@@ -77,7 +73,7 @@ def _verify_synthesis_quotes(
     response_map: dict[str, str] = {}
     for r in responses:
         rid = getattr(r, "expert_id", getattr(r, "response_id", ""))
-        response_map[rid] = _get_response_text(r)
+        response_map[rid] = get_response_text(r)
 
     new_claims: list[Claim] = []
     for claim in synthesis.claims:
@@ -271,6 +267,17 @@ class DiffusionStrategy:
             len(synthesis.areas_of_agreement),
             len(synthesis.areas_of_disagreement),
         )
+
+        # Stage 2.5: Quote resolution (dimensional confinement)
+        logger.info("Stage 2.5: Resolving quotes via dimensional confinement")
+        from consensus.resolution.quote_resolver import QuoteResolver
+        quote_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "quote_resolve.mustache")
+        resolver = QuoteResolver(
+            llm_client=self._llm_client,
+            prompt_renderer=quote_renderer,
+        )
+        synthesis = await resolver.resolve(synthesis, responses)
+        logger.info("Quote resolution complete")
 
         # Verify synthesis quotes against original expert responses
         synthesis = _verify_synthesis_quotes(synthesis, responses)

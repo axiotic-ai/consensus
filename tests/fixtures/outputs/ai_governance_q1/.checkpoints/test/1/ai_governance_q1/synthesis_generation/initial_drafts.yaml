@@ -1,0 +1,392 @@
+- areas_of_agreement:
+  - The need for greater transparency regarding training data and model capabilities.
+  - Recognition that frontier AI safety is a global challenge that cannot be solved by any single nation acting in isolation.
+  - Support for increased public investment in "AI for safety" research to keep pace with commercial development.
+  areas_of_disagreement:
+  - Whether to regulate the "model" (upstream) versus the "application" (downstream).
+  - The degree to which open-source weight release should be restricted or encouraged.
+  - The effectiveness of voluntary commitments by industry leaders compared to hard legislative mandates.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Over-regulation based on hypothetical emergent risks could prematurely halt beneficial innovation.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: existing legal structures lack the technical specificity required to govern models with emergent capabilities
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: regulatory lag is creating a vacuum where safety is secondary to market speed
+      source_id: expert_04
+      verification_status: unverified
+    text: Current regulatory frameworks are inadequate to address the rapid scaling and emergent properties of frontier AI
+      models.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - Compute is a proxy that may become obsolete as algorithmic efficiency improves, leading to "regulatory drift."
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: targeting models trained with compute exceeding 10^26 FLOPs provides a clear, measurable trigger for oversight
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: focus must remain on high-stakes sectors like critical infrastructure and bio-security
+      source_id: expert_05
+      verification_status: unverified
+    text: Governance should be structured around compute-based thresholds and specific high-risk deployment categories.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Open-source is essential for transparency, independent safety auditing, and preventing market capture by incumbents.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: releasing weights of frontier models is an irreversible act that removes all safety guardrails
+      source_id: expert_03
+      verification_status: unverified
+    text: Open-source AI development poses an unacceptable risk by enabling the proliferation of dangerous dual-use capabilities.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Auditing processes may leak intellectual property or be subject to "regulatory capture" by the firms being audited.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: independent verification of safety claims is the only way to ensure public trust
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: external red-teaming must be standardized across the industry
+      source_id: expert_08
+      verification_status: unverified
+    text: Mandatory third-party auditing and "red-teaming" should be a prerequisite for the release of frontier systems.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Geopolitical rivalries make the formation of a truly effective international body unlikely in the near term.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: a global body modeled after the IAEA is necessary to prevent a race to the bottom
+      source_id: expert_07
+      verification_status: unverified
+    text: Democratic governance requires the creation of a new, specialized international agency to coordinate AI safety standards.
+  - agreement_level: minority
+    claim_id: C6
+    counterarguments:
+    - Excessive liability could bankrupt startups and stifle the open-source ecosystem, favoring only the largest tech firms.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: developers must be held legally accountable for foreseeable harms caused by their systems
+      source_id: expert_04
+      verification_status: unverified
+    text: Strict liability regimes for AI developers will incentivize safer design and internalize the costs of potential
+      harms.
+  code_version: test_script
+  generated_at: '2026-02-22T21:40:38.850842+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a fundamental tension between the necessity of robust oversight for frontier
+    AI and the risk of stifling innovation within democratic frameworks. While there is a strong consensus that current regulatory
+    structures are insufficient for managing the unique risks of large-scale models, experts are sharply divided on the specific
+    mechanisms of enforcement. A majority advocate for tiered, risk-based frameworks that focus on compute thresholds and
+    high-risk applications, yet a significant minority warns that such approaches may inadvertently centralize power among
+    a few dominant firms. Disagreement persists regarding the role of open-source development; some experts view it as a critical
+    check on corporate monopoly and a driver of safety research, while others identify it as a primary vector for the proliferation
+    of dual-use capabilities. Furthermore, while the need for international coordination is universally acknowledged, experts
+    remain uncertain about the feasibility of global standards in a fragmented geopolitical landscape.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The exact "tipping point" of compute or capability that necessitates maximum-level oversight.
+  - How to effectively enforce regulations on actors in non-democratic or non-aligned jurisdictions.
+- areas_of_agreement:
+  - Existing legal and regulatory frameworks are not currently equipped to manage the specific risks of frontier AI models.
+  - Public-private partnerships and multidisciplinary collaboration are essential components of any successful governance
+    strategy.
+  - Safety must be integrated into the development lifecycle rather than being treated as an afterthought in post-deployment
+    monitoring.
+  areas_of_disagreement:
+  - The extent to which open-source models should be restricted or monitored to prevent catastrophic misuse.
+  - Whether the primary focus of regulation should be on the foundational model developers or the downstream application users.
+  - The degree of transparency and public disclosure that should be required regarding a model's training data and safety
+    testing results.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - State regulation may lead to regulatory capture or stifle the innovation necessary for democratic resilience.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: State-led regulation of frontier model training
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: proactive oversight
+      source_id: expert_04
+      verification_status: unverified
+    text: Democratic governance requires proactive oversight and state-led regulation of frontier model training and deployment.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Open-source models are essential for transparency, auditing, and preventing the concentration of power in a few corporations.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Open-source distribution poses significant security risks
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: unmonitored misuse
+      source_id: expert_05
+      verification_status: unverified
+    text: Open-source distribution of frontier models poses significant security risks due to the potential for unmonitored
+      misuse by malicious actors.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Hardware-level tracking could infringe on privacy and create a surveillance infrastructure for general-purpose computing.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: compute resources as a technical lever
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: enforcing safety standards
+      source_id: expert_07
+      verification_status: unverified
+    text: Monitoring the concentration of compute resources is a viable technical lever for enforcing safety standards on
+      frontier developers.
+  - agreement_level: consensus
+    claim_id: C4
+    counterarguments:
+    - Agile governance might lack the democratic legitimacy and public deliberation inherent in traditional legislative processes.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: traditional legislative cycles obsolete
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: agile or algorithmic governance
+      source_id: expert_08
+      verification_status: unverified
+    text: The rapid pace of AI development may render traditional legislative cycles obsolete, necessitating more agile or
+      algorithmic governance structures.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - International treaties are difficult to enforce and may be ignored by non-democratic regimes, putting democratic nations
+      at a disadvantage.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: international standards and treaties
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: race to the bottom
+      source_id: expert_01
+      verification_status: unverified
+    text: Establishing international standards and treaties is necessary to prevent a 'race to the bottom' in AI safety protocols
+      among competing nations.
+  code_version: test_script
+  generated_at: '2026-02-22T21:40:37.416520+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: 'The expert consultation reveals a fundamental tension between the perceived necessity of rapid innovation and
+    the imperative to mitigate catastrophic risks associated with frontier AI systems. While there is a broad consensus that
+    democratic oversight is essential, experts remain deeply divided on the specific mechanisms of governance, particularly
+    regarding the trade-offs between open-source accessibility and the risks of proliferation. There is general agreement
+    that current regulatory frameworks are insufficient for the unique challenges of frontier models, yet no single path forward
+    emerges as a definitive solution. Instead, the discourse is characterized by competing priorities: some prioritize stringent
+    licensing and compute-based controls to prevent misuse, while others emphasize that decentralized innovation and transparency
+    are the most effective safeguards against monopolistic control and systemic fragility.'
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The exact threshold of compute or capability that defines a 'frontier' system versus a standard AI application.
+  - The long-term geopolitical consequences of strictly regulated AI sectors in democratic nations relative to less regulated
+    competitors.
+- areas_of_agreement:
+  - Recognition that the rapid pace of AI development outstrips existing regulatory capacities.
+  - Agreement that transparency regarding training data and safety testing results is necessary for public trust.
+  - Shared view that international cooperation is a prerequisite for effective frontier AI risk mitigation.
+  areas_of_disagreement:
+  - The desirability and safety profile of open-source vs. closed-source frontier models.
+  - Whether at-the-source compute regulation is a viable long-term strategy compared to outcome-based regulation.
+  - The extent to which centralized licensing regimes increase the risk of regulatory capture by big tech firms.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Premature binding regulation may fossilize early-stage technical standards that become obsolete quickly.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 01 emphasizes the shift to binding regulation'
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 03 advocates for legal mandates over self-regulation'
+      source_id: expert_03
+      verification_status: unverified
+    text: Democratic governments must transition from voluntary commitments to binding legal frameworks for frontier AI safety.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Licensing could concentrate power in the hands of a few incumbents and stifle small-scale innovation.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 02 proposes a licensing regime for frontier models'
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 05 challenges the licensing model as a barrier to entry'
+      source_id: expert_05
+      verification_status: unverified
+    text: Highly capable AI models should require a formal license or permit before deployment to ensure safety standards
+      are met.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Restricting open source reduces the ability of independent researchers to audit systems for bias and vulnerabilities.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 04 highlights proliferation risks of open weights'
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 07 argues for the transparency benefits of open source'
+      source_id: expert_07
+      verification_status: unverified
+    text: Open-source distribution of frontier AI weights increases the risk of misuse by bad actors and should be restricted
+      for the most powerful models.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Algorithmic efficiency gains may soon render compute-based thresholds ineffective indicators of capability.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 06 supports compute-based regulatory triggers'
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 08 notes that compute remains the easiest oversight lever'
+      source_id: expert_08
+      verification_status: unverified
+    text: Compute-based thresholds are currently the most practical proxy for identifying 'frontier' systems that require
+      extra scrutiny.
+  - agreement_level: consensus
+    claim_id: C5
+    counterarguments:
+    - Global standards may be difficult to reach due to diverging geopolitical interests between major AI powers.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 01 calls for global coordination'
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 03 mentions the risk of a race to the bottom'
+      source_id: expert_03
+      verification_status: unverified
+    text: International harmonization of AI safety standards is essential to prevent 'jurisdictional arbitrage' where companies
+      move to less-regulated regions.
+  - agreement_level: majority
+    claim_id: C6
+    counterarguments:
+    - Government oversight of AI content could inadvertently infringe upon free speech or lead to state censorship.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: Expert 02 discusses threats to the information ecosystem'
+      source_id: expert_02
+      verification_status: unverified
+    text: Direct government intervention is required to address the potential for AI-driven disinformation to destabilize
+      democratic processes.
+  code_version: test_script
+  generated_at: '2026-02-22T21:40:39.960864+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The consultation reveals a complex landscape regarding the governance of frontier AI, characterized by a shared
+    recognition of the need for oversight but significant divergence on the mechanisms of implementation. There is a broad
+    consensus that democratic societies must establish structured regulatory frameworks to manage the risks associated with
+    large-scale AI models, as the status quo of self-regulation is increasingly viewed as insufficient for ensuring public
+    safety. However, the expert community is acutely divided over the trade-offs between rigorous safety mandates and the
+    preservation of innovation. While some experts advocate for a centralized, licensing-based approach for the most powerful
+    systems, others express concern that such measures could stifle competition or lead to regulatory capture. Transparency
+    and the role of open-source development emerge as a major flashpoint, with experts debating whether open access facilitates
+    democratization and security auditing or poses an unacceptable proliferation risk of dangerous capabilities. Furthermore,
+    while there is agreement that international coordination is necessary to prevent a race to the bottom, there is deep uncertainty
+    regarding the feasibility of global enforcement and the precise technical metrics that should trigger regulatory intervention.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The exact technical threshold (capability or compute) that defines the transition from 'general' to 'frontier' AI.
+  - The long-term impact of AI regulation on national economic competitiveness in a global market.

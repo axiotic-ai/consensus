@@ -1,0 +1,1387 @@
+schema_version: '1.0'
+study_id: test
+round_id: '1'
+question_id: antibiotic_resistance_q1
+generated_at: '2026-02-22T21:16:17.759495+00:00'
+model: google/gemini-3-flash-preview
+prompt_version: v1
+code_version: test_script
+claims:
+- claim_id: T0_C1
+  text: '(majority): A "One Health" framework integrating human, animal, and environmental health data
+    is proposed as a foundational component of global AMR strategy, though some experts critique this
+    model as too abstract compared to "hardened" logistical or precision biological interventions.'
+  sources:
+  - source_id: expert_01
+    quote: The greatest pitfall we face is the "illusion of consensus." We see this in multi-lateral treaties
+      where nations sign with a flourish but fail to implement domestic legislation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: A genomic sequence cannot cure a village if the village does not trust the hand that holds
+      the needle.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: A genomic sequence cannot cure a village if the village does not trust the hand that holds
+      the needle.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - The One Health model is criticized for being too clinical, focusing on data points rather than the
+    restoration of community health sovereignty and ecosystem nurturing (expert_04).
+  - Critics argue the "One Health" model often remains too clinical, focusing on abstract data points
+    rather than the "hardened" reality of infrastructure failure or the nurturing of ecological equilibrium
+    (expert_04, expert_05, expert_07).
+- claim_id: T0_C2
+  text: Economic "pull" incentives and market entry rewards are suggested to revitalize the antibiotic
+    pipeline and decouple sales volume from profit.
+  sources:
+  - source_id: expert_06
+    quote: We must move toward a subscription-style model—similar to the UK’s "Netflix" pilot—where governments
+      pay for guaranteed access to a suite of antimicrobials regardless of how many are used. This removes
+      the incentive for aggressive marketing and ensures that these "fire extinguisher" drugs remain on
+      the shelf until they are truly needed.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Prioritizing new drug discovery is viewed as a "waste of bandwidth" and "chasing a ghost" when existing
+    supply chains are failing (expert_05).
+  - The search for "blockbuster" broad-spectrum antibiotics is described as an "innovation trap" that
+    fuels the evolutionary arms race (expert_07, expert_08).
+- claim_id: T0_C3
+  text: Proposals exist for a global moratorium or ban on the use of medically important antibiotics for
+    non-therapeutic growth promotion in livestock.
+  sources:
+  - source_id: expert_02
+    quote: First, we must prioritize a global, voluntary moratorium on specific classes of antibiotics,
+      particularly those critical for human medicine, in all non-therapeutic agricultural contexts.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: merged_agri_moratorium_c001
+    quote: First, we must prioritize a global, voluntary moratorium on specific classes of antibiotics,
+      particularly those critical for human medicine, in all non-therapeutic agricultural contexts.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Simple bans may be insufficient if the broader "architectural resistome" and environmental reservoirs
+    are not addressed through precision ecological interventions (expert_07).
+- claim_id: T0_C4
+  text: '(majority): The increased availability of rugged, low-cost point-of-care diagnostics (POCD) in
+    resource-constrained or conflict-affected regions is identified as a priority to reduce unnecessary
+    prescribing (expert_03).'
+  sources:
+  - source_id: expert_03
+    quote: We must remove that uncertainty by saturating "geopolitical dead zones" with diagnostic infrastructure,
+      even if the local government is too fractured to support it.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: First, we must prioritize the hardening of diagnostic and logistical infrastructure at the
+      point of care.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must remove that uncertainty by saturating "geopolitical dead zones" with diagnostic infrastructure,
+      even if the local government is too fractured to support it.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must remove that uncertainty by saturating "geopolitical dead zones" with diagnostic infrastructure,
+      even if the local government is too fractured to support it.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - High-tech diagnostics are viewed as an "equity trap" if they lack the logistical hardening and cold-chain
+    stability required to function in rural or unstable environments (expert_05, expert_06).
+  - Expert 05 argues that saturating fragile zones with resources dilutes the logistical integrity needed
+    for successful treatment outcomes.
+  - There is a fundamental ethical clash between this humanitarian mandate for open-access and models
+    of "highly regulated allocation" that would shutter supply chains in regions unable to guarantee treatment
+    completion (expert_05).
+- claim_id: T0_C5
+  text: '(minority): Some experts propose a model of "highly regulated allocation" (militarized rationing),
+    involving state-mandated supply chain diversification and the "hardening" of existing clinical centers
+    of excellence to prevent the distribution of sub-therapeutic doses in unmonitored environments.'
+  sources:
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: My research into "Economic Leakage" in manufacturing hubs confirms that the proliferation of
+      sub-standard and falsified (SF) medicines is not a peripheral issue—it is a primary driver of AMR.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments:
+  - Militarized rationing and the shuttering of unreliable supply chains risk depriving patients in fragile
+    states of necessary care (new_rationing_risk).
+  - Experts 01 and 03 maintain a humanitarian model of open-access distribution, viewing rationing as
+    a denial of care in vulnerable regions.
+- claim_id: T0_C6
+  text: '(minority): A shift in priority from traditional broad-spectrum antibiotics to precision tools
+    such as bacteriophage consortia and CRISPR-Cas delivery systems is suggested.'
+  sources:
+  - source_id: expert_07
+    quote: Instead, we should prioritize the development of narrow-spectrum, programmable therapeutics—specifically
+      bacteriophage consortia and CRISPR-Cas delivery systems.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: We must pivot away from the search for the next "blockbuster" broad-spectrum antibiotic—a fool’s
+      errand that only fuels the arms race—and invest heavily in bacteriophage therapy.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: 'However, there is a recurring pitfall in our current strategy: we are obsessed with "innovation"
+      (new molecules) while ignoring the "craft" of maintaining what we already have.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments:
+  - Tailored "high-craft" solutions like phage therapy may be too expensive or technically complex for
+    the Global South, risking a "two-tier" recovery (expert_07_cc001, new_07_c010).
+  - High-tech precision tools like CRISPR and phage therapy may be economically inaccessible for the Global
+    South, where the AMR burden is highest, creating an "innovation trap" that neglects operational maintenance
+    (expert_07).
+- claim_id: T0_new_C7
+  text: '(minority): Proposals exist for a legally binding "Global Convention on Antimicrobial Stewardship"
+    (expert_01) and the use of blockchain-enabled batch tracking from synthesis plants to rural dispensaries
+    to eliminate black-market sub-therapeutic dosing (expert_06).'
+  sources:
+  - source_id: expert_01
+    quote: without a clear chain of command and absolute transparency in the supply chain, the subterranean
+      black markets—the "shadows" of our global trade—will continue to flood the Global South with substandard
+      or falsified antimicrobials, driving resistance through sub-therapeutic dosing.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: without a clear chain of command and absolute transparency in the supply chain, the subterranean
+      black markets—the "shadows" of our global trade—will continue to flood the Global South with substandard
+      or falsified antimicrobials, driving resistance through sub-therapeutic dosing.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: without a clear chain of command and absolute transparency in the supply chain, the subterranean
+      black markets—the "shadows" of our global trade—will continue to flood the Global South with substandard
+      or falsified antimicrobials, driving resistance through sub-therapeutic dosing.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: without a clear chain of command and absolute transparency in the supply chain, the subterranean
+      black markets—the "shadows" of our global trade—will continue to flood the Global South with substandard
+      or falsified antimicrobials, driving resistance through sub-therapeutic dosing.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: Furthermore, we must implement blockchain-enabled batch tracking from the synthesis plant to
+      the rural dispensary. If we cannot verify the chemical integrity of the material flow, we have no
+      right to call it a healthcare system. We need to eliminate the "dead zones" in the supply chain
+      where moisture and heat turn life-saving chemistry into metabolic training tools for bacteria.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C8
+  text: '(minority): Some experts advocate for the restoration of "community health sovereignty" through
+    decentralized therapeutic production (expert_04) and the integration of indigenous knowledge systems
+    into surveillance to provide a direct alternative to top-down global governance (expert_02).'
+  sources:
+  - source_id: expert_02
+    quote: Slow science recognizes that communities living in close proximity to their ecosystems have
+      developed sophisticated methods of managing microbial loads—through crop rotation, specific medicinal
+      flora, and sacred grove preservation—that predate our modern understanding of resistance.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: In my work with the Collective, we have integrated traditional knowledge of Artemisia and other
+      indigenous antimicrobials with modern diagnostic tools.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: In my work with the Collective, we have integrated traditional knowledge of Artemisia and other
+      indigenous antimicrobials with modern diagnostic tools.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: Slow science recognizes that communities living in close proximity to their ecosystems have
+      developed sophisticated methods of managing microbial loads—through crop rotation, specific medicinal
+      flora, and sacred grove preservation—that predate our modern understanding of resistance.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: In my work with the Collective, we have integrated traditional knowledge of Artemisia and other
+      indigenous antimicrobials with modern diagnostic tools.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C9
+  text: '(minority): A "Global Antimicrobial Subsidy Fund" is suggested to provide economic offsets to
+    local practitioners for lost revenue resulting from restricted antibiotic sales.'
+  sources:
+  - source_id: expert_01
+    quote: We cannot simply mandate from a plenary session in Geneva and expect a pharmacist in a chaotic
+      urban center to comply if their livelihood depends on over-the-counter sales.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We cannot simply mandate from a plenary session in Geneva and expect a pharmacist in a chaotic
+      urban center to comply if their livelihood depends on over-the-counter sales.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C10
+  text: '(minority): Some experts advocate for an "Architectural Resistome Strategy," prioritizing the
+    redesign of physical infrastructure—such as bioactive surfaces and decentralized hospital waste treatment—over
+    behavioral or clinical interventions.'
+  sources:
+  - source_id: expert_07
+    quote: Prioritizing the decentralization of hospital waste treatment and the redesign of non-porous,
+      bioactive surfaces in high-density urban zones will do more for long-term stability than any public
+      health pamphlet.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Prioritizing the decentralization of hospital waste treatment and the redesign of non-porous,
+      bioactive surfaces in high-density urban zones will do more for long-term stability than any public
+      health pamphlet.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_C1
+  text: '(majority): Some experts propose new economic "pull" incentives, such as subscription models,
+    to address market failure; however, others view the pursuit of new drug classes as a "ghost" or "innovation
+    illusion."'
+  sources:
+  - source_id: expert_01
+    quote: The greatest pitfall we face is the "illusion of consensus." We see this in multi-lateral treaties
+      where nations sign with a flourish but fail to implement domestic legislation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: The market has failed us. ... We no longer have the luxury of patience. ... We don't need more
+      white papers on the "future of innovation."
+    confidence: null
+    verification_status: failed
+    match_score: 0.5072463768115942
+    matched_text: null
+  - source_id: expert_06
+    quote: We must execute a centralized global mandate for the "Pull" model of antibiotic procurement.
+      ... We must move toward a subscription-style model—similar to the UK’s "Netflix" pilot—where governments
+      pay for guaranteed access to a suite of antimicrobials regardless of how many are used.
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.38596491228070173
+    matched_text: oducts to protect their efficacy. it is a logistical paradox. we must move toward a
+      subscription-style model—similar to the uk’s "netflix" pilot—where governments pay for guaranteed
+      access to a suite of antimicrobials regardless of how many are used. this removes the incentive
+      for agg
+  agreement_level: majority
+  counterarguments:
+  - Subscription models may be prohibitively expensive for middle-income nations without international
+    subsidies.
+  - Experts 05 and 07 suggest that current antibiotic discovery is a "dead" endeavor and that market-based
+    pull incentives are a "waste of bandwidth."
+  - Experts 07 and 08 argue that the "Innovation Illusion" masks the reality that new drugs cannot outpace
+    evolutionary pressure.
+- claim_id: T1_C2
+  text: '(consensus): Contributors advocate for the phased removal of "critically important" antimicrobials
+    from agricultural use to preserve human efficacy.'
+  sources:
+  - source_id: expert_04
+    quote: We need fierce, uncompromising litigation against industrial agricultural firms that leach
+      growth-promoting antibiotics into our watersheds.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: We must withdraw from the blunt-force trauma of broad-spectrum pharmacology.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Strict bans may threaten food security in regions dependent on intensive farming without transitional
+    support.
+- claim_id: T1_C3
+  text: '(divided): The implementation of "Zero-Discharge" mandates for drug manufacturing facilities
+    is identified as a vital strategy to prevent environmental "resistance factories."'
+  sources:
+  - source_id: expert_02
+    quote: We must stop viewing the soil and the water as passive receptors of waste and start treating
+      them as the primary "biological shields" of our species.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We are currently seeding the environment with sub-lethal concentrations of antibiotics through
+      poorly regulated factory effluent. This isn't a "public awareness" issue; it is a bio-industrial
+      crime.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We are currently seeding the environment with sub-lethal concentrations of antibiotics through
+      poorly regulated factory effluent. This isn't a "public awareness" issue; it is a bio-industrial
+      crime.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We are currently seeding the environment with sub-lethal concentrations of antibiotics through
+      poorly regulated factory effluent. This isn't a "public awareness" issue; it is a bio-industrial
+      crime.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Some experts argue that the primary driver is clinical overuse, not manufacturing runoff.
+- claim_id: T1_C4
+  text: '(divided): Some experts champion the democratization of rapid point-of-care diagnostics (POCD)
+    as a humanitarian right to prevent "mercy prescribing" in fragile states.'
+  sources:
+  - source_id: expert_06
+    quote: We need a massive, Chariot-led drive to deploy rapid, ruggedized diagnostic tools that function
+      in the heat and dust, not just in Swiss labs.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The era of empirical prescribing—the "best guess" medicine that has turned our metropolitan
+      hospitals into breeding grounds for carbapenem-resistant Enterobacteriaceae—must end.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must treat diagnostics as a humanitarian right. If a clinician in a rural clinic cannot
+      identify the pathogen, they will prescribe a broad-spectrum agent. This is not ignorance; it is
+      an act of mercy in the face of uncertainty.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Lack of infrastructure makes diagnostic mandates impractical and potentially unethical in many global
+    contexts.
+  - Expert 08 argues that diagnostic mandates in low-income settings may be unfeasible or unethical if
+    they prevent necessary care in the absence of infrastructure.
+  - Expert 05 argues that distributing medicines in fragile states without 100% logistical certainty of
+    course completion is "actively subsidizing evolution."
+- claim_id: T1_C5
+  text: '(majority): A global treaty on AMR is proposed by some contributors to coordinate cross-border
+    surveillance and enforcement.'
+  sources:
+  - source_id: expert_03
+    quote: We need high-impact, immediate interventions—such as global subsidies for high-end antibiotics
+      in low-income settings—to prevent the poor from becoming the primary reservoir for resistant strains.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We need a Global Convention on Antimicrobial Stewardship, a legally binding "Geneva Convention"
+      for the microbial age.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Geopolitical tensions and sovereignty concerns make a binding treaty unlikely in the current climate.
+- claim_id: T1_new_C7
+  text: '(majority): Prioritization of WASH (Water, Sanitation, and Hygiene) infrastructure is proposed
+    as a primary preventative strategy to reduce antibiotic demand.'
+  sources:
+  - source_id: expert_01
+    quote: Preventing an infection is a more profound act of healing than treating one.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: When a mother cannot afford to take three days off work for a sick child and lacks access to
+      clean water to prevent reinfection, the "quick fix" of a broad-spectrum antibiotic is a rational,
+      albeit tragic, choice. We cannot "educate" people out of poverty-driven behaviors; we must build
+      the infrastructure that makes those behaviors unnecessary.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: Preventing an infection is a more profound act of healing than treating one.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: When a mother cannot afford to take three days off work for a sick child and lacks access to
+      clean water to prevent reinfection, the "quick fix" of a broad-spectrum antibiotic is a rational,
+      albeit tragic, choice. We cannot "educate" people out of poverty-driven behaviors; we must build
+      the infrastructure that makes those behaviors unnecessary.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: Preventing an infection is a more profound act of healing than treating one.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C8
+  text: '(divided): Strategy should pivot toward "Precision Ecological Intervention," utilizing bacteriophage
+    consortia to impose a "metabolic cost" on resistant bacteria rather than using broad-spectrum agents.'
+  sources:
+  - source_id: expert_07
+    quote: Therefore, our first priority must be a transition toward precision ecological intervention.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Phages allow us to steer evolution; they are precision-guided munitions that adapt as the enemy
+      adapts.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Therefore, our first priority must be a transition toward precision ecological intervention.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Therefore, our first priority must be a transition toward precision ecological intervention.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - High-craft precision solutions like phage therapy may be too expensive or technically difficult for
+    the Global South, risking a two-tier recovery.
+- claim_id: T1_new_C10
+  text: '(minority): Therapeutic production should be decentralized, integrating indigenous knowledge
+    of phytomedicines (e.g., Artemisia) with modern diagnostic tools to restore community health sovereignty.'
+  sources:
+  - source_id: expert_04
+    quote: By reducing our reliance on imported, mass-produced synthetics for every minor ailment, we
+      preserve the potency of our most powerful antibiotics for when they are truly a matter of life and
+      death.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: By reducing our reliance on imported, mass-produced synthetics for every minor ailment, we
+      preserve the potency of our most powerful antibiotics for when they are truly a matter of life and
+      death.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: By reducing our reliance on imported, mass-produced synthetics for every minor ailment, we
+      preserve the potency of our most powerful antibiotics for when they are truly a matter of life and
+      death.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C11
+  text: '(divided): The "Antibiotic Golden Age" is considered functionally over by some experts, who argue
+    that pursuing new drug discovery is a "futile innovation trap" compared to maintaining existing infrastructure.'
+  sources:
+  - source_id: expert_07
+    quote: However, the greatest pitfall in our current global strategy is the "innovation trap"—the desperate
+      search for the next "blockbuster" antibiotic. This is a futile attempt to prolong a failing cycle.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The trap we face is the "Innovation Illusion." We believe that a new drug will save us. It
+      will not.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: However, the greatest pitfall in our current global strategy is the "innovation trap"—the desperate
+      search for the next "blockbuster" antibiotic. This is a futile attempt to prolong a failing cycle.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The trap we face is the "Innovation Illusion." We believe that a new drug will save us. It
+      will not.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C12
+  text: '(minority): AMR strategy should pivot to "logistical protectionism," involving the total auditing
+    and securitization of the global API supply chain to prevent failure during geopolitical or economic
+    crises.'
+  sources:
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We need to eliminate the "dead zones" in the supply chain where moisture and heat turn life-saving
+      chemistry into metabolic training tools for bacteria.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We do not need "partnerships"; we need the forced diversification of manufacturing sites and
+      the implementation of redundant, state-guaranteed stockpiles that are shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We need to eliminate the "dead zones" in the supply chain where moisture and heat turn life-saving
+      chemistry into metabolic training tools for bacteria.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Experts 01, 03, and 04 champion universal access and humanitarian rights, which may conflict with
+    closed-loop "protectionist" logistics.
+- claim_id: T2_C1
+  text: '(Majority): Expert_01 and Expert_03 stated that frameworks for antimicrobial stewardship are
+    contingent upon legally binding foundations, while Expert_02 and Expert_04 advocated for a focus on
+    ecological balance and Indigenous management.'
+  sources:
+  - source_id: expert_01
+    quote: We must move toward a system of reciprocal accountability, where access to new-generation antibiotics
+      and global health funding is contingent upon verified adherence to stewardship protocols.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must shift the narrative. We must move from a model of "waiting for the market to fix it"
+      to a model of "humanitarian mandate."
+    confidence: null
+    verification_status: verified
+    match_score: 0.14615384615384616
+    matched_text: ission, we can shift the narrative. we must move from a model of "waiting for the market
+      to fix it" to a model of "humanitarian ma
+  - source_id: expert_01
+    quote: We must move toward a system of reciprocal accountability, where access to new-generation antibiotics
+      and global health funding is contingent upon verified adherence to stewardship protocols.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02_c007:evidence_0
+    quote: health is not merely the absence of pathogens, but the presence of ecological equilibrium.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_04 (response_chunk)
+    quote: our strategies must shift from punitive, top-down regulation to the restoration of community
+      health sovereignty.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Operationalizing One Health across different regulatory jurisdictions remains a significant logistical
+    barrier.
+  - Expert_05 critiques the focus on "One Health" data points as a distraction from aggressive logistical
+    protectionism.
+- claim_id: T2_C2
+  text: '(Majority): Expert_03 and Expert_06 proposed increasing access to rugged, point-of-care diagnostics
+    to reduce empirical prescribing in resource-constrained settings.'
+  sources:
+  - source_id: expert_02
+    quote: In the Lake Victoria basin, I observed that high-risk behaviors—such as the over-the-counter
+      purchase of unregulated antibiotics—are driven by the material reality of resource scarcity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We must prioritize the "hardening" of existing centers of excellence—hospitals that can actually
+      maintain sterile environments and diagnostic rigor—rather than diluting our dwindling stockpiles
+      across fragmented, underfunded rural clinics that lack the infrastructure to prevent misuse.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must prioritize the deployment of rugged, low-cost diagnostic tools that do not require
+      a stable power grid or a PhD to operate. We are currently pouring billions into drug discovery while
+      the "front line" is flying blind.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must prioritize the deployment of rugged, low-cost diagnostic tools that do not require
+      a stable power grid or a PhD to operate. We are currently pouring billions into drug discovery while
+      the "front line" is flying blind.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - The high cost of advanced diagnostic platforms may limit their utility in resource-constrained settings.
+  - Expert_05 argues that diagnostics are secondary to "infrastructure hardening" and secure supply chains.
+  - Expert_05 argues that resources should be concentrated in "centers of excellence" rather than diluted
+    across underfunded rural clinics.
+- claim_id: T2_C3
+  text: '(Divided): Expert_06 proposed "Netflix-style" subscription models to decouple profit from volume,
+    while Expert_04 warned that current pharmaceutical models prioritize "innovation traps" and corporate
+    extraction over community health sovereignty.'
+  sources:
+  - source_id: expert_04
+    quote: the restoration of community health sovereignty. ... The current globalized supply chain is
+      a fragile vine, easily withered by market fluctuations and colonial gatekeeping.
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.23837209302325582
+    matched_text: the decentralization of therapeutic production. the current globalized supply chain
+      is a fragile vine, easily withered by market fluctuations and colonial gatekeeping. we m
+  - source_id: expert_06 (response_chunk)
+    quote: We must move toward a subscription-style model—similar to the UK’s "Netflix" pilot—where governments
+      pay for guaranteed access to a suite of antimicrobials regardless of how many are used. This removes
+      the incentive for aggressive marketing and ensures that these "fire extinguisher" drugs remain on
+      the shelf until they are truly needed.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_04_c010:evidence_0
+    quote: The pitfall of our current path is the belief that we can "innovate" our way out of a crisis
+      caused by over-innovation and exploitation.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Market rewards may place an undue financial burden on national healthcare budgets without guaranteeing
+    equitable access.
+  - Expert_08 labels the search for "blockbuster" broad-spectrum antibiotics a "fool’s errand" that fuels
+    the arms race.
+- claim_id: T2_C4
+  text: '(Majority): Expert_02, Expert_05, and Expert_08 proposed a global moratorium or ban on the non-therapeutic
+    use of medically important antibiotics in agriculture, enforced by trade sanctions.'
+  sources:
+  - source_id: expert_06
+    quote: We need a global manufacturing standard with teeth—an ISO-style certification for "AMR-Responsible
+      Production" that is a prerequisite for any public procurement contract.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: First, we must prioritize a global, voluntary moratorium on specific classes of antibiotics,
+      particularly those critical for human medicine, in all non-therapeutic agricultural contexts.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: global moratorium on certain classes of antibiotics in agriculture—no exceptions, enforced
+      by trade sanctions
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: merged_agri_moratorium_c001:evidence_1
+    quote: global moratorium on specific classes of antibiotics, particularly those critical for human
+      medicine, in all non-therapeutic agricultural contexts.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Abrupt removal of growth promoters without infrastructure for better animal husbandry could lead to
+    increased disease and food insecurity.
+- claim_id: T2_C6
+  text: '(Minority): Expert_08 and Expert_03 argued that over-prescribing is often driven by the material
+    reality of poverty and diagnostic uncertainty rather than a lack of education.'
+  sources:
+  - source_id: expert_08
+    quote: I propose a dual-track strategy, one that mirrors the tension between 'The Chariot' and 'The
+      Hanged Man.' ... I have seen a ward of sixty people succumb not because we lacked the science, but
+      because the electricity flickered or a single logistical link snapped.
+    confidence: null
+    verification_status: failed
+    match_score: 0.42366412213740456
+    matched_text: null
+  - source_id: expert_03
+    quote: If a clinician in a rural clinic cannot identify the pathogen, they will prescribe a broad-spectrum
+      agent. This is not ignorance; it is an act of mercy in the face of uncertainty.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Education alone has shown limited efficacy in changing prescribing behaviors compared to restrictive
+    stewardship policies.
+  - Expert_08 dismisses awareness campaigns as "noise" compared to the necessity of genomic surveillance
+    and phage banks.
+- claim_id: T2_new_C7
+  text: '(Majority): Material investment in WASH (Water, Sanitation, and Hygiene) infrastructure was proposed
+    by Expert_01 and Expert_02 as a primary preventative strategy to reduce global antibiotic demand.'
+  sources:
+  - source_id: expert_01
+    quote: 'the "wellspring" of the crisis is found in the lack of basic sanctuary: clean water and sanitation
+      (WASH). ... We must prioritize a global "Marshall Plan" for WASH infrastructure.'
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.3407821229050279
+    matched_text: 'et the "wellspring" of the crisis is found in the lack of basic sanctuary: clean water
+      and sanitation (wash). it is a moral failure that we ask a mother in a rural sub-saharan cli'
+  - source_id: expert_02
+    quote: We cannot "educate" people out of poverty-driven behaviors; we must build the infrastructure
+      that makes those behaviors unnecessary.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: We cannot "educate" people out of poverty-driven behaviors; we must build the infrastructure
+      that makes those behaviors unnecessary.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Focusing on infrastructure may be viewed as a "distraction" from the immediate clinical need for new
+    antibiotics in high-burden areas.
+  - Expert_03 and Expert_05 argue that infrastructure development is "too slow" to address the acute "hemorrhage"
+    of the current AMR crisis.
+- claim_id: T2_new_C8
+  text: '(Minority): A legally binding "Global Convention on Antimicrobial Stewardship" was proposed by
+    Expert_01 to replace voluntary guidelines and ensure domestic enforcement.'
+  sources:
+  - source_id: expert_01
+    quote: diplomatic consensus is often a phantom, a Moon-lit illusion that masks a total lack of domestic
+      enforcement.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: diplomatic consensus is often a phantom, a Moon-lit illusion that masks a total lack of domestic
+      enforcement.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Top-down directives often fail to account for the "messy" grassroots realities of local practitioners
+    (expert_01).
+  - Centralized legal mandates clash with decentralized, community-led "health sovereignty" models (expert_04).
+- claim_id: T2_new_C9
+  text: '(Minority): Expert_05 and Expert_06 stated that the global API (Active Pharmaceutical Ingredient)
+    supply chain requires total auditing and securitization to address single points of failure.'
+  sources:
+  - source_id: expert_05
+    quote: the concentration of API manufacturing in a handful of industrial zones in China and India
+      is a catastrophic single point of failure. We do not need "partnerships"; we need the forced diversification
+      of manufacturing sites and the implementation of redundant, state-guaranteed stockpiles that are
+      shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: Furthermore, we must implement blockchain-enabled batch tracking from the synthesis plant to
+      the rural dispensary. If we cannot verify the chemical integrity of the material flow, we have no
+      right to call it a healthcare system.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: the concentration of API manufacturing in a handful of industrial zones in China and India
+      is a catastrophic single point of failure. We do not need "partnerships"; we need the forced diversification
+      of manufacturing sites and the implementation of redundant, state-guaranteed stockpiles that are
+      shielded from market fluctuations.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C10
+  text: '(Divided): Future pharmaceutical development was proposed by Expert_07 to pivot toward programmable,
+    narrow-spectrum therapeutics such as Phage therapy and CRISPR-Cas systems.'
+  sources:
+  - source_id: expert_07
+    quote: By targeting specific resistance motifs within a pathogen’s plasmid architecture, we can drive
+      the evolutionary cost of resistance so high that the trait becomes a liability rather than an asset.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: pivot away from the search for the next "blockbuster" broad-spectrum antibiotic—a fool’s errand
+      that only fuels the arms race—and invest heavily in bacteriophage therapy. Phages allow us to steer
+      evolution; they are precision-guided munitions that adapt as the enemy adapts.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: By targeting specific resistance motifs within a pathogen’s plasmid architecture, we can drive
+      the evolutionary cost of resistance so high that the trait becomes a liability rather than an asset.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08_c004
+    quote: establishing regional phage banks linked to rapid genomic sequencing, we can move from "carpet-bombing"
+      the human microbiome to surgical strikes.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - These "high-craft" solutions may be too expensive or technically complex for the Global South, risking
+    a two-tier recovery (expert_07).
+  - Expert_07 warns that "high-craft" precision solutions like phage therapy and CRISPR may be too expensive
+    or technically difficult for the Global South, risking a two-tier recovery.
+- claim_id: T2_new_C11
+  text: '(Divided): Global governance strategies are split between Expert_05’s proposal for "militarized
+    rationing" and Expert_04’s emphasis on "community health sovereignty."'
+  sources:
+  - source_id: expert_05
+    quote: If a supply chain cannot guarantee the completion of a course of treatment, that supply chain
+      should be shuttered.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: We must foster a global network of localized health hubs that share knowledge freely, rather
+      than guarding it behind patents.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: If a supply chain cannot guarantee the completion of a course of treatment, that supply chain
+      should be shuttered.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: We must foster a global network of localized health hubs that share knowledge freely, rather
+      than guarding it behind patents.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C12
+  text: '(Divided): Expert_07 and Expert_05 characterize the pursuit of new blockbuster antibiotics as
+    a futile cycle of market failure, contrasting with Expert_06’s promotion of procurement-based subscription
+    models.'
+  sources:
+  - source_id: expert_07
+    quote: However, the greatest pitfall in our current global strategy is the "innovation trap"—the desperate
+      search for the next "blockbuster" antibiotic. This is a futile attempt to prolong a failing cycle.
+      We pour billions into drug pipelines that will be obsolete within five years of deployment because
+      we refuse to address the underlying evolutionary pressure.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: stop looking for a new miracle drug. It isn't coming.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We must execute a centralized global mandate for the "Pull" model of antibiotic procurement.
+      ... We must move toward a subscription-style model—similar to the UK’s "Netflix" pilot—where governments
+      pay for guaranteed access to a suite of antimicrobials regardless of how many are used.
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.38596491228070173
+    matched_text: oducts to protect their efficacy. it is a logistical paradox. we must move toward a
+      subscription-style model—similar to the uk’s "netflix" pilot—where governments pay for guaranteed
+      access to a suite of antimicrobials regardless of how many are used. this removes the incentive
+      for agg
+  - source_id: expert_07
+    quote: However, the greatest pitfall in our current global strategy is the "innovation trap"—the desperate
+      search for the next "blockbuster" antibiotic. This is a futile attempt to prolong a failing cycle.
+      We pour billions into drug pipelines that will be obsolete within five years of deployment because
+      we refuse to address the underlying evolutionary pressure.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: stop looking for a new miracle drug. It isn't coming.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07_c007:evidence_0
+    quote: We must stop incentivizing "newness" and start incentivizing "stewardship and precision."
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_05_c009:evidence_0
+    quote: Our only hope is to manage the decline of the drugs we have left with a cold, data-driven ruthlessness.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C13
+  text: '(Divided): An ideological clash exists between Expert_05’s proposal for "militarized rationing"
+    to manage drug scarcity and Expert_04’s advocacy for "community health sovereignty" and the integration
+    of Indigenous knowledge.'
+  sources:
+  - source_id: expert_05
+    quote: Second, we must end the "humanitarian" delusion of open-access distribution and shift to a
+      model of militarized rationing.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: The struggle against antimicrobial resistance is not merely a battle of chemistry; it is a
+      labor of liberation. ... our strategies must shift from punitive, top-down regulation to the restoration
+      of community health sovereignty.
+    confidence: null
+    verification_status: failed
+    match_score: 0.4166666666666667
+    matched_text: null
+  - source_id: expert_05_c005:evidence_0
+    quote: If a supply chain cannot guarantee the completion of a course of treatment, that supply chain
+      should be shuttered. Distributing substandard or interrupted doses is worse than distributing nothing;
+      it is actively subsidizing the evolution of the pathogen.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_04_c001:evidence_1
+    quote: 'We should invest in the "Queen of Cups" approach: emotional intelligence as a diagnostic tool.
+      This means training frontline health workers to engage in compassionate dialogue, understanding
+      the social determinants—lack of clean water, food insecurity—that drive a mother to seek an antibiotic
+      "just in case."'
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C14
+  text: '(Divided): Expert_05 argues that universal access during resource depletion is an "Equity Trap"
+    or "humanitarian delusion," a stance that directly conflicts with Expert_03’s assertion that diagnostics
+    and access are fundamental humanitarian rights.'
+  sources:
+  - source_id: expert_05
+    quote: The primary pitfall of current global health strategies is the "Equity Trap." While it sounds
+      noble to argue for universal access, the logistical reality is that we are running out of functional
+      molecules.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: We must treat diagnostics as a humanitarian right. ... we can shift the narrative. We must
+      move from a model of "waiting for the market to fix it" to a model of "humanitarian mandate."
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.2826086956521739
+    matched_text: ate use," but as the focal point of our logistical mission, we can shift the narrative.
+      we must move from a model of "waiting for the market to fix it" to a model of "humanitarian mand
+  - source_id: expert_05 (response_chunk)
+    quote: When resources are depleted, "equity" becomes a euphemism for spreading the shortage until
+      everyone has nothing.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_03_c008:evidence_0
+    quote: We need high-impact, immediate interventions—such as global subsidies for high-end antibiotics
+      in low-income settings—to prevent the poor from becoming the primary reservoir for resistant strains.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+areas_of_agreement:
+- The failure of current market models to provide a sustainable pipeline of new antibiotics.
+- The necessity of a "Marshall Plan" for WASH infrastructure to reduce the baseline global burden of disease
+  and antibiotic demand (expert_01, expert_02).
+- The recognition that AMR is not just a health issue but a systemic threat to the global economy.
+- The necessity of a "One Health" approach integrating human, animal, and environmental health.
+- The essential role of infection prevention and control (IPC), including vaccination and WASH (water,
+  sanitation, and hygiene).
+- Recognition that AMR is a structural and environmental crisis as much as a clinical one (expert_02,
+  expert_07).
+- The critical importance of improving global surveillance data to track emerging resistant strains.
+- Current surveillance levels are insufficient to capture the true burden of AMR or the movement of the
+  global resistome (expert_01, expert_07).
+- The importance of integrating indigenous and traditional knowledge systems into ecological management
+  and surveillance frameworks (expert_02, expert_04).
+- The need for improved global surveillance data to track the emergence of resistant strains.
+areas_of_disagreement:
+- Whether to prioritize investment in new drug classes versus the preservation of existing ones.
+- 'Broad-spectrum "Hit Early" vs. Precision "Non-Intervention": A conflict between traditional clinical
+  practice and "strategic waiting" or surgical microbial pruning (expert_07, expert_08).'
+- 'Innovation vs. Maintenance: The tension between investing in the "high-level R&D" of new molecules
+  versus the "mundane reality" of manufacturing waste and supply chain hardening (expert_06, expert_07).'
+- The prioritisation of "push" (grants) versus "pull" (market rewards) incentives for pharmaceutical innovation.
+- 'Top-Down vs. Local Sovereignty: Disagreement on whether a "Global Convention" and centralized mandates
+  are effective, versus decentralized health hubs and "direct-to-community" stewardship (expert_01 vs.
+  expert_03, expert_04).'
+- The degree to which intellectual property rights should be waived or modified to ensure equitable access
+  to new drugs.
+- The feasibility and timeline for implementing a global ban on non-therapeutic antibiotic use in agriculture.
+- The feasibility and ethics of "no test, no antibiotic" policies in low-income countries.
+- 'Universal Access vs. Militarized Rationing: A fundamental clash between humanitarian models of open-access
+  distribution and models of "logistical protectionism" that advocate for shuttering supply chains that
+  cannot guarantee treatment completion (expert_03 vs. expert_05).'
+- The relative weight of manufacturing waste versus clinical overuse as drivers of resistance.
+uncertainties:
+- The actual contribution of environmental "resistomes" to clinical infection outcomes.
+- The economic feasibility and scalability of regional phage banks in the Global South (expert_07).
+- The precise quantitative impact of environmental antibiotic concentrations on the selection of resistance
+  in human pathogens.
+- The long-term effectiveness of "phage therapy" as a viable alternative to traditional antibiotics in
+  clinical practice.
+- The degree to which "open-source" intellectual property models for AMR data would be adopted by pharmaceutical
+  stakeholders (expert_07).
+- The long-term evolutionary impact of phage therapy and CRISPR-based interventions on the "architectural
+  resistome" (expert_07, expert_08).
+- The long-term effectiveness of "pull" incentives in diverse economic systems.
+narrative: 'The global consultation on antimicrobial resistance (MR) characterizes the crisis as a systemic
+  challenge to global health stability, where a microbe in a distant village may threaten the foundations
+  of every nation. A "One Health" framework integrating human, animal, and environmental data is proposed
+  as a foundational component of global strategy [T0_C1, T1_C5], though some experts critique this model
+  as too abstract compared to "hardened" logistical or precision biological interventions [T0_C1, T2_C1].
+  Primary preventative strategies include prioritized investment in Water, Sanitation, and Hygiene (WASH)
+  infrastructure [T1_new_C7, T2_new_C7] and a majority-supported phased removal or global moratorium on
+  the non-therapeutic use of medically important antibiotics in livestock, potentially enforced by trade
+  sanctions [T0_C3, T1_C2, T2_C4].
+
+
+  Clinical interventions center on the increased availability of rugged, low-cost point-of-care diagnostics
+  (POCD) in resource-constrained regions to reduce unnecessary prescribing [T0_C4, T2_C2]. While some
+  experts champion this democratization of POCD as a "humanitarian right" to prevent "mercy prescribing"
+  driven by diagnostic uncertainty [T1_C4, T2_C6], others argue that universal access during resource
+  depletion is an "equity trap" or "humanitarian delusion" that risks the distribution of sub-therapeutic
+  doses in unmonitored environments [T0_C5, T2_new_14].
+
+
+  Economic and innovation models remain deeply divided. Some advocates propose "pull" incentives and "Netflix-style"
+  subscription models to revitalize the pipeline and decouple profit from sales volume [T0_C2, T1_C1,
+  T2_C3]. Conversely, others view the pursuit of new drug classes as a "futile innovation trap" or "innovation
+  illusion," arguing the "Antibiotic Golden Age" is over and strategy should instead pivot toward "Precision
+  Ecological Intervention" [T1_C1, T1_new_11, T2_new_12]. This includes shifting focus to programmable
+  tools like bacteriophage consortia and CRISPR-Cas delivery systems [T0_C6, T1_new_C8, T2_new_C10]. Environmental
+  proposals also include "Zero-Discharge" mandates for drug manufacturing to prevent "resistance factories"
+  [T1_C3] and an "Architectural Resistome Strategy" prioritizing the redesign of physical infrastructure—such
+  as bioactive surfaces—over clinical interventions [T0_new_C10].
+
+
+  Governance strategies reflect an ideological clash between centralized and decentralized authority.
+  Proposals exist for a legally binding "Global Convention on Antimicrobial Stewardship" [T0_new_C7, T1_C5,
+  T2_new_C8] supported by "logistical protectionism," including blockchain-enabled batch tracking and
+  the securitization of the global API supply chain to prevent failure during crises [T0_new_C7, T1_new_C12,
+  T2_new_C9]. Some experts even suggest "militarized rationing" via state-mandated supply chain diversification
+  [T0_C5, T2_new_C11]. This is directly contrasted by advocacy for "community health sovereignty," which
+  emphasizes decentralized therapeutic production, the integration of indigenous knowledge systems and
+  phytomedicines such as *Artemisia*, and a "Global Antimicrobial Subsidy Fund" to offset lost revenue
+  for local practitioners [T0_new_C8, T0_new_C9, T1_new_10, T2_new_13].'
+narrative_statements:
+- text: The global consultation on antimicrobial resistance (MR) characterizes the crisis as a systemic
+    challenge to global health stability, where a microbe in a distant village may threaten the foundations
+    of every nation.
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: A "One Health" framework integrating human, animal, and environmental data is proposed as a foundational
+    component of global strategy [T0_C1, T1_C5], though some experts critique this model as too abstract
+    compared to "hardened" logistical or precision biological interventions [T0_C1, T2_C1].
+  claim_refs:
+  - T0_C1
+  - T1_C5
+  - T0_C1
+  - T2_C1
+  expert_refs:
+  - expert_01
+  - expert_04
+  - expert_03
+  - expert_02_c007:evidence_0
+  - expert_04 (response_chunk)
+  sanitised: false
+- text: Primary preventative strategies include prioritized investment in Water, Sanitation, and Hygiene
+    (WASH) infrastructure [T1_new_C7, T2_new_C7] and a majority-supported phased removal or global moratorium
+    on the non-therapeutic use of medically important antibiotics in livestock, potentially enforced by
+    trade sanctions [T0_C3, T1_C2, T2_C4].
+  claim_refs:
+  - T1_new_C7
+  - T2_new_C7
+  - T0_C3
+  - T1_C2
+  - T2_C4
+  expert_refs:
+  - expert_01
+  - expert_02
+  - merged_agri_moratorium_c001
+  - expert_04
+  - expert_07
+  - expert_06
+  - expert_08
+  - merged_agri_moratorium_c001:evidence_1
+  sanitised: false
+- text: Clinical interventions center on the increased availability of rugged, low-cost point-of-care
+    diagnostics (POCD) in resource-constrained regions to reduce unnecessary prescribing [T0_C4, T2_C2].
+  claim_refs:
+  - T0_C4
+  - T2_C2
+  expert_refs:
+  - expert_03
+  - expert_06
+  - expert_02
+  - expert_05
+  sanitised: false
+- text: While some experts champion this democratization of POCD as a "humanitarian right" to prevent
+    "mercy prescribing" driven by diagnostic uncertainty [T1_C4, T2_C6], others argue that universal access
+    during resource depletion is an "equity trap" or "humanitarian delusion" that risks the distribution
+    of sub-therapeutic doses in unmonitored environments [T0_C5, T2_new_14].
+  claim_refs:
+  - T1_C4
+  - T2_C6
+  expert_refs:
+  - expert_06
+  - expert_08
+  - expert_03
+  sanitised: false
+- text: Economic and innovation models remain deeply divided.
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: Some advocates propose "pull" incentives and "Netflix-style" subscription models to revitalize
+    the pipeline and decouple profit from sales volume [T0_C2, T1_C1, T2_C3].
+  claim_refs:
+  - T0_C2
+  - T1_C1
+  - T2_C3
+  expert_refs:
+  - expert_06
+  - expert_01
+  - expert_03
+  - expert_04
+  - expert_06 (response_chunk)
+  - expert_04_c010:evidence_0
+  sanitised: false
+- text: Conversely, others view the pursuit of new drug classes as a "futile innovation trap" or "innovation
+    illusion," arguing the "Antibiotic Golden Age" is over and strategy should instead pivot toward "Precision
+    Ecological Intervention" [T1_C1, T1_new_11, T2_new_12].
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: This includes shifting focus to programmable tools like bacteriophage consortia and CRISPR-Cas
+    delivery systems [T0_C6, T1_new_C8, T2_new_C10].
+  claim_refs:
+  - T0_C6
+  - T1_new_C8
+  - T2_new_C10
+  expert_refs:
+  - expert_07
+  - expert_08
+  - expert_06
+  - expert_08_c004
+  sanitised: false
+- text: Environmental proposals also include "Zero-Discharge" mandates for drug manufacturing to prevent
+    "resistance factories" [T1_C3] and an "Architectural Resistome Strategy" prioritizing the redesign
+    of physical infrastructure—such as bioactive surfaces—over clinical interventions [T0_new_C10].
+  claim_refs:
+  - T1_C3
+  - T0_new_C10
+  expert_refs:
+  - expert_02
+  - expert_05
+  - expert_07
+  sanitised: false
+- text: Governance strategies reflect an ideological clash between centralized and decentralized authority.
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: Proposals exist for a legally binding "Global Convention on Antimicrobial Stewardship" [T0_new_C7,
+    T1_C5, T2_new_C8] supported by "logistical protectionism," including blockchain-enabled batch tracking
+    and the securitization of the global API supply chain to prevent failure during crises [T0_new_C7,
+    T1_new_C12, T2_new_C9].
+  claim_refs:
+  - T0_new_C7
+  - T1_C5
+  - T2_new_C8
+  - T0_new_C7
+  - T1_new_C12
+  - T2_new_C9
+  expert_refs:
+  - expert_01
+  - expert_06
+  - expert_03
+  - expert_05
+  sanitised: false
+- text: Some experts even suggest "militarized rationing" via state-mandated supply chain diversification
+    [T0_C5, T2_new_C11].
+  claim_refs:
+  - T0_C5
+  - T2_new_C11
+  expert_refs:
+  - expert_05
+  - expert_06
+  - expert_04
+  sanitised: false
+- text: This is directly contrasted by advocacy for "community health sovereignty," which emphasizes decentralized
+    therapeutic production, the integration of indigenous knowledge systems and phytomedicines such as
+    *Artemisia*, and a "Global Antimicrobial Subsidy Fund" to offset lost revenue for local practitioners
+    [T0_new_C8, T0_new_C9, T1_new_10, T2_new_13].
+  claim_refs: []
+  expert_refs: []
+  sanitised: false

@@ -1,0 +1,417 @@
+- areas_of_agreement:
+  - Regulatory barriers and "NIMBYism" are significant obstacles to increasing housing density.
+  - The affordability crisis is a multi-faceted problem that cannot be solved by a single policy lever.
+  - Infrastructure investment must be coordinated with housing development to ensure sustainable urban growth.
+  areas_of_disagreement:
+  - The extent to which "filtering" (market-rate supply lowering overall prices) is an effective solution for low-income residents.
+  - The impact of institutional investors and "corporate landlords" on price appreciation versus supply generation.
+  - Whether rent control is an effective protection for tenants or a deterrent to necessary new construction.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Zoning changes alone may lead to displacement of low-income residents if not paired with affordability mandates.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Restrictive zoning laws and lengthy permitting processes significantly increase the cost of new developments.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The primary bottleneck is a regulatory environment that prevents density in high-demand areas.
+      source_id: expert_03
+      verification_status: unverified
+    text: Restrictive zoning and land-use regulations are a primary cause of limited housing supply and rising costs.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Institutional investment provides necessary liquidity and capital for large-scale multi-family developments.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Housing has been transformed from a social good into a speculative financial asset for global capital.
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Institutional investors are increasingly outbidding individual families, driving up entry costs.
+      source_id: expert_08
+      verification_status: unverified
+    text: The "financialization" of housing, where homes are treated as investment assets, artificially inflates prices.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Public housing projects can lead to concentrated poverty and are often inefficiently managed compared to voucher programs.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Market-rate supply will never trickle down fast enough to help those at the bottom of the income scale.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We need a massive reinvestment in public housing to decouple shelter from market volatility.
+      source_id: expert_06
+      verification_status: unverified
+    text: Direct public investment in social or non-market housing is necessary to address the needs of the lowest-income
+      brackets.
+  - agreement_level: minority
+    claim_id: C4
+    counterarguments:
+    - Short-term rentals represent a negligible percentage of total housing stock and are a scapegoat for broader supply failures.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The conversion of residential units into full-time short-term rentals has hollowed out the rental market in tourist-heavy
+        cities.
+      source_id: expert_04
+      verification_status: unverified
+    text: Short-term rental platforms have significantly reduced the available long-term rental stock in urban cores.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Filtering is a slow process that does not address immediate crises or prevent localized gentrification.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Evidence suggests that even luxury development eases pressure on the broader market by reducing competition for
+        older units.
+      source_id: expert_07
+      verification_status: unverified
+    text: Increasing the supply of market-rate housing eventually lowers prices across the board through "filtering."
+  code_version: test_script
+  generated_at: '2026-02-22T21:21:30.418354+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a complex landscape of drivers behind the urban housing affordability crisis,
+    characterized by a fundamental tension between supply-side constraints and demand-side pressures. While there is a strong
+    consensus that a lack of housing supply—exacerbated by restrictive zoning and regulatory hurdles—serves as a primary driver,
+    experts are divided on the efficacy of specific interventions. Significant debate persists regarding the role of financialization
+    and the impact of short-term rentals, with some experts viewing these as peripheral issues and others as central systemic
+    failures. Furthermore, while market-based solutions are widely discussed, there is a clear divide on the necessity and
+    scale of direct public sector intervention versus the deregulation of private development.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of remote work trends on urban housing demand and central business district density.
+  - The degree to which construction material inflation and labor shortages will offset the benefits of deregulation.
+- areas_of_agreement:
+  - The current housing crisis is driven by a fundamental imbalance where supply fails to meet growing urban demand.
+  - High construction costs, including labor and materials, act as a significant headwind to new development.
+  - A multi-pronged approach involving both regulatory reform and direct investment is likely necessary.
+  areas_of_disagreement:
+  - The long-term impact of rent control on the quality and quantity of housing supply.
+  - The extent to which market-rate housing production benefits low-income households via "filtering."
+  - The priority that should be given to demand-side subsidies (like vouchers) versus supply-side incentives.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Zoning provides necessary environmental protections and ensures infrastructure capacity is not overwhelmed.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: restrictive zoning laws limit the density required to meet urban demand'
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: land-use regulations act as a structural barrier to entry for new developments'
+      source_id: expert_03
+      verification_status: unverified
+    text: Restrictive zoning and land-use regulations are a primary cause of housing shortages in high-demand urban areas.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Institutional investment provides necessary liquidity and capital for large-scale multi-family developments.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: the influx of institutional capital into residential real estate has decoupled housing costs from
+        local incomes'
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: speculative investment remains a core driver of price appreciation in global cities'
+      source_id: expert_05
+      verification_status: unverified
+    text: The financialization of housing, where homes are treated as investment vehicles, artificially inflates prices beyond
+      local wage growth.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Market-rate supply increases may not "trickle down" to the lowest income brackets without subsidies.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: ending exclusionary zoning is the most direct path to increasing housing stock'
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: increasing allowable density is a prerequisite for affordability'
+      source_id: expert_01
+      verification_status: unverified
+    text: Upzoning and the elimination of single-family mandates are the most effective ways to increase supply and lower
+      costs.
+  - agreement_level: divided
+    claim_id: C4
+    counterarguments:
+    - Strict rent controls can disincentivize maintenance and discourage the construction of new rental units.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: rent stabilization is a critical tool for maintaining social cohesion in gentrifying neighborhoods'
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: immediate tenant protections are required to mitigate the human cost of the crisis'
+      source_id: expert_02
+      verification_status: unverified
+    text: Rent control measures are necessary to prevent displacement and provide immediate relief to low-income tenants.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Public housing projects have historically faced management challenges and high per-unit construction costs.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: the market alone cannot solve affordability for the bottom quintile of earners'
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: state-led housing production is essential to fill the gap left by private developers'
+      source_id: expert_05
+      verification_status: unverified
+    text: A significant increase in public and social housing investment is required to address the needs of those the private
+      market cannot serve.
+  - agreement_level: minority
+    claim_id: C6
+    counterarguments:
+    - Short-term rentals provide supplementary income for homeowners and support the local tourism economy.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Placeholder: the conversion of long-term rentals to short-term stays has depleted the housing supply for residents'
+      source_id: expert_08
+      verification_status: unverified
+    text: Short-term rental platforms significantly reduce the available long-term housing stock in tourist-heavy urban centers.
+  code_version: test_script
+  generated_at: '2026-02-22T21:21:31.259039+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a complex interplay between supply-side constraints, macroeconomic factors, and
+    regulatory frameworks as the primary drivers of the urban housing affordability crisis. While there is a strong consensus
+    that a fundamental mismatch between housing supply and demand is a root cause, experts are divided on the specific mechanisms
+    that should be prioritized for intervention. A majority of experts point to restrictive zoning and land-use regulations
+    as significant barriers to new construction, yet a notable minority emphasizes the role of financialization and the treatment
+    of housing as a speculative asset. Proposed interventions range from market-oriented deregulation and "upzoning" to state-led
+    investments in social housing and expanded tenant protections. Disagreement persists regarding the efficacy of rent controls,
+    with some viewing them as essential for immediate stability and others warning of long-term supply distortions. Furthermore,
+    the role of short-term rentals and the impact of interest rate volatility remain areas of significant uncertainty.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term effect of remote work trends on urban housing demand and commercial-to-residential conversions.
+  - The impact of future interest rate fluctuations on the feasibility of large-scale housing projects.
+- areas_of_agreement:
+  - There is a fundamental imbalance between housing supply and demand in major urban centers.
+  - Current regulatory frameworks, particularly regarding zoning and permitting, contribute to increased development costs.
+  - A multi-pronged approach involving both regulatory reform and some form of targeted support for low-income residents is
+    required.
+  areas_of_disagreement:
+  - The extent to which institutional investors and global capital are responsible for price increases versus local supply
+    constraints.
+  - The long-term net impact of rent control on the total housing stock and market mobility.
+  - The relative priority of market-rate versus subsidized social housing in addressing the needs of the middle class.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Zoning changes alone may not spur development if construction costs and interest rates remain prohibitively high.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Restrictive zoning and land-use regulations
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: restrictive zoning laws
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Zoning laws that limit density
+      source_id: expert_05
+      verification_status: unverified
+    text: Restrictive zoning and land-use regulations are a primary driver of housing scarcity and high costs.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - New market-rate developments may trigger localized displacement and gentrification in low-income neighborhoods.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: increasing the supply of market-rate housing
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Upzoning and density bonuses
+      source_id: expert_04
+      verification_status: unverified
+    text: Increasing the supply of market-rate housing through "upzoning" leads to improved affordability across the broader
+      market.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Investor activity is a symptom of scarcity, not the cause, and provides necessary liquidity to the rental market.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: financialization of housing
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Institutional investors purchasing single-family homes
+      source_id: expert_08
+      verification_status: unverified
+    text: The "financialization" of housing by institutional investors is a significant factor in rising urban home prices.
+  - agreement_level: divided
+    claim_id: C4
+    counterarguments:
+    - Modern "anti-gouging" rent caps can prevent predatory price hikes without impacting the feasibility of new builds.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Rent control measures
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: disincentivizing new construction
+      source_id: expert_02
+      verification_status: unverified
+    text: Rent control measures effectively protect existing tenants but may discourage new construction and maintenance.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - High per-unit costs and bureaucratic inefficiency often make public housing projects less cost-effective than voucher
+      programs.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Public investment in social housing
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: non-market housing models
+      source_id: expert_03
+      verification_status: unverified
+    text: Public investment in social housing or non-market housing is necessary to reach populations the private market cannot
+      serve.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments:
+    - Streamlining may bypass essential environmental reviews or community engagement opportunities.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Streamlining the permitting and approval process
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: excessive delays in the approval process
+      source_id: expert_01
+      verification_status: unverified
+    text: Streamlining the permitting and approval process reduces the "regulatory tax" on new developments.
+  - agreement_level: majority
+    claim_id: C7
+    counterarguments:
+    - Subsidies are the most immediate way to prevent homelessness for the lowest-income households regardless of supply levels.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: subsidies without corresponding supply increases
+      source_id: expert_08
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: subsidizing demand in a supply-constrained environment
+      source_id: expert_02
+      verification_status: unverified
+    text: Demand-side subsidies, such as housing vouchers, risk inflating rents if supply remains inelastic.
+  code_version: test_script
+  generated_at: '2026-02-22T21:21:31.548913+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a complex interplay of supply-side constraints, demand-side pressures, and regulatory
+    hurdles as the primary drivers of the urban housing affordability crisis. There is a strong consensus that a historic
+    shortfall in housing production, exacerbated by restrictive zoning and land-use regulations, forms the bedrock of the
+    issue. Experts generally agree that increasing density and streamlining the permitting process are critical interventions.
+    However, the consultation highlights a significant divide regarding the role of financialization and the efficacy of demand-side
+    subsidies. While some experts emphasize that global capital flows and short-term rentals artificially inflate prices,
+    others argue that these are secondary to the fundamental supply-demand imbalance. Disagreement also persists concerning
+    the impact of rent control; while a minority view it as a necessary protection for vulnerable tenants, the majority expresses
+    concern over its potential to stifle long-term supply. Ultimately, while the path toward increasing supply is clear, the
+    specific policy mix to ensure equitable access remains a subject of ongoing debate.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of remote work trends on urban housing demand and its potential to rebalance regional price disparities.
+  - The degree to which construction technology innovations (e.g., modular housing) can significantly offset rising labor
+    and material costs.
