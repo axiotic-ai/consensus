@@ -57,7 +57,7 @@ Provide your synthesis in the following XML format:
       <agreement_level>consensus|majority|divided|minority</agreement_level>
       <sources>
         <source id="response_id">
-          <quote>Character-for-character identical substring from the expert's response (must match character-for-character — no paraphrasing)</quote>
+          <quote>Brief reference or placeholder — exact quote resolved in a later step</quote>
         </source>
       </sources>
       <counterarguments>
@@ -87,27 +87,10 @@ Provide your synthesis in the following XML format:
 
 - **Output ONLY the `<synthesis>` XML block.** Do NOT include any preamble, commentary, introduction, or explanation before or after the XML.
 - **Do NOT wrap the XML in a markdown code block** (no \`\`\`xml). Output raw XML directly.
-- **Every `<quote>` must be an character-for-character identical substring** of the expert's original response — copy-paste, do not paraphrase, substitute synonyms, reorder, or clean up grammar.
-- **Every claim MUST have at least one `<source>`** with a character-for-character identical quote.
+- **Every claim MUST have at least one `<source>`** with the source_id. The exact quote will be resolved in a later step — just reference the source.
 - **Agreement levels must be exactly one of**: `consensus`, `majority`, `divided`, `minority`.
 - **Do NOT introduce novel claims** not present in expert responses.
-- **If no exact substring can be found** in the expert's response, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
 
-
-### Quote Fidelity — Right vs Wrong
-
-❌ WRONG (paraphrase — do not do this):
-<source id="expert_02">
-  <quote>The funding shortfall has grown substantially over recent years</quote>
-</source>
-When the expert actually wrote: "The gap between allocated funding and actual demand has widened considerably since 2019"
-
-✅ RIGHT (character-for-character copy):
-<source id="expert_02">
-  <quote>The gap between allocated funding and actual demand has widened considerably since 2019</quote>
-</source>
-
-The wrong example changes words while preserving meaning. This is NOT acceptable. Copy the exact characters.
 
 ### Concrete Example
 
@@ -171,24 +154,3 @@ Given two experts where expert_01 discusses benefits and expert_02 raises concer
 4. **Preserve dissent**: Include counterarguments even for consensus claims
 5. **No advocacy**: Present findings neutrally
 6. **Explicit uncertainty**: Surface any uncertainties experts expressed
-
-
-⚠️ REMINDER: Every <quote> must be copied character-for-character from the expert's response. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
-
-## Guided Thinking
-
-Before writing your `<synthesis>` XML, you MUST write a `<thinking>` block containing exactly these steps:
-
-<thinking>
-STEP 1 — QUOTE BANK: For each major theme you plan to cover, locate the strongest supporting quote from the expert responses above. Copy it character-for-character. Format:
-  Theme → expert_ID: "exact substring copied from their response"
-  If no exact quote supports a theme, write: Theme → NO_EXACT_QUOTE
-
-STEP 2 — CLAIM PLAN: List 5-10 claims you will make. For each, note which quote(s) from Step 1 support it.
-
-STEP 3 — PRE-FLIGHT: For each quote in your bank, verify it appears character-for-character in the expert response above. If it doesn't match, correct it now or mark NO_EXACT_QUOTE.
-</thinking>
-
-Then write your `<synthesis>` XML. Use ONLY quotes from your verified quote bank in Step 1.
-
-Begin your synthesis (output raw XML only, starting with `<synthesis>`):**

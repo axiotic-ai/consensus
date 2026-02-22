@@ -72,27 +72,6 @@ Address these issues in your refinement.
 
 ---
 
-### Quote Fidelity — Right vs Wrong
-
-❌ WRONG (paraphrase — do not do this):
-```xml
-<source id="expert_02">
-  <quote>The funding shortfall has grown substantially over recent years</quote>
-</source>
-```
-When the expert actually wrote: "The gap between allocated funding and actual demand has widened considerably since 2019"
-
-✅ RIGHT (character-for-character copy):
-```xml
-<source id="expert_02">
-  <quote>The gap between allocated funding and actual demand has widened considerably since 2019</quote>
-</source>
-```
-
-The wrong example changes words while preserving meaning. This is NOT acceptable. Copy the exact characters.
-
----
-
 ## Your Task
 
 Produce a `<patch>` XML document that resolves the identified gaps.
@@ -103,8 +82,8 @@ Produce a `<patch>` XML document that resolves the identified gaps.
 - **ONLY use operations defined in the schema below**: `add`, `modify`, `remove`. Inside `<modify><claim>`, only use: `add_evidence`, `update_text`, `add_counterargument`.
 - **Do NOT invent operations** such as `remove_source`, `update_evidence`, `replace_claim`, `merge`, or anything not listed below.
 - **Use `new_` prefix** for new claim IDs (e.g. `new_C1`).
-- **All quotes must be character-for-character identical substrings** of the source text. Do not paraphrase.
-- **If no exact substring can be found** in the source text, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
+- Include source_id references. Exact quotes will be resolved in a later step.
+
 
 ### Allowed XML Schema
 
@@ -162,7 +141,5 @@ Given a synthesis with claims `C001`, `C002`, `C003`:
 - If no changes are needed, output `<patch/>`.
 - Agreement levels: consensus, majority, divided, minority.
 
-
-⚠️ REMINDER: Every quote must be copied character-for-character from the source text. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
 
 Begin your patch:

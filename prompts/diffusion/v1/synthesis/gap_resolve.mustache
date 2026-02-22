@@ -72,33 +72,12 @@ Address these issues in your refinement.
 
 ---
 
-### Quote Fidelity — Right vs Wrong
-
-❌ WRONG (paraphrase — do not do this):
-```xml
-<source id="expert_02">
-  <quote>The funding shortfall has grown substantially over recent years</quote>
-</source>
-```
-When the expert actually wrote: "The gap between allocated funding and actual demand has widened considerably since 2019"
-
-✅ RIGHT (character-for-character copy):
-```xml
-<source id="expert_02">
-  <quote>The gap between allocated funding and actual demand has widened considerably since 2019</quote>
-</source>
-```
-
-The wrong example changes words while preserving meaning. This is NOT acceptable. Copy the exact characters.
-
----
-
 ## Your Task
 
 Produce a refined synthesis that:
 1. **Fills the identified gaps** using the retrieved content
-2. **Maintains faithfulness** - no novel claims; accurately represent sources. **All quotes must be character-for-character identical substrings of the source text — no paraphrasing, synonym substitution, or grammar cleanup.**
-- **If no exact substring can be found** in the source text, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
+2. **Maintains faithfulness** - no novel claims; accurately represent sources. Exact quotes will be resolved in a later step — include source_id references.
+
 3. **Preserves neutrality** - no evaluative language or advocacy
 4. **Ensures traceability** - cite source_ids for all claims
 5. **Keeps existing valid content** - only add/modify what's needed
@@ -116,7 +95,7 @@ Output the complete refined synthesis in XML:
       <text>Claim text</text>
       <sources>
         <source id="source_id">
-          <quote>Character-for-character identical substring from the source (must match character-for-character — no paraphrasing)</quote>
+          <quote>Brief reference or placeholder — exact quote resolved later</quote>
         </source>
       </sources>
       <counterarguments>
@@ -151,7 +130,4 @@ Output the complete refined synthesis in XML:
 Include ALL claims and sections (existing + new). Use consistent IDs.
 
 
-⚠️ REMINDER: Every <quote> must be copied character-for-character from the source text. Do not paraphrase, reword, or clean up. If you cannot find an exact substring, write NO_EXACT_QUOTE instead of fabricating.
-
 Begin your refinement:
-

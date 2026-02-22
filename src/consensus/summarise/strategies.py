@@ -54,6 +54,7 @@ from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
 from consensus.llm.cost_tracker import CostTracker
 from consensus.verification.quote_verifier import verify_quote
+from consensus.resolution.quote_resolver import QuoteResolver
 
 logger = logging.getLogger(__name__)
 
@@ -271,6 +272,16 @@ class DiffusionStrategy:
             len(synthesis.areas_of_agreement),
             len(synthesis.areas_of_disagreement),
         )
+
+        # Stage 2.5: Quote resolution (dimensional confinement)
+        logger.info("Stage 2.5: Resolving quotes via dimensional confinement")
+        quote_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "quote_resolve.mustache")
+        resolver = QuoteResolver(
+            llm_client=self._llm_client,
+            prompt_renderer=quote_renderer,
+        )
+        synthesis = await resolver.resolve(synthesis, responses)
+        logger.info("Quote resolution complete")
 
         # Verify synthesis quotes against original expert responses
         synthesis = _verify_synthesis_quotes(synthesis, responses)
