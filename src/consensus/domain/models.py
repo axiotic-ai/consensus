@@ -32,7 +32,7 @@ class SourceReference:
     source_id: str
     quote: str
     confidence: Optional[Literal["low", "medium", "high"]] = None
-    verification_status: str = "unverified"  # verified | paraphrased | failed | unverified
+    verification_status: str = "unverified"  # verified | paraphrased | failed | absent | unverified
     match_score: float = -1.0
     matched_text: Optional[str] = None
 
@@ -254,13 +254,15 @@ class VerificationSummary:
     verified_count: int = 0
     near_match_count: int = 0
     failed_count: int = 0
+    absent_count: int = 0
 
     @property
     def verification_rate(self) -> float:
-        """Fraction of quotes that are verified or paraphrased."""
-        if self.total_quotes == 0:
+        """Fraction of quotes that are verified or paraphrased (absent excluded)."""
+        effective = self.total_quotes - self.absent_count
+        if effective == 0:
             return 0.0
-        return (self.verified_count + self.near_match_count) / self.total_quotes
+        return (self.verified_count + self.near_match_count) / effective
 
 
 @dataclass(frozen=True)

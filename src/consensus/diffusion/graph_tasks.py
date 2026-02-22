@@ -72,12 +72,13 @@ def verify_graph_quotes(
     verified = 0
     paraphrased = 0
     failed = 0
+    absent = 0
 
     def _verify_refs(
         refs: tuple[SourceReference, ...],
     ) -> tuple[tuple[SourceReference, ...], bool]:
         """Verify a tuple of SourceReferences. Returns (updated_refs, any_passed)."""
-        nonlocal total, verified, paraphrased, failed
+        nonlocal total, verified, paraphrased, failed, absent
         new_refs: list[SourceReference] = []
         any_passed = False
 
@@ -97,6 +98,8 @@ def verify_graph_quotes(
             elif result.status == "paraphrased":
                 paraphrased += 1
                 any_passed = True
+            elif result.status == "absent":
+                absent += 1
             else:
                 failed += 1
 
@@ -161,11 +164,12 @@ def verify_graph_quotes(
         verified_count=verified,
         near_match_count=paraphrased,
         failed_count=failed,
+        absent_count=absent,
     )
 
     logger.info(
-        "Quote verification: %d total, %d verified, %d paraphrased, %d failed (%.0f%% pass rate)",
-        total, verified, paraphrased, failed, summary.verification_rate * 100,
+        "Quote verification: %d total, %d verified, %d paraphrased, %d failed, %d absent (%.0f%% pass rate)",
+        total, verified, paraphrased, failed, absent, summary.verification_rate * 100,
     )
 
     return verified_graph, summary

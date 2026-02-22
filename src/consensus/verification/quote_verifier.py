@@ -25,7 +25,7 @@ class VerificationResult:
         matched_text: The closest matching source substring for paraphrased/verified near-matches.
     """
 
-    status: Literal["verified", "paraphrased", "failed"]
+    status: Literal["verified", "paraphrased", "failed", "absent"]
     match_score: float
     matched_text: str | None = None
 
@@ -83,6 +83,10 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
     Returns:
         VerificationResult with status, score, and optional matched text.
     """
+    # Handle absent quotes (NO_EXACT_QUOTE sentinel)
+    if quote.strip() == "NO_EXACT_QUOTE":
+        return VerificationResult(status="absent", match_score=-1.0)
+
     if not quote or not quote.strip():
         return VerificationResult(status="failed", match_score=1.0)
     if not source_text or not source_text.strip():

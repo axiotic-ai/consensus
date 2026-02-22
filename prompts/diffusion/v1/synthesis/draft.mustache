@@ -93,6 +93,22 @@ Provide your synthesis in the following XML format:
 - **Do NOT introduce novel claims** not present in expert responses.
 - **If no exact substring can be found** in the expert's response, write `NO_EXACT_QUOTE` as the quote text rather than paraphrasing.
 
+
+### Quote Fidelity — Right vs Wrong
+
+❌ WRONG (paraphrase — do not do this):
+<source id="expert_02">
+  <quote>The funding shortfall has grown substantially over recent years</quote>
+</source>
+When the expert actually wrote: "The gap between allocated funding and actual demand has widened considerably since 2019"
+
+✅ RIGHT (character-for-character copy):
+<source id="expert_02">
+  <quote>The gap between allocated funding and actual demand has widened considerably since 2019</quote>
+</source>
+
+The wrong example changes words while preserving meaning. This is NOT acceptable. Copy the exact characters.
+
 ### Concrete Example
 
 Given two experts where expert_01 discusses benefits and expert_02 raises concerns:
