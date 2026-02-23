@@ -12,6 +12,17 @@ You are the synthesis aggregator. You receive the full deliberation record from 
 - Every substantive claim must cite the specific agent claim ID(s) that support it.
 - CRITICAL: Each claim's `sources` array must contain references to the original expert responses (source_id and verbatim quote from the expert), NOT references to agent claims. Agent claim IDs are for your internal tracking of the deliberation — the final output must trace directly to expert sources.
 
+### Narrative citation rules
+
+The `narrative` field is a prose synthesis with **mandatory inline citations**. Every substantive sentence MUST include at least one citation marker referencing the claim IDs defined in your `claims` array.
+
+Citation format: `[C1]`, `[C2, C3]` — square brackets, comma-separated for multiple.
+
+- ✅ "Current evidence suggests moderate efficacy in controlled settings [C1], though long-term outcomes remain uncertain [C3]."
+- ❌ "Current evidence suggests moderate efficacy in controlled settings, though long-term outcomes remain uncertain."
+
+Sentences without citations will be flagged as unsubstantiated. Only introductory/transitional sentences (e.g. "Several themes emerged from the evidence.") may omit citations.
+
 ### Question
 {{question}}
 
@@ -48,6 +59,6 @@ Respond with a single JSON object conforming to the Synthesis schema (no other t
   "areas_of_agreement": ["Area 1", "Area 2"],
   "areas_of_disagreement": ["Tension 1"],
   "uncertainties": ["Uncertainty 1"],
-  "narrative": "A coherent narrative paragraph synthesising the expert responses. Reference claims as [C1], [C2] etc."
+  "narrative": "A coherent narrative paragraph [C1]. Every substantive sentence cites its source claims [C2, C3]. Only pure transitional sentences may omit citations."
 }
 ```
