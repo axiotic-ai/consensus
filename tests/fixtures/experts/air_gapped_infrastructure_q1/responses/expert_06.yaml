@@ -1,0 +1,33 @@
+expert_id: expert_06
+question_id: air_gapped_infrastructure_q1
+response: "Air-gapped backups are necessary for specific scenarios but catastrophically inadequate as a comprehensive security\
+  \ strategy for water infrastructure. I've implemented air-gapped systems and used them during incident response, so I understand\
+  \ both their value and severe limitations. Water treatment and distribution requires continuous monitoring and adjustment—chemical\
+  \ dosing, pressure management, and contamination detection happen in real-time. An air-gapped backup that's even 24 hours\
+  \ out of date may be useless or actively dangerous when activated because it doesn't reflect current system state, recent\
+  \ maintenance, or operational changes. During a ransomware incident we experienced in 2019, our air-gapped backups of control\
+  \ systems were valuable, but restoring operations required days of validation and recalibration because the backup didn't\
+  \ capture current sensor calibrations, valve positions, or chemical inventory levels. We need online resilience, not offline\
+  \ archives.\n\nThe fundamental problem with air-gapped mandates is that they let policymakers pretend they've solved infrastructure\
+  \ security without addressing harder systemic issues. American water infrastructure is chronically underfunded, with the\
+  \ American Society of Civil Engineers estimating a $434 billion investment gap over the next decade just for pipes, treatment\
+  \ facilities, and basic operations—before considering cybersecurity. Our workforce is aging with insufficient new talent\
+  \ entering the field, and governance is fragmented across thousands of local utilities with vastly different capabilities.\
+  \ Air-gapped backups are a technical band-aid on structural problems. When a water utility is struggling to replace pipes\
+  \ from the 1950s and hire qualified operators, mandating expensive backup systems diverts resources from foundational needs.\
+  \ It's security theater that makes regulators feel productive while actual infrastructure continues deteriorating.\n\nImplementation\
+  \ details matter enormously, and most policy proposals are dangerously vague about specifics. What exactly must be air-gapped—control\
+  \ systems, databases, or entire operational capabilities? How current must backups be to be operationally useful? Who tests\
+  \ them, how often, and under what scenarios? What are the recovery time objectives? In water systems, some processes must\
+  \ be restored within hours to prevent public health emergencies, while others can tolerate longer outages. Generic mandates\
+  \ that don't account for these operational realities create compliance burdens without security benefits. I've testified\
+  \ before Congress on these issues, and the gap between policy discussion and operational reality is staggering. Legislators\
+  \ hear \"air-gapped backup\" and imagine a simple on-off switch to safety, when the reality involves complex technical trade-offs\
+  \ and operational constraints.\n\nIf we're going to require air-gapped backups, the regulations need operational sophistication\
+  \ that most policymakers lack. Requirements should be tiered based on consequence analysis—systems whose failure could cause\
+  \ immediate public health emergencies might warrant more stringent backup requirements than administrative systems. Testing\
+  \ protocols should be specified in detail, including both technical validation and operational exercises involving the personnel\
+  \ who would actually use the systems during incidents. Regulations should mandate third-party auditing of backup functionality,\
+  \ not self-certification that inevitably becomes a checkbox exercise. Perhaps most importantly, requirements should include\
+  \ sunset provisions and regular review cycles so that mandates can adapt as technology and threat landscapes evolve. Without\
+  \ this sophistication, we'll get expensive compliance infrastructure that fails when actually needed.\n"

@@ -1,0 +1,36 @@
+expert_id: expert_07
+question_id: air_gapped_infrastructure_q1
+response: "Air-gapped backup mandates raise complex legal and governance questions that proponents consistently underestimate\
+  \ or ignore entirely. From a liability perspective, if a mandated air-gapped backup system fails during an incident, who\
+  \ bears legal responsibility—the equipment manufacturer, the system integrator, the infrastructure operator, or potentially\
+  \ the regulator who mandated the specific technical approach? This question has profound implications for tort law, regulatory\
+  \ liability, and insurance frameworks. In civil law jurisdictions common across Europe and the Middle East, mandatory technical\
+  \ specifications can create shared liability between regulators and regulated entities in ways that common law systems don't.\
+  \ These liability questions must be resolved before implementing mandates, or we'll create legal chaos during the very crisis\
+  \ scenarios the backups are meant to address.\n\nInternational infrastructure increasingly crosses borders or involves multinational\
+  \ operators, creating jurisdictional complexity that national mandates cannot address unilaterally. A power grid connecting\
+  \ Saudi Arabia, Kuwait, and the UAE involves infrastructure governed by three different legal systems with different regulatory\
+  \ authorities. If each jurisdiction mandates different backup requirements, operators face potentially conflicting obligations\
+  \ and compliance impossibilities. Similarly, telecommunications infrastructure that routes traffic across dozens of countries\
+  \ cannot comply with divergent national mandates without fragmenting global connectivity. We need international coordination\
+  \ through frameworks like the Budapest Convention on Cybercrime, the ITU's Global Cybersecurity Agenda, or new multilateral\
+  \ agreements specifically addressing infrastructure resilience. Unilateral national mandates, particularly from powerful\
+  \ nations, essentially impose extraterritorial requirements on global infrastructure—a form of regulatory imperialism that\
+  \ violates principles of sovereignty and comity.\n\nProportionality principles under administrative law require that regulatory\
+  \ burdens be proportionate to the risks being addressed. This is a fundamental principle in European administrative law,\
+  \ Islamic jurisprudence's concept of maslaha, and administrative law traditions worldwide. For some infrastructure in some\
+  \ contexts, air-gapped backup mandates may be disproportionate—the burden imposed exceeds the risk mitigated when considering\
+  \ probability, consequence, and alternative risk management approaches. A small municipal water system serving 5,000 people\
+  \ faces different risk profiles than systems serving major metropolitan areas, yet many proposed mandates would apply uniformly.\
+  \ Proportionate regulation requires variance procedures and alternative compliance paths based on context-specific risk\
+  \ assessments. Courts in Germany and France have struck down cybersecurity mandates on proportionality grounds when they\
+  \ imposed excessive burdens relative to demonstrated risks.\n\nThe enforcement mechanisms for air-gapped backup mandates\
+  \ present additional legal challenges rarely addressed in policy proposals. Will compliance be verified through self-certification,\
+  \ third-party auditing, or government inspection? Each approach has different legal implications for privacy, trade secrets,\
+  \ and procedural rights. Government inspection of critical infrastructure raises security concerns and Fourth Amendment\
+  \ issues in the United States, while self-certification creates moral hazard and adverse selection problems. What remedies\
+  \ are available for non-compliance—civil penalties, criminal sanctions, operating license revocation? How do we ensure due\
+  \ process while maintaining the confidentiality of security-sensitive information? These procedural questions have substantive\
+  \ implications for whether mandates can be effectively enforced. Without careful legal design, we risk either toothless\
+  \ requirements that everyone ignores or draconian enforcement that violates fundamental legal principles. The policy debate\
+  \ needs substantially more legal sophistication before proceeding to implementation.\n"

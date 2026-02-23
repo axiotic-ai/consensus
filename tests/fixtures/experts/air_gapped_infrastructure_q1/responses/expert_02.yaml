@@ -1,0 +1,31 @@
+expert_id: expert_02
+question_id: air_gapped_infrastructure_q1
+response: "No, mandating air-gapped backups for critical infrastructure is bad policy that reflects outdated threat models\
+  \ and technological determinism. This proposal assumes that sophisticated cyberattacks are the primary threat to infrastructure\
+  \ reliability, when empirical evidence shows that human error, inadequate maintenance, and organizational dysfunction cause\
+  \ far more failures than malicious actors. The 2021 Texas power crisis, the 2018 Atlanta cyberattack that succeeded due\
+  \ to unpatched systems, and countless infrastructure failures result from basic operational failures, not sophisticated\
+  \ attacks that air-gapping would prevent. We're being driven by spectacular but rare scenarios while ignoring mundane but\
+  \ frequent causes of failure. This is terrible risk management dressed up as security policy.\n\nThe opportunity costs of\
+  \ air-gapped mandates are enormous and rarely acknowledged by proponents. A water utility that spends $10 million implementing\
+  \ air-gapped backups is $10 million that doesn't go to workforce training, patch management, security culture development,\
+  \ or replacing aging infrastructure. Research from the European Union Agency for Cybersecurity shows that most critical\
+  \ infrastructure breaches exploit known vulnerabilities that remain unpatched for months despite available fixes. The problem\
+  \ isn't architectural—it's organizational. Mandating expensive technical solutions diverts resources from addressing root\
+  \ causes and creates perverse incentives where organizations achieve compliance while remaining fundamentally insecure.\
+  \ This is precisely what happened with many post-9/11 security mandates that generated compliance industries without meaningfully\
+  \ reducing risk.\n\nFurthermore, air-gapped systems create dangerous false confidence while introducing new vulnerabilities.\
+  \ The Stuxnet attack famously compromised air-gapped Iranian nuclear facilities through USB drives and supply chain infiltration.\
+  \ Air-gapping doesn't eliminate attack surfaces—it shifts them to human interfaces, physical access, and supply chains where\
+  \ detection is often harder. Recent research from Carnegie Mellon showed that air-gapped systems in critical infrastructure\
+  \ are routinely bridged through unauthorized connections, mobile devices, and maintenance procedures. The security model\
+  \ assumes perfect policy compliance, which organizational behavior research consistently shows is unrealistic. We're mandating\
+  \ brittle solutions that fail under real operational pressures.\n\nWhat we actually need is regulatory flexibility that\
+  \ encourages adaptive, risk-based approaches rather than prescriptive technical mandates. Performance-based regulation that\
+  \ specifies recovery time objectives, resilience metrics, and security outcomes allows organizations to innovate and implement\
+  \ context-appropriate solutions. Some utilities might benefit from air-gapped backups; others might achieve better security\
+  \ through network segmentation, enhanced monitoring, or improved organizational practices. The NIST Cybersecurity Framework\
+  \ provides exactly this kind of flexible, outcome-focused approach. Mandating specific technical architectures locks us\
+  \ into solutions that may be obsolete before implementation completes and prevents learning from operational experience.\
+  \ This is the fundamental flaw in technocratic approaches to complex socio-technical systems—they optimize for the wrong\
+  \ variables and create rigidity when we need adaptation.\n"

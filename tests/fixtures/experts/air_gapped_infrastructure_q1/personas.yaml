@@ -1,0 +1,165 @@
+- expert_id: expert_01
+  field: Critical Infrastructure Security
+  institution: Tokyo Electric Power Infrastructure (Industry)
+  name: Dr. Yuki Tanaka
+  persona: "Dr. Tanaka has spent over two decades securing power grid systems across Asia-Pacific. She witnessed firsthand\
+    \ the 2011 Fukushima crisis and its cascading infrastructure failures, which transformed her approach to resilience planning.\
+    \ She now leads security architecture for one of the world's largest utility companies, managing both legacy and modern\
+    \ systems.\nKnown for her pragmatic approach, she balances theoretical security ideals with operational realities. She\
+    \ frequently testifies before regulatory bodies and has published extensively on defense-in-depth strategies for industrial\
+    \ control systems.\n"
+  perspective: "Air-gapped backups are absolutely essential for critical infrastructure, but the requirement must be carefully\
+    \ scoped. Modern grid operations require real-time coordination that air-gapped systems cannot provide, so the mandate\
+    \ should focus on core control functions and emergency recovery capabilities, not entire operational networks.\nThe cost\
+    \ of implementing comprehensive air-gapped backups is substantial but justified when compared to potential catastrophic\
+    \ failures. However, organizations need flexibility in implementation timelines and methods. A one-size-fits-all regulatory\
+    \ approach could force adoption of inappropriate solutions.\nThe real challenge is maintaining air-gapped systems properly.\
+    \ Many organizations treat them as compliance checkboxes rather than functional backup operations. Regulations should\
+    \ mandate regular testing and validation, not just the existence of disconnected systems.\n"
+  title: Chief Security Architect
+  years_experience: 22
+- expert_id: expert_02
+  field: Technology Policy and Regulation
+  institution: University College Dublin (Academic)
+  name: Professor Michael O'Brien
+  persona: "Professor O'Brien transitioned from software engineering to policy research after becoming disillusioned with\
+    \ purely technical solutions to socio-technical problems. He directs a research center focused on technology governance\
+    \ in the European context and advises the EU on cybersecurity policy.\nHis work emphasizes the unintended consequences\
+    \ of security mandates and the political economy of compliance. He is skeptical of technological determinism and argues\
+    \ that organizational culture matters more than specific technical controls.\n"
+  perspective: "Mandating air-gapped backups represents regulatory overreach based on outdated threat models. The assumption\
+    \ that physical disconnection provides meaningful security ignores the reality that most infrastructure failures result\
+    \ from human error, inadequate maintenance, and organizational dysfunction rather than sophisticated cyberattacks. We're\
+    \ solving yesterday's problems.\nSuch mandates create perverse incentives where organizations invest in expensive air-gapped\
+    \ systems to achieve compliance while neglecting more effective security measures like workforce training, patch management,\
+    \ and security culture. The opportunity cost is enormous, and resources would be better spent on adaptive, risk-based\
+    \ approaches.\nFurthermore, air-gapped systems create a false sense of security. They still require human interaction,\
+    \ are vulnerable to insider threats and supply chain compromises, and often become outdated quickly because they're expensive\
+    \ to maintain. Prescriptive mandates prevent innovation in security approaches and lock us into brittle solutions.\n"
+  title: Professor of Public Policy and Technology Governance
+  years_experience: 15
+- expert_id: expert_03
+  field: Energy Infrastructure and Operational Technology
+  institution: Nigerian National Petroleum Corporation (Industry)
+  name: Dr. Amara Okafor
+  persona: "Dr. Okafor manages security and resilience for petroleum infrastructure across Nigeria, dealing with threats ranging\
+    \ from sophisticated cyberattacks to physical sabotage and resource constraints. She earned her doctorate in industrial\
+    \ systems engineering from the University of Lagos and has become a leading voice for Global South perspectives on infrastructure\
+    \ security.\nShe advocates for context-appropriate solutions that acknowledge different threat landscapes and resource\
+    \ limitations faced by developing economies. She chairs the African Energy Security Working Group.\n"
+  perspective: "Air-gapped backup mandates sound reasonable in theory but reflect a Global North bias that ignores economic\
+    \ and operational realities elsewhere. The upfront costs and ongoing maintenance requirements would cripple infrastructure\
+    \ operators in developing economies, potentially worsening security by diverting resources from more pressing needs like\
+    \ basic cybersecurity hygiene and physical security.\nIn regions where infrastructure is still being built or modernized,\
+    \ mandating air-gapped backups could slow critical development and create a two-tier system where wealthy nations have\
+    \ redundant systems while developing nations struggle with basic reliability. International security standards must account\
+    \ for diverse contexts rather than imposing universal technical requirements.\nThat said, for truly critical nodes in\
+    \ essential infrastructure, air-gapped backups may be warranted even in resource-constrained environments. The focus should\
+    \ be on risk-based approaches that allow operators to prioritize based on actual threat environments rather than blanket\
+    \ mandates. Regional cooperation and technology transfer could make such systems more accessible.\n"
+  title: Director of Infrastructure Resilience
+  years_experience: 18
+- expert_id: expert_04
+  field: National Security and Cyber Policy
+  institution: Heritage Foundation (Policy Institute)
+  name: James Whitfield
+  persona: "Whitfield came to policy work after serving as a Navy cryptologist and working in defense contracting. He advocates\
+    \ for strong cybersecurity measures from a national security perspective and frequently warns about sophisticated state-sponsored\
+    \ threats to American infrastructure.\nHe believes that critical infrastructure security is a matter of national survival\
+    \ and that voluntary industry measures have proven inadequate. He supports muscular government intervention in this domain\
+    \ despite generally favoring limited regulation.\n"
+  perspective: "Air-gapped backup requirements are not just advisable but imperative for national security. Our adversaries\
+    \ have demonstrated both capability and intent to target critical infrastructure, and the Colonial Pipeline and Ukrainian\
+    \ power grid attacks show that catastrophic disruption is not theoretical. Air-gapped systems provide the last line of\
+    \ defense when everything else fails.\nThe private sector has repeatedly failed to implement adequate security measures\
+    \ voluntarily because the costs are immediate while the risks seem distant. Market forces cannot address national security\
+    \ externalities. Mandatory air-gapped backups ensure that when—not if—major infrastructure is compromised, we can restore\
+    \ essential services without capitulating to attackers or depending on compromised systems.\nCritics who focus on costs\
+    \ are engaged in dangerous short-term thinking. What is the cost of prolonged power outages, water system failures, or\
+    \ telecommunications collapse? Air-gapped backups are expensive insurance, but the alternative is unacceptable vulnerability.\
+    \ Implementation should be strict with meaningful penalties for non-compliance.\n"
+  title: Senior Fellow for Cybersecurity and Infrastructure Protection
+  years_experience: 12
+- expert_id: expert_05
+  field: Cybersecurity and Industrial Control Systems
+  institution: Indian Institute of Technology Bombay (Academic)
+  name: Dr. Priya Sharma
+  persona: "Dr. Sharma is an emerging leader in ICS security research, focusing on lightweight security solutions for resource-constrained\
+    \ environments. She has published groundbreaking work on detecting anomalies in SCADA systems using machine learning and\
+    \ consults with Indian critical infrastructure operators.\nAs an early-career academic, she brings fresh perspectives\
+    \ informed by recent technological developments and questions assumptions embedded in older security frameworks. She values\
+    \ empirical evidence over conventional wisdom.\n"
+  perspective: "The air-gapped backup debate presents a false dichotomy. Modern technology enables hybrid approaches that\
+    \ provide isolation benefits without the operational rigidity of complete air-gapping. Unidirectional gateways, hardware-enforced\
+    \ segmentation, and cryptographically verified state transfers can achieve similar security goals with better operational\
+    \ characteristics.\nResearch shows that purely air-gapped systems often fail in practice because operational pressures\
+    \ lead to policy violations, unauthorized connections, and inadequate maintenance. Rather than mandating a specific technical\
+    \ architecture, regulations should specify security outcomes and resilience metrics, allowing organizations to innovate\
+    \ in how they achieve those goals.\nAdditionally, the threat landscape is evolving faster than regulatory processes. Requirements\
+    \ designed for current threats may be obsolete before implementation completes. Performance-based standards with regular\
+    \ updates based on threat intelligence would be more effective than prescriptive technical mandates. We need agile regulation\
+    \ that matches agile threats.\n"
+  title: Associate Professor of Computer Science
+  years_experience: 9
+- expert_id: expert_06
+  field: Water Infrastructure and Operational Security
+  institution: American Water Works (Industry)
+  name: Linda Kowalski
+  persona: "Kowalski has protected water infrastructure systems throughout her career, rising from network engineer to CISO\
+    \ of one of North America's largest water utilities. She has direct experience implementing air-gapped systems and understands\
+    \ both their value and limitations intimately.\nShe is known for her blunt assessments of security theater versus genuine\
+    \ risk reduction. She serves on multiple industry advisory boards and has testified before Congress on infrastructure\
+    \ security challenges.\n"
+  perspective: "Air-gapped backups are necessary for specific high-consequence scenarios but catastrophically inadequate as\
+    \ a comprehensive strategy. Water systems require continuous monitoring and adjustment; a backup that's weeks or months\
+    \ out of date may be useless or dangerous when activated. We need online resilience, not offline archives.\nThe bigger\
+    \ problem is that air-gapped mandates let policymakers pretend they've solved infrastructure security without addressing\
+    \ harder systemic issues like chronic underinvestment, aging infrastructure, workforce shortages, and fragmented governance.\
+    \ It's a technical band-aid on structural problems.\nFrom an implementation standpoint, the details matter enormously.\
+    \ What exactly must be air-gapped? Control systems, data backups, or entire operational capabilities? How current must\
+    \ backups be? Who tests them and how often? Vague mandates create compliance burdens without security benefits. If we're\
+    \ going to require this, the regulations need operational sophistication that most policymakers lack.\n"
+  title: Chief Information Security Officer
+  years_experience: 25
+- expert_id: expert_07
+  field: Cybersecurity Law and International Governance
+  institution: Qatar University College of Law (Academic)
+  name: Dr. Hassan Al-Rashid
+  persona: "Dr. Al-Rashid specializes in the intersection of cybersecurity, international law, and critical infrastructure\
+    \ protection. He advises Gulf state governments on cybersecurity policy and has published comparative analyses of infrastructure\
+    \ security regimes across different legal systems.\nHis work emphasizes the challenges of harmonizing security requirements\
+    \ across borders and the legal implications of different technical architectures. He brings a perspective informed by\
+    \ both civil law traditions and Islamic jurisprudence.\n"
+  perspective: "From a legal and governance perspective, air-gapped backup mandates raise complex liability and jurisdictional\
+    \ questions that proponents often ignore. If an air-gapped backup fails, who bears responsibility—the equipment manufacturer,\
+    \ the system integrator, the operator, or the regulator who mandated the approach? These questions need answers before\
+    \ mandates proceed.\nInternational infrastructure often crosses borders or involves multinational operators. Divergent\
+    \ national requirements for air-gapped systems could create conflicting obligations and compliance impossibilities. We\
+    \ need international coordination through frameworks like the Budapest Convention or new multilateral agreements, not\
+    \ unilateral national mandates that fragment global infrastructure.\nAdditionally, mandates must respect proportionality\
+    \ principles under administrative law. The burden imposed must be proportionate to the risk addressed. For some infrastructure\
+    \ in some contexts, air-gapped backups may be disproportionate. Regulatory frameworks should allow for variance procedures\
+    \ and alternative compliance paths based on context-specific risk assessments.\n"
+  title: Senior Lecturer in Law and Technology
+  years_experience: 11
+- expert_id: expert_08
+  field: Incident Response and Threat Intelligence
+  institution: Mandiant Consulting (Private Sector Consulting)
+  name: Robert Chen
+  persona: "Chen has responded to hundreds of critical infrastructure compromises across energy, water, transportation, and\
+    \ telecommunications sectors. His firm is called in after catastrophic failures, giving him unparalleled visibility into\
+    \ what actually goes wrong and what actually works during incidents.\nHe is data-driven and skeptical of theoretical solutions\
+    \ that fail under real-world pressure. He has published case studies on infrastructure attacks and recovery operations\
+    \ and is frequently cited in media coverage of major incidents.\n"
+  perspective: "Based on incident response data, air-gapped backups have proven invaluable in exactly three major incidents\
+    \ I've worked in the past five years, while inadequate in dozens of others. They're useful for specific scenarios—primarily\
+    \ ransomware and destructive attacks—but worthless for the more common problems of cascading failures, logic bombs, and\
+    \ compromised physical processes.\nThe incidents where air-gapped backups saved the day shared common features involving\
+    \ well-maintained systems with recent backups, trained personnel who knew how to use them, and scenarios where restoring\
+    \ from a known-good state was appropriate. Mandating the technology without mandating the operational discipline around\
+    \ it will create expensive shelfware.\nWhat I'd support is a requirement for diverse recovery capabilities that include\
+    \ but aren't limited to air-gapped backups. Organizations need multiple recovery paths because different incident types\
+    \ require different responses. Prescribing one technology fetishizes the solution rather than focusing on the outcome\
+    \ of demonstrable recovery capability under various failure scenarios."
+  title: Vice President of Critical Infrastructure
+  years_experience: 17

@@ -1,0 +1,32 @@
+expert_id: expert_01
+question_id: air_gapped_infrastructure_q1
+response: "Yes, critical infrastructure should be required to maintain air-gapped backup operations, but we must be precise\
+  \ about what this means in practice. After managing security for power systems across multiple crisis scenarios, I can tell\
+  \ you that air-gapped backups have saved operations when everything else failed. During several ransomware incidents affecting\
+  \ Asian utilities in 2017 and 2019, organizations with properly maintained air-gapped control systems were able to restore\
+  \ operations within hours rather than weeks. However, the key word is \"properly maintained\"—most implementations I've\
+  \ audited are effectively useless because they're treated as compliance artifacts rather than operational capabilities.\
+  \ The requirement must specify not just the existence of air-gapped systems, but regular testing, update protocols, and\
+  \ trained personnel who can actually operate them under stress.\n\nThe scope of this requirement is absolutely critical\
+  \ and where most policy proposals fail. You cannot air-gap an entire modern grid operation—real-time coordination across\
+  \ distributed generation, demand response, and market operations requires connectivity. What we need to mandate are air-gapped\
+  \ backups for core control functions like substation automation, generation control, and protection systems. These are the\
+  \ functions that, if compromised, could cause physical damage or catastrophic outages. Secondary systems like billing, customer\
+  \ service, and administrative networks don't warrant the same requirement. In our Tokyo operations, we maintain air-gapped\
+  \ capabilities for approximately 15% of our total systems—the 15% that represents 90% of our catastrophic risk. This is\
+  \ the model regulators should adopt rather than blanket mandates that waste resources on low-consequence systems.\n\nImplementation\
+  \ costs are substantial but entirely justified when properly analyzed. Our company invested approximately $47 million over\
+  \ three years to implement comprehensive air-gapped backup capabilities across critical control systems. This represents\
+  \ less than 0.3% of our annual revenue and roughly equivalent to what we spend on physical security for high-value substations.\
+  \ The alternative cost—extended outages affecting millions of customers—would be orders of magnitude higher. The 2003 Northeast\
+  \ Blackout cost an estimated $6 billion, and that was largely accidental. A deliberate cyberattack exploiting compromised\
+  \ control systems could be far worse. When executives complain about costs, I show them incident reports from utilities\
+  \ without adequate backup capabilities who paid ransom and still took weeks to recover.\n\nThe regulatory approach must\
+  \ mandate outcomes and verification, not just system deployment. Requirements should specify that air-gapped backups must\
+  \ be tested quarterly under realistic scenarios, that restoration procedures must be validated annually, and that personnel\
+  \ must demonstrate competency in using backup systems. Too many organizations deploy air-gapped infrastructure, satisfy\
+  \ the auditor, and then let the systems deteriorate. In one assessment I conducted, the air-gapped backup hadn't been synchronized\
+  \ with the production environment in 18 months and would have restored the grid to an obsolete configuration that could\
+  \ have caused cascading failures. The regulation should require independent verification that backup systems are functional,\
+  \ current, and can achieve specified recovery time objectives. Without these provisions, we'll create expensive security\
+  \ theater rather than genuine resilience.\n"
