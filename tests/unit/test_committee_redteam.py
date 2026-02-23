@@ -249,15 +249,13 @@ class TestDimensionalConfinement(unittest.TestCase):
 
 
 class TestExtractJsonDuplication(unittest.TestCase):
-    """_extract_json is copy-pasted in round_one.py, round_two.py, aggregation.py."""
+    """_extract_json is shared in round_one.py and round_two.py (aggregation uses XML)."""
 
-    def test_all_three_are_identical(self):
-        """Verify the three implementations are functionally identical."""
-        from consensus.summarise.committee.aggregation import _extract_json as agg_extract
-        # All three should behave the same on the same input
+    def test_round1_and_round2_are_identical(self):
+        """Verify round_one and round_two implementations are functionally identical."""
+        # Aggregation now uses XML parsing, so only round_one/round_two share JSON
         test_input = '{"test": true}'
         self.assertEqual(r1_extract_json(test_input), r2_extract_json(test_input))
-        self.assertEqual(r1_extract_json(test_input), agg_extract(test_input))
 
 
 if __name__ == "__main__":

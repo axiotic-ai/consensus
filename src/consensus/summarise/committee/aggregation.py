@@ -1,15 +1,14 @@
 """Committee Aggregation: weave deliberation record into a Synthesis.
 
 The aggregator receives the full DeliberationRecord and produces a Synthesis
-conforming to the domain model. Output is JSON matching the Synthesis schema,
+conforming to the domain model. Output is XML matching the Synthesis schema,
 which is then parsed into the frozen dataclass.
 """
 
 from __future__ import annotations
 
-import json
 import logging
-import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from typing import Sequence
 
@@ -20,13 +19,13 @@ from consensus.domain.models import (
     SourceReference,
     Synthesis,
 )
+from consensus.io.xml_io import extract_xml_block
 from consensus.llm.client import LLMClient
 from consensus.llm.cost_tracker import CostTracker
 from consensus.summarise.committee.models import (
     DeliberationRecord,
     deliberation_to_json,
 )
-from consensus.summarise.committee.parsing import extract_json as _extract_json
 from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses
 from consensus.summarise.strategies import SynthesisContext
@@ -36,37 +35,76 @@ logger = logging.getLogger(__name__)
 MAX_RETRIES = 1
 
 
-def _parse_synthesis_json(
-    data: dict,
+def _text(elem: ET.Element | None, default: str = "") -> str:
+    """Safely extract text from an element."""
+    if elem is None or elem.text is None:
+        return default
+    return elem.text.strip()
+
+
+def _parse_synthesis_xml(
+    xml_str: str,
     context: SynthesisContext,
     model: str,
     prompt_version: str,
 ) -> Synthesis:
-    """Parse aggregator JSON output into a Synthesis dataclass."""
-    claims: list[Claim] = []
-    for c in data.get("claims", []):
-        sources = tuple(
-            SourceReference(
-                source_id=s.get("source_id", s.get("expert_id", "unknown")),
-                quote=s.get("quote", ""),
-                confidence=s.get("confidence"),
-            )
-            for s in c.get("sources", [])
-        )
-        claims.append(Claim(
-            claim_id=c.get("claim_id", c.get("id", "unknown")),
-            text=c.get("text", ""),
-            sources=sources,
-            agreement_level=c.get("agreement_level", "divided"),
-            counterarguments=tuple(c.get("counterarguments", [])),
-        ))
+    """Parse aggregator XML output into a Synthesis dataclass."""
+    root = ET.fromstring(xml_str)
 
-    def _to_str_tuple(val) -> tuple[str, ...]:
-        if isinstance(val, str):
-            return (val,) if val else ()
-        if isinstance(val, list):
-            return tuple(str(v) for v in val)
-        return ()
+    # Parse claims
+    claims: list[Claim] = []
+    claims_elem = root.find("claims")
+    if claims_elem is not None:
+        for claim_elem in claims_elem.findall("claim"):
+            claim_id = claim_elem.get("id", "unknown")
+            agreement = claim_elem.get("agreement", "divided")
+            text = _text(claim_elem.find("text"))
+
+            sources: list[SourceReference] = []
+            sources_elem = claim_elem.find("sources")
+            if sources_elem is not None:
+                for src_elem in sources_elem.findall("source"):
+                    source_id = src_elem.get("expert_id", src_elem.get("source_id", "unknown"))
+                    quote = _text(src_elem.find("quote"))
+                    confidence_elem = src_elem.find("confidence")
+                    confidence = _text(confidence_elem) if confidence_elem is not None else None
+                    sources.append(SourceReference(
+                        source_id=source_id,
+                        quote=quote,
+                        confidence=confidence,
+                    ))
+
+            counterargs: list[str] = []
+            ca_elem = claim_elem.find("counterarguments")
+            if ca_elem is not None:
+                for ca in ca_elem.findall("counterargument"):
+                    if ca.text and ca.text.strip():
+                        counterargs.append(ca.text.strip())
+
+            claims.append(Claim(
+                claim_id=claim_id,
+                text=text,
+                sources=tuple(sources),
+                agreement_level=agreement,
+                counterarguments=tuple(counterargs),
+            ))
+
+    # Parse string list sections
+    def _parse_areas(parent_tag: str, child_tag: str) -> tuple[str, ...]:
+        parent = root.find(parent_tag)
+        if parent is None:
+            return ()
+        return tuple(
+            elem.text.strip()
+            for elem in parent.findall(child_tag)
+            if elem.text and elem.text.strip()
+        )
+
+    areas_agree = _parse_areas("areas_of_agreement", "area")
+    areas_disagree = _parse_areas("areas_of_disagreement", "area")
+    uncertainties = _parse_areas("uncertainties", "uncertainty")
+
+    narrative = _text(root.find("narrative"))
 
     return Synthesis(
         schema_version=SCHEMA_VERSION,
@@ -78,10 +116,10 @@ def _parse_synthesis_json(
         prompt_version=prompt_version,
         code_version=context.code_version,
         claims=tuple(claims),
-        areas_of_agreement=_to_str_tuple(data.get("areas_of_agreement", [])),
-        areas_of_disagreement=_to_str_tuple(data.get("areas_of_disagreement", [])),
-        uncertainties=_to_str_tuple(data.get("uncertainties", [])),
-        narrative=data.get("narrative", ""),
+        areas_of_agreement=areas_agree,
+        areas_of_disagreement=areas_disagree,
+        uncertainties=uncertainties,
+        narrative=narrative,
         narrative_statements=(),
     )
 
@@ -132,9 +170,9 @@ async def run_aggregation(
         )
 
         try:
-            parsed = _extract_json(llm_response.content)
-            synthesis = _parse_synthesis_json(
-                parsed,
+            xml_str = extract_xml_block(llm_response.content, target_tag="synthesis")
+            synthesis = _parse_synthesis_xml(
+                xml_str,
                 context,
                 model=llm_response.model,
                 prompt_version=prompt_renderer.version,
@@ -149,7 +187,7 @@ async def run_aggregation(
 
             logger.warning("Aggregation produced no claims on attempt %d", attempt + 1)
 
-        except (json.JSONDecodeError, ValueError, KeyError) as e:
+        except (ET.ParseError, ValueError, KeyError) as e:
             logger.warning("Aggregation parse failure on attempt %d: %s", attempt + 1, e)
             if attempt < MAX_RETRIES:
                 continue
