@@ -361,21 +361,31 @@ class TestCommitteeStrategySmokeTest(unittest.TestCase):
         })
 
     def _make_aggregator_response(self) -> str:
-        return json.dumps({
-            "claims": [
-                {
-                    "claim_id": "C1",
-                    "text": "AI improves education but risks bias",
-                    "sources": [{"source_id": "expert_01", "quote": "AI improves education"}],
-                    "agreement_level": "majority",
-                    "counterarguments": ["Bias concerns from expert_02"],
-                }
-            ],
-            "areas_of_agreement": ["AI has educational potential"],
-            "areas_of_disagreement": ["Risk assessment"],
-            "uncertainties": ["Long-term effects unknown"],
-            "narrative": "Experts broadly agree that AI improves education [C1], though bias risks remain a concern.",
-        })
+        return """<synthesis>
+  <claims>
+    <claim id="C1" agreement="majority">
+      <text>AI improves education but risks bias</text>
+      <sources>
+        <source expert_id="expert_01">
+          <quote>AI improves education</quote>
+        </source>
+      </sources>
+      <counterarguments>
+        <counterargument>Bias concerns from expert_02</counterargument>
+      </counterarguments>
+    </claim>
+  </claims>
+  <areas_of_agreement>
+    <area>AI has educational potential</area>
+  </areas_of_agreement>
+  <areas_of_disagreement>
+    <area>Risk assessment</area>
+  </areas_of_disagreement>
+  <uncertainties>
+    <uncertainty>Long-term effects unknown</uncertainty>
+  </uncertainties>
+  <narrative>Experts broadly agree that AI improves education [C1], though bias risks remain a concern.</narrative>
+</synthesis>"""
 
     def _make_quote_resolve_response(self) -> str:
         return '<quotes><claim id="C1"><source id="expert_01"><quote>AI improves education</quote></source></claim></quotes>'
