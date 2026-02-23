@@ -10,12 +10,12 @@ of different approaches:
 from __future__ import annotations
 
 import logging
-from abc import abstractmethod
+
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal, Protocol, Sequence, runtime_checkable
+from typing import Any, Protocol, Sequence, runtime_checkable
 
-from consensus.config import EmbeddingConfig, LLMConfig
+from consensus.config import EmbeddingConfig
 from consensus.diffusion.graph_tasks import (
     GraphDenoiser,
     GraphDraftGenerator,
@@ -42,8 +42,10 @@ from consensus.domain.models import (
     GraphEdge,
     GraphNode,
     PipelineResult,
+    ProvenanceSummary,
     SCHEMA_VERSION,
     Synthesis,
+    VerificationSummary,
     Claim,
     SourceReference,
 )
@@ -57,8 +59,6 @@ from consensus.llm.cost_tracker import CostTracker
 from consensus.verification.quote_verifier import verify_quote
 
 logger = logging.getLogger(__name__)
-
-
 
 def _verify_synthesis_quotes(
     synthesis: Synthesis,
@@ -120,6 +120,35 @@ def _verify_synthesis_quotes(
     )
 
 
+def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
+    """Build a VerificationSummary by counting verification statuses across all claims."""
+    total = 0
+    verified = 0
+    near_match = 0
+    failed = 0
+    absent = 0
+    for claim in synthesis.claims:
+        for ref in claim.sources:
+            status = getattr(ref, 'verification_status', None)
+            if status is None or ref.source_id in ('system', 'system_resolution'):
+                continue
+            total += 1
+            if status == 'verified':
+                verified += 1
+            elif status == 'paraphrased':
+                near_match += 1
+            elif status == 'failed':
+                failed += 1
+            elif status == 'absent':
+                absent += 1
+    return VerificationSummary(
+        total_quotes=total,
+        verified_count=verified,
+        near_match_count=near_match,
+        failed_count=failed,
+        absent_count=absent,
+    )
+
 @runtime_checkable
 class SynthesisContext(Protocol):
     """Protocol matching PipelineContext attributes needed by strategies."""
@@ -129,8 +158,6 @@ class SynthesisContext(Protocol):
     question_text: str
     code_version: str
     force_restart: bool
-
-
 @runtime_checkable
 class SynthesisStrategy(Protocol):
     """Protocol for synthesis strategies."""
@@ -150,8 +177,6 @@ class SynthesisStrategy(Protocol):
             PipelineResult containing synthesis and optionally a graph.
         """
         ...
-
-
 class DiffusionStrategy:
     """The standard Test-Time Diffusion (TTD) strategy.
     
@@ -342,10 +367,20 @@ class DiffusionStrategy:
                 cost_summary["total_output_tokens"],
             )
 
+        verification_summary = _build_verification_summary(synthesis)
+        provenance_summary = ProvenanceSummary(
+            total_statements=provenance.total_statements,
+            cited_count=provenance.cited_count,
+            uncited_count=provenance.uncited_count,
+            invalid_citations=provenance.invalid_citations,
+        )
+
         return PipelineResult(
             graph=graph,
             synthesis=synthesis,
             cost_summary=cost_summary,
+            verification_summary=verification_summary,
+            provenance_summary=provenance_summary,
         )
 
     async def _extract_graph(
@@ -570,8 +605,6 @@ class DiffusionStrategy:
             stage="narrative_generation",
             artefact_type="narrative",
         )
-
-
 class SinglePromptStrategy:
     """Baseline strategy using a single LLM prompt."""
 
@@ -679,28 +712,283 @@ class SinglePromptStrategy:
             uncertainties=tuple(uncertainties),
             narrative=narrative,
         )
-
-
 class CommitteeStrategy:
-    """Placeholder for Committee of Experts strategy.
-    
-    This strategy will eventually implement a multi-agent debate/consensus process.
-    Integration points:
-    1. Spawn multiple LLM agents with distinct personas.
-    2. Round 1: Agents generate independent critiques/claims.
-    3. Round 2: Agents review others' claims and vote/refine.
-    4. Aggregator: Synthesises the final agreed points.
+    """Deliberative multi-agent synthesis via dimensional confinement.
+
+    Three rounds: independent analysis → cross-review → aggregation.
+    Agents are confined to quality dimensions (faithfulness, completeness, tension)
+    with binding negative constraints to prevent echo-chamber convergence.
     """
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        pass
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        prompts_dir: Path,
+        artefacts_dir: Path,
+        num_agents: int = 3,
+        max_claims_per_agent: int = 12,
+        thinking_budget: int | None = None,
+        cost_tracker: CostTracker | None = None,
+        checkpoint_manager: CheckpointManager | None = None,
+        n_runs: int = 3,
+        merge_best: bool = False,
+    ) -> None:
+        self._llm_client = llm_client
+        self._prompts_dir = prompts_dir
+        self._artefacts_dir = artefacts_dir
+        self._num_agents = num_agents
+        self._max_claims_per_agent = max_claims_per_agent
+        self._thinking_budget = thinking_budget
+        self._cost_tracker = cost_tracker
+        self._checkpoint_manager = checkpoint_manager
+        self._n_runs = n_runs
+        self._merge_best = merge_best
 
     async def run(
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
     ) -> PipelineResult:
-        raise NotImplementedError(
-            "Committee strategy is not yet implemented. "
-            "Requires multi-agent debate protocol."
+        # Best-of-N ensemble dispatch
+        if self._n_runs > 1:
+            from consensus.summarise.committee.ensemble import run_best_of_n
+            return await run_best_of_n(
+                strategy=self,
+                context=context,
+                responses=responses,
+                n=self._n_runs,
+                merge=self._merge_best,
+            )
+
+        return await self._run_single(context, responses)
+
+    async def _run_single(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> PipelineResult:
+        """Run a single committee pipeline (no ensemble dispatch)."""
+        from consensus.summarise.committee.models import (
+            AgentClaim,
+            DeliberationRecord,
+        )
+        from consensus.summarise.committee.orchestrator import RoundOrchestrator
+        from consensus.summarise.committee.personas import get_personas
+        from consensus.resolution.quote_resolver import QuoteResolver
+
+        logger.info(
+            "Starting CommitteeStrategy run. Study=%s, Round=%s, Question=%s",
+            context.study_id, context.round_id, context.question_id,
+        )
+
+        # Initialise cost tracker
+        model_name = getattr(getattr(self._llm_client, "_config", None), "model", "")
+        cost_tracker = self._cost_tracker or CostTracker(model_name=model_name)
+        if hasattr(self._llm_client, '_cost_tracker'):
+            self._llm_client._cost_tracker = cost_tracker
+
+        # Build prompt renderers
+        # Committee templates are at prompts/committee/ — resolve from prompts_dir
+        committee_dir = self._prompts_dir / "committee"
+        if not committee_dir.exists():
+            # prompts_dir might be prompts/diffusion/v1; walk up to prompts/
+            for parent in self._prompts_dir.parents:
+                candidate = parent / "committee"
+                if candidate.exists():
+                    committee_dir = candidate
+                    break
+        partials_dir = committee_dir  # partials are _*.mustache in same dir
+        renderer_r1 = PromptRenderer(committee_dir / "round1_analyst.mustache", partials_dir=partials_dir)
+        renderer_r2 = PromptRenderer(committee_dir / "round2_reviewer.mustache", partials_dir=partials_dir)
+        renderer_agg = PromptRenderer(committee_dir / "aggregator.mustache", partials_dir=partials_dir)
+
+        personas = get_personas(self._num_agents)
+
+        orchestrator = RoundOrchestrator(
+            llm_client=self._llm_client,
+            prompt_renderer_r1=renderer_r1,
+            prompt_renderer_r2=renderer_r2,
+            prompt_renderer_agg=renderer_agg,
+            personas=personas,
+            max_claims_per_agent=self._max_claims_per_agent,
+            cost_tracker=cost_tracker,
+            checkpoint_manager=self._checkpoint_manager,
+            thinking_budget=self._thinking_budget,
+        )
+
+        synthesis, deliberation = await orchestrator.orchestrate(context, responses)
+
+        # --- Post-processing (shared with DiffusionStrategy) ---
+
+        # 1. Quote resolution
+        logger.info("Committee post-processing: quote resolution")
+        # quote_resolve template lives under diffusion prompts layout
+        quote_resolve_path = self._prompts_dir / "synthesis" / "quote_resolve.mustache"
+        if not quote_resolve_path.exists():
+            # Try diffusion/v1 layout
+            quote_resolve_path = self._prompts_dir / "diffusion" / "v1" / "synthesis" / "quote_resolve.mustache"
+        quote_renderer = PromptRenderer(quote_resolve_path)
+        resolver = QuoteResolver(
+            llm_client=self._llm_client,
+            prompt_renderer=quote_renderer,
+        )
+        synthesis = await resolver.resolve(synthesis, responses)
+
+        # 2. Quote verification
+        synthesis = _verify_synthesis_quotes(synthesis, responses)
+        verified_count = sum(
+            1 for c in synthesis.claims for s in c.sources
+            if s.verification_status in ("verified", "paraphrased")
+        )
+        total_quotes = sum(len(c.sources) for c in synthesis.claims)
+        logger.info(
+            "Quote verification: %d/%d quotes verified or paraphrased",
+            verified_count, total_quotes,
+        )
+
+        # 3. Build argumentation graph from deliberation record
+        graph = self._build_graph_from_deliberation(deliberation, context, model_name)
+
+        # 4. Narrative: parse statements + sanitise
+        narrative_statements, provenance = parse_narrative_to_statements(
+            synthesis.narrative, synthesis,
+        )
+        logger.info(
+            "Provenance: %d/%d statements cited, %d invalid refs",
+            provenance.cited_count, provenance.total_statements,
+            len(provenance.invalid_citations),
+        )
+
+        if provenance.invalid_citations:
+            narrative, narrative_statements = sanitise_narrative(
+                synthesis.narrative, narrative_statements, provenance.invalid_citations,
+            )
+            logger.info(
+                "Sanitised %d hallucinated citation(s) from narrative",
+                len(provenance.invalid_citations),
+            )
+        else:
+            narrative = synthesis.narrative
+
+        # 5. Rebuild synthesis with narrative statements
+        synthesis = Synthesis(
+            schema_version=synthesis.schema_version,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=synthesis.generated_at,
+            model=synthesis.model,
+            prompt_version=synthesis.prompt_version,
+            code_version=context.code_version,
+            claims=synthesis.claims,
+            areas_of_agreement=synthesis.areas_of_agreement,
+            areas_of_disagreement=synthesis.areas_of_disagreement,
+            uncertainties=synthesis.uncertainties,
+            narrative=narrative,
+            narrative_statements=narrative_statements,
+        )
+
+        cost_summary = cost_tracker.summary()
+        logger.info(
+            "Committee pipeline cost: %d calls, %d input tokens, %d output tokens",
+            cost_summary["total_calls"],
+            cost_summary["total_input_tokens"],
+            cost_summary["total_output_tokens"],
+        )
+
+        verification_summary = _build_verification_summary(synthesis)
+        provenance_summary_obj = ProvenanceSummary(
+            total_statements=provenance.total_statements,
+            cited_count=provenance.cited_count,
+            uncited_count=provenance.uncited_count,
+            invalid_citations=provenance.invalid_citations,
+        )
+
+        return PipelineResult(
+            graph=graph,
+            synthesis=synthesis,
+            cost_summary=cost_summary,
+            verification_summary=verification_summary,
+            provenance_summary=provenance_summary_obj,
+        )
+
+    @staticmethod
+    def _build_graph_from_deliberation(
+        deliberation: Any,
+        context: SynthesisContext,
+        model: str,
+    ) -> ArgumentationGraph:
+        """Build a minimal ArgumentationGraph from the deliberation record.
+
+        Creates nodes from R1 claims and edges from R2 cross-review relationships.
+        """
+        from datetime import datetime, timezone
+        from consensus.summarise.committee.models import AgentClaim, CrossReviewResult
+
+        nodes: list[GraphNode] = []
+        edges: list[GraphEdge] = []
+
+        # Nodes from R1 claims
+        for agent_name, claims in deliberation.round_1_claims.items():
+            for claim in claims:
+                sources = tuple(ref.source_id for ref in claim.evidence)
+                evidence = tuple(
+                    SourceReference(
+                        source_id=ref.source_id,
+                        quote=ref.quote,
+                        confidence=ref.confidence,
+                    )
+                    for ref in claim.evidence
+                )
+                nodes.append(GraphNode(
+                    node_id=claim.claim_id,
+                    node_type="claim",
+                    text=claim.text,
+                    sources=sources,
+                    evidence=evidence,
+                ))
+
+        # Edges from R2 reviews
+        # Only create edges where both endpoints exist as claim nodes.
+        edge_type_map = {
+            "agree": "supports",
+            "challenge": "attacks",
+            "refine": "refines",
+            "irreconcilable": "attacks",
+        }
+        node_ids = {n.node_id for n in nodes}
+        edge_count = 0
+        for agent_name, reviews in deliberation.round_2_reviews.items():
+            # Find this reviewer's first claim to use as from_node
+            agent_claims = deliberation.round_1_claims.get(agent_name, ())
+            if not agent_claims:
+                continue
+            default_from = agent_claims[0].claim_id
+            for review in reviews:
+                if review.target_claim_id not in node_ids:
+                    continue
+                # Use reviewer's first claim as from_node (both endpoints exist)
+                from_node = default_from if default_from in node_ids else None
+                if from_node is None:
+                    continue
+                edge_count += 1
+                edges.append(GraphEdge(
+                    edge_id=f"E-{edge_count:03d}",
+                    edge_type=edge_type_map.get(review.verdict, "supports"),
+                    from_node=from_node,
+                    to_node=review.target_claim_id,
+                    sources=(agent_name,),
+                ))
+
+        return ArgumentationGraph(
+            schema_version=SCHEMA_VERSION,
+            study_id=context.study_id,
+            round_id=context.round_id,
+            question_id=context.question_id,
+            generated_at=datetime.now(timezone.utc),
+            model=model,
+            prompt_version="committee_v1",
+            code_version=context.code_version,
+            nodes=tuple(nodes),
+            edges=tuple(edges),
         )

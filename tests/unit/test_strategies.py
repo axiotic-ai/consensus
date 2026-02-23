@@ -127,17 +127,16 @@ class TestStrategies(unittest.TestCase):
         )
         self.assertIsInstance(pipeline._strategy, CommitteeStrategy)
 
-    def test_committee_not_implemented(self):
-        """Test that Committee strategy raises NotImplementedError."""
+    def test_committee_instantiation(self):
+        """Test that Committee strategy can be instantiated via pipeline."""
         pipeline = SynthesisPipeline(
             llm_client=self.mock_client,
             llm_config=self.mock_config,
             output_config=self.output_config,
             method="committee"
         )
-        
-        with self.assertRaises(NotImplementedError):
-            asyncio.run(pipeline.run(self.context, self.responses))
+        from consensus.summarise.strategies import CommitteeStrategy
+        self.assertIsInstance(pipeline._strategy, CommitteeStrategy)
 
 if __name__ == "__main__":
     unittest.main()
