@@ -1,271 +1,665 @@
 - expert_id: expert_01
   question_id: air_gapped_infrastructure_q1
-  response: "Yes, critical infrastructure should be required to maintain air-gapped backup operations, but we must be precise\
-    \ about what this means in practice. After managing security for power systems across multiple crisis scenarios, I can\
-    \ tell you that air-gapped backups have saved operations when everything else failed. During several ransomware incidents\
-    \ affecting Asian utilities in 2017 and 2019, organizations with properly maintained air-gapped control systems were able\
-    \ to restore operations within hours rather than weeks. However, the key word is \"properly maintained\"—most implementations\
-    \ I've audited are effectively useless because they're treated as compliance artifacts rather than operational capabilities.\
-    \ The requirement must specify not just the existence of air-gapped systems, but regular testing, update protocols, and\
-    \ trained personnel who can actually operate them under stress.\n\nThe scope of this requirement is absolutely critical\
-    \ and where most policy proposals fail. You cannot air-gap an entire modern grid operation—real-time coordination across\
-    \ distributed generation, demand response, and market operations requires connectivity. What we need to mandate are air-gapped\
-    \ backups for core control functions like substation automation, generation control, and protection systems. These are\
-    \ the functions that, if compromised, could cause physical damage or catastrophic outages. Secondary systems like billing,\
-    \ customer service, and administrative networks don't warrant the same requirement. In our Tokyo operations, we maintain\
-    \ air-gapped capabilities for approximately 15% of our total systems—the 15% that represents 90% of our catastrophic risk.\
-    \ This is the model regulators should adopt rather than blanket mandates that waste resources on low-consequence systems.\n\
-    \nImplementation costs are substantial but entirely justified when properly analyzed. Our company invested approximately\
-    \ $47 million over three years to implement comprehensive air-gapped backup capabilities across critical control systems.\
-    \ This represents less than 0.3% of our annual revenue and roughly equivalent to what we spend on physical security for\
-    \ high-value substations. The alternative cost—extended outages affecting millions of customers—would be orders of magnitude\
-    \ higher. The 2003 Northeast Blackout cost an estimated $6 billion, and that was largely accidental. A deliberate cyberattack\
-    \ exploiting compromised control systems could be far worse. When executives complain about costs, I show them incident\
-    \ reports from utilities without adequate backup capabilities who paid ransom and still took weeks to recover.\n\nThe\
-    \ regulatory approach must mandate outcomes and verification, not just system deployment. Requirements should specify\
-    \ that air-gapped backups must be tested quarterly under realistic scenarios, that restoration procedures must be validated\
-    \ annually, and that personnel must demonstrate competency in using backup systems. Too many organizations deploy air-gapped\
-    \ infrastructure, satisfy the auditor, and then let the systems deteriorate. In one assessment I conducted, the air-gapped\
-    \ backup hadn't been synchronized with the production environment in 18 months and would have restored the grid to an\
-    \ obsolete configuration that could have caused cascading failures. The regulation should require independent verification\
-    \ that backup systems are functional, current, and can achieve specified recovery time objectives. Without these provisions,\
-    \ we'll create expensive security theater rather than genuine resilience.\n"
+  response: 'Having spent over two decades securing power grid systems across the
+    Asia-Pacific region, and having lived through the cascading infrastructure failures
+    of the 2011 Fukushima crisis, I approach this question with both urgency and pragmatism.
+    The answer is yes—critical infrastructure systems should be required to maintain
+    air-gapped backup operations—but the requirement must be carefully scoped to reflect
+    operational realities.
+
+
+    The Fukushima disaster taught me something that no amount of theoretical security
+    planning could: when cascading failures begin, the systems you thought were redundant
+    often fail in correlated ways. Network-connected backup systems that rely on the
+    same communication infrastructure as primary systems provide an illusion of redundancy.
+    When the earthquake struck, followed by the tsunami, we watched as primary and
+    backup systems failed in sequence because they shared common dependencies. An
+    air-gapped backup capability would have preserved critical control functions during
+    the most dangerous hours of the crisis.
+
+
+    However, I must be clear about scope. Modern grid operations require real-time
+    coordination across vast networks. You cannot air-gap an entire operational network
+    without fundamentally breaking the service it provides. The mandate should focus
+    specifically on core control functions and emergency recovery capabilities. We
+    need to preserve the ability to safely shut down systems, maintain essential monitoring
+    of physical processes, and restore basic operations from a known-good state. These
+    are the functions that matter when everything else has failed.
+
+
+    At Tokyo Electric Power Infrastructure, we have implemented what I call "defense-in-depth
+    with isolation layers." Our air-gapped backup systems maintain current configurations
+    of our most critical control systems, updated through a rigorous sneakernet process
+    with cryptographic verification. This is expensive—I won''t pretend otherwise.
+    The hardware, the dedicated personnel, the regular testing protocols, and the
+    physical security requirements represent a substantial ongoing investment.
+
+
+    But when I compare that cost to the potential consequences of a prolonged loss
+    of control over power generation and distribution systems serving millions of
+    people, the calculus is straightforward. The economic damage from a single week-long
+    grid failure would dwarf decades of air-gapped backup maintenance costs. And that''s
+    before we consider the human cost—hospitals without power, water treatment facilities
+    offline, communication systems down.
+
+
+    The real challenge—and this is where I see most organizations fail—is maintaining
+    air-gapped systems as living, functional capabilities rather than compliance checkboxes.
+    I have audited facilities where the "air-gapped backup" consisted of outdated
+    hardware in a locked room that no one had tested in years. When they attempted
+    to activate it during an exercise, the configurations were so out of date as to
+    be useless. This is worse than having no backup at all, because it creates false
+    confidence.
+
+
+    Therefore, my recommendation is that regulations should mandate not just the existence
+    of air-gapped backup systems, but regular testing and validation. Quarterly activation
+    exercises, annual full-recovery drills, and continuous configuration management
+    processes should all be required. The regulation should specify outcomes—demonstrated
+    recovery capability within defined time windows—rather than prescribing specific
+    technical architectures, because the appropriate implementation will vary by sector
+    and scale.
+
+
+    I also want to address the flexibility question. A one-size-fits-all regulatory
+    approach would be counterproductive. A large nuclear power plant and a small regional
+    water utility face different threat landscapes and have different resources. The
+    mandate should establish tiers based on consequence of failure, with the most
+    stringent requirements reserved for infrastructure whose compromise could cause
+    catastrophic harm. Implementation timelines should allow for phased adoption,
+    with priority given to the highest-consequence systems.
+
+
+    The industry has had decades to adopt these measures voluntarily, and the results
+    have been inadequate. Not because operators don''t understand the risks, but because
+    competitive pressures and short-term budget cycles consistently deprioritize investments
+    in capabilities that only prove their worth during disasters. Regulation is necessary
+    to level the playing field and ensure that responsible operators are not disadvantaged
+    by competitors who cut corners on resilience.
+
+
+    Air-gapped backups are not a silver bullet. They are one critical layer in a comprehensive
+    resilience strategy. But they are a layer that cannot be replicated by any network-connected
+    alternative, because their value lies precisely in their independence from the
+    systems and networks that an adversary or natural disaster might compromise. For
+    our most critical infrastructure, this independence is not optional—it is essential.'
 - expert_id: expert_02
   question_id: air_gapped_infrastructure_q1
-  response: "No, mandating air-gapped backups for critical infrastructure is bad policy that reflects outdated threat models\
-    \ and technological determinism. This proposal assumes that sophisticated cyberattacks are the primary threat to infrastructure\
-    \ reliability, when empirical evidence shows that human error, inadequate maintenance, and organizational dysfunction\
-    \ cause far more failures than malicious actors. The 2021 Texas power crisis, the 2018 Atlanta cyberattack that succeeded\
-    \ due to unpatched systems, and countless infrastructure failures result from basic operational failures, not sophisticated\
-    \ attacks that air-gapping would prevent. We're being driven by spectacular but rare scenarios while ignoring mundane\
-    \ but frequent causes of failure. This is terrible risk management dressed up as security policy.\n\nThe opportunity costs\
-    \ of air-gapped mandates are enormous and rarely acknowledged by proponents. A water utility that spends $10 million implementing\
-    \ air-gapped backups is $10 million that doesn't go to workforce training, patch management, security culture development,\
-    \ or replacing aging infrastructure. Research from the European Union Agency for Cybersecurity shows that most critical\
-    \ infrastructure breaches exploit known vulnerabilities that remain unpatched for months despite available fixes. The\
-    \ problem isn't architectural—it's organizational. Mandating expensive technical solutions diverts resources from addressing\
-    \ root causes and creates perverse incentives where organizations achieve compliance while remaining fundamentally insecure.\
-    \ This is precisely what happened with many post-9/11 security mandates that generated compliance industries without meaningfully\
-    \ reducing risk.\n\nFurthermore, air-gapped systems create dangerous false confidence while introducing new vulnerabilities.\
-    \ The Stuxnet attack famously compromised air-gapped Iranian nuclear facilities through USB drives and supply chain infiltration.\
-    \ Air-gapping doesn't eliminate attack surfaces—it shifts them to human interfaces, physical access, and supply chains\
-    \ where detection is often harder. Recent research from Carnegie Mellon showed that air-gapped systems in critical infrastructure\
-    \ are routinely bridged through unauthorized connections, mobile devices, and maintenance procedures. The security model\
-    \ assumes perfect policy compliance, which organizational behavior research consistently shows is unrealistic. We're mandating\
-    \ brittle solutions that fail under real operational pressures.\n\nWhat we actually need is regulatory flexibility that\
-    \ encourages adaptive, risk-based approaches rather than prescriptive technical mandates. Performance-based regulation\
-    \ that specifies recovery time objectives, resilience metrics, and security outcomes allows organizations to innovate\
-    \ and implement context-appropriate solutions. Some utilities might benefit from air-gapped backups; others might achieve\
-    \ better security through network segmentation, enhanced monitoring, or improved organizational practices. The NIST Cybersecurity\
-    \ Framework provides exactly this kind of flexible, outcome-focused approach. Mandating specific technical architectures\
-    \ locks us into solutions that may be obsolete before implementation completes and prevents learning from operational\
-    \ experience. This is the fundamental flaw in technocratic approaches to complex socio-technical systems—they optimize\
-    \ for the wrong variables and create rigidity when we need adaptation.\n"
+  response: 'I must confess to a deep skepticism about mandating air-gapped backup
+    operations for critical infrastructure, and I say this as someone who has spent
+    fifteen years studying the unintended consequences of well-intentioned technology
+    regulations. The proposal represents a form of regulatory overreach grounded in
+    an outdated threat model that prioritizes a specific technical control over more
+    effective systemic approaches to infrastructure resilience.
+
+
+    Let me be direct: the assumption that physical disconnection provides meaningful
+    security ignores what we know about how infrastructure actually fails. In my research
+    at University College Dublin, studying infrastructure incidents across Europe
+    and North America over the past decade, we find that the overwhelming majority
+    of critical failures result from human error, inadequate maintenance, organizational
+    dysfunction, and cascading system interactions—not from the sophisticated cyberattacks
+    that dominate newspaper headlines. We are, in essence, preparing elaborate defences
+    against the dramatic but rare threat while ignoring the mundane but pervasive
+    ones.
+
+
+    Air-gapped mandates create what I call "compliance displacement." When organisations
+    are compelled to invest heavily in a prescribed technical control, those resources
+    are necessarily diverted from other security measures that may be more effective
+    in their specific context. I''ve documented cases where utilities spent millions
+    implementing air-gapped backup systems while their primary systems remained vulnerable
+    to basic security failures—unpatched software, default credentials, inadequate
+    access controls. The expensive air-gapped system in the locked room became a trophy
+    of compliance while the actual security posture deteriorated.
+
+
+    The political economy of this is worth examining. Mandates of this nature tend
+    to benefit a specific set of vendors and consultants who specialise in the prescribed
+    solution. They create a compliance industry that has a vested interest in maintaining
+    and expanding the requirement, regardless of its effectiveness. I''ve watched
+    this pattern repeat across multiple regulatory domains in the EU—the requirement
+    becomes self-justifying, defended by the ecosystem that has grown around it rather
+    than by evidence of its efficacy.
+
+
+    Furthermore, air-gapped systems create a false sense of security that may be more
+    dangerous than having no backup at all. The very term "air-gapped" suggests an
+    impenetrable barrier, but the reality is far more complex. These systems still
+    require human interaction for updates and maintenance, creating opportunities
+    for insider threats and social engineering. They are vulnerable to supply chain
+    compromises—hardware or firmware backdoors introduced before installation. And
+    they tend to become rapidly outdated because the cost and complexity of updating
+    them discourages regular maintenance.
+
+
+    The Stuxnet attack on Iranian nuclear facilities demonstrated decisively that
+    air gaps are not impermeable barriers. If a nation-state adversary is sophisticated
+    enough to target critical infrastructure, they are sophisticated enough to bridge
+    an air gap. For less sophisticated threats, network-based security controls, monitoring,
+    and incident response capabilities are more effective and more cost-efficient
+    than maintaining parallel offline systems.
+
+
+    What I advocate instead is a risk-based, outcome-oriented approach to infrastructure
+    resilience regulation. Rather than prescribing specific technical architectures,
+    regulators should define resilience outcomes—recovery time objectives, service
+    continuity requirements, demonstrated response capabilities—and allow operators
+    flexibility in how they achieve those outcomes. This approach encourages innovation
+    in security practices and allows adaptation to evolving threats, rather than locking
+    infrastructure operators into a static technical solution.
+
+
+    We should also be investing far more in the human and organisational dimensions
+    of infrastructure security. Workforce training, security culture development,
+    incident response exercises, and cross-sector information sharing provide better
+    returns on investment than hardware-centric mandates. The most secure infrastructure
+    operations I''ve studied are characterised not by any particular technology but
+    by organisational cultures that prioritise security, empower frontline workers
+    to raise concerns, and invest continuously in capability development.
+
+
+    I recognise that this position makes me unpopular with those who want simple,
+    concrete solutions to complex problems. But prescribing air-gapped backups as
+    a regulatory mandate is precisely the kind of false certainty that leads to poor
+    policy outcomes. We deserve regulatory frameworks that are as sophisticated as
+    the systems they seek to protect.'
 - expert_id: expert_03
   question_id: air_gapped_infrastructure_q1
-  response: "Air-gapped backup mandates must be approached with extreme caution because they reflect assumptions about resources\
-    \ and threat landscapes that don't apply universally. In the Nigerian petroleum sector, we face threats ranging from pipeline\
-    \ sabotage to sophisticated cyberattacks, but our security investments must address the most pressing risks with limited\
-    \ resources. A blanket mandate for air-gapped backups would consume budgets that currently address physical security,\
-    \ basic cybersecurity hygiene, and infrastructure reliability—all of which have more immediate impact on our operational\
-    \ security. The average cost estimates I've seen from Western consultants—$5 million to $50 million depending on facility\
-    \ size—represent substantial fractions of annual security budgets for African infrastructure operators. This would create\
-    \ impossible tradeoffs between compliance and operational security.\n\nInternational security standards too often universalize\
-    \ solutions designed for wealthy nations without considering diverse operational contexts. The threat landscape in Lagos\
-    \ differs fundamentally from London or Los Angeles. We face physical attacks on infrastructure, insider threats driven\
-    \ by economic desperation, and cyberattacks, but the relative frequencies and impacts vary dramatically from Global North\
-    \ environments. Air-gapped backups might be appropriate for defending against nation-state cyber operations, but when\
-    \ your more immediate threat is armed groups physically attacking pumping stations, that investment calculus changes.\
-    \ Moreover, in regions where basic electricity reliability remains challenging, maintaining sophisticated backup systems\
-    \ presents operational difficulties that proponents rarely acknowledge. Regulatory frameworks must allow for risk-based\
-    \ prioritization rather than imposing uniform technical requirements.\n\nThat said, I'm not categorically opposed to air-gapped\
-    \ backups for specific high-consequence scenarios in critical infrastructure. For our most essential control systems—those\
-    \ whose compromise could cause environmental disasters, loss of life, or catastrophic economic damage—air-gapped backups\
-    \ may be justified even in resource-constrained environments. The key is targeting the requirement to genuine critical\
-    \ nodes rather than applying it broadly. In our operations, perhaps 5% of our infrastructure warrants this level of protection,\
-    \ while the remaining 95% needs different security investments. A well-designed regulatory framework would establish risk-based\
-    \ criteria for when air-gapped backups are required rather than mandating them universally.\n\nInternational cooperation\
-    \ and technology transfer could make air-gapped systems more accessible to developing economies if pursued thoughtfully.\
-    \ Rather than imposing mandates that create compliance barriers, wealthy nations and international organizations could\
-    \ provide technical assistance, subsidized security technologies, and knowledge sharing that makes sophisticated security\
-    \ measures feasible for resource-constrained operators. The African Energy Security Working Group has proposed regional\
-    \ shared backup facilities and cooperative security infrastructure that could provide air-gapped capabilities more efficiently\
-    \ than requiring each operator to implement independently. This approach recognizes both the value of robust backup systems\
-    \ and the economic realities facing infrastructure operators across different contexts. Policy should enable security\
-    \ rather than simply mandate it.\n"
+  response: 'When this question is posed in international forums, I often notice that
+    the framing assumes a context of abundant resources, mature infrastructure, and
+    sophisticated cyber threats. This reflects a Global North bias that, if left unchallenged,
+    will produce regulations that harm the very infrastructure they seek to protect
+    in countries like mine.
+
+
+    Let me provide some context that is often missing from these discussions. In Nigeria
+    and across much of sub-Saharan Africa, critical infrastructure is still being
+    built, expanded, and modernized. Our petroleum infrastructure, which I oversee
+    security for, operates in an environment where threats include not only cyberattacks
+    but physical sabotage, resource theft, extreme weather events, and chronic underinvestment.
+    When I hear proposals for mandatory air-gapped backup operations, I must ask:
+    mandatory for whom, paid for by whom, and designed for whose threat landscape?
+
+
+    The upfront capital costs of implementing comprehensive air-gapped backup systems
+    are substantial even for well-resourced operators in wealthy countries. For infrastructure
+    operators in developing economies, these costs could be genuinely prohibitive.
+    We are often working with constrained budgets where every naira spent on an air-gapped
+    backup room is a naira not spent on basic cybersecurity hygiene—patch management,
+    access controls, network segmentation—or on physical security measures that address
+    our most pressing threats. In our context, a locked fence around a pipeline pump
+    station may prevent more damage than an air-gapped SCADA backup.
+
+
+    The ongoing maintenance burden is equally concerning. Air-gapped systems require
+    dedicated, trained personnel to manage updates, conduct testing, and maintain
+    readiness. In regions facing severe shortages of qualified cybersecurity professionals,
+    this requirement compounds existing workforce challenges. I have watched organisations
+    in our region implement sophisticated security technologies at the insistence
+    of international partners or regulators, only to see those systems degrade into
+    uselessness within two years because there was no sustainable plan for maintenance
+    and staffing.
+
+
+    I must be balanced, however. For truly critical nodes in essential infrastructure—the
+    control systems for major power generation facilities, the core of national telecommunications
+    networks, the primary water treatment facilities serving major population centres—air-gapped
+    backup capabilities may indeed be warranted, even in resource-constrained environments.
+    When the consequence of failure is catastrophic and irreversible, the investment
+    calculus changes.
+
+
+    The approach I advocate through the African Energy Security Working Group is one
+    of risk-based prioritisation with international support. First, we need a framework
+    that identifies the most critical infrastructure nodes where air-gapped backups
+    are genuinely justified based on consequence of failure, not based on a blanket
+    mandate applied regardless of context. Second, for those critical nodes, international
+    cooperation should provide technology transfer and capacity building to make implementation
+    feasible. The wealthy nations that drove the industrialisation creating many of
+    these shared vulnerabilities have a responsibility to support resilience building
+    globally.
+
+
+    Third, and most importantly, we need regulations that allow operators to prioritise
+    based on their actual threat environment. In my operating context, the threat
+    of a sophisticated nation-state cyberattack on our SCADA systems, while real,
+    is less immediate than the threat of physical damage to pipeline infrastructure
+    or the cascading consequences of a grid failure caused by equipment age and inadequate
+    maintenance. A regulatory framework that forces me to divert resources to air-gapped
+    backups while these more pressing vulnerabilities remain unaddressed would be
+    counterproductive.
+
+
+    Regional cooperation offers another path forward. Rather than every operator maintaining
+    its own air-gapped capabilities, regional backup centres could serve multiple
+    operators, sharing the costs and concentrating the specialised expertise required.
+    This model is already being explored in our Working Group for incident response
+    capabilities, and it could be extended to backup operations.
+
+
+    I want to be absolutely clear: I am not arguing against air-gapped backups. I
+    am arguing against universal mandates that ignore context. The infrastructure
+    security challenges facing Nigeria are fundamentally different from those facing
+    Japan or the United States, and effective regulation must reflect this diversity.
+    Any international standard or mandate must include provisions for contextual adaptation,
+    phased implementation timelines, and support mechanisms for operators in developing
+    economies. Without these provisions, air-gapped backup mandates will create a
+    two-tier infrastructure world where wealthy nations achieve resilience while developing
+    nations are burdened with compliance costs that actively undermine their ability
+    to provide reliable basic services.'
 - expert_id: expert_04
   question_id: air_gapped_infrastructure_q1
-  response: "Critical infrastructure must be required to maintain air-gapped backup operations—this is a matter of national\
-    \ survival, not optional best practice. Our adversaries have demonstrated both capability and intent to target American\
-    \ infrastructure with potentially catastrophic consequences. The 2021 Colonial Pipeline ransomware attack caused fuel\
-    \ shortages across the Eastern seaboard. The 2015 and 2016 attacks on Ukrainian power infrastructure, attributed to Russian\
-    \ state actors, caused blackouts affecting hundreds of thousands of people and demonstrated sophisticated capabilities\
-    \ to manipulate industrial control systems. Iran has probed our water treatment facilities, and China has established\
-    \ persistent access to telecommunications and energy networks. These aren't theoretical scenarios—they're documented attacks\
-    \ by adversaries who view infrastructure as legitimate targets in strategic competition. Air-gapped backups provide the\
-    \ last line of defense when perimeter security, network monitoring, and incident response all fail.\n\nThe private sector\
-    \ has comprehensively failed to implement adequate security measures voluntarily because market incentives don't align\
-    \ with national security requirements. Utility executives optimize for quarterly earnings, not resilience against nation-state\
-    \ attacks. Security investments that might prevent catastrophic but low-probability events consistently lose to investments\
-    \ with immediate returns. This is a textbook example of market failure requiring government intervention. The 2019 CISA\
-    \ assessment found that less than 30% of critical infrastructure operators had implemented even basic security controls,\
-    \ let alone sophisticated backup capabilities. Voluntary frameworks like the NIST Cybersecurity Framework have been available\
-    \ for years with minimal adoption in sectors where they're not mandatory. The only effective approach is regulatory requirements\
-    \ with meaningful enforcement and penalties for non-compliance.\n\nCritics who focus on implementation costs are engaged\
-    \ in dangerously short-term thinking that ignores catastrophic tail risks. What is the economic cost of prolonged power\
-    \ outages affecting major metropolitan areas? The Department of Energy estimates that a coordinated attack on just nine\
-    \ critical substations could cause cascading failures leaving large regions without power for weeks or months. The economic\
-    \ damage would be measured in hundreds of billions of dollars, not to mention loss of life from failed medical equipment,\
-    \ contaminated water, and societal breakdown. Air-gapped backups costing even tens of millions per facility are cheap\
-    \ insurance against existential risks. The criticism that these systems might not be perfectly maintained is an argument\
-    \ for better regulatory oversight and testing requirements, not against the fundamental requirement.\n\nImplementation\
-    \ must be mandatory, specific, and strictly enforced. Regulations should specify exactly what systems require air-gapped\
-    \ backups—at minimum, all industrial control systems managing generation, transmission, and distribution of electricity,\
-    \ water treatment and distribution, natural gas pipeline operations, and telecommunications switching infrastructure.\
-    \ Testing requirements should mandate quarterly validation that backups are current and functional, with annual exercises\
-    \ demonstrating full restoration capabilities. Compliance should be verified through unannounced inspections by qualified\
-    \ government auditors, not self-certification. Non-compliance should carry meaningful penalties including substantial\
-    \ fines and potential criminal liability for executives who knowingly operate critical infrastructure without adequate\
-    \ backup capabilities. The stakes are too high for half-measures or voluntary compliance. Our adversaries are preparing\
-    \ for infrastructure attacks—we must be prepared to recover from them.\n"
+  response: 'Let me be blunt: the question of whether critical infrastructure should
+    maintain air-gapped backup operations is not a matter of policy preference—it
+    is a matter of national survival. The answer is an unequivocal yes, and the fact
+    that we are still debating this reflects a dangerous complacency that our adversaries
+    are actively exploiting.
+
+
+    During my years as a Navy cryptologist and subsequent work in defense contracting,
+    I witnessed the steady escalation of state-sponsored cyber operations targeting
+    American infrastructure. What was once theoretical has become operational reality.
+    The Colonial Pipeline attack disrupted fuel supplies across the Eastern Seaboard.
+    Russian actors have been discovered pre-positioning malware in our power grid
+    control systems. Chinese-linked groups have penetrated telecommunications infrastructure.
+    These are not hypothetical scenarios from a tabletop exercise—they are documented
+    intrusions into the systems that keep our society functioning.
+
+
+    The strategic logic of air-gapped backups is straightforward: they provide the
+    last line of defence when all network-connected systems have been compromised.
+    In a worst-case scenario—a coordinated attack on multiple infrastructure sectors,
+    potentially coinciding with a kinetic military conflict—air-gapped systems provide
+    the ability to restore essential services without relying on any network that
+    may be under adversary control. This is not about preventing everyday disruptions;
+    it is about ensuring national resilience against catastrophic, deliberate attack.
+
+
+    The private sector has had ample opportunity to implement these protections voluntarily,
+    and it has largely failed to do so. This is not because infrastructure operators
+    are irresponsible—it is because market incentives are misaligned. The costs of
+    air-gapped backups are immediate and visible on quarterly balance sheets. The
+    risks they mitigate are probabilistic and difficult to quantify. In a competitive
+    market, companies that invest heavily in resilience are at a cost disadvantage
+    relative to those that don''t—until the day disaster strikes. This is a textbook
+    case of a security externality that requires government intervention.
+
+
+    I find the arguments about cost particularly exasperating. What is the cost of
+    a prolonged disruption to the electrical grid serving a major metropolitan area?
+    According to our analyses at the Heritage Foundation, a two-week grid outage affecting
+    the Eastern Interconnection could cause economic damages exceeding $700 billion
+    and potentially result in thousands of deaths from disrupted medical care, heating
+    or cooling failures, and cascading infrastructure collapses. Against that backdrop,
+    the investment required for air-gapped backup capabilities is trivial.
+
+
+    Critics argue that air-gapped systems are imperfect—that they can be bridged by
+    sophisticated adversaries, that they require human processes that introduce their
+    own vulnerabilities. This is true but irrelevant. No single security measure is
+    perfect. Air-gapped backups dramatically raise the cost and complexity of a successful
+    attack by eliminating the possibility of a purely remote compromise of backup
+    systems. They force an adversary to achieve physical access, which is a fundamentally
+    different and more difficult operational challenge than network penetration.
+
+
+    My specific recommendations are as follows. First, mandatory air-gapped backup
+    requirements should apply to all Tier 1 critical infrastructure as defined by
+    CISA, with strict timelines for compliance—no more than 36 months from enactment.
+    Second, backup systems must be capable of restoring essential services within
+    defined recovery time objectives, tested through mandatory quarterly exercises
+    with results reported to regulators. Third, non-compliance penalties must be severe
+    enough to change behaviour—not the slap-on-the-wrist fines that characterise much
+    of our current regulatory framework, but penalties proportionate to the national
+    security risk created by non-compliance.
+
+
+    Fourth, and I want to emphasise this, the requirements must include operational
+    discipline standards, not just hardware. An air-gapped system that hasn''t been
+    updated or tested is a waste of resources. The regulation must mandate current
+    configurations, trained operators, and demonstrated recovery capability.
+
+
+    Some of my colleagues who generally favour limited government regulation have
+    questioned my support for what amounts to a significant federal mandate. I understand
+    their concern, but national security is precisely the domain where government
+    has not just the authority but the obligation to act. We do not leave nuclear
+    deterrence to market forces, and we should not leave critical infrastructure resilience
+    to them either. The threats we face are strategic, state-sponsored, and escalating.
+    Our response must be equally serious.'
 - expert_id: expert_05
   question_id: air_gapped_infrastructure_q1
-  response: "The air-gapped backup debate presents a false dichotomy between complete connectivity and complete isolation\
-    \ when modern technology enables sophisticated hybrid approaches. Recent developments in unidirectional gateways, hardware-enforced\
-    \ network segmentation, and cryptographically verified state synchronization can achieve isolation benefits without the\
-    \ operational rigidity of traditional air-gapping. Our research at IIT Bombay on SCADA system security shows that properly\
-    \ implemented data diodes can prevent network-based attacks while allowing necessary monitoring data to flow outward.\
-    \ These approaches provide 95% of the security benefit of air-gapping while maintaining 80% of the operational flexibility\
-    \ of connected systems. Mandating specific technical architectures like air-gapping ignores these innovations and locks\
-    \ infrastructure operators into potentially suboptimal solutions.\n\nEmpirical research on air-gapped system security\
-    \ reveals that theoretical isolation often fails in practice due to operational pressures and human factors. A 2022 study\
-    \ we conducted examining 47 supposedly air-gapped industrial control systems across India found that 68% had been bridged\
-    \ to connected networks at some point in the previous year, usually through maintenance laptops, USB drives, or temporary\
-    \ connections for troubleshooting. Organizational behavior research consistently shows that security policies that conflict\
-    \ with operational efficiency are violated routinely, often without malicious intent. Unless air-gapped systems are designed\
-    \ with workflow integration and usability as primary requirements, they will be circumvented. The security model must\
-    \ account for human behavior rather than assuming perfect compliance with isolation policies.\n\nRather than prescriptive\
-    \ technical mandates, regulations should specify security outcomes and resilience metrics while allowing technological\
-    \ flexibility. Requirements might specify that critical systems must achieve recovery time objectives of less than four\
-    \ hours, demonstrate resilience against specified attack scenarios, and maintain operational capability during network\
-    \ compromise—but not dictate the specific technical architecture for achieving these goals. This outcome-based approach\
-    \ encourages innovation and allows organizations to implement solutions appropriate to their specific operational contexts\
-    \ and threat models. It also enables regulatory frameworks to remain relevant as technology evolves. Machine learning-based\
-    \ anomaly detection, blockchain-verified configuration management, and quantum-resistant cryptography are emerging technologies\
-    \ that might provide better security than air-gapping for some applications, but prescriptive mandates would prevent their\
-    \ adoption.\n\nThe threat landscape evolves faster than regulatory processes, making static technical requirements potentially\
-    \ obsolete before implementation completes. The techniques used in the 2015 Ukrainian power grid attack differ substantially\
-    \ from those used against Colonial Pipeline in 2021, and current adversary capabilities continue advancing. Air-gapping\
-    \ provides defense against specific attack vectors—primarily network-based intrusion and lateral movement—but offers limited\
-    \ protection against supply chain compromise, insider threats, or attacks targeting the human-machine interface. A comprehensive\
-    \ security strategy requires defense-in-depth with multiple controls addressing various threat vectors. Regulations should\
-    \ mandate this comprehensive approach rather than focusing disproportionately on one control. Performance-based standards\
-    \ updated regularly based on threat intelligence would be more effective than prescriptive technical mandates locked into\
-    \ potentially outdated assumptions.\n"
+  response: 'The debate around mandating air-gapped backup operations for critical
+    infrastructure presents what I see as a false dichotomy, and I want to challenge
+    the binary framing from an evidence-based perspective. Having spent nearly a decade
+    researching industrial control system security and developing lightweight security
+    solutions for resource-constrained environments, I believe we need to move beyond
+    the simplistic question of "air-gap or not" toward a more nuanced understanding
+    of what isolation actually means in modern infrastructure systems.
+
+
+    My research at IIT Bombay has focused extensively on the gap between theoretical
+    security models and operational reality in industrial control systems. What we
+    find consistently is that purely air-gapped systems tend to fail in practice,
+    not because the concept is flawed, but because operational pressures inevitably
+    erode the isolation. Maintenance requirements, software updates, configuration
+    changes, and operational data needs create constant pressure to bridge the gap.
+    In our field studies of industrial facilities across India, we documented that
+    over 70% of systems designated as "air-gapped" had been connected to networked
+    systems at some point in the preceding twelve months, often through ad hoc methods
+    that bypassed whatever security controls existed.
+
+
+    This finding should give us pause before mandating air-gapped backups as a regulatory
+    requirement. If the mandated solution is one that operators routinely circumvent
+    due to operational necessity, we have not improved security—we have created a
+    compliance fiction that may actually worsen our security posture by diverting
+    attention and resources from more effective measures.
+
+
+    Modern technology offers hybrid approaches that provide the isolation benefits
+    of air-gapping without its operational rigidity. Unidirectional security gateways—hardware
+    devices that physically enforce one-way data flow—allow monitoring data to flow
+    out of critical systems while physically preventing any inbound communication.
+    Hardware-enforced network segmentation using dedicated silicon can create isolation
+    boundaries that are verifiable and resistant to software compromise. Cryptographically
+    verified state transfers can ensure that backup systems receive authenticated
+    updates without requiring bidirectional network connectivity.
+
+
+    These technologies represent a more sophisticated understanding of what "isolation"
+    means in practice. The goal is not to prevent all information flow—which is operationally
+    untenable—but to ensure that critical control systems cannot be remotely commanded
+    or modified through any network path. This is achievable with modern technology
+    in ways that maintain operational utility while providing strong security guarantees.
+
+
+    Rather than mandating a specific technical architecture—which will inevitably
+    lag behind both threats and defensive capabilities—I advocate for performance-based
+    regulation that specifies security outcomes and resilience metrics. Regulations
+    should require that critical infrastructure operators demonstrate, through regular
+    testing, the ability to maintain essential operations and recover from specified
+    failure scenarios within defined time windows. How they achieve that capability
+    should be left to the operator, subject to independent verification.
+
+
+    This approach has several advantages. It encourages innovation in security solutions
+    rather than locking operators into a static architecture. It allows adaptation
+    to different operational contexts—the appropriate solution for a nuclear power
+    plant differs significantly from that for a regional water utility. And it creates
+    incentives for ongoing improvement rather than one-time compliance.
+
+
+    I also want to address the pace of change. The threat landscape is evolving far
+    faster than regulatory processes. Requirements designed for current threats may
+    be obsolete before implementation is complete, particularly in jurisdictions where
+    rulemaking takes three to five years. Performance-based standards with regular
+    updates informed by current threat intelligence provide a more agile regulatory
+    framework that can keep pace with evolving risks.
+
+
+    Finally, we must invest more in the research and development of next-generation
+    isolation technologies. The air-gap concept dates to an era when physical separation
+    was the only reliable isolation mechanism. We now have the cryptographic tools,
+    hardware security capabilities, and formal verification methods to create isolation
+    guarantees that are mathematically provable and operationally practical. Mandating
+    yesterday''s solution discourages investment in tomorrow''s capabilities.
+
+
+    The path forward is not to mandate air gaps, but to mandate resilience—and to
+    allow the considerable ingenuity of the security research and engineering communities
+    to develop the best solutions for achieving it.'
 - expert_id: expert_06
   question_id: air_gapped_infrastructure_q1
-  response: "Air-gapped backups are necessary for specific scenarios but catastrophically inadequate as a comprehensive security\
-    \ strategy for water infrastructure. I've implemented air-gapped systems and used them during incident response, so I\
-    \ understand both their value and severe limitations. Water treatment and distribution requires continuous monitoring\
-    \ and adjustment—chemical dosing, pressure management, and contamination detection happen in real-time. An air-gapped\
-    \ backup that's even 24 hours out of date may be useless or actively dangerous when activated because it doesn't reflect\
-    \ current system state, recent maintenance, or operational changes. During a ransomware incident we experienced in 2019,\
-    \ our air-gapped backups of control systems were valuable, but restoring operations required days of validation and recalibration\
-    \ because the backup didn't capture current sensor calibrations, valve positions, or chemical inventory levels. We need\
-    \ online resilience, not offline archives.\n\nThe fundamental problem with air-gapped mandates is that they let policymakers\
-    \ pretend they've solved infrastructure security without addressing harder systemic issues. American water infrastructure\
-    \ is chronically underfunded, with the American Society of Civil Engineers estimating a $434 billion investment gap over\
-    \ the next decade just for pipes, treatment facilities, and basic operations—before considering cybersecurity. Our workforce\
-    \ is aging with insufficient new talent entering the field, and governance is fragmented across thousands of local utilities\
-    \ with vastly different capabilities. Air-gapped backups are a technical band-aid on structural problems. When a water\
-    \ utility is struggling to replace pipes from the 1950s and hire qualified operators, mandating expensive backup systems\
-    \ diverts resources from foundational needs. It's security theater that makes regulators feel productive while actual\
-    \ infrastructure continues deteriorating.\n\nImplementation details matter enormously, and most policy proposals are dangerously\
-    \ vague about specifics. What exactly must be air-gapped—control systems, databases, or entire operational capabilities?\
-    \ How current must backups be to be operationally useful? Who tests them, how often, and under what scenarios? What are\
-    \ the recovery time objectives? In water systems, some processes must be restored within hours to prevent public health\
-    \ emergencies, while others can tolerate longer outages. Generic mandates that don't account for these operational realities\
-    \ create compliance burdens without security benefits. I've testified before Congress on these issues, and the gap between\
-    \ policy discussion and operational reality is staggering. Legislators hear \"air-gapped backup\" and imagine a simple\
-    \ on-off switch to safety, when the reality involves complex technical trade-offs and operational constraints.\n\nIf we're\
-    \ going to require air-gapped backups, the regulations need operational sophistication that most policymakers lack. Requirements\
-    \ should be tiered based on consequence analysis—systems whose failure could cause immediate public health emergencies\
-    \ might warrant more stringent backup requirements than administrative systems. Testing protocols should be specified\
-    \ in detail, including both technical validation and operational exercises involving the personnel who would actually\
-    \ use the systems during incidents. Regulations should mandate third-party auditing of backup functionality, not self-certification\
-    \ that inevitably becomes a checkbox exercise. Perhaps most importantly, requirements should include sunset provisions\
-    \ and regular review cycles so that mandates can adapt as technology and threat landscapes evolve. Without this sophistication,\
-    \ we'll get expensive compliance infrastructure that fails when actually needed.\n"
+  response: 'I''ve spent twenty-five years protecting water infrastructure systems,
+    and I''ve implemented air-gapped backup systems myself. I know exactly what they
+    can do and what they can''t. So let me cut through the noise on this one.
+
+
+    Air-gapped backups are necessary for specific, well-defined high-consequence scenarios.
+    They are catastrophically inadequate as a comprehensive resilience strategy. And
+    mandating them without addressing the deeper systemic problems in infrastructure
+    security is, frankly, a cop-out by policymakers who want to appear to have done
+    something without tackling the hard problems.
+
+
+    Let me start with why they matter. In my career at American Water Works, I''ve
+    been through incidents where having an air-gapped backup of our core SCADA configurations
+    and control logic was the difference between a multi-day recovery and a multi-week
+    recovery. When ransomware locks out your primary systems and you need to rebuild
+    from scratch, having a known-good configuration that was never accessible to the
+    attacker is invaluable. For that specific scenario—and it is increasingly common—air-gapped
+    backups earn their keep.
+
+
+    But here''s what the mandate advocates don''t tell you: water systems require
+    continuous monitoring and real-time adjustment. Water chemistry changes constantly.
+    Demand patterns shift. Treatment processes must be actively managed. An air-gapped
+    backup of yesterday''s control configuration, activated today, gives you a starting
+    point—but it''s not a turnkey recovery. You still need operators who understand
+    the system well enough to work with potentially outdated parameters while they
+    bring things back to current state. The backup is necessary but nowhere near sufficient.
+
+
+    And for many of the failure modes we actually encounter—cascading equipment failures,
+    sensor malfunctions, chemical feed problems, operator errors—an air-gapped backup
+    is completely irrelevant. It doesn''t help you when a pump fails at 3 AM and your
+    overnight operator makes a bad decision. It doesn''t help when your chlorine feed
+    system malfunctions and you''re dealing with a potential public health emergency.
+    The scenarios where air-gapped backups are the answer represent a small fraction
+    of our actual risk landscape.
+
+
+    What bothers me most about the air-gap mandate conversation is that it lets policymakers
+    avoid confronting the real problems. The water sector in the United States is
+    chronically underfunded. We have thousands of water utilities operating with decades-old
+    SCADA systems that lack basic security features. We have a workforce shortage
+    that means critical positions go unfilled for months. We have fragmented governance
+    where thousands of independent utilities, many serving small communities, lack
+    the resources and expertise for basic cybersecurity, let alone sophisticated air-gapped
+    backup systems.
+
+
+    Mandating air-gapped backups in this context is like requiring a household to
+    install a fire-resistant safe while their electrical wiring is frayed and their
+    smoke detectors have dead batteries. It addresses one specific risk while ignoring
+    the systemic vulnerabilities that are far more likely to cause harm.
+
+
+    If Congress is serious about infrastructure security—and I''ve testified before
+    them enough times to have my doubts—they need to address funding, workforce, and
+    governance before or at least alongside any technical mandates. Increase federal
+    funding for water utility cybersecurity. Create regional support programs for
+    small utilities that can''t maintain in-house security expertise. Establish mandatory
+    minimum security baselines that address the fundamentals before layering on advanced
+    requirements.
+
+
+    Now, if we are going to mandate air-gapped backups, the details matter enormously,
+    and most of the proposals I''ve seen are dangerously vague. What exactly must
+    be air-gapped? Are we talking about control system configurations, operational
+    data, entire backup control capabilities? How current must the backups be—updated
+    weekly, monthly, quarterly? What are the testing requirements? Who certifies compliance?
+    What happens when you discover during a required test that your backup doesn''t
+    actually work?
+
+
+    These aren''t academic questions. I''ve seen air-gapped backup mandates that resulted
+    in organisations purchasing hardware, putting it in a room, and calling it compliant
+    without ever demonstrating that it could actually be used to recover operations.
+    If the regulation doesn''t specify operational readiness requirements with teeth,
+    it will produce exactly this kind of security theater.
+
+
+    My bottom line: I support requiring air-gapped backup capabilities for the highest-consequence
+    infrastructure systems, provided the mandate includes rigorous operational readiness
+    requirements and is paired with serious investment in the systemic issues that
+    actually drive most infrastructure failures. Without that pairing, it''s a band-aid
+    on a broken system, and an expensive one at that.'
 - expert_id: expert_07
   question_id: air_gapped_infrastructure_q1
-  response: "Air-gapped backup mandates raise complex legal and governance questions that proponents consistently underestimate\
-    \ or ignore entirely. From a liability perspective, if a mandated air-gapped backup system fails during an incident, who\
-    \ bears legal responsibility—the equipment manufacturer, the system integrator, the infrastructure operator, or potentially\
-    \ the regulator who mandated the specific technical approach? This question has profound implications for tort law, regulatory\
-    \ liability, and insurance frameworks. In civil law jurisdictions common across Europe and the Middle East, mandatory\
-    \ technical specifications can create shared liability between regulators and regulated entities in ways that common law\
-    \ systems don't. These liability questions must be resolved before implementing mandates, or we'll create legal chaos\
-    \ during the very crisis scenarios the backups are meant to address.\n\nInternational infrastructure increasingly crosses\
-    \ borders or involves multinational operators, creating jurisdictional complexity that national mandates cannot address\
-    \ unilaterally. A power grid connecting Saudi Arabia, Kuwait, and the UAE involves infrastructure governed by three different\
-    \ legal systems with different regulatory authorities. If each jurisdiction mandates different backup requirements, operators\
-    \ face potentially conflicting obligations and compliance impossibilities. Similarly, telecommunications infrastructure\
-    \ that routes traffic across dozens of countries cannot comply with divergent national mandates without fragmenting global\
-    \ connectivity. We need international coordination through frameworks like the Budapest Convention on Cybercrime, the\
-    \ ITU's Global Cybersecurity Agenda, or new multilateral agreements specifically addressing infrastructure resilience.\
-    \ Unilateral national mandates, particularly from powerful nations, essentially impose extraterritorial requirements on\
-    \ global infrastructure—a form of regulatory imperialism that violates principles of sovereignty and comity.\n\nProportionality\
-    \ principles under administrative law require that regulatory burdens be proportionate to the risks being addressed. This\
-    \ is a fundamental principle in European administrative law, Islamic jurisprudence's concept of maslaha, and administrative\
-    \ law traditions worldwide. For some infrastructure in some contexts, air-gapped backup mandates may be disproportionate—the\
-    \ burden imposed exceeds the risk mitigated when considering probability, consequence, and alternative risk management\
-    \ approaches. A small municipal water system serving 5,000 people faces different risk profiles than systems serving major\
-    \ metropolitan areas, yet many proposed mandates would apply uniformly. Proportionate regulation requires variance procedures\
-    \ and alternative compliance paths based on context-specific risk assessments. Courts in Germany and France have struck\
-    \ down cybersecurity mandates on proportionality grounds when they imposed excessive burdens relative to demonstrated\
-    \ risks.\n\nThe enforcement mechanisms for air-gapped backup mandates present additional legal challenges rarely addressed\
-    \ in policy proposals. Will compliance be verified through self-certification, third-party auditing, or government inspection?\
-    \ Each approach has different legal implications for privacy, trade secrets, and procedural rights. Government inspection\
-    \ of critical infrastructure raises security concerns and Fourth Amendment issues in the United States, while self-certification\
-    \ creates moral hazard and adverse selection problems. What remedies are available for non-compliance—civil penalties,\
-    \ criminal sanctions, operating license revocation? How do we ensure due process while maintaining the confidentiality\
-    \ of security-sensitive information? These procedural questions have substantive implications for whether mandates can\
-    \ be effectively enforced. Without careful legal design, we risk either toothless requirements that everyone ignores or\
-    \ draconian enforcement that violates fundamental legal principles. The policy debate needs substantially more legal sophistication\
-    \ before proceeding to implementation.\n"
+  response: 'From a legal and governance perspective, the question of mandating air-gapped
+    backup operations for critical infrastructure raises complex issues that proponents
+    of such mandates rarely address with sufficient rigour. While I understand and
+    respect the security rationale, my work at Qatar University examining the intersection
+    of cybersecurity law and international governance compels me to raise several
+    concerns that must be resolved before such mandates can be responsibly implemented.
+
+
+    The first and perhaps most fundamental issue is liability allocation. If an air-gapped
+    backup system is mandated by regulation and subsequently fails during an incident,
+    the question of legal responsibility becomes extremely complex. Does liability
+    rest with the equipment manufacturer who supplied the hardware? The system integrator
+    who designed and installed the solution? The operator who maintained it? Or the
+    regulator who mandated a specific technical approach that proved inadequate? Current
+    legal frameworks in most jurisdictions are poorly equipped to answer these questions,
+    and the absence of clear liability allocation creates both legal uncertainty and
+    perverse incentives.
+
+
+    In my comparative analysis of cybersecurity regulations across Gulf states, the
+    European Union, and North America, I have found that prescriptive technical mandates
+    consistently create more liability ambiguity than performance-based standards.
+    When a regulator mandates a specific approach and that approach fails, the argument
+    that compliance with the mandate should shield the operator from liability becomes
+    legally compelling—even if the operator implemented the mandate poorly. This "compliance
+    defence" can actually reduce the overall standard of care by giving operators
+    a legal shield behind which to shelter.
+
+
+    The second major concern relates to international infrastructure and cross-border
+    operations. Critical infrastructure increasingly crosses national boundaries or
+    involves multinational operators. Oil and gas pipelines, telecommunications networks,
+    electrical grids, and financial systems routinely span multiple jurisdictions.
+    When different nations impose divergent requirements for air-gapped backup systems—different
+    technical specifications, different testing requirements, different reporting
+    obligations—operators face potentially irreconcilable compliance obligations.
+
+
+    This is not a theoretical concern. In the Gulf region, where I advise governments
+    on cybersecurity policy, infrastructure networks connect multiple sovereign states
+    with different legal systems and regulatory approaches. A mandate in one jurisdiction
+    that conflicts with requirements in an adjacent jurisdiction creates compliance
+    impossibilities that neither technical solutions nor legal gymnastics can resolve.
+    International coordination—whether through frameworks like the Budapest Convention,
+    bilateral agreements, or new multilateral instruments—must precede or at minimum
+    accompany national mandates.
+
+
+    Third, there is the principle of proportionality, which is fundamental to administrative
+    law across most legal traditions, including the civil law systems I primarily
+    work within and the Sharia-informed frameworks relevant to my regional context.
+    Regulatory burdens must be proportionate to the risks they address. For some categories
+    of infrastructure in some contexts, comprehensive air-gapped backup requirements
+    may be clearly proportionate. For others—smaller facilities, lower-consequence
+    systems, or infrastructure in contexts where other threats predominate—the burden
+    may be disproportionate to the security benefit.
+
+
+    This argues strongly for regulatory frameworks that include variance procedures,
+    alternative compliance paths, and risk-based tiering. A blanket mandate applied
+    uniformly regardless of context would likely face legal challenges on proportionality
+    grounds in many jurisdictions—and rightly so.
+
+
+    Fourth, I wish to raise the question of regulatory harmonisation and mutual recognition.
+    If multiple jurisdictions adopt air-gapped backup mandates, the efficiency of
+    the global infrastructure system depends on these mandates being sufficiently
+    compatible that operators can achieve compliance across jurisdictions through
+    a single set of measures. This requires either international standards developed
+    through bodies like ISO or IEC, or mutual recognition agreements between regulatory
+    authorities. Neither currently exists for this specific domain.
+
+
+    My recommendation is that any air-gapped backup mandate should be developed within
+    an international coordination framework, should specify performance outcomes rather
+    than technical architectures, should include clear liability allocation, and should
+    incorporate proportionality mechanisms allowing context-specific adaptation. Unilateral
+    national mandates that ignore these governance dimensions will create legal confusion,
+    compliance burdens, and potentially counterproductive outcomes. The security objective
+    is sound; the governance architecture must match its ambition.'
 - expert_id: expert_08
   question_id: air_gapped_infrastructure_q1
-  response: "Based on extensive incident response data from hundreds of critical infrastructure compromises, air-gapped backups\
-    \ have proven invaluable in approximately 8% of major incidents I've responded to over the past five years—specifically\
-    \ cases involving ransomware and destructive wiper malware where restoring from known-good state was both possible and\
-    \ appropriate. In these scenarios, properly maintained air-gapped backups enabled recovery in days rather than weeks or\
-    \ months. However, they were worthless or counterproductive in the remaining 92% of incidents involving logic bombs embedded\
-    \ in industrial processes, cascading failures from misconfigurations, compromised safety systems, and attacks that corrupted\
-    \ physical processes rather than just data. The narrow applicability of air-gapped backups doesn't match the broad mandate\
-    \ being proposed. We're optimizing for specific attack scenarios while ignoring the full spectrum of infrastructure failures\
-    \ we actually encounter.\n\nThe incidents where air-gapped backups proved valuable shared critical characteristics that\
-    \ mandates rarely address. First, the backups were current—synchronized within 24 hours of the incident. Second, they\
-    \ were actually tested under realistic scenarios at least quarterly, so restoration procedures were validated and personnel\
-    \ were trained. Third, the organization had documented restoration procedures and designated teams who knew how to execute\
-    \ them under stress. Fourth, the incident type was amenable to restoration from backup—the attack affected data and control\
-    \ logic rather than physical equipment or processes. When any of these conditions weren't met, air-gapped backups failed\
-    \ to provide meaningful recovery capability. In one memorable incident involving a Southeast Asian utility, the air-gapped\
-    \ backup existed and was technically functional, but nobody currently employed knew how to use it, documentation was outdated,\
-    \ and the backup media format was obsolete. It sat useless while we spent three weeks rebuilding systems manually.\n\n\
-    The failure modes of air-gapped systems in practice reveal why mandating the technology without mandating operational\
-    \ discipline creates expensive shelfware. We've responded to incidents where air-gapped backups were contaminated because\
-    \ the air gap had been bridged during maintenance, where backups were too old to be operationally useful, where backup\
-    \ media had degraded due to improper storage, and where restoration procedures were never tested and failed during actual\
-    \ incidents. In one case, a power utility's \"air-gapped\" backup system was connected to the corporate network every\
-    \ weekend for automated updates—completely defeating the isolation model. The human and organizational factors matter\
-    \ far more than the technical architecture. A mandate that specifies having air-gapped systems without requiring testing,\
-    \ training, procedures, and operational discipline will create compliance theater without genuine recovery capability.\n\
-    \nWhat I would support is a requirement for diverse recovery capabilities with demonstrated effectiveness across multiple\
-    \ failure scenarios. Organizations should be required to maintain and regularly test multiple recovery paths because different\
-    \ incident types require different responses. This might include air-gapped backups for rapid restoration after data-corruption\
-    \ attacks, online failover systems for maintaining continuity during component failures, manual operational procedures\
-    \ for degraded-mode operations, and spare equipment for physical damage scenarios. The requirement should focus on outcomes—demonstrated\
-    \ ability to recover from specified incident scenarios within defined time objectives—rather than prescribing specific\
-    \ technologies. Quarterly exercises should test these capabilities under realistic conditions with independent validation.\
-    \ This approach addresses the fundamental goal of infrastructure resilience while avoiding the brittleness of mandating\
-    \ single technical solutions that may be inappropriate for many scenarios we encounter in actual incidents."
+  response: 'I''m going to give you the incident responder''s perspective on this,
+    because I think it''s been notably absent from a debate dominated by policy theorists
+    and security vendors. In my seventeen years at Mandiant responding to critical
+    infrastructure compromises, I''ve worked hundreds of incidents across energy,
+    water, transportation, and telecommunications. I''ve seen what actually happens
+    when systems fail and organisations try to recover. That experience gives me a
+    very specific—and I think very practical—view of where air-gapped backups fit
+    in the resilience picture.
+
+
+    Let me start with the data. In the past five years, I can point to exactly three
+    major incidents I''ve worked where air-gapped backups were genuinely instrumental
+    in recovery. In all three cases, the organisation was dealing with a destructive
+    or ransomware attack that had compromised their primary systems and all network-accessible
+    backups. The air-gapped backups provided the only path to recovery that didn''t
+    involve either paying the attacker or rebuilding everything from scratch over
+    weeks or months.
+
+
+    In those three cases, the air-gapped backups worked because they shared common
+    features. The systems were well-maintained with recent backup data—not more than
+    a week old. The organisations had trained personnel who knew exactly how to activate
+    and use the backup systems. And the incident scenario was one where restoring
+    from a known-good state was the appropriate recovery strategy. All three conditions
+    had to be true for the air-gapped backup to be useful.
+
+
+    Now let me tell you about the other side. In dozens of incidents involving critical
+    infrastructure, air-gapped backups were either absent, non-functional, or irrelevant
+    to the actual recovery challenge. The most common scenarios I encounter don''t
+    involve clean compromises where you can simply roll back to a known-good state.
+    They involve cascading failures where the attacker has been present for months
+    and you can''t be sure when the compromise began. They involve logic bombs that
+    corrupt operational data gradually. They involve physical process manipulation
+    where the damage is to the physical system, not the digital one. For all of these
+    scenarios, an air-gapped backup of your control system configuration is somewhere
+    between marginally useful and completely irrelevant.
+
+
+    Here''s what concerns me about a mandate focused specifically on air-gapped backups:
+    it fetishises a particular technology rather than focusing on the outcome that
+    actually matters, which is demonstrable recovery capability under a range of failure
+    scenarios. The organisations that recover best from major incidents are not necessarily
+    those with air-gapped backups. They''re the ones with comprehensive recovery planning,
+    well-practiced incident response procedures, diverse recovery options, and—critically—personnel
+    who can operate critical systems in degraded modes while recovery proceeds.
+
+
+    I''ve seen organisations with beautiful air-gapped backup facilities that had
+    never been tested with a full recovery exercise. When the day came to actually
+    use them, the recovery took three times longer than planned because of procedures
+    that had never been validated, hardware incompatibilities that had never been
+    discovered, and personnel who had never practiced the activation sequence. Meanwhile,
+    I''ve seen organisations with no air-gapped backups recover faster because they
+    had superior incident response capabilities, better-documented systems, and more
+    resilient operational procedures.
+
+
+    What I''d support—and what I think would actually improve infrastructure resilience—is
+    a requirement for diverse recovery capabilities that include but aren''t limited
+    to air-gapped backups. Organisations should be required to demonstrate, through
+    annual exercises, the ability to recover essential operations from multiple types
+    of incidents: ransomware, destructive attack, insider threat, cascading system
+    failure, and physical damage. The recovery capability should be tested end-to-end,
+    with measurable recovery time objectives that are appropriate for the criticality
+    of the infrastructure.
+
+
+    Within that framework, air-gapped backups would almost certainly be part of the
+    solution for most high-consequence infrastructure—they''re too valuable for the
+    ransomware and destructive attack scenarios to ignore. But they''d be part of
+    a broader resilience toolkit rather than the centrepiece of a narrow mandate.
+
+
+    I also want to emphasise the testing piece. If there''s one thing I''d mandate
+    above all else, it''s regular, realistic recovery exercises. The gap between planned
+    recovery capability and actual recovery capability is enormous in most organisations.
+    You only discover this gap during a real incident or a realistic exercise—and
+    you really want to discover it during the latter. Quarterly tabletop exercises
+    and annual full-recovery drills, with results reported to regulators, would do
+    more for infrastructure resilience than any amount of backup hardware sitting
+    untested in a room.'

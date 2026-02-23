@@ -1,31 +1,82 @@
 expert_id: expert_03
 question_id: air_gapped_infrastructure_q1
-response: "Air-gapped backup mandates must be approached with extreme caution because they reflect assumptions about resources\
-  \ and threat landscapes that don't apply universally. In the Nigerian petroleum sector, we face threats ranging from pipeline\
-  \ sabotage to sophisticated cyberattacks, but our security investments must address the most pressing risks with limited\
-  \ resources. A blanket mandate for air-gapped backups would consume budgets that currently address physical security, basic\
-  \ cybersecurity hygiene, and infrastructure reliability—all of which have more immediate impact on our operational security.\
-  \ The average cost estimates I've seen from Western consultants—$5 million to $50 million depending on facility size—represent\
-  \ substantial fractions of annual security budgets for African infrastructure operators. This would create impossible tradeoffs\
-  \ between compliance and operational security.\n\nInternational security standards too often universalize solutions designed\
-  \ for wealthy nations without considering diverse operational contexts. The threat landscape in Lagos differs fundamentally\
-  \ from London or Los Angeles. We face physical attacks on infrastructure, insider threats driven by economic desperation,\
-  \ and cyberattacks, but the relative frequencies and impacts vary dramatically from Global North environments. Air-gapped\
-  \ backups might be appropriate for defending against nation-state cyber operations, but when your more immediate threat\
-  \ is armed groups physically attacking pumping stations, that investment calculus changes. Moreover, in regions where basic\
-  \ electricity reliability remains challenging, maintaining sophisticated backup systems presents operational difficulties\
-  \ that proponents rarely acknowledge. Regulatory frameworks must allow for risk-based prioritization rather than imposing\
-  \ uniform technical requirements.\n\nThat said, I'm not categorically opposed to air-gapped backups for specific high-consequence\
-  \ scenarios in critical infrastructure. For our most essential control systems—those whose compromise could cause environmental\
-  \ disasters, loss of life, or catastrophic economic damage—air-gapped backups may be justified even in resource-constrained\
-  \ environments. The key is targeting the requirement to genuine critical nodes rather than applying it broadly. In our operations,\
-  \ perhaps 5% of our infrastructure warrants this level of protection, while the remaining 95% needs different security investments.\
-  \ A well-designed regulatory framework would establish risk-based criteria for when air-gapped backups are required rather\
-  \ than mandating them universally.\n\nInternational cooperation and technology transfer could make air-gapped systems more\
-  \ accessible to developing economies if pursued thoughtfully. Rather than imposing mandates that create compliance barriers,\
-  \ wealthy nations and international organizations could provide technical assistance, subsidized security technologies,\
-  \ and knowledge sharing that makes sophisticated security measures feasible for resource-constrained operators. The African\
-  \ Energy Security Working Group has proposed regional shared backup facilities and cooperative security infrastructure that\
-  \ could provide air-gapped capabilities more efficiently than requiring each operator to implement independently. This approach\
-  \ recognizes both the value of robust backup systems and the economic realities facing infrastructure operators across different\
-  \ contexts. Policy should enable security rather than simply mandate it.\n"
+response: 'When this question is posed in international forums, I often notice that
+  the framing assumes a context of abundant resources, mature infrastructure, and
+  sophisticated cyber threats. This reflects a Global North bias that, if left unchallenged,
+  will produce regulations that harm the very infrastructure they seek to protect
+  in countries like mine.
+
+
+  Let me provide some context that is often missing from these discussions. In Nigeria
+  and across much of sub-Saharan Africa, critical infrastructure is still being built,
+  expanded, and modernized. Our petroleum infrastructure, which I oversee security
+  for, operates in an environment where threats include not only cyberattacks but
+  physical sabotage, resource theft, extreme weather events, and chronic underinvestment.
+  When I hear proposals for mandatory air-gapped backup operations, I must ask: mandatory
+  for whom, paid for by whom, and designed for whose threat landscape?
+
+
+  The upfront capital costs of implementing comprehensive air-gapped backup systems
+  are substantial even for well-resourced operators in wealthy countries. For infrastructure
+  operators in developing economies, these costs could be genuinely prohibitive. We
+  are often working with constrained budgets where every naira spent on an air-gapped
+  backup room is a naira not spent on basic cybersecurity hygiene—patch management,
+  access controls, network segmentation—or on physical security measures that address
+  our most pressing threats. In our context, a locked fence around a pipeline pump
+  station may prevent more damage than an air-gapped SCADA backup.
+
+
+  The ongoing maintenance burden is equally concerning. Air-gapped systems require
+  dedicated, trained personnel to manage updates, conduct testing, and maintain readiness.
+  In regions facing severe shortages of qualified cybersecurity professionals, this
+  requirement compounds existing workforce challenges. I have watched organisations
+  in our region implement sophisticated security technologies at the insistence of
+  international partners or regulators, only to see those systems degrade into uselessness
+  within two years because there was no sustainable plan for maintenance and staffing.
+
+
+  I must be balanced, however. For truly critical nodes in essential infrastructure—the
+  control systems for major power generation facilities, the core of national telecommunications
+  networks, the primary water treatment facilities serving major population centres—air-gapped
+  backup capabilities may indeed be warranted, even in resource-constrained environments.
+  When the consequence of failure is catastrophic and irreversible, the investment
+  calculus changes.
+
+
+  The approach I advocate through the African Energy Security Working Group is one
+  of risk-based prioritisation with international support. First, we need a framework
+  that identifies the most critical infrastructure nodes where air-gapped backups
+  are genuinely justified based on consequence of failure, not based on a blanket
+  mandate applied regardless of context. Second, for those critical nodes, international
+  cooperation should provide technology transfer and capacity building to make implementation
+  feasible. The wealthy nations that drove the industrialisation creating many of
+  these shared vulnerabilities have a responsibility to support resilience building
+  globally.
+
+
+  Third, and most importantly, we need regulations that allow operators to prioritise
+  based on their actual threat environment. In my operating context, the threat of
+  a sophisticated nation-state cyberattack on our SCADA systems, while real, is less
+  immediate than the threat of physical damage to pipeline infrastructure or the cascading
+  consequences of a grid failure caused by equipment age and inadequate maintenance.
+  A regulatory framework that forces me to divert resources to air-gapped backups
+  while these more pressing vulnerabilities remain unaddressed would be counterproductive.
+
+
+  Regional cooperation offers another path forward. Rather than every operator maintaining
+  its own air-gapped capabilities, regional backup centres could serve multiple operators,
+  sharing the costs and concentrating the specialised expertise required. This model
+  is already being explored in our Working Group for incident response capabilities,
+  and it could be extended to backup operations.
+
+
+  I want to be absolutely clear: I am not arguing against air-gapped backups. I am
+  arguing against universal mandates that ignore context. The infrastructure security
+  challenges facing Nigeria are fundamentally different from those facing Japan or
+  the United States, and effective regulation must reflect this diversity. Any international
+  standard or mandate must include provisions for contextual adaptation, phased implementation
+  timelines, and support mechanisms for operators in developing economies. Without
+  these provisions, air-gapped backup mandates will create a two-tier infrastructure
+  world where wealthy nations achieve resilience while developing nations are burdened
+  with compliance costs that actively undermine their ability to provide reliable
+  basic services.'

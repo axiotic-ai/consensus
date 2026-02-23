@@ -1,36 +1,81 @@
 expert_id: expert_08
 question_id: air_gapped_infrastructure_q1
-response: "Based on extensive incident response data from hundreds of critical infrastructure compromises, air-gapped backups\
-  \ have proven invaluable in approximately 8% of major incidents I've responded to over the past five years—specifically\
-  \ cases involving ransomware and destructive wiper malware where restoring from known-good state was both possible and appropriate.\
-  \ In these scenarios, properly maintained air-gapped backups enabled recovery in days rather than weeks or months. However,\
-  \ they were worthless or counterproductive in the remaining 92% of incidents involving logic bombs embedded in industrial\
-  \ processes, cascading failures from misconfigurations, compromised safety systems, and attacks that corrupted physical\
-  \ processes rather than just data. The narrow applicability of air-gapped backups doesn't match the broad mandate being\
-  \ proposed. We're optimizing for specific attack scenarios while ignoring the full spectrum of infrastructure failures we\
-  \ actually encounter.\n\nThe incidents where air-gapped backups proved valuable shared critical characteristics that mandates\
-  \ rarely address. First, the backups were current—synchronized within 24 hours of the incident. Second, they were actually\
-  \ tested under realistic scenarios at least quarterly, so restoration procedures were validated and personnel were trained.\
-  \ Third, the organization had documented restoration procedures and designated teams who knew how to execute them under\
-  \ stress. Fourth, the incident type was amenable to restoration from backup—the attack affected data and control logic rather\
-  \ than physical equipment or processes. When any of these conditions weren't met, air-gapped backups failed to provide meaningful\
-  \ recovery capability. In one memorable incident involving a Southeast Asian utility, the air-gapped backup existed and\
-  \ was technically functional, but nobody currently employed knew how to use it, documentation was outdated, and the backup\
-  \ media format was obsolete. It sat useless while we spent three weeks rebuilding systems manually.\n\nThe failure modes\
-  \ of air-gapped systems in practice reveal why mandating the technology without mandating operational discipline creates\
-  \ expensive shelfware. We've responded to incidents where air-gapped backups were contaminated because the air gap had been\
-  \ bridged during maintenance, where backups were too old to be operationally useful, where backup media had degraded due\
-  \ to improper storage, and where restoration procedures were never tested and failed during actual incidents. In one case,\
-  \ a power utility's \"air-gapped\" backup system was connected to the corporate network every weekend for automated updates—completely\
-  \ defeating the isolation model. The human and organizational factors matter far more than the technical architecture. A\
-  \ mandate that specifies having air-gapped systems without requiring testing, training, procedures, and operational discipline\
-  \ will create compliance theater without genuine recovery capability.\n\nWhat I would support is a requirement for diverse\
-  \ recovery capabilities with demonstrated effectiveness across multiple failure scenarios. Organizations should be required\
-  \ to maintain and regularly test multiple recovery paths because different incident types require different responses. This\
-  \ might include air-gapped backups for rapid restoration after data-corruption attacks, online failover systems for maintaining\
-  \ continuity during component failures, manual operational procedures for degraded-mode operations, and spare equipment\
-  \ for physical damage scenarios. The requirement should focus on outcomes—demonstrated ability to recover from specified\
-  \ incident scenarios within defined time objectives—rather than prescribing specific technologies. Quarterly exercises should\
-  \ test these capabilities under realistic conditions with independent validation. This approach addresses the fundamental\
-  \ goal of infrastructure resilience while avoiding the brittleness of mandating single technical solutions that may be inappropriate\
-  \ for many scenarios we encounter in actual incidents."
+response: 'I''m going to give you the incident responder''s perspective on this, because
+  I think it''s been notably absent from a debate dominated by policy theorists and
+  security vendors. In my seventeen years at Mandiant responding to critical infrastructure
+  compromises, I''ve worked hundreds of incidents across energy, water, transportation,
+  and telecommunications. I''ve seen what actually happens when systems fail and organisations
+  try to recover. That experience gives me a very specific—and I think very practical—view
+  of where air-gapped backups fit in the resilience picture.
+
+
+  Let me start with the data. In the past five years, I can point to exactly three
+  major incidents I''ve worked where air-gapped backups were genuinely instrumental
+  in recovery. In all three cases, the organisation was dealing with a destructive
+  or ransomware attack that had compromised their primary systems and all network-accessible
+  backups. The air-gapped backups provided the only path to recovery that didn''t
+  involve either paying the attacker or rebuilding everything from scratch over weeks
+  or months.
+
+
+  In those three cases, the air-gapped backups worked because they shared common features.
+  The systems were well-maintained with recent backup data—not more than a week old.
+  The organisations had trained personnel who knew exactly how to activate and use
+  the backup systems. And the incident scenario was one where restoring from a known-good
+  state was the appropriate recovery strategy. All three conditions had to be true
+  for the air-gapped backup to be useful.
+
+
+  Now let me tell you about the other side. In dozens of incidents involving critical
+  infrastructure, air-gapped backups were either absent, non-functional, or irrelevant
+  to the actual recovery challenge. The most common scenarios I encounter don''t involve
+  clean compromises where you can simply roll back to a known-good state. They involve
+  cascading failures where the attacker has been present for months and you can''t
+  be sure when the compromise began. They involve logic bombs that corrupt operational
+  data gradually. They involve physical process manipulation where the damage is to
+  the physical system, not the digital one. For all of these scenarios, an air-gapped
+  backup of your control system configuration is somewhere between marginally useful
+  and completely irrelevant.
+
+
+  Here''s what concerns me about a mandate focused specifically on air-gapped backups:
+  it fetishises a particular technology rather than focusing on the outcome that actually
+  matters, which is demonstrable recovery capability under a range of failure scenarios.
+  The organisations that recover best from major incidents are not necessarily those
+  with air-gapped backups. They''re the ones with comprehensive recovery planning,
+  well-practiced incident response procedures, diverse recovery options, and—critically—personnel
+  who can operate critical systems in degraded modes while recovery proceeds.
+
+
+  I''ve seen organisations with beautiful air-gapped backup facilities that had never
+  been tested with a full recovery exercise. When the day came to actually use them,
+  the recovery took three times longer than planned because of procedures that had
+  never been validated, hardware incompatibilities that had never been discovered,
+  and personnel who had never practiced the activation sequence. Meanwhile, I''ve
+  seen organisations with no air-gapped backups recover faster because they had superior
+  incident response capabilities, better-documented systems, and more resilient operational
+  procedures.
+
+
+  What I''d support—and what I think would actually improve infrastructure resilience—is
+  a requirement for diverse recovery capabilities that include but aren''t limited
+  to air-gapped backups. Organisations should be required to demonstrate, through
+  annual exercises, the ability to recover essential operations from multiple types
+  of incidents: ransomware, destructive attack, insider threat, cascading system failure,
+  and physical damage. The recovery capability should be tested end-to-end, with measurable
+  recovery time objectives that are appropriate for the criticality of the infrastructure.
+
+
+  Within that framework, air-gapped backups would almost certainly be part of the
+  solution for most high-consequence infrastructure—they''re too valuable for the
+  ransomware and destructive attack scenarios to ignore. But they''d be part of a
+  broader resilience toolkit rather than the centrepiece of a narrow mandate.
+
+
+  I also want to emphasise the testing piece. If there''s one thing I''d mandate above
+  all else, it''s regular, realistic recovery exercises. The gap between planned recovery
+  capability and actual recovery capability is enormous in most organisations. You
+  only discover this gap during a real incident or a realistic exercise—and you really
+  want to discover it during the latter. Quarterly tabletop exercises and annual full-recovery
+  drills, with results reported to regulators, would do more for infrastructure resilience
+  than any amount of backup hardware sitting untested in a room.'
