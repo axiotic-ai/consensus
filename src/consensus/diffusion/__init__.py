@@ -31,8 +31,6 @@ from consensus.diffusion.protocols import (
 from consensus.diffusion.resolver import (
     LLMGapIdentifier,
     LLMGapResolver,
-    PassthroughGapIdentifier,
-    PassthroughGapResolver,
 )
 from consensus.diffusion.embedding_index import (
     EmbeddingIndex,
@@ -63,8 +61,6 @@ __all__ = [
     "LLMFitnessEvaluator",
     "LLMGapIdentifier",
     "LLMGapResolver",
-    "PassthroughGapIdentifier",
-    "PassthroughGapResolver",
     # Retrievers
     "HybridRetriever",
     "SemanticRetriever",

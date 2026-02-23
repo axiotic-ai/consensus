@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from typing import Any, Optional
 
 
 @dataclass
@@ -230,3 +229,38 @@ def parse_xml(text: str) -> ET.Element:
         ET.ParseError: If XML is invalid.
     """
     return ET.fromstring(text)
+
+
+def parse_gap_elements(xml_content: str) -> list[tuple[str, str]]:
+    """Parse <gap> elements from XML into (description, query) pairs.
+
+    Handles two formats:
+    - Structured: <gap><description>...</description><query>...</query></gap>
+    - Flat text:  <gap>description text</gap> (query defaults to description)
+
+    Args:
+        xml_content: XML string containing <gap> elements.
+
+    Returns:
+        List of (description, query) tuples. Empty pairs are excluded.
+    """
+    root = ET.fromstring(xml_content)
+    results: list[tuple[str, str]] = []
+
+    for gap_elem in root.findall("gap"):
+        desc_elem = gap_elem.find("description")
+        query_elem = gap_elem.find("query")
+
+        if desc_elem is not None and desc_elem.text:
+            description = desc_elem.text.strip()
+            query = query_elem.text.strip() if query_elem is not None and query_elem.text else description
+        elif gap_elem.text:
+            description = gap_elem.text.strip()
+            query = description
+        else:
+            continue
+
+        if description and query:
+            results.append((description, query))
+
+    return results

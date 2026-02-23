@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Generic, Protocol, Sequence, TypeVar, Uni
 from consensus.domain.models import Synthesis
 
 if TYPE_CHECKING:
-    from consensus.domain.models import ArgumentationGraph, ExpertResponse
+    from consensus.domain.models import ExpertResponse
     from consensus.diffusion.state import DiffusionState
 
 T = TypeVar("T")

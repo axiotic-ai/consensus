@@ -7,7 +7,6 @@ synthesis generation) implement these protocols.
 
 from __future__ import annotations
 
-import warnings
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, Sequence, TypeVar
 
@@ -200,60 +199,6 @@ class GapResolver(Protocol[T]):
 
         Returns:
             Refined draft artefact with gaps resolved.
-        """
-        ...
-
-
-# ---------------------------------------------------------------------------
-# Denoiser (DEPRECATED - use GapIdentifier + GapResolver instead)
-# ---------------------------------------------------------------------------
-
-
-class Denoiser(Protocol[T]):
-    """Performs one denoising step on a draft artefact.
-
-    .. deprecated::
-        Use `GapIdentifier` and `GapResolver` instead. The Denoiser protocol
-        combines gap identification and resolution, which are now separate
-        concerns in the agentic pipeline.
-
-    A denoising step:
-    1. Identifies gaps/ambiguities in the current draft
-    2. Uses retrieved context and fitness feedback to inform refinement
-    3. Produces a refined draft with reduced "noise"
-    """
-
-    def denoise(
-        self,
-        draft: T,
-        retrieved_context: list[RetrievalResult],
-        step: int,
-        fitness_feedback: str | None = None,
-    ) -> T:
-        """Perform one denoising step.
-
-        Args:
-            draft: The current draft artefact.
-            retrieved_context: Context retrieved for this step.
-            step: Current step number (0-indexed).
-            fitness_feedback: Optional feedback from fitness evaluation
-                identifying weak dimensions and specific improvements.
-
-        Returns:
-            Refined draft artefact.
-        """
-        ...
-
-    def identify_gaps(self, draft: T) -> list[str]:
-        """Identify gaps or ambiguities in the draft.
-
-        These become retrieval queries for the next denoising step.
-
-        Args:
-            draft: The current draft artefact.
-
-        Returns:
-            List of gap descriptions / retrieval queries.
         """
         ...
 

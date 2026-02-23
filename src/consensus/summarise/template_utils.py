@@ -24,6 +24,7 @@ from consensus.domain.models import (
     ArgumentationGraph,
     Claim,
     ExpertResponse,
+    ProseResponse,
     GraphEdge,
     GraphNode,
     SourceReference,
@@ -69,8 +70,8 @@ def format_expert_response(response: ExpertResponse | Any) -> dict[str, Any]:
     Returns:
         Dict suitable for Mustache template rendering.
     """
-    # Handle ProseResponse (duck typing)
-    if hasattr(response, "response") and hasattr(response, "expert_id"):
+    # Handle ProseResponse
+    if isinstance(response, ProseResponse):
         return {
             "expert_id": response.expert_id,
             "response": response.response,

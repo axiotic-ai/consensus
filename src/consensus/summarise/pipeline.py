@@ -71,6 +71,8 @@ class SynthesisPipeline:
         ttd_config: TTDConfig | None = None,
         embedding_config: EmbeddingConfig | None = None,
         method: Literal["diffusion", "single_prompt", "committee"] = "diffusion",
+        committee_n_runs: int = 1,
+        committee_merge: bool = False,
     ) -> None:
         """Initialize the pipeline.
 
@@ -92,6 +94,8 @@ class SynthesisPipeline:
         self._ttd_config = ttd_config or TTDConfig()
         self._embedding_config = embedding_config
         self._method = method
+        self._committee_n_runs = committee_n_runs
+        self._committee_merge = committee_merge
 
         self._strategy: SynthesisStrategy
 
@@ -121,7 +125,16 @@ class SynthesisPipeline:
                 prompts_dir=p_dir,
             )
         elif method == "committee":
-            self._strategy = CommitteeStrategy()
+            from consensus.llm.cost_tracker import CostTracker
+            p_dir = prompts_dir or Path("prompts/diffusion/v1")
+            self._strategy = CommitteeStrategy(
+                llm_client=llm_client,
+                prompts_dir=p_dir,
+                artefacts_dir=Path(self._output_config.artefacts_dir),
+                cost_tracker=CostTracker(model_name=getattr(llm_config, "model", "")),
+                n_runs=self._committee_n_runs,
+                merge_best=self._committee_merge,
+            )
         else:
             raise ValueError(f"Unknown synthesis method: {method}")
 
