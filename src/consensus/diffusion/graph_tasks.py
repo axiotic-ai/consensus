@@ -10,8 +10,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import datetime, timezone
-from pathlib import Path
-from typing import Sequence, Literal, Any
+from typing import Sequence, Any
 import copy
 import uuid
 
@@ -28,12 +27,11 @@ from consensus.domain.models import (
     SCHEMA_VERSION,
 )
 from consensus.verification.quote_verifier import verify_quote
-from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_resolution_xml
+from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_resolution_xml, parse_gap_elements
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
 from consensus.domain.utils import get_response_text
-from consensus.summarise.template_utils import format_expert_responses
 
 logger = logging.getLogger(__name__)
 
@@ -330,7 +328,7 @@ class GraphDraftGenerator:
         renderer = PromptRenderer(template_path)
 
         response_text = ""
-        if hasattr(response, "response"): # ProseResponse
+        if hasattr(response, "response") and not hasattr(response, "claims"):
             response_text = response.response # type: ignore
         else:
             # Reconstruct text from structured response as fallback
@@ -742,21 +740,8 @@ class GraphDenoiser:
         # Parse XML response
         try:
             xml_content = extract_xml_block(response.content)
-            root = ET.fromstring(xml_content)
-            
-            gaps = []
-            for gap_elem in root.findall("gap"):
-                desc_elem = gap_elem.find("description")
-                query_elem = gap_elem.find("query")
-                
-                description = desc_elem.text.strip() if desc_elem is not None and desc_elem.text else ""
-                query = query_elem.text.strip() if query_elem is not None and query_elem.text else ""
-                
-                if description and query:
-                    gaps.append(IdentifiedGap(
-                        description=description,
-                        query=query
-                    ))
+            parsed = parse_gap_elements(xml_content)
+            gaps = [IdentifiedGap(description=d, query=q) for d, q in parsed]
             
             if gaps:
                 return gaps

@@ -262,24 +262,6 @@ class HybridRetriever:
         return len(intersection) / len(union) if union else 0.0
 
 
-class GraphOnlyRetriever:
-    """Retrieves only from the argumentation graph."""
-
-    async def retrieve(
-        self,
-        query: str,
-        top_k: int,
-        graph: ArgumentationGraph | None = None,
-        responses: Sequence[ExpertResponse] | None = None,
-    ) -> list[RetrievalResult]:
-        """Retrieve from graph only."""
-        if graph is None:
-            return []
-
-        hybrid = HybridRetriever(graph_weight=1.0, response_weight=0.0)
-        return hybrid._retrieve_from_graph(query, graph)[:top_k]
-
-
 class ResponseOnlyRetriever:
     """Retrieves only from raw expert responses."""
 

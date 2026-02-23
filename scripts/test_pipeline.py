@@ -230,6 +230,16 @@ async def main_async() -> int:
         help="Number of denoising steps per draft for TTD (default: from TTDConfig)",
     )
 
+    parser.add_argument(
+        "--committee-runs", type=int, default=3,
+        help="Number of parallel Committee runs for best-of-N ensemble (default: 3)",
+    )
+
+    parser.add_argument(
+        "--committee-merge", action="store_true",
+        help="Merge top 2 committee runs instead of picking the best",
+    )
+
     args = parser.parse_args()
 
     # Validate arguments
@@ -285,6 +295,8 @@ async def main_async() -> int:
         ttd_config=ttd_config,
         embedding_config=embedding_config,
         method=args.method,
+        committee_n_runs=args.committee_runs,
+        committee_merge=args.committee_merge,
     )
 
     context = PipelineContext(

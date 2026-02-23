@@ -9,7 +9,6 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Callable, Generic, TypeVar
 
-import yaml
 
 from consensus.diffusion.protocols import (
     IdentifiedGap,
@@ -131,41 +130,6 @@ class LLMGapIdentifier(Generic[T]):
         return text[start : end + len(end_tag)].strip()
 
 
-class PassthroughGapIdentifier(Generic[T]):
-    """Gap identifier that uses a delegate to identify gaps as strings.
-
-    This adapter allows using existing Denoiser implementations during
-    migration. It converts gap strings to IdentifiedGap objects where
-    the description and query are the same.
-    """
-
-    def __init__(
-        self,
-        identify_fn: Callable[[T], list[str]],
-    ) -> None:
-        """Initialize with a function that identifies gaps.
-
-        Args:
-            identify_fn: Function that takes a draft and returns gap strings.
-        """
-        self._identify_fn = identify_fn
-
-    async def identify(
-        self,
-        draft: T,
-        fitness_feedback: str | None = None,
-        sampling: SamplingConfig | None = None,
-    ) -> list[IdentifiedGap]:
-        """Identify gaps using the delegate function.
-
-        Note: fitness_feedback and sampling are ignored in this passthrough.
-        """
-        gap_strings = self._identify_fn(draft)
-        return [
-            IdentifiedGap(description=gap, query=gap)
-            for gap in gap_strings
-        ]
-
 
 # ---------------------------------------------------------------------------
 # Gap Resolver
@@ -254,41 +218,4 @@ class LLMGapResolver(Generic[T]):
             # Return the original draft on failure
             return draft
 
-
-class PassthroughGapResolver(Generic[T]):
-    """Gap resolver adapter for existing Denoiser implementations.
-
-    This allows using existing Denoiser.denoise() during migration.
-    """
-
-    def __init__(
-        self,
-        denoise_fn: Callable[..., T],
-    ) -> None:
-        """Initialize with a denoise function.
-
-        Args:
-            denoise_fn: Function matching Denoiser.denoise signature.
-        """
-        self._denoise_fn = denoise_fn
-
-    async def resolve(
-        self,
-        draft: T,
-        gaps: list[IdentifiedGap],
-        retrieved: list[RetrievalResult],
-        fitness_feedback: str | None = None,
-        sampling: SamplingConfig | None = None,
-    ) -> T:
-        """Resolve gaps using the delegate denoise function.
-
-        Note: gaps and sampling parameters are ignored; retrieved content is
-        passed directly.
-        """
-        return self._denoise_fn(
-            draft=draft,
-            retrieved_context=retrieved,
-            step=0,  # Step not meaningful in new pipeline
-            fitness_feedback=fitness_feedback,
-        )
 

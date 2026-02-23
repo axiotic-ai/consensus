@@ -16,7 +16,7 @@ from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import NarrativeStatement, ProvenanceSummary, Synthesis
-from consensus.io.xml_io import extract_xml_block, parse_xml
+from consensus.io.xml_io import extract_xml_block, parse_xml, parse_gap_elements
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
@@ -126,24 +126,8 @@ class NarrativeDenoiser:
         gaps = []
         try:
             xml = extract_xml_block(response.content)
-            root = parse_xml(xml)
-            for gap in root.findall("gap"):
-                # Support both structured (<description>+<query>) and flat text gaps
-                desc_elem = gap.find("description")
-                query_elem = gap.find("query")
-                if desc_elem is not None and desc_elem.text:
-                    description = desc_elem.text.strip()
-                    query = query_elem.text.strip() if query_elem is not None and query_elem.text else description
-                elif gap.text:
-                    description = gap.text.strip()
-                    query = description  # Use description as fallback query
-                else:
-                    continue
-                if description and query:
-                    gaps.append(IdentifiedGap(
-                        description=description,
-                        query=query,
-                    ))
+            parsed = parse_gap_elements(xml)
+            gaps = [IdentifiedGap(description=d, query=q) for d, q in parsed]
         except Exception as e:
             ctx = format_llm_context()
             logger.warning("%s HEURISTIC FALLBACK: narrative critique parse failed (%s)", ctx, e)

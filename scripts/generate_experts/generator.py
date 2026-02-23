@@ -56,7 +56,7 @@ class ExpertPersona:
 
 
 @dataclass
-class ExpertResponse:
+class GeneratedExpertResponse:
     """A generated expert response.
 
     Attributes:
@@ -308,7 +308,7 @@ class ExpertGenerator:
         question: str,
         question_id: str,
         length: tuple[int, int] = (500, 800),
-    ) -> ExpertResponse:
+    ) -> GeneratedExpertResponse:
         """Generate a response from an expert persona.
 
         Args:
@@ -342,7 +342,7 @@ class ExpertGenerator:
         logger.info("Generating response from %s", persona.name)
         response = self._client.generate(prompt, sampling=self._sampling)
 
-        return ExpertResponse(
+        return GeneratedExpertResponse(
             expert_id=persona.expert_id,
             question_id=question_id,
             response=response.content.strip(),
@@ -352,7 +352,7 @@ class ExpertGenerator:
         self,
         personas: list[ExpertPersona],
         config: GenerationConfig,
-    ) -> list[ExpertResponse]:
+    ) -> list[GeneratedExpertResponse]:
         """Generate responses from all personas.
 
         Args:
@@ -362,7 +362,7 @@ class ExpertGenerator:
         Returns:
             List of generated responses.
         """
-        responses: list[ExpertResponse] = []
+        responses: list[GeneratedExpertResponse] = []
 
         for i, persona in enumerate(personas):
             response = self.generate_response(
@@ -455,8 +455,8 @@ def persona_to_dict(persona: ExpertPersona) -> dict[str, Any]:
     }
 
 
-def response_to_dict(response: ExpertResponse) -> dict[str, Any]:
-    """Convert ExpertResponse to a dictionary for YAML serialization."""
+def response_to_dict(response: GeneratedExpertResponse) -> dict[str, Any]:
+    """Convert GeneratedExpertResponse to a dictionary for YAML serialization."""
     return {
         "expert_id": response.expert_id,
         "question_id": response.question_id,

@@ -12,7 +12,19 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal, Optional, Protocol, runtime_checkable
+
+
+@runtime_checkable
+class ProseResponse(Protocol):
+    """Protocol for prose-style expert responses (duck-typed).
+
+    Used by the expert generator to produce free-form text responses,
+    as opposed to the structured ExpertResponse dataclass.
+    """
+
+    expert_id: str
+    response: str
 
 
 # Current schema version for output artefacts
