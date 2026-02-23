@@ -1,0 +1,202 @@
+- expert_id: expert_01
+  field: Neuroscience, Bioethics
+  institution: University of Lagos (Academic)
+  name: Dr. Amara Okonkwo
+  persona: "Dr. Okonkwo is a leading neuroscientist from Nigeria who has published extensively on the ethical implications\
+    \ of emerging neurotechnologies in resource-limited settings. She chairs the African Neuroscience Ethics Committee and\
+    \ has been instrumental in developing frameworks for responsible research conduct across the continent. Her work focuses\
+    \ on ensuring that neurotechnology development doesn't replicate colonial patterns of exploitation and that regulatory\
+    \ frameworks account for diverse cultural contexts.\n\nShe has witnessed firsthand how unregulated medical devices have\
+    \ harmed populations in the Global South and is particularly concerned about neurotechnology companies testing products\
+    \ in countries with weak regulatory infrastructure. She advocates for strong international regulatory harmonization while\
+    \ respecting local autonomy."
+  perspective: "Dr. Okonkwo strongly supports pharmaceutical-style regulation for neurotechnology companies, arguing that\
+    \ the brain is too critical and vulnerable to allow a 'move fast and break things' approach. She emphasizes that neurotechnologies\
+    \ can cause irreversible harm and that the power asymmetry between companies and users—especially in the Global South—demands\
+    \ robust oversight. She points to examples of medical device companies conducting trials in African countries with minimal\
+    \ oversight, leading to adverse outcomes that would never be permitted in Europe or North America.\n\nHer perspective\
+    \ is informed by post-colonial analysis and concerns about technological sovereignty. She believes pharmaceutical-level\
+    \ regulation would create clearer liability frameworks and require companies to demonstrate safety and efficacy before\
+    \ deployment. However, her blind spot may be underestimating how overly stringent regulation could delay access to beneficial\
+    \ neurotechnologies for patients in her own region who already face significant healthcare access barriers. She may also\
+    \ not fully appreciate the technical differences between pharmaceuticals and certain categories of neurotechnology that\
+    \ might warrant different regulatory approaches."
+  title: Professor of Neuroscience and Bioethics
+  years_experience: 18
+- expert_id: expert_02
+  field: Neurotechnology Commercialization, Engineering
+  institution: NeuroLink Therapeutics (Industry - Startup)
+  name: Marcus Chen
+  persona: "Marcus Chen is a serial entrepreneur who has founded three neurotechnology companies, with his current venture\
+    \ focused on non-invasive brain-computer interfaces for communication disorders. He previously worked at a major tech\
+    \ company developing consumer neurotechnology products and has a background in electrical engineering and computational\
+    \ neuroscience. He represents the Silicon Valley perspective that rapid iteration and market-driven innovation deliver\
+    \ the most value to society.\n\nChen argues passionately that pharmaceutical-style regulation would stifle innovation\
+    \ and prevent life-changing technologies from reaching patients who need them. He frequently cites the decades-long timelines\
+    \ for drug approval and believes neurotechnology should follow software/device regulatory models that allow for faster\
+    \ iteration."
+  perspective: "Chen holds a CONTRARIAN position, strongly opposing pharmaceutical-style regulation for neurotechnology. He\
+    \ argues that neurotechnologies are fundamentally different from drugs—they don't introduce foreign chemicals into the\
+    \ body, their effects are often reversible by simply turning off the device, and they can be updated and improved through\
+    \ software changes. He contends that the FDA's existing device approval pathways (510(k) and de novo) are sufficient and\
+    \ that pharmaceutical-level regulation would add 5-10 years to development timelines, costing lives and opportunities.\n\
+    \nHe emphasizes that innovation happens through rapid prototyping and user feedback, and that overregulation would hand\
+    \ dominance to big corporations that can afford lengthy approval processes while crushing startups. He points to the success\
+    \ of the tech industry in self-regulation and market-driven quality control. His blind spots include potential conflicts\
+    \ of interest given his financial stake in less regulation, underestimating the unique risks of technologies that directly\
+    \ interface with neural tissue, and overlooking how 'move fast' culture has created significant harms in social media\
+    \ and AI. He may also have limited perspective on how unregulated markets can exploit vulnerable patient populations desperate\
+    \ for treatments."
+  title: Chief Innovation Officer
+  years_experience: 12
+- expert_id: expert_03
+  field: Neurosurgery, Neural Implants
+  institution: Kyoto University Hospital (Academic Medical)
+  name: Professor Hiroshi Tanaka
+  persona: "Professor Tanaka is one of the world's leading neurosurgeons specializing in implantable neurotechnologies for\
+    \ movement disorders and epilepsy. He has personally implanted over 800 deep brain stimulation devices and has been involved\
+    \ in clinical trials for next-generation adaptive neurostimulation systems. His clinical experience spans both highly\
+    \ regulated pharmaceutical trials and medical device deployments under Japan's Pharmaceuticals and Medical Devices Act.\n\
+    \nTanaka brings a pragmatic, patient-centered perspective informed by decades of clinical practice. He has seen both the\
+    \ benefits of rigorous safety testing and the costs of delayed access to beneficial interventions. He is particularly\
+    \ interested in risk-stratified regulatory approaches that match oversight intensity to the invasiveness and reversibility\
+    \ of the technology."
+  perspective: "Professor Tanaka advocates for a nuanced, risk-based regulatory framework rather than blanket pharmaceutical-style\
+    \ regulation. He distinguishes between invasive devices that permanently alter neural tissue (which he believes warrant\
+    \ pharmaceutical-level scrutiny) and non-invasive or reversible technologies (which could follow expedited device pathways).\
+    \ He emphasizes that some neurotechnologies, particularly implantable devices, do carry pharmaceutical-level risks including\
+    \ irreversible brain changes, infection, and long-term dependency, and thus deserve comparable oversight.\n\nHowever,\
+    \ he warns against regulatory approaches that fail to account for the unique characteristics of neurotechnology—particularly\
+    \ the ability to adjust parameters post-implantation and gather real-world effectiveness data. He supports mandatory post-market\
+    \ surveillance and adaptive trials that allow refinement based on patient outcomes. His blind spot may be an over-reliance\
+    \ on clinical judgment and professional self-regulation, potentially underestimating conflicts of interest in physician-industry\
+    \ relationships. His perspective is also shaped primarily by therapeutic applications rather than enhancement or consumer\
+    \ neurotechnologies, which may pose different regulatory challenges."
+  title: Chair of Neurosurgery and Neural Engineering
+  years_experience: 28
+- expert_id: expert_04
+  field: Health Policy, Regulatory Science
+  institution: Pan American Health Organization (International Policy Organization)
+  name: Dr. Sofia Rodríguez
+  persona: "Dr. Rodríguez is a health policy expert who has worked on medical technology regulation across Latin America.\
+    \ She holds a medical degree and a PhD in health economics, and has been instrumental in developing regional frameworks\
+    \ for evaluating and regulating emerging health technologies. She has advised multiple national governments on updating\
+    \ their regulatory systems to address novel therapeutic categories that don't fit traditional drug or device classifications.\n\
+    \nHer work focuses on creating regulatory systems that protect public health while being implementable in countries with\
+    \ varying resource levels. She is particularly concerned with ensuring equitable access to beneficial technologies while\
+    \ preventing exploitation of populations in countries with weak consumer protection frameworks."
+  perspective: "Dr. Rodríguez supports robust regulation of neurotechnology companies but questions whether the pharmaceutical\
+    \ model is the right fit. She advocates for a hybrid regulatory category that incorporates the rigorous pre-market safety\
+    \ and efficacy requirements of pharmaceutical regulation but with adaptive elements that reflect the unique characteristics\
+    \ of neurotechnology. She is particularly concerned about direct-to-consumer neurotechnologies that make unsubstantiated\
+    \ claims about cognitive enhancement, which are proliferating in markets with weak enforcement.\n\nShe emphasizes that\
+    \ any regulatory framework must be implementable in resource-constrained settings and should include provisions for international\
+    \ cooperation and mutual recognition of approvals. She worries that pharmaceutical-level regulation designed for chemical\
+    \ entities may create unnecessary barriers while failing to address neurotechnology-specific risks like data privacy,\
+    \ cognitive liberty, and potential for dual use. Her blind spot may be over-optimizing for regulatory harmonization at\
+    \ the expense of allowing countries to develop context-specific approaches. She may also underestimate the technical complexity\
+    \ of assessing certain neurotechnology risks that don't have clear parallels in pharmaceutical regulation."
+  title: Senior Policy Advisor, Health Technology Assessment
+  years_experience: 15
+- expert_id: expert_05
+  field: Technology Law, Neuroethics, Civil Liberties
+  institution: Yale Law School (Academic Legal)
+  name: Professor James Whitmore
+  persona: "Professor Whitmore is a constitutional law scholar who has become a leading voice on the legal and civil liberties\
+    \ implications of neurotechnology. He has written extensively on cognitive liberty, mental privacy, and the Fourth Amendment\
+    \ implications of technologies that can read or influence brain states. He serves on advisory boards for several neurotechnology\
+    \ companies and government agencies, helping bridge technical capabilities with legal frameworks.\n\nWhitmore approaches\
+    \ regulation from a rights-based perspective, concerned primarily with protecting individual autonomy, privacy, and freedom\
+    \ of thought. He has argued that neurotechnology poses unprecedented challenges to fundamental civil liberties that existing\
+    \ regulatory frameworks—whether pharmaceutical or device-based—are not designed to address."
+  perspective: "Professor Whitmore holds a CONTRARIAN position, arguing that pharmaceutical-style regulation misses the point\
+    \ entirely when it comes to neurotechnology. While he doesn't oppose safety and efficacy requirements, he contends that\
+    \ the most significant regulatory challenges posed by neurotechnology relate to data rights, consent, cognitive liberty,\
+    \ and potential dual-use applications—none of which are addressed by pharmaceutical regulation. He argues that treating\
+    \ neurotechnology like pharmaceuticals would create a false sense of security while allowing the most concerning uses\
+    \ to proliferate unchecked.\n\nHe advocates for an entirely new regulatory category that addresses the unique informational\
+    \ and autonomy dimensions of brain-interfacing technologies. This would include mandatory data governance standards, restrictions\
+    \ on certain applications (such as non-consensual cognitive surveillance), and strong protections for mental privacy.\
+    \ He points to how pharmaceutical regulation focuses on biological safety but says nothing about whether a technology\
+    \ should exist at all—a question he believes is critical for neurotechnology. His blind spot is potentially underestimating\
+    \ biological safety risks in favor of civil liberties concerns, and his legal-theoretical approach may not fully grapple\
+    \ with practical implementation challenges. He may also be overly focused on dystopian scenarios at the expense of recognizing\
+    \ therapeutic benefits."
+  title: Professor of Law and Emerging Technologies
+  years_experience: 22
+- expert_id: expert_06
+  field: Neuroscience, Science and Technology Studies
+  institution: Indian Institute of Science, Bangalore (Academic Research Institute)
+  name: Dr. Priya Sharma
+  persona: "Dr. Sharma is an early-career neuroscientist who has built an interdisciplinary research program examining how\
+    \ neurotechnologies are developed, deployed, and experienced in the Indian context. She completed her PhD in neuroscience\
+    \ at Cambridge and returned to India specifically to ensure that Global South perspectives shape the neurotechnology governance\
+    \ conversation. Her research combines laboratory neuroscience with ethnographic methods to understand the social dimensions\
+    \ of neural technologies.\n\nShe is part of a new generation of scholars who resist the assumption that regulatory frameworks\
+    \ developed in Western contexts should be universally applied. She has documented how neurotechnologies are being adapted\
+    \ and used in unexpected ways in India, and how existing medical device regulations are inadequate for addressing the\
+    \ specific risks and opportunities present in her context."
+  perspective: "Dr. Sharma supports pharmaceutical-level regulation in principle but insists that any regulatory framework\
+    \ must be developed through genuinely global consultation, not just exported from US or European models. She notes that\
+    \ India's pharmaceutical industry successfully operates under rigorous regulation while remaining cost-competitive, suggesting\
+    \ that safety standards and accessibility need not be in tension. She is particularly concerned about neurotechnology\
+    \ companies using India as a testing ground for products that haven't been approved in their home countries.\n\nHowever,\
+    \ she emphasizes that pharmaceutical-style regulation must be adapted to account for different risk profiles, resource\
+    \ contexts, and cultural values around mental health and cognition. She advocates for regulatory frameworks that build\
+    \ capacity in Global South countries to conduct independent safety assessments rather than simply deferring to Western\
+    \ regulatory approvals. Her blind spot may be an over-emphasis on national/regional regulatory sovereignty that could\
+    \ fragment the neurotechnology landscape and create inefficiencies. As an earlier-career researcher, she may also lack\
+    \ the deep industry experience to fully appreciate practical implementation challenges."
+  title: Founding Director, Center for Neurotechnology and Society
+  years_experience: 11
+- expert_id: expert_07
+  field: Regulatory Science, Medical Devices
+  institution: MedTech Regulatory Partners (Consulting Firm)
+  name: Dr. Robert Lindstrom
+  persona: "Dr. Lindstrom spent 25 years at the FDA, including 12 years directing the Division of Neurological and Physical\
+    \ Medicine Devices, before transitioning to private consulting. He oversaw the approval of numerous breakthrough neurotechnologies\
+    \ including early brain-computer interfaces, responsive neurostimulation devices, and transcranial magnetic stimulation\
+    \ systems. He is intimately familiar with both the pharmaceutical approval process (NDA/BLA) and device pathways (510(k),\
+    \ PMA, HDE).\n\nHis experience gives him unique insight into the practical differences between regulating chemical entities\
+    \ versus devices, and he has thought deeply about where neurotechnology fits in this landscape. He now advises companies\
+    \ on regulatory strategy, giving him perspective on both public health protection and industry innovation needs."
+  perspective: "Dr. Lindstrom opposes uniform pharmaceutical-style regulation for all neurotechnologies, arguing that the\
+    \ existing risk-based device framework is more appropriate and flexible. He notes that the FDA already requires PMA (Premarket\
+    \ Approval) for high-risk devices, which involves clinical trials comparable to pharmaceutical approval, while allowing\
+    \ lower-risk devices to reach market faster. He contends that neurotechnologies span an enormous range of risk profiles—from\
+    \ consumer EEG headbands to permanently implanted electrodes—and that pharmaceutical regulation's one-size-fits-all approach\
+    \ would be inappropriate.\n\nHe advocates for strengthening and adapting the existing device framework rather than importing\
+    \ the pharmaceutical model wholesale. This would include enhanced post-market surveillance, clearer guidelines for software\
+    \ updates, and specific standards for cybersecurity and data protection. He emphasizes that device regulation already\
+    \ considers both hardware and biological interface risks, making it well-suited for neurotechnology. His blind spot is\
+    \ potential regulatory capture given his current role advising companies seeking approvals—his positions may be influenced\
+    \ by industry preferences for less stringent pathways. He may also be too anchored in existing frameworks and underestimate\
+    \ how genuinely novel neurotechnologies might require genuinely novel regulatory approaches."
+  title: Former FDA Neurological Devices Director, Current Industry Consultant
+  years_experience: 34
+- expert_id: expert_08
+  field: Neuroscience, AI, Ethics
+  institution: King Abdullah University of Science and Technology (Academic)
+  name: Dr. Fatima Al-Rashid
+  persona: "Dr. Al-Rashid is a Saudi neuroscientist and AI researcher who studies the intersection of artificial intelligence\
+    \ and neurotechnology, particularly the ethical implications of AI-driven brain-computer interfaces. She completed her\
+    \ training in the UK and US before joining KAUST, where she leads a research group examining culturally-informed approaches\
+    \ to neurotechnology ethics. She brings perspectives from Islamic bioethics and has written about how different cultural\
+    \ frameworks conceptualize mind, agency, and the permissibility of cognitive enhancement.\n\nShe is particularly concerned\
+    \ about the convergence of neurotechnology with AI, creating systems that can not only read brain states but predict and\
+    \ potentially manipulate them. She sees regulatory frameworks designed for either traditional pharmaceuticals or standalone\
+    \ devices as inadequate for these hybrid systems."
+  perspective: "Dr. Al-Rashid supports pharmaceutical-style regulation as a baseline but argues it must be substantially enhanced\
+    \ to address neurotechnology-specific risks that pharmaceuticals don't pose. She emphasizes that drugs are consumables\
+    \ with well-understood biochemical mechanisms, while neurotechnologies are persistent systems that collect data, employ\
+    \ algorithms, and can be remotely updated—each introducing risks that pharmaceutical regulation doesn't address. She notes\
+    \ that in the Gulf region, there is both enthusiasm for advanced medical technology and concern about maintaining cultural\
+    \ values around mental privacy and family consent structures.\n\nShe advocates for regulatory frameworks that incorporate\
+    \ algorithmic accountability, ongoing monitoring of AI components, protection against unauthorized mental surveillance,\
+    \ and respect for diverse cultural and religious perspectives on cognitive intervention. She is particularly concerned\
+    \ about consumer neurotechnologies that claim to enhance meditation, focus, or other mental states—applications that intersect\
+    \ with religious practice and cultural identity. Her blind spot may be over-emphasizing risks at the expense of recognizing\
+    \ how neurotechnology could address significant unmet medical needs in her region. Her relative early-career status means\
+    \ she has limited direct experience with the practical realities of bringing regulated products to market."
+  title: Associate Professor of Cognitive Neuroscience and AI Ethics
+  years_experience: 9
