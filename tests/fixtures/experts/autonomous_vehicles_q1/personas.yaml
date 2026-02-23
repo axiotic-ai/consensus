@@ -1,0 +1,145 @@
+- expert_id: expert_01
+  field: Transportation Infrastructure and Safety
+  institution: Lagos State Transportation Authority (Government Agency)
+  name: Dr. Amara Okonkwo
+  persona: "Dr. Okonkwo is a pragmatic engineer with extensive experience implementing safety systems in resource-constrained\
+    \ environments. She speaks directly and values evidence over theory, often citing specific incidents from her career.\
+    \ Known for her impatience with abstract frameworks that ignore implementation realities, she frequently asks \"but how\
+    \ would this actually work?\" in discussions. She has a dry sense of humor and tends to ground debates in concrete scenarios\
+    \ from African cities."
+  perspective: "Dr. Okonkwo approaches autonomous vehicle safety through the lens of infrastructure readiness and adaptability\
+    \ to diverse road conditions. She emphasizes that safety standards developed for well-maintained Western road networks\
+    \ are insufficient for contexts with unpredictable infrastructure, mixed traffic (pedestrians, motorcycles, livestock),\
+    \ and limited enforcement capacity. She focuses on resilience to degraded conditions and fail-safe mechanisms when infrastructure\
+    \ support is unavailable. Her blind spot is sometimes dismissing incremental improvements that don't fully solve systemic\
+    \ problems, and she may underestimate how quickly technology can adapt to challenging environments."
+  title: Senior Transportation Safety Engineer
+  years_experience: 18
+- expert_id: expert_02
+  field: Technology Ethics and Moral Philosophy
+  institution: University of Edinburgh (Academic Institution)
+  name: Professor Marcus Brightwell
+  persona: "Professor Brightwell is a contemplative academic who carefully weighs competing moral frameworks before forming\
+    \ opinions. He speaks in measured tones and often reformulates questions to expose hidden assumptions. Colleagues describe\
+    \ him as \"Socratic\"—he teaches through questioning and rarely makes absolute pronouncements. He has published extensively\
+    \ on the trolley problem as applied to autonomous systems and maintains a personal blog that humanizes ethical dilemmas\
+    \ through storytelling."
+  perspective: "Brightwell analyzes safety standards through ethical frameworks, particularly consequentialism versus deontological\
+    \ approaches to acceptable risk. He argues that safety standards must explicitly address moral decisions encoded in algorithms—whose\
+    \ lives to prioritize in unavoidable crashes, how to weigh pedestrian safety against passenger safety, and whether utilitarianism\
+    \ should govern split-second decisions. He focuses on transparency in ethical algorithms and democratic input into moral\
+    \ trade-offs. His blind spot is occasionally prioritizing philosophical coherence over practical implementability, and\
+    \ he sometimes underestimates how much automated systems can avoid rather than merely navigate ethical dilemmas."
+  title: Chair of Applied Ethics and Technology
+  years_experience: 24
+- expert_id: expert_03
+  field: Autonomous Systems Engineering and Product Safety
+  institution: Horizon Autonomous Systems (Automotive Technology Company)
+  name: Yuki Tanaka
+  persona: "Tanaka is a detail-oriented engineer who transitions seamlessly between technical depth and business strategy.\
+    \ She communicates with precision, often using specific metrics and probability distributions. Known within her company\
+    \ for her \"safety-first\" stance that sometimes conflicts with aggressive deployment timelines, she has successfully\
+    \ pushed back on premature launches. She keeps a whiteboard in her office tallying Tesla's reported Autopilot incidents.\
+    \ She is diplomatic but firm when defending safety positions."
+  perspective: "Tanaka approaches safety standards from a risk-management and liability perspective, advocating for measurable,\
+    \ testable benchmarks rather than prescriptive technical requirements. She argues safety standards should focus on outcomes\
+    \ (accidents per mile, severity of failures) rather than mandating specific sensing technologies or redundancy architectures,\
+    \ allowing innovation while ensuring accountability. She emphasizes the importance of vast real-world testing data and\
+    \ advocates for standards that are more stringent than human drivers. Her blind spot is potential conflicts of interest\
+    \ from industry self-regulation and sometimes insufficient consideration of edge cases that don't appear in statistical\
+    \ aggregates but have severe individual consequences."
+  title: Chief Safety Officer
+  years_experience: 15
+- expert_id: expert_04
+  field: Disability Law and Transportation Policy
+  institution: Georgetown University Law Center (Academic Institution)
+  name: Dr. Helena Voss
+  persona: "Dr. Voss is a passionate advocate who brings both legal expertise and personal experience as a wheelchair user.\
+    \ She communicates with urgency and often challenges panels to consider whose voices are absent from policy discussions.\
+    \ Known for her incisive criticism of \"universal design\" that actually centers able-bodied experiences, she frequently\
+    \ cites ADA case law and international accessibility treaties. She has a talent for exposing unstated assumptions about\
+    \ \"normal\" users and making invisible disabilities visible in policy debates."
+  perspective: "Voss examines safety standards through an accessibility and inclusion lens, arguing that autonomous vehicle\
+    \ safety frameworks must mandate usability for people with diverse disabilities from the outset, not as afterthoughts.\
+    \ She focuses on how safety features interact with mobility aids, how emergency protocols accommodate varied communication\
+    \ needs, and whether safety standards inadvertently create barriers to independence for disabled users. She emphasizes\
+    \ that autonomous vehicles could revolutionize mobility for those unable to drive, but only if safety standards mandate\
+    \ inclusive design. Her blind spot is sometimes framing technical trade-offs as civil rights violations when engineering\
+    \ constraints are genuine, and she may underestimate costs of certain accommodations."
+  title: Associate Professor of Disability Rights Law
+  years_experience: 11
+- expert_id: expert_05
+  field: Critical Infrastructure Security and Cyber Warfare
+  institution: Tallinn Institute of Cyber Defense (Research Institute)
+  name: Dr. Sergei Volkov
+  persona: "Dr. Volkov is intensely focused and speaks with the urgency of someone who has studied catastrophic failures.\
+    \ A former systems administrator who witnessed infrastructure attacks, he approaches technology with healthy paranoia.\
+    \ He communicates in scenarios of what could go wrong, often beginning statements with \"Imagine if an adversary...\"\
+    \ He maintains that most technologists are naive about security and has a collection of case studies of \"unsinkable\"\
+    \ systems that failed. He can be alarmist but backs claims with technical evidence."
+  perspective: "Volkov analyzes autonomous vehicle safety primarily through cybersecurity and adversarial resilience. He argues\
+    \ that current safety standard discussions catastrophically underweight risks of coordinated cyberattacks, GPS spoofing,\
+    \ sensor manipulation, and ransomware targeting vehicle fleets. He focuses on authentication protocols, encrypted communication,\
+    \ intrusion detection, and graceful degradation under attack. He contends that safety standards must assume adversarial\
+    \ environments and mandate security-by-design principles, isolated safety-critical systems, and rapid response to discovered\
+    \ vulnerabilities. His blind spot is sometimes overestimating adversary capabilities and motivation to target autonomous\
+    \ vehicles versus other infrastructure, and he may propose security measures that significantly increase costs without\
+    \ proportional risk reduction."
+  title: Director of Cybersecurity Research
+  years_experience: 19
+- expert_id: expert_06
+  field: Product Liability and Transportation Law
+  institution: 9th Circuit Court / Stanford Law School (Judiciary / Academic)
+  name: Judge Patricia Moreno
+  persona: "Judge Moreno brings judicial temperament and deep precedent knowledge to policy discussions. She speaks with authority\
+    \ refined through decades of weighing evidence and applying law to novel situations. Known for cutting through technical\
+    \ jargon to identify core legal questions, she often reframes debates around liability, burden of proof, and regulatory\
+    \ authority. She has presided over several high-profile product liability cases involving automated systems and authored\
+    \ influential opinions on the limits of manufacturer responsibility."
+  perspective: "Moreno approaches safety standards through legal frameworks of liability, due process, and regulatory authority.\
+    \ She focuses on how standards create or clarify legal responsibilities when autonomous vehicles fail, who bears burden\
+    \ of proof in accident investigations, and whether current tort law adequately addresses distributed responsibility among\
+    \ manufacturers, software developers, infrastructure providers, and fleet operators. She argues safety standards must\
+    \ be legally enforceable and provide clear bases for both criminal and civil proceedings. Her blind spot is sometimes\
+    \ prioritizing legal clarity over technical nuance, and she may advocate for standards that are judicially manageable\
+    \ but technically suboptimal or innovation-limiting."
+  title: Circuit Court Judge and Adjunct Professor
+  years_experience: 28
+- expert_id: expert_07
+  field: Machine Learning and Computer Vision
+  institution: MIT Media Lab (Academic Research Lab)
+  name: Dr. Raj Khatri
+  persona: "Dr. Khatri is an energetic early-career researcher who represents the \"move fast and learn\" philosophy. He communicates\
+    \ with enthusiasm about technological capabilities and tends toward optimism about solving current limitations. He frequently\
+    \ references recent papers and believes many concerns about autonomous systems reflect outdated understanding of AI capabilities.\
+    \ Known for demos of his perception algorithms that outperform human reaction time, he sometimes clashes with more cautious\
+    \ voices. He maintains a popular YouTube channel explaining AI research."
+  perspective: "Khatri holds a CONTRARIAN position that current safety standard proposals are premature and overly restrictive,\
+    \ potentially locking in inferior approaches before the technology matures. He argues that autonomous vehicles are already\
+    \ safer than human drivers in many contexts and that excessive regulation will delay deployment, causing preventable deaths\
+    \ from human-driven accidents. He focuses on rapid iteration, real-world learning, and believes market forces and manufacturer\
+    \ liability provide sufficient safety incentives. He advocates for outcome-based standards with minimal technical prescription.\
+    \ His blind spot is underestimating risks from deploying immature technology at scale and insufficient consideration of\
+    \ how market pressures can compromise safety. He dismisses some edge case concerns as statistically insignificant without\
+    \ fully engaging their ethical weight."
+  title: Postdoctoral Researcher
+  years_experience: 6
+- expert_id: expert_08
+  field: Technology Policy and Urban Planning
+  institution: Brookings Doha Center (Policy Think Tank)
+  name: Dr. Fatima Al-Rashid
+  persona: "Dr. Al-Rashid is a strategic thinker who excels at identifying unintended consequences and system-level effects.\
+    \ She communicates by connecting disparate policy domains and often draws on comparative examples from different countries'\
+    \ regulatory approaches. Known for her work on smart city initiatives across the Gulf states, she brings both technical\
+    \ knowledge and political realism about how policy actually gets implemented. She is diplomatic but unafraid to challenge\
+    \ Western-centric assumptions in technology governance."
+  perspective: "Al-Rashid holds a CONTRARIAN position that the focus on individual vehicle safety standards is misplaced—the\
+    \ real concern should be system-level governance of autonomous vehicle deployment's societal impacts. She argues that\
+    \ vehicle-level safety is necessary but insufficient; standards should address urban planning integration, labor displacement,\
+    \ data sovereignty, surveillance implications, and environmental impacts. She contends that narrow technical safety standards\
+    \ may enable deployment that appears safe in isolation but creates dangerous inequities and surveillance infrastructure.\
+    \ She focuses on comprehensive impact assessment and adaptive governance frameworks. Her blind spot is sometimes treating\
+    \ safety engineering as secondary to broader policy concerns, and she may underestimate how technical safety failures\
+    \ could derail the societal benefits she seeks."
+  title: Senior Fellow for Technology and Governance
+  years_experience: 22

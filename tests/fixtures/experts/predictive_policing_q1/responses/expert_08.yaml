@@ -1,0 +1,38 @@
+expert_id: expert_08
+question_id: predictive_policing_q1
+response: "The question of whether predictive policing is ethical given documented bias in training data is, from an industry\
+  \ perspective, somewhat beside the point—these systems are being deployed regardless, and will continue to be deployed because\
+  \ there's demand from law enforcement agencies and because the technology exists and is commercially viable. The more productive\
+  \ question is how those of us developing and providing these tools can do so responsibly, minimizing harm while delivering\
+  \ value to clients and maintaining business viability. In my role leading responsible AI initiatives at Palantir, I've worked\
+  \ to implement guardrails that address bias concerns while preserving the analytical capabilities that make our products\
+  \ useful. This includes comprehensive algorithmic audits before deployment, ongoing bias monitoring with demographic breakdown\
+  \ analysis, red-team exercises where we specifically try to find ways the system could produce discriminatory outcomes,\
+  \ and contractual provisions that give us leverage to refuse implementations that don't meet our ethical standards.\n\n\
+  The reality is that if companies like mine—which invest heavily in responsible AI and employ ethics teams—exit the predictive\
+  \ policing market based on principled objections, we won't stop predictive policing from happening. We'll simply cede the\
+  \ market to vendors with lower standards, no ethics oversight, and no incentive to address bias concerns. I've seen this\
+  \ dynamic play out in facial recognition, where companies that withdrew from law enforcement applications were replaced\
+  \ by firms offering products with worse accuracy and no demographic fairness testing. From a harm reduction perspective,\
+  \ it's better to participate in this market while pushing for higher standards than to abandon it entirely to bad actors.\
+  \ Our government contracts include provisions requiring regular bias audits, community impact assessments, and sunset clauses\
+  \ that allow agencies to exit if certain performance or fairness metrics aren't met. These provisions are now starting to\
+  \ be adopted industry-wide as competitive differentiators.\n\nThe corporate ethics framework I've helped develop treats\
+  \ bias as a key performance metric alongside accuracy and efficiency—something to be measured, monitored, and continuously\
+  \ improved. Our latest fairness toolkit allows agencies to select from multiple fairness definitions (demographic parity,\
+  \ equalized false positive rates, calibration across groups) and see the trade-offs between them, making the value judgments\
+  \ explicit rather than hidden in technical choices. We've also implemented transparency features including prediction explanations\
+  \ that show which factors contributed to risk scores, allowing both officers and affected individuals to understand and\
+  \ potentially challenge algorithmic outputs. In our most recent deployment in a mid-sized city, we achieved a 40% reduction\
+  \ in racial disparity in prediction accuracy compared to the legacy system, while maintaining overall predictive performance.\
+  \ This is the kind of measurable progress that's possible when ethics is treated as an engineering problem requiring systematic\
+  \ solutions.\n\nI acknowledge the critique from former colleagues in academia that this work amounts to ethics-washing—providing\
+  \ cover for fundamentally problematic systems. But I've seen what happens when ethics considerations are completely absent\
+  \ from development and deployment processes, and I believe the incremental improvements we're making have real-world impact.\
+  \ Last year we refused to renew a contract with a police department that was using our tools in ways that violated our use\
+  \ policies, including targeting individuals based solely on predictive risk scores without additional evidence. That decision\
+  \ cost us $8 million in revenue, but it sent a clear signal about standards. The market is beginning to reward companies\
+  \ that take responsible AI seriously, as agencies face increasing public scrutiny and legal liability. While I understand\
+  \ the abolitionist position, my role is to work within the system that exists, pushing it toward better practices and away\
+  \ from the worst outcomes. Predictive policing will happen with or without ethical oversight—I choose to be part of the\
+  \ solution rather than abandoning the field entirely."

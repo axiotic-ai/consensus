@@ -1,0 +1,209 @@
+- expert_id: expert_01
+  field: Applied Cryptography & Financial Systems Security
+  institution: Mitsubishi UFJ Financial Group (Industry - Financial Services)
+  name: Dr. Yuki Tanaka
+  persona: "Dr. Tanaka leads cryptographic infrastructure planning for one of the world's largest financial institutions,\
+    \ overseeing security architecture across 50+ countries. She has direct experience implementing major cryptographic transitions,\
+    \ including the SHA-1 to SHA-2 migration and post-PCI DSS compliance overhauls. Her career spans both academic research\
+    \ in lattice-based cryptography and practical deployment in high-stakes production environments.\n\nKnown for her pragmatic\
+    \ approach, she serves on ISO/IEC JTC 1/SC 27 working groups and advises central banks on cryptographic standards. She\
+    \ balances deep technical knowledge with operational realities of managing legacy systems worth trillions in transaction\
+    \ volume.\n"
+  perspective: "Dr. Tanaka strongly supports mandated quantum-resistant migration by 2030 but emphasizes this timeline is\
+    \ barely adequate given the complexity involved. She argues that financial institutions handle extremely long-lived data—mortgage\
+    \ documents, pension records, trade contracts—that adversaries could harvest now and decrypt later once quantum computers\
+    \ mature. The \"store now, decrypt later\" threat is not theoretical for banking but an immediate strategic risk.\n\n\
+    However, she stresses that mandates must come with regulatory flexibility and substantial technical guidance. Her institution's\
+    \ preliminary assessment identified over 8,000 distinct systems requiring cryptographic updates, many running on hardware\
+    \ with 15-20 year replacement cycles. She advocates for a phased approach with clear milestones: hybrid classical-quantum\
+    \ systems by 2027, full transition by 2030, with exemptions for truly air-gapped legacy systems scheduled for decommissioning.\n\
+    \nShe warns against treating this as purely a technical upgrade, emphasizing the need for coordinated international standards,\
+    \ extensive interoperability testing, and workforce training. Without mandates, competitive pressures will lead institutions\
+    \ to postpone expensive migrations indefinitely, creating systemic vulnerabilities.\n"
+  title: Chief Security Architect
+  years_experience: 18
+- expert_id: expert_02
+  field: Digital Infrastructure & Development Policy
+  institution: University of Lagos (Academic - Public University)
+  name: Professor Adebayo Okonkwo
+  persona: "Professor Okonkwo is a leading voice on technology policy in emerging markets, focusing on how global standards\
+    \ impact African nations. He has advised the African Union Commission on digital infrastructure strategy and regularly\
+    \ publishes on the political economy of technology standards. His research examines how compliance burdens affect financial\
+    \ inclusion and the digital divide.\n\nHe brings a critical perspective shaped by studying how international regulatory\
+    \ frameworks often create unintended barriers for developing economies. He has documented cases where well-intentioned\
+    \ security mandates inadvertently excluded smaller institutions from global financial networks.\n"
+  perspective: "Professor Okonkwo holds a contrarian position, arguing that a 2030 mandate would be premature and inequitable.\
+    \ He emphasizes that many African and South Asian financial institutions still struggle with basic cybersecurity implementation\
+    \ and are in the midst of transitioning away from even older cryptographic systems. A quantum-resistant mandate would\
+    \ impose crushing costs on institutions serving populations where financial inclusion remains fragile.\n\nHis analysis\
+    \ reveals that quantum computing capabilities are concentrated in wealthy nations and elite research institutions. The\
+    \ actual threat timeline is highly uncertain, with credible estimates for cryptographically-relevant quantum computers\
+    \ ranging from 2035 to never. Mandating expensive migrations based on speculative threats diverts resources from addressing\
+    \ present-day security failures—ransomware, social engineering, insider threats—that cause demonstrable harm right now.\n\
+    \nHe advocates instead for incentivized voluntary adoption, technology transfer programs, and regional flexibility. A\
+    \ rigid 2030 mandate risks creating a two-tier global financial system where smaller institutions in the Global South\
+    \ cannot afford compliance, forcing them into dependence on foreign service providers and undermining monetary sovereignty.\
+    \ He calls for quantum-readiness frameworks rather than mandated deployment timelines.\n"
+  title: Professor of Technology Policy and Development Economics
+  years_experience: 22
+- expert_id: expert_03
+  field: Post-Quantum Cryptography Standards
+  institution: National Institute of Standards and Technology (Government Research Agency)
+  name: Dr. Sarah Chen
+  persona: "Dr. Chen has been central to NIST's post-quantum cryptography standardization project since 2016, evaluating algorithms\
+    \ for quantum resistance. She holds a PhD in mathematics focusing on algebraic geometry and has co-authored several papers\
+    \ on lattice-based cryptographic schemes. Her work directly shapes which algorithms governments and industries will adopt\
+    \ globally.\n\nShe maintains relationships with both the academic cryptography community and industry implementers, understanding\
+    \ both cutting-edge research and practical deployment constraints. She has testified before congressional committees on\
+    \ quantum computing threats and regularly presents at industry conferences.\n"
+  perspective: "Dr. Chen supports a 2030 mandate as appropriately urgent given NIST's standardization timeline. With standards\
+    \ finalized in 2024, she argues that six years provides a reasonable window for implementation—historically comparable\
+    \ to previous cryptographic transitions. She emphasizes that the threat model is asymmetric: adversaries can harvest encrypted\
+    \ data now and decrypt it once quantum computers emerge, meaning the vulnerability exists before quantum computers are\
+    \ widely deployed.\n\nShe notes that NIST specifically designed its selected algorithms (CRYSTALS-Kyber, CRYSTALS-Dilithium,\
+    \ FALCON, SPHINCS+) for practical implementation, considering performance on existing hardware. Financial institutions\
+    \ have the resources and technical sophistication to lead adoption, and their early implementation will create ecosystem\
+    \ effects—spurring vendor support, revealing integration challenges, and building expertise that benefits other sectors.\n\
+    \nHowever, she acknowledges the need for regulatory nuance. Mandates should specify outcomes rather than specific algorithms,\
+    \ allowing institutions to adopt NIST-approved or equivalent international standards. She recommends coordinated mandates\
+    \ across major financial centers (US, EU, Singapore, Japan) to prevent regulatory arbitrage while allowing developing\
+    \ economies more time. She views 2030 as a deadline for new systems and critical infrastructure, with extended timelines\
+    \ for legacy system remediation.\n"
+  title: Senior Research Scientist
+  years_experience: 14
+- expert_id: expert_04
+  field: Banking Regulation & Operational Risk Management
+  institution: Global Banking Regulatory Consortium (Industry Association)
+  name: Marcus Brennan
+  persona: "Brennan represents over 300 financial institutions worldwide on regulatory matters, coordinating industry responses\
+    \ to Basel Committee proposals, FATF recommendations, and emerging technology regulations. He spent 15 years as a bank\
+    \ examiner before moving to industry advocacy. His expertise lies in translating between regulatory intent and operational\
+    \ feasibility.\n\nHe has managed industry responses to major regulatory shifts including Dodd-Frank, MiFID II, and GDPR.\
+    \ Known as a skilled negotiator, he works to shape regulations that achieve policy goals without creating unmanageable\
+    \ compliance burdens. He understands the political dynamics of financial regulation across multiple jurisdictions.\n"
+  perspective: "Brennan opposes a hard 2030 mandate as operationally unrealistic and potentially counterproductive. He argues\
+    \ that the financial sector is simultaneously managing multiple major technology transitions: cloud migration, AI integration,\
+    \ real-time payments infrastructure, and digital currency preparation. Adding a mandated cryptographic overhaul creates\
+    \ dangerous resource conflicts and increases the probability of implementation errors that could introduce new vulnerabilities.\n\
+    \nHis industry consultations reveal enormous variation in institutional readiness. While major global banks have begun\
+    \ quantum-readiness assessments, thousands of regional and community banks lack even the expertise to evaluate their cryptographic\
+    \ inventories. The cybersecurity talent shortage means many institutions cannot hire sufficient experts for existing needs,\
+    \ much less for a quantum transition. A 2030 mandate would create a seller's market for limited consulting resources,\
+    \ driving costs to prohibitive levels and incentivizing rushed, substandard implementations.\n\nHe proposes instead a\
+    \ tiered approach based on institutional systemic importance and data sensitivity. Systemically important financial institutions\
+    \ and those handling highly sensitive long-term data (custody banks, pension funds) should face earlier requirements,\
+    \ while smaller institutions receive extended timelines. He advocates for robust industry-government partnerships to develop\
+    \ shared resources, reference architectures, and certification programs before imposing mandates. He warns that premature\
+    \ mandates without adequate preparation infrastructure will result in compliance theater rather than genuine security\
+    \ improvements.\n"
+  title: Managing Director, Infrastructure Risk
+  years_experience: 26
+- expert_id: expert_05
+  field: Quantum Computing & Cryptanalysis
+  institution: Indian Institute of Technology Bombay (Academic - Public Technical University)
+  name: Dr. Priya Sharma
+  persona: "Dr. Sharma conducts research on both quantum algorithm development and cryptanalytic applications of quantum computing.\
+    \ She leads a research group exploring quantum machine learning and has published extensively on the feasibility timelines\
+    \ for cryptographically-relevant quantum computers. She collaborates with both international research labs and Indian\
+    \ government agencies on quantum technology development.\n\nAs a mid-career academic, she brings fresh perspectives informed\
+    \ by recent research while maintaining connection to ground-level technical realities. She has worked with Indian financial\
+    \ sector partners on cryptographic security assessments and understands the specific challenges facing rapidly digitizing\
+    \ economies.\n"
+  perspective: "Dr. Sharma advocates strongly for a 2030 mandate, viewing delay as reckless given the trajectory of quantum\
+    \ computing development. Her research suggests that while large-scale fault-tolerant quantum computers remain challenging,\
+    \ recent progress in error correction and qubit coherence times has been faster than predicted. She notes that intelligence\
+    \ agencies and well-resourced adversaries may achieve cryptanalytic capability before public announcements, meaning the\
+    \ financial sector cannot afford to wait for confirmed threats.\n\nShe emphasizes that India and other emerging economies\
+    \ have particular vulnerability due to rapid digitization creating vast amounts of newly-digitized sensitive data—land\
+    \ records, tax information, financial transactions—without mature security practices. A global mandate creates political\
+    \ cover for developing nations to demand technology transfer, training programs, and implementation support from developed\
+    \ countries and multilateral organizations.\n\nFrom a technical perspective, she argues that current post-quantum algorithms,\
+    \ while not perfect, represent sufficient security improvements over RSA and ECC to justify transition. She supports hybrid\
+    \ approaches that maintain classical cryptography alongside quantum-resistant methods during the transition period. She\
+    \ views 2030 as ambitious but achievable for new deployments, and argues that mandates drive the vendor ecosystem development\
+    \ necessary for cost-effective implementation. Without deadlines, industry inertia will delay action until a crisis forces\
+    \ rushed, chaotic responses.\n"
+  title: Associate Professor of Computer Science
+  years_experience: 11
+- expert_id: expert_06
+  field: Financial Regulation & Technology Law
+  institution: Morrison & Hale LLP (Law Firm)
+  name: Jennifer Kowalski
+  persona: "Kowalski specializes in regulatory compliance for financial institutions, with particular expertise in cross-border\
+    \ data protection, cybersecurity regulations, and fintech licensing. She has guided clients through GDPR implementation,\
+    \ CCPA compliance, and SEC cybersecurity disclosure requirements. She understands both the legal frameworks and the political\
+    \ negotiations that shape financial regulation.\n\nShe regularly publishes on emerging technology regulation and has testified\
+    \ before state legislatures on data security standards. Her practice bridges legal analysis with practical business impact\
+    \ assessment, helping clients navigate the intersection of technological change and regulatory obligation.\n"
+  perspective: "Kowalski supports a mandate in principle but identifies critical legal and procedural prerequisites that make\
+    \ 2030 potentially premature. She argues that effective mandates require clear legal definitions, established compliance\
+    \ frameworks, and defined liability standards—none of which currently exist for quantum-resistant cryptography. Regulators\
+    \ must first answer fundamental questions: What constitutes compliance? Who certifies quantum-resistant systems? What\
+    \ safe harbors exist for good-faith implementation failures? How are cross-border differences reconciled?\n\nShe notes\
+    \ that financial regulation typically follows international coordination processes—Basel Committee, IOSCO, Financial Stability\
+    \ Board—to prevent regulatory arbitrage and ensure global financial system stability. Unilateral or poorly coordinated\
+    \ mandates could fragment the global financial system, forcing institutions to maintain multiple cryptographic standards\
+    \ for different jurisdictions. This complexity increases costs and potentially introduces security vulnerabilities at\
+    \ integration points.\n\nHer recommended approach involves a 2026 deadline for regulatory framework finalization (standards,\
+    \ certification processes, compliance metrics, liability provisions) followed by a 2030 deadline for implementation. This\
+    \ sequencing ensures institutions understand requirements before facing compliance obligations. She also advocates for\
+    \ phased implementation with interim milestones (2027: assessment and planning; 2028: pilot implementations; 2029: critical\
+    \ systems; 2030: full compliance) that allow regulatory adjustment based on observed challenges. Without proper legal\
+    \ infrastructure, a mandate becomes unenforceable or drives superficial compliance.\n"
+  title: Partner, Technology & Financial Services Practice
+  years_experience: 19
+- expert_id: expert_07
+  field: Quantum Computing Systems & Applications
+  institution: Fraunhofer Institute for Applied Information Technology (Applied Research Institute)
+  name: Dr. Klaus Hoffmann
+  persona: "Dr. Hoffmann leads Europe's largest applied quantum computing research program, working with both academic partners\
+    \ and industrial clients including automotive, pharmaceutical, and financial services companies. He has hands-on experience\
+    \ building quantum computing systems and deeply understands both their capabilities and limitations. His institute focuses\
+    \ on translating quantum research into practical applications.\n\nHe maintains a reputation for technical realism, frequently\
+    \ challenging both excessive hype about quantum computing timelines and excessive skepticism about quantum threats. He\
+    \ advises the European Commission on quantum technology policy and serves on scientific advisory boards for several quantum\
+    \ computing startups.\n"
+  perspective: "Dr. Hoffmann takes a contrarian position, arguing that a 2030 mandate is premature given significant uncertainties\
+    \ about both quantum computing timelines and post-quantum cryptography security. His assessment suggests that cryptographically-relevant\
+    \ quantum computers—those capable of breaking 2048-bit RSA—remain at least 15-20 years away, possibly longer given persistent\
+    \ challenges in error correction and scaling. Current quantum computers have fewer than 1,000 stable qubits; breaking\
+    \ RSA requires millions.\n\nMore importantly, he raises concerns about rushing to deploy post-quantum algorithms that\
+    \ have received far less scrutiny than current standards. RSA and ECC have withstood decades of cryptanalytic attack;\
+    \ NIST's selected algorithms have existed for less than a decade. He worries that mandating rapid deployment may lead\
+    \ to discovering critical vulnerabilities only after widespread implementation, potentially creating worse security situations\
+    \ than the quantum threat itself. Recent discoveries of vulnerabilities in earlier PQC candidates validate his caution.\n\
+    \nHe advocates for a \"quantum-ready\" approach rather than mandated deployment: requiring institutions to inventory cryptographic\
+    \ dependencies, develop migration plans, and deploy hybrid systems that can switch algorithms when necessary, but not\
+    \ mandating full transition by arbitrary deadlines. He suggests 2030 as a deadline for readiness and planning, with actual\
+    \ migration triggered by concrete threat assessments rather than calendar dates. This approach maintains flexibility to\
+    \ adopt improved algorithms as cryptanalysis advances while avoiding premature commitment to potentially flawed systems.\n"
+  title: Director of Quantum Research
+  years_experience: 16
+- expert_id: expert_08
+  field: Financial Technology Regulation & Monetary Policy
+  institution: Central Bank of the United Arab Emirates (Central Bank - Regulatory Authority)
+  name: Dr. Fatima Al-Rashid
+  persona: "Dr. Al-Rashid oversees fintech strategy, digital currency initiatives, and cybersecurity policy for one of the\
+    \ Middle East's most technologically advanced financial centers. She previously worked at the Bank for International Settlements\
+    \ and holds a PhD in economics with focus on financial stability and technological change. She has led UAE initiatives\
+    \ in blockchain regulation, digital identity, and AI governance in financial services.\n\nShe represents a jurisdiction\
+    \ that positions itself as a bridge between Global North and South, seeking to attract international financial activity\
+    \ while serving regional development needs. She understands both cutting-edge financial technology and the developmental\
+    \ challenges facing neighboring economies.\n"
+  perspective: "Dr. Al-Rashid supports a 2030 mandate for major financial centers while advocating for differentiated timelines\
+    \ based on jurisdictional capacity and systemic risk profiles. She views quantum-resistant cryptography as part of broader\
+    \ financial system resilience, linking it to digital currency security, cross-border payment infrastructure, and long-term\
+    \ data protection for emerging technologies like tokenized assets and digital securities.\n\nFrom a central banking perspective,\
+    \ she emphasizes that financial institutions' cryptographic vulnerabilities create systemic risks—a successful quantum\
+    \ attack on payment systems or securities settlement could trigger financial instability cascading across interconnected\
+    \ global markets. Central banks cannot wait for threats to materialize before requiring defenses; preventive regulation\
+    \ is essential for financial stability. She notes that the UAE's sovereign wealth funds and pension systems hold assets\
+    \ with 50+ year time horizons, making \"harvest now, decrypt later\" attacks a present concern.\n\nHowever, she advocates\
+    \ for a coordinated approach through multilateral institutions. She proposes that the Financial Stability Board develop\
+    \ a quantum-resistant framework with tiered timelines: Tier 1 (major financial centers and systemically important institutions)\
+    \ by 2030; Tier 2 (emerging markets and regional institutions) by 2033; Tier 3 (frontier markets and specialized institutions)\
+    \ by 2035. This approach maintains global financial system integrity while recognizing capacity constraints. She emphasizes\
+    \ that developed economies should fund technical assistance programs to prevent the quantum transition from exacerbating\
+    \ financial exclusion."
+  title: Deputy Governor for Financial Technology
+  years_experience: 13

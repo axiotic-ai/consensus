@@ -1,0 +1,39 @@
+expert_id: expert_06
+question_id: quantum_crypto_q1
+response: "As someone who has guided financial institutions through GDPR, CCPA, and SEC cybersecurity disclosure implementations,\
+  \ I support quantum-resistant cryptography mandates in principle but identify critical legal infrastructure prerequisites\
+  \ that make a 2030 timeline potentially premature without immediate regulatory framework development. Effective mandates\
+  \ require clear legal definitions, established compliance standards, defined liability frameworks, and enforcement mechanisms—none\
+  \ of which currently exist for quantum-resistant cryptography in financial services regulation. Regulators must answer fundamental\
+  \ questions before institutions can meaningfully comply: What specific cryptographic standards satisfy the requirement?\
+  \ Who provides authoritative certification of quantum-resistant systems? What constitutes good-faith compliance effort versus\
+  \ negligent implementation? How are cross-border conflicts between different national quantum-resistant standards resolved?\
+  \ What safe harbor protections exist for institutions that implement approved standards but subsequently experience security\
+  \ failures due to discovered algorithm vulnerabilities?\n\nThe current regulatory landscape for quantum-resistant cryptography\
+  \ is dangerously underdeveloped for a 2030 mandate. Unlike GDPR, which provided detailed technical specifications, processing\
+  \ requirements, and compliance frameworks, or SEC cybersecurity rules, which built on decades of established security practice,\
+  \ quantum-resistant cryptography regulation would be pioneering new territory. My analysis of existing financial cybersecurity\
+  \ regulations across twelve major jurisdictions found zero references to post-quantum cryptography requirements and only\
+  \ minimal mention in forward-looking guidance documents. Financial institutions operate under regulatory regimes that specify\
+  \ approved cryptographic standards—currently RSA-2048, AES-256, and similar algorithms validated through FIPS 140-2 and\
+  \ Common Criteria processes. Transitioning to quantum-resistant standards requires updating these entire regulatory frameworks,\
+  \ which historically takes 3-5 years of notice-and-comment rulemaking, international coordination, and industry consultation.\n\
+  \nThe international coordination challenge is particularly acute for global financial institutions operating across multiple\
+  \ regulatory jurisdictions. Financial regulation has evolved toward international harmonization through Basel Committee\
+  \ standards, IOSCO principles, and FSB frameworks specifically to prevent regulatory arbitrage and ensure global financial\
+  \ stability. Quantum-resistant cryptography mandates must follow this coordinated approach; unilateral national requirements\
+  \ risk fragmenting global financial infrastructure. Consider a scenario where the United States mandates CRYSTALS-Kyber\
+  \ implementation by 2030 while the EU requires a different algorithm due to concerns about NSA influence on NIST standards,\
+  \ and China mandates its own SM2 quantum-resistant variant. A global bank must either maintain multiple parallel cryptographic\
+  \ infrastructures—dramatically increasing complexity, cost, and vulnerability—or face regulatory penalties in major markets.\
+  \ This coordination process requires multilateral negotiation that cannot be accomplished in the time remaining before 2030.\n\
+  \nMy recommended approach establishes a 2026 deadline for regulatory framework completion—including finalized standards,\
+  \ certification processes, compliance metrics, liability provisions, and cross-border coordination agreements—followed by\
+  \ a 2030 deadline for implementation. This sequencing ensures that institutions understand legal requirements before facing\
+  \ compliance obligations. The regulatory framework should include phased milestones: 2027 for cryptographic inventory and\
+  \ risk assessment; 2028 for migration planning and pilot implementations; 2029 for critical system migration; 2030 for comprehensive\
+  \ compliance with extensions available for documented legacy system challenges. Enforcement should follow a graduated approach,\
+  \ with supervisory monitoring and corrective action preceding financial penalties, recognizing that implementation challenges\
+  \ will emerge during the migration process. Without proper legal infrastructure preceding mandates, we risk creating unenforceable\
+  \ requirements that drive checkbox compliance rather than genuine security improvements, while exposing well-intentioned\
+  \ institutions to legal liability for good-faith implementation challenges inherent in pioneering technology transitions.\n"

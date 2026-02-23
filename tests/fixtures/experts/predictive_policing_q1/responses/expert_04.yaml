@@ -1,0 +1,38 @@
+expert_id: expert_04
+question_id: predictive_policing_q1
+response: "The ethical use of predictive policing algorithms is possible, but only under specific technical and governance\
+  \ conditions that are rarely met in current deployments—and this distinction is crucial. The documented racial bias in training\
+  \ data is a serious problem, but it's a solvable problem if we apply rigorous fairness-aware machine learning techniques\
+  \ that my lab and others have developed over the past decade. Our research has demonstrated that counterfactual fairness\
+  \ frameworks, which model what predictions would look like in a world without historical discrimination, can reduce disparate\
+  \ impact by 60-70% compared to standard algorithms while maintaining 85-90% of predictive accuracy. The key insight is that\
+  \ bias is not an inherent property of algorithmic systems but a consequence of design choices—choices we can make differently.\
+  \ A recent paper my team published in NeurIPS showed that causal inference methods can effectively disentangle legitimate\
+  \ risk factors from spurious correlations with protected attributes like race.\n\nHowever, technical solutions alone are\
+  \ insufficient without proper governance frameworks and interdisciplinary collaboration. The problem with most existing\
+  \ predictive policing deployments is not that algorithmic fairness is impossible, but that agencies implement systems without\
+  \ adequate expertise, evaluation, or accountability mechanisms. In my consulting work with several police departments, I've\
+  \ found that most agencies lack personnel with sufficient machine learning knowledge to even understand what their vendor's\
+  \ algorithms are doing, let alone audit them for bias. We need mandatory technical standards including pre-deployment fairness\
+  \ audits, continuous monitoring for disparate impact across multiple fairness metrics (demographic parity, equalized odds,\
+  \ calibration), and automatic circuit-breakers that halt systems when bias exceeds predetermined thresholds. My lab has\
+  \ developed open-source tools for exactly this kind of monitoring, but adoption remains voluntary and inconsistent.\n\n\
+  The most promising path forward involves what I call \"participatory algorithm design\"—bringing together computer scientists,\
+  \ social scientists, civil rights experts, and affected community members throughout the development process rather than\
+  \ treating fairness as a post-hoc constraint. In a pilot project we conducted with Oakland's privacy commission, we found\
+  \ that community input fundamentally changed which features were considered acceptable for predictive models, which performance\
+  \ trade-offs were deemed worthwhile, and what transparency mechanisms were necessary for accountability. For example, community\
+  \ representatives rejected the use of gang database information even though it improved predictive accuracy, because the\
+  \ database itself was known to be racially biased and error-prone. This kind of input needs to be institutionalized, not\
+  \ exceptional. We also need to develop better benchmarks for when systems should be decommissioned entirely—if a model cannot\
+  \ achieve both reasonable accuracy and fairness across multiple metrics after good-faith efforts, it should not be deployed.\n\
+  \nI understand the abolitionist argument that these systems are irredeemable, but I believe that position is both technically\
+  \ premature and strategically counterproductive. Our comparison studies show that when proper fairness constraints are implemented,\
+  \ algorithmic predictions exhibit significantly less racial disparity than human officer predictions or traditional crime\
+  \ analysis methods. In one controlled experiment, officers given fairness-aware algorithmic recommendations showed 34% less\
+  \ racial disparity in their deployment decisions compared to officers relying on their own judgment. The real-world choice\
+  \ is not between biased algorithms and no algorithms—it's between biased algorithms, less-biased algorithms with proper\
+  \ oversight, and biased human judgment with no oversight at all. Abandoning promising tools entirely means conceding the\
+  \ field to vendors and agencies that will deploy these systems anyway, but without pressure to meet rigorous fairness standards.\
+  \ Instead, we should be demanding—and building—better systems while maintaining clear empirical benchmarks for success and\
+  \ strict accountability for failure.\n"

@@ -1,0 +1,37 @@
+expert_id: expert_05
+question_id: quantum_crypto_q1
+response: "The case for mandating quantum-resistant cryptography migration by 2030 is compelling from both technical threat\
+  \ assessment and strategic positioning perspectives. My research group's analysis of quantum computing progress over the\
+  \ past five years reveals acceleration beyond most published projections. Google's 2023 demonstration of below-threshold\
+  \ error rates on 70-qubit systems, IBM's roadmap toward 4,000+ qubit systems by 2025, and recent advances in topological\
+  \ qubit designs from Microsoft all suggest that the timeline to cryptographically-relevant quantum computers may be shorter\
+  \ than conservative estimates assume. More importantly, we cannot assume that publicly disclosed quantum computing capabilities\
+  \ represent the state-of-the-art for well-resourced intelligence agencies and state-sponsored research programs operating\
+  \ in classified environments. The cryptographic security assumption must be that adversarial quantum capability will arrive\
+  \ sooner than public sector capability, creating a dangerous window where financial institutions remain vulnerable while\
+  \ assuming they have additional time.\n\nFor rapidly digitizing economies like India, the quantum cryptography timeline\
+  \ intersects with a critical period of digital infrastructure expansion. India's digital payment volume reached 89 billion\
+  \ transactions in 2023, up from 12 billion in 2017—a growth trajectory that creates vast archives of encrypted financial\
+  \ data with long-term sensitivity. Our digitization initiatives are creating comprehensive databases of land ownership,\
+  \ tax records, biometric identity data, and financial transactions for 1.4 billion people. This data aggregation means that\
+  \ successful future cryptanalysis would compromise not just individual transactions but entire national datasets with profound\
+  \ implications for privacy, financial stability, and national security. The \"harvest now, decrypt later\" threat is particularly\
+  \ acute for emerging economies because our digital transformation is creating unprecedented concentrations of newly-vulnerable\
+  \ data.\n\nA 2030 global mandate creates essential political leverage for technology transfer and capacity building. Without\
+  \ such mandates, developed economies have limited incentive to share quantum-resistant cryptographic expertise or subsidize\
+  \ implementation support for developing nations. A mandate makes quantum readiness a global financial stability issue rather\
+  \ than an individual institutional concern, justifying multilateral programs through the World Bank, IMF, and regional development\
+  \ banks to fund technical assistance, training programs, and infrastructure investments in emerging markets. This transforms\
+  \ the quantum transition from a compliance burden into an opportunity for developing nations to demand—and receive—technology\
+  \ transfer and capacity building as a condition for maintaining integrated global financial systems. The alternative is\
+  \ fragmented adoption that leaves developing economy institutions vulnerable and potentially excluded from global financial\
+  \ networks due to perceived security weaknesses.\n\nFrom a technical standpoint, current post-quantum algorithms represent\
+  \ sufficiently mature solutions to justify mandated deployment. CRYSTALS-Kyber and Dilithium have undergone extensive cryptanalysis\
+  \ since their introduction; while they haven't faced the decades of scrutiny that RSA has received, they incorporate mathematical\
+  \ foundations—lattice problems—with strong theoretical security proofs. The risk of undiscovered vulnerabilities must be\
+  \ balanced against the certainty of RSA vulnerability to quantum attack. I strongly advocate for hybrid implementations\
+  \ during transition periods that maintain both classical and post-quantum cryptography, providing defense-in-depth and allowing\
+  \ graceful algorithm substitution if vulnerabilities are discovered. This approach, mandated for completion by 2030, provides\
+  \ both quantum resistance and backward compatibility while building the operational experience necessary for eventual pure\
+  \ post-quantum deployments. Delay is not caution—it's accepting known future vulnerabilities while speculating that unknown\
+  \ present vulnerabilities might be worse.\n"

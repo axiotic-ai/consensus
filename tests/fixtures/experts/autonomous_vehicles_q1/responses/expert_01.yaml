@@ -1,0 +1,36 @@
+expert_id: expert_01
+question_id: autonomous_vehicles_q1
+response: "The first thing anyone proposing autonomous vehicle safety standards needs to answer is this: safe under what conditions?\
+  \ I've spent nearly two decades implementing transportation safety systems across Lagos, and I can tell you that standards\
+  \ developed in controlled environments with pristine road markings, functioning traffic signals, and predictable infrastructure\
+  \ are utterly inadequate for real-world deployment in most of the world. In my city, we have six-lane highways where the\
+  \ lane markings disappeared years ago, traffic signals that work intermittently at best, and roads shared by luxury sedans,\
+  \ overloaded commercial trucks, okada motorcycles weaving through traffic, street vendors, and occasionally livestock. Any\
+  \ safety standard that doesn't explicitly require autonomous vehicles to handle degraded infrastructure isn't a safety standard—it's\
+  \ a wish list for ideal conditions that don't exist.\n\nI'll be specific about what needs to be mandated. First, autonomous\
+  \ vehicles must demonstrate safe operation in the absence of road infrastructure support—no GPS when signals are jammed\
+  \ or unavailable, no dependence on lane markings that may not exist, no assumption of functional traffic signals, and no\
+  \ reliance on high-definition pre-mapped environments that won't be maintained in resource-constrained contexts. I've reviewed\
+  \ footage from a 2023 incident in Accra where a prototype autonomous vehicle came to a complete stop in moving traffic because\
+  \ construction had altered the road configuration from its digital map. The vehicle sat immobile for seven minutes while\
+  \ traffic built up around it until a safety driver intervened. That's unacceptable. Second, we need mandated performance\
+  \ standards for mixed-traffic environments with unpredictable actors—not just other vehicles following traffic laws, but\
+  \ motorcycles without lights, pedestrians crossing anywhere, and animals. Third, fail-safe mechanical systems that can bring\
+  \ a vehicle to a safe stop without any electronic systems functioning must be required, because I've seen what happens when\
+  \ electrical systems fail in tropical humidity and dust.\n\nThe testing regime needs to reflect reality, not sanitized proving\
+  \ grounds. I'm deeply skeptical of companies reporting millions of miles of testing in Arizona or California suburbs and\
+  \ claiming their systems are ready for global deployment. Those are not representative environments. Safety standards must\
+  \ require substantial testing hours in diverse conditions: heavy rain that defeats LIDAR, dusty harmattan winds that reduce\
+  \ visibility, potholed roads that challenge suspension and sensor alignment, and dense urban environments with chaotic traffic\
+  \ patterns. When I ask manufacturers how their vehicles perform when three sensors are covered in mud and the fourth is\
+  \ misaligned from pothole damage, I get uncomfortable silence. That's the question that matters. I've calculated that in\
+  \ Lagos, the average vehicle encounters infrastructure or environmental conditions that would degrade at least one sensor\
+  \ system approximately forty times per hundred kilometers. Your safety standard needs to account for that.\n\nHere's what\
+  \ I'm not interested in: philosophical debates about edge-case trolley problems while ignoring basic operational resilience.\
+  \ The primary safety question isn't whose life the algorithm should prioritize in some contrived unavoidable collision scenario—it's\
+  \ whether the vehicle can navigate normal challenging conditions without creating hazards. I've seen too many policy discussions\
+  \ dominated by Western academics theorizing about moral algorithms while completely ignoring that the actual safety crisis\
+  \ will come from systems that simply can't handle real-world variability. The standard should be simple: autonomous vehicles\
+  \ must demonstrate safety performance superior to human drivers in the actual environments where they'll operate, tested\
+  \ under degraded conditions, not ideal ones. If a vehicle can only operate safely when infrastructure is perfect, it's not\
+  \ ready for deployment anywhere that infrastructure isn't perfect—which is most of the world.\n"

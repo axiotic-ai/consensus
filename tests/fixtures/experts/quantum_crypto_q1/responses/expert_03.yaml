@@ -1,0 +1,35 @@
+expert_id: expert_03
+question_id: quantum_crypto_q1
+response: "As someone who has spent eight years evaluating cryptographic algorithms for quantum resistance, I can state unequivocally\
+  \ that a 2030 mandate for financial institutions represents appropriately urgent action given both the threat timeline and\
+  \ the standardization status. NIST finalized the first set of post-quantum cryptographic standards in 2024 after rigorous\
+  \ evaluation involving 82 submissions from cryptographers worldwide, three rounds of public comment, and extensive security\
+  \ analysis. The selected algorithms—CRYSTALS-Kyber for key establishment, CRYSTALS-Dilithium and FALCON for digital signatures,\
+  \ and SPHINCS+ as a stateless signature backup—were specifically chosen for practical implementability on current hardware.\
+  \ With standards now available, a six-year implementation window is historically consistent with major cryptographic transitions;\
+  \ the SHA-1 to SHA-2 migration took financial institutions approximately seven years, and the quantum transition involves\
+  \ comparable scope with substantially higher stakes.\n\nThe threat model justifying urgency is frequently misunderstood\
+  \ by those focusing solely on when large-scale quantum computers will be publicly demonstrated. The relevant threat is adversarial\
+  \ harvesting of encrypted data for future decryption—a capability requiring only storage infrastructure available today,\
+  \ not quantum computers. Financial institutions transmit and store extraordinarily long-lived sensitive data: mortgage documents\
+  \ with 30-year terms, pension records spanning 50+ years, merger negotiations with decades of competitive implications,\
+  \ and proprietary trading algorithms representing billions in development investment. Any of this data transmitted or stored\
+  \ using current RSA or ECC encryption is vulnerable to harvest-and-decrypt attacks. The security lifetime of encrypted data\
+  \ must exceed the confidentiality requirement lifetime, meaning institutions must transition to quantum-resistant cryptography\
+  \ before quantum computers become available, not after.\n\nThe algorithms NIST selected were designed explicitly to address\
+  \ implementation concerns raised by industry stakeholders, including financial institutions. CRYSTALS-Kyber key establishment\
+  \ operations complete in microseconds on standard server hardware, with minimal bandwidth overhead compared to current ECDH\
+  \ implementations. CRYSTALS-Dilithium signatures are larger than ECDSA but remain practical for most applications; our testing\
+  \ showed less than 8% bandwidth increase for typical financial messaging protocols. Performance is not a barrier to adoption.\
+  \ The real challenges are organizational—cryptographic inventory assessment, vendor coordination, testing infrastructure,\
+  \ and workforce training—all of which require substantial lead time regardless of when mandates are imposed. Starting the\
+  \ clock now with a 2030 deadline creates the urgency necessary to prioritize these efforts.\n\nI support coordinated international\
+  \ mandates across major financial centers to prevent regulatory arbitrage while allowing developing economies extended timelines\
+  \ reflecting their capacity constraints. The United States, European Union, United Kingdom, Japan, and Singapore should\
+  \ implement aligned 2030 requirements for systemically important financial institutions and critical infrastructure, with\
+  \ 2032-2033 timelines for smaller institutions and 2035 timelines for developing markets. This tiered approach maintains\
+  \ global financial system integrity while recognizing resource disparities. Regulatory coordination should specify outcome-based\
+  \ requirements—resistance to quantum cryptanalysis using algorithms evaluated by NIST or equivalent national standards bodies—rather\
+  \ than mandating specific implementations, preserving flexibility for improved algorithms as cryptanalysis advances. The\
+  \ alternative to coordinated mandates is fragmented voluntary adoption that leaves systemic vulnerabilities, creates interoperability\
+  \ nightmares, and ultimately forces rushed crisis responses when quantum threats materialize.\n"

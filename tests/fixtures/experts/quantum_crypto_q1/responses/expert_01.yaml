@@ -1,0 +1,33 @@
+expert_id: expert_01
+question_id: quantum_crypto_q1
+response: "A 2030 mandate for quantum-resistant cryptography migration is not just advisable—it's the minimum viable timeline\
+  \ to address an immediate strategic threat to financial system integrity. At Mitsubishi UFJ, our comprehensive cryptographic\
+  \ audit identified 8,247 distinct systems requiring migration, including mortgage servicing platforms managing 30-year contracts\
+  \ and pension administration systems with obligation horizons extending to 2075. The \"harvest now, decrypt later\" threat\
+  \ is not speculative for these systems; it is a present operational risk. Adversaries with sufficient storage capacity can\
+  \ capture encrypted traffic today and retain it for decryption once quantum computing capabilities mature, potentially exposing\
+  \ customer data, proprietary trading algorithms, and strategic financial positions decades into the future. For institutions\
+  \ managing multi-generational financial relationships, this represents an unacceptable vulnerability.\n\nHowever, supporting\
+  \ a mandate requires acknowledging the staggering operational complexity involved. Our preliminary migration roadmap estimates\
+  \ 47,000 person-hours of cryptographic engineering work, $380 million in direct costs, and coordination across 73 regulatory\
+  \ jurisdictions with potentially conflicting requirements. We've identified critical dependencies including hardware security\
+  \ modules with 15-year replacement cycles, SWIFT messaging infrastructure requiring coordinated international updates, and\
+  \ legacy mainframe systems running COBOL code where the original developers retired decades ago. A successful mandate cannot\
+  \ simply decree \"adopt post-quantum cryptography by 2030\"—it must provide detailed technical guidance, certification frameworks,\
+  \ and regulatory flexibility for genuinely intractable legacy systems. The regulatory approach must recognize that perfect\
+  \ security is unattainable; the goal is risk-appropriate cryptographic protection prioritized by data sensitivity and exposure\
+  \ duration.\n\nI advocate strongly for a phased approach with clear regulatory milestones: by 2027, all new systems and\
+  \ major upgrades must implement hybrid classical-quantum cryptographic schemes; by 2028, all customer-facing systems handling\
+  \ long-lived data must complete migration; by 2030, all critical financial infrastructure must achieve full quantum resistance,\
+  \ with documented risk-acceptance frameworks for legacy systems scheduled for decommissioning. This sequencing allows institutions\
+  \ to gain operational experience with post-quantum algorithms in lower-risk environments before migrating core systems.\
+  \ Our pilot implementation of CRYSTALS-Kyber for secure messaging revealed performance bottlenecks requiring hardware upgrades\
+  \ and integration challenges with existing PKI infrastructure that would have created severe problems if discovered during\
+  \ emergency migration of critical systems.\n\nThe mandate must be internationally coordinated through Basel Committee and\
+  \ IOSCO frameworks to prevent regulatory fragmentation. Financial institutions operate globally; conflicting national requirements\
+  \ for cryptographic standards would force impossible choices and create security vulnerabilities at jurisdictional boundaries.\
+  \ The alternative to coordinated mandates is not market-driven optimization—it's indefinite postponement driven by competitive\
+  \ pressure to minimize costs. Without regulatory requirements, institutions will rationally delay expensive migrations until\
+  \ quantum threats are imminent, at which point coordinated transition becomes impossible and crisis-driven responses create\
+  \ systemic vulnerabilities. The financial sector's experience with Y2K demonstrated that industry will rise to meet clear\
+  \ deadlines when provided adequate preparation time and regulatory certainty.\n"

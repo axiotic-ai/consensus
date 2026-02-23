@@ -1,0 +1,37 @@
+expert_id: expert_02
+question_id: autonomous_vehicles_q1
+response: "The fundamental challenge in establishing safety standards for autonomous vehicles is that we're not simply setting\
+  \ technical specifications—we're encoding moral decisions into systems that will make life-and-death choices at scale. This\
+  \ requires us to confront questions that our current regulatory frameworks systematically avoid: What ethical framework\
+  \ should govern algorithmic decision-making in unavoidable collision scenarios? Who has the legitimate authority to make\
+  \ such determinations? And how do we ensure that the moral trade-offs embedded in these systems reflect democratic values\
+  \ rather than the preferences of engineers and corporate boards? I've spent the better part of two decades working on the\
+  \ applied ethics of autonomous systems, and I can say with confidence that our current approach—treating these as purely\
+  \ technical safety questions—is philosophically and practically inadequate.\n\nLet me be concrete about what moral transparency\
+  \ must mean in safety standards. Every autonomous vehicle manufacturer should be required to publicly document the ethical\
+  \ framework governing their collision-avoidance algorithms, including how the system weighs passenger safety against pedestrian\
+  \ safety, how it prioritizes among multiple potential collision victims, and whether it applies utilitarian calculus (minimizing\
+  \ total harm) or deontological principles (respecting inviolable rights). These aren't hypothetical concerns. A 2022 study\
+  \ I co-authored analyzing patent filings from major manufacturers revealed at least four distinct and incompatible ethical\
+  \ frameworks embedded in their decision algorithms, none of which had been subjected to public deliberation. One manufacturer's\
+  \ system prioritized occupant safety absolutely; another implemented a utilitarian harm-minimization approach; a third used\
+  \ a rule-based system that categorically prohibited certain actions regardless of consequences. Consumers purchasing these\
+  \ vehicles have no idea what moral framework governs the machine making decisions on their behalf. That's ethically indefensible.\n\
+  \nThe safety standard I would propose requires what I call \"ethical transparency and democratic input.\" First, manufacturers\
+  \ must publicly disclose the moral principles embedded in their decision algorithms in accessible language, not buried in\
+  \ technical documentation. Second, these frameworks must be subjected to public comment and review processes similar to\
+  \ environmental impact statements, allowing citizens to understand and debate the moral trade-offs being made. Third, there\
+  \ should be regulatory approval of ethical frameworks, with authority to reject approaches that violate broadly shared moral\
+  \ intuitions or constitutional principles—for instance, algorithms that discriminate based on protected characteristics\
+  \ or that treat human life as having differential worth. I'm not suggesting we can achieve perfect moral consensus, but\
+  \ we can ensure that the ethical decisions are made deliberately and democratically rather than by default.\n\nI anticipate\
+  \ the objection that this approach is impractical—that split-second algorithmic decisions are too fast and too complex for\
+  \ explicit ethical frameworks, and that demanding philosophical coherence will paralyze deployment. But this gets the problem\
+  \ backwards. The fact that these systems make decisions faster than human deliberation is precisely why we must be more\
+  \ rigorous, not less, about the moral principles governing them. When a human driver makes an instinctive decision in an\
+  \ emergency, we evaluate it afterward against standards of reasonableness and negligence. Autonomous systems are making\
+  \ these \"instinctive\" decisions based on code written months or years earlier—code that reflects someone's ethical choices,\
+  \ whether acknowledged or not. The question isn't whether we'll have ethics in these systems; it's whether those ethics\
+  \ will be examined or hidden. Safety standards that ignore this philosophical dimension aren't merely incomplete—they're\
+  \ abdicating our responsibility to govern technology according to our values. A vehicle that never crashes but operates\
+  \ according to morally repugnant principles is not, in the deepest sense, safe.\n"
