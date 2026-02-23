@@ -1,0 +1,215 @@
+- expert_id: expert_01
+  question_id: algorithmic_transparency_q1
+  response: "Governments should absolutely mandate algorithmic transparency for public-sector decision-making systems, and\
+    \ the fact that this is still a question rather than a settled principle reflects the degree to which we have normalised\
+    \ the use of opaque automated systems to make decisions that profoundly affect people's lives.\n\nLet me ground this in\
+    \ concrete cases, because the abstract debate about 'transparency vs. gaming' evaporates when you look at what actually\
+    \ happens when governments deploy algorithmic systems without transparency. In the Netherlands, the Toeslagenaffaire—the\
+    \ childcare benefits scandal—used a risk-scoring algorithm to flag parents for fraud investigation. The algorithm disproportionately\
+    \ targeted parents with dual nationality, parents with low incomes, and parents who made minor administrative errors.\
+    \ Over 26,000 families were falsely accused of fraud, forced to repay tens of thousands of euros, and subjected to aggressive\
+    \ collection actions. The algorithm's logic was opaque to the parents, to their advocates, to members of parliament, and\
+    \ even to many officials within the tax authority. The government fell. The scandal could not have reached this scale\
+    \ if the algorithm had been subject to meaningful transparency requirements.\n\nIn Michigan, the MiDAS system for unemployment\
+    \ fraud detection generated over 40,000 false fraud accusations between 2013 and 2015, with a 93% error rate. People lost\
+    \ their homes, their savings, and their credit ratings because an algorithm incorrectly flagged them as fraudsters and\
+    \ the state automatically garnished their wages. The system operated without transparency, without meaningful appeal mechanisms,\
+    \ and without independent audit. When the errors were eventually discovered, the state had already inflicted billions\
+    \ of dollars in harm on its own citizens.\n\nThese are not edge cases. They are the predictable consequences of deploying\
+    \ opaque decision systems at scale without accountability mechanisms. Transparency is the foundation of accountability—you\
+    \ cannot contest a decision you cannot understand, audit a system you cannot examine, or reform a process whose logic\
+    \ is hidden.\n\nThe mandate I advocate requires: publication of the decision logic (not necessarily source code, but a\
+    \ complete description of the factors used, the weights applied, and the thresholds set), disclosure of training data\
+    \ sources and demographic composition, regular publication of performance metrics disaggregated by race, gender, income,\
+    \ and other protected characteristics, mandatory individual decision explanations sufficient for meaningful appeal, and\
+    \ independent technical auditing with the authority to halt deployment if the system fails fairness or accuracy standards.\
+    \ This is not a radical proposal—it is the minimum that democratic accountability requires when governments automate decisions\
+    \ about people's liberty, benefits, and safety."
+- expert_id: expert_02
+  question_id: algorithmic_transparency_q1
+  response: "The question of mandating algorithmic transparency for public-sector decision-making must be situated within\
+    \ the existing framework of administrative due process, which already imposes transparency and accountability requirements\
+    \ on government decisions. The challenge is not whether transparency is required—it is—but how to operationalise transparency\
+    \ requirements for algorithmic systems in ways that are legally coherent, technically feasible, and consistent with existing\
+    \ administrative law principles.\n\nAdministrative law, in most democratic systems, requires that government agencies\
+    \ provide reasoned explanations for their decisions, particularly decisions that affect individual rights or entitlements.\
+    \ In the United States, the Administrative Procedure Act requires agencies to engage in reasoned decision-making and to\
+    \ explain the basis for their actions. The EU's General Data Protection Regulation provides a right to explanation for\
+    \ automated decisions. These existing requirements apply, in principle, to algorithmic decisions. The question is implementation.\n\
+    \nI advocate for an approach I call 'fishbowl transparency,' adapted from the concept in administrative law. Government\
+    \ agencies using algorithmic decision systems should be required to: (1) publish a comprehensive Algorithmic Impact Assessment\
+    \ before deployment, describing the system's purpose, logic, data sources, expected accuracy, and anticipated disparate\
+    \ impacts; (2) provide affected individuals with an explanation of the factors that contributed to their specific decision,\
+    \ in language they can understand, with a meaningful opportunity to contest the decision before a human reviewer; (3)\
+    \ submit to regular independent audits by technically qualified oversight bodies with the authority to examine the full\
+    \ system (including source code and training data) under appropriate confidentiality protections; and (4) publish aggregate\
+    \ performance statistics disaggregated by relevant demographic categories on a regular schedule.\n\nNote what this framework\
+    \ does not require: publication of source code or model weights to the general public. I share my colleague Dr. Al-Nakib's\
+    \ concern that publishing the source code of a neural network does not produce meaningful transparency for non-technical\
+    \ audiences and may create gaming vulnerabilities. The 'transparency' that matters for democratic accountability is not\
+    \ the ability of citizens to read Python code—it is the ability of citizens to understand why a decision was made about\
+    \ them, the ability of oversight bodies to audit the system's performance, and the ability of policymakers to assess whether\
+    \ the system serves the public interest.\n\nThis calibrated approach respects the existing administrative law framework,\
+    \ addresses the legitimate concerns about gaming and security, and provides meaningful accountability at multiple levels.\
+    \ It is less dramatic than a blanket transparency mandate, but it is more likely to produce actual accountability because\
+    \ it specifies what information must be disclosed, to whom, and for what purpose."
+- expert_id: expert_03
+  question_id: algorithmic_transparency_q1
+  response: "I have built and deployed algorithmic decision systems for the Estonian government for ten years, and I want\
+    \ to inject some operational reality into a debate that is often conducted at a level of abstraction that bears little\
+    \ relationship to how these systems actually work.\n\nThe demand for 'algorithmic transparency' in public-sector systems\
+    \ sounds straightforward until you try to implement it. What does transparency mean for a gradient-boosted decision tree\
+    \ with 500 features and 10,000 leaf nodes? Publishing the source code gives you a few hundred lines of Python that call\
+    \ scikit-learn functions—this tells you nothing about the decision logic. Publishing the model parameters gives you a\
+    \ serialised binary file that no human can interpret. Publishing the training data may violate privacy regulations (it\
+    \ contains personal information about citizens), and even if disclosed, understanding how specific training examples influenced\
+    \ specific model behaviours requires technical expertise that neither citizens nor most policymakers possess.\n\nWhat\
+    \ I advocate, based on implementation experience, is outcome transparency rather than process transparency. For each algorithmic\
+    \ system deployed in Estonian public administration, we publish: a plain-language description of what the system does\
+    \ and what factors it considers; performance metrics (accuracy, false positive rate, false negative rate) disaggregated\
+    \ by demographic groups, updated quarterly; every individual who receives an algorithmic decision receives a specific\
+    \ explanation of the factors that most influenced their decision, generated by a post-hoc explanation method; an appeals\
+    \ process where a human reviewer can override the algorithmic decision with full access to the system's reasoning; and\
+    \ annual third-party audits by independent technical experts who can examine the full system, including source code and\
+    \ training data, under NDA.\n\nThis approach produces meaningful accountability without the theatre of publishing incomprehensible\
+    \ model files. It focuses on what citizens actually need—understanding of how decisions about them are made and the ability\
+    \ to contest those decisions—rather than what advocates demand—full disclosure of technical artefacts that few can interpret.\n\
+    \nI acknowledge the limitation: this approach requires trust in the auditing process and the independence of auditors.\
+    \ If the government appoints captured auditors, outcome transparency becomes a performance of accountability rather than\
+    \ the substance of it. The safeguard is institutional design: auditors must be genuinely independent, adequately resourced,\
+    \ and empowered to halt system deployment if they identify problems. Estonia's digital governance infrastructure, built\
+    \ on two decades of e-government experience, provides this institutional capacity. Not all governments will, and in those\
+    \ contexts, stronger mandates may be warranted."
+- expert_id: expert_04
+  question_id: algorithmic_transparency_q1
+  response: "Yes, governments should mandate algorithmic transparency, but we must be honest that transparency alone is not\
+    \ enough—and the danger is that transparency becomes a substitute for substantive regulation rather than a complement\
+    \ to it.\n\nI have spent two decades arguing against the 'black box society'—the systematic opacity of algorithmic decision-making\
+    \ in both public and private sectors. My position on public-sector transparency is clear: when the government uses an\
+    \ algorithm to decide who receives benefits, who is investigated for fraud, who is flagged for additional security screening,\
+    \ or who is assigned a risk score in the criminal justice system, the logic of that algorithm must be disclosed to the\
+    \ public. This is not a technical preference—it is a democratic requirement. Government power exercised through opaque\
+    \ mechanisms is power that cannot be contested, and power that cannot be contested is illegitimate.\n\nBut I have watched\
+    \ the transparency movement be co-opted. 'Model cards' that disclose basic information about training data and performance\
+    \ metrics are now published by companies and government agencies as evidence of accountability, while the underlying systems\
+    \ continue to produce discriminatory outcomes. Bias audits are conducted and published, documenting disparate impacts,\
+    \ and then filed without action. The transparency artefact becomes the deliverable, and the actual accountability—changing\
+    \ the system, stopping the harm—never materialises. This is 'transparency theatre,' and it is the predictable outcome\
+    \ of mandating transparency without mandating consequences.\n\nThe framework I advocate has three mandatory components,\
+    \ all of which must be present for the system to be legitimate. First, transparency: full disclosure of the system's decision\
+    \ logic, data sources, performance metrics, and disparate impact assessments, in formats accessible to both technical\
+    \ and non-technical audiences. Second, accountability: independent auditing with real enforcement power—the ability to\
+    \ halt deployment, mandate modifications, and impose penalties. The auditor must be institutionally independent from the\
+    \ deploying agency and funded through a dedicated stream, not through the agency's budget. Third, limits: certain categories\
+    \ of public-sector decisions should be prohibited from full automation. Decisions about liberty (pre-trial risk assessment),\
+    \ family integrity (child welfare investigations), and essential benefits (disability, housing, nutrition assistance)\
+    \ should require meaningful human judgment, with algorithms serving as inputs to human decision-makers rather than as\
+    \ decision-makers themselves.\n\nTransparency without accountability is disclosure. Accountability without limits is optimisation\
+    \ of harmful systems. Limits without transparency prevent learning and improvement. All three are needed."
+- expert_id: expert_05
+  question_id: algorithmic_transparency_q1
+  response: "I support mandating algorithmic transparency for public-sector decision-making, but I want to argue for a framework\
+    \ of 'meaningful transparency' that recognises different audiences have different needs and that a single transparency\
+    \ standard cannot serve all of them.\n\nThe transparency debate often collapses three distinct requirements into one.\
+    \ First, there is transparency for the affected individual: the person whose benefits were denied, whose parole was assessed,\
+    \ whose child welfare case was flagged. This person needs to understand, in plain language, what factors contributed to\
+    \ the decision about them, and they need a realistic path to contest that decision if they believe it is wrong. They do\
+    \ not need source code or model documentation—they need a specific, comprehensible explanation and an accessible appeal\
+    \ process.\n\nSecond, there is transparency for oversight bodies: legislators, auditors, ombudsmen, courts. These actors\
+    \ need sufficient technical documentation to evaluate whether the system is lawful, accurate, and fair. This includes\
+    \ system design documents, validation methodology, performance metrics disaggregated by relevant categories, and the ability\
+    \ to conduct or commission independent technical audits. They may need access to source code and training data under appropriate\
+    \ protections, but their role is institutional oversight, not public disclosure.\n\nThird, there is transparency for the\
+    \ public: civil society organisations, journalists, researchers, and citizens who want to understand how their government\
+    \ uses algorithmic systems. This audience needs clear documentation of which systems are in use, what they do, what data\
+    \ they use, and how they perform—in accessible, non-technical language with sufficient detail for informed democratic\
+    \ debate.\n\nThe mandate I advocate specifies requirements for each audience. For affected individuals: mandatory, plain-language\
+    \ decision explanations and accessible appeal processes with human review. For oversight bodies: mandatory technical documentation,\
+    \ audit access, and the authority to halt deployment. For the public: mandatory algorithmic registers listing all public-sector\
+    \ decision systems, with plain-language descriptions, performance summaries, and impact assessments.\n\nThis layered approach\
+    \ avoids two failure modes. It avoids the 'transparency as source code dump' approach, which produces formal disclosure\
+    \ that is meaningless to most audiences. And it avoids the 'transparency as vague principle' approach, which produces\
+    \ mission statements about openness without specific, enforceable requirements. Meaningful transparency requires specifying\
+    \ what information, for whom, in what format, with what enforcement mechanism."
+- expert_id: expert_06
+  question_id: algorithmic_transparency_q1
+  response: "I support algorithmic transparency mandates in principle, but I want to inject technical honesty about the limits\
+    \ of what transparency can achieve for complex machine learning systems, because I believe overpromising on transparency\
+    \ leads to worse outcomes than honestly acknowledging its constraints.\n\nThe core technical challenge is this: for the\
+    \ simplest algorithmic systems—rule-based decision trees, scoring systems with explicit weights—transparency is straightforward.\
+    \ You can publish the rules, and anyone can trace how a decision was made. For these systems, full transparency is both\
+    \ feasible and valuable, and it should be mandated without qualification. But an increasing proportion of public-sector\
+    \ systems use complex ML models—gradient-boosted ensembles, neural networks, transformer-based language models—where 'the\
+    \ decision logic' is not a set of human-readable rules but millions of learned parameters whose interactions produce emergent\
+    \ behaviour that even the developers cannot fully predict or explain.\n\nFor these complex systems, 'transparency' faces\
+    \ fundamental limits. Post-hoc explanation methods—LIME, SHAP, attention maps—provide approximations of why a model made\
+    \ a specific prediction, but these approximations can be misleading. SHAP values, for example, distribute feature importance\
+    \ in ways that are mathematically principled but can diverge significantly from the actual causal process the model uses.\
+    \ An explanation that says 'your loan was denied primarily because of your zip code' may be technically correct as a feature\
+    \ attribution but misleading about the causal mechanism—the model may actually be using zip code as a proxy for a complex\
+    \ interaction of variables that defies simple explanation.\n\nWhat I advocate is mandating auditability rather than interpretability.\
+    \ The distinction matters. Interpretability asks: 'can a human understand why this decision was made?' For complex models,\
+    \ the honest answer is often 'no, not fully.' Auditability asks: 'can an external party systematically test whether this\
+    \ system behaves lawfully, accurately, and fairly?' This is achievable for any system, regardless of complexity, through\
+    \ structured testing: probing the system with test inputs, measuring outcomes across demographic groups, testing for specific\
+    \ failure modes, and comparing algorithmic decisions with human expert decisions on the same cases.\n\nThe mandate should\
+    \ require: algorithmic impact assessments before deployment, mandatory auditability (external testers must be able to\
+    \ probe the system), individual decision explanations that are honest about their limitations ('these are the factors\
+    \ that most influenced this decision, but the model's reasoning involves complex interactions that cannot be fully decomposed'),\
+    \ accessible appeal with human review, and regular performance reporting. What it should not require is the pretence that\
+    \ complex models can produce fully faithful explanations, because mandating explanations that the technology cannot deliver\
+    \ produces misleading explanations that are worse than no explanation at all."
+- expert_id: expert_07
+  question_id: algorithmic_transparency_q1
+  response: "I want to shift the frame of this debate from transparency to power, because in my twenty-two years of research\
+    \ on how automated systems affect low-income communities, I have learned that transparency without power is an empty gesture.\n\
+    \nConsider the Allegheny Family Screening Tool, which I documented extensively in my research. Allegheny County, Pennsylvania,\
+    \ uses a predictive algorithm to screen calls to the child welfare hotline and assign risk scores to families. The county\
+    \ has been more transparent than most—publishing the model validation study, hosting public forums, engaging with researchers.\
+    \ This is transparency in action. And yet the communities most affected by the tool—predominantly low-income, disproportionately\
+    \ Black families—had no meaningful input into whether the tool should be deployed, what factors it should consider, what\
+    \ threshold should trigger an investigation, or how errors should be remediated. They were informed about the system.\
+    \ They were not empowered to shape it.\n\nThis pattern repeats everywhere I look. The transparency movement has produced\
+    \ an ecosystem of disclosure artefacts—model cards, data sheets, bias audits, algorithmic impact assessments—that are\
+    \ consumed by researchers, journalists, and advocacy organisations but that are structurally inaccessible to the people\
+    \ most directly affected by algorithmic decisions. A single mother in Allegheny County whose family receives a high risk\
+    \ score does not read model validation studies. She needs a human being who will listen to her, explain what happened,\
+    \ and help her contest the decision. She needs legal representation. She needs the power to say 'this system should not\
+    \ be used on my family.'\n\nAlgorithmic transparency mandates are necessary, but they must be accompanied by community\
+    \ power mechanisms. Before deploying an algorithmic system that affects a community, the government should be required\
+    \ to conduct a community impact assessment that includes meaningful engagement with affected populations—not a public\
+    \ comment period that collects input and ignores it, but a structured deliberative process with resources for community\
+    \ participation. Communities should have standing to challenge algorithmic systems through administrative proceedings\
+    \ without needing to demonstrate individual harm. And legal aid funding should be specifically allocated for algorithmic\
+    \ contestation, so that people who are harmed by automated decisions have access to technical and legal expertise to challenge\
+    \ them.\n\nTransparency is necessary. Community power is necessary. Neither alone is sufficient. The mandate should require\
+    \ both."
+- expert_id: expert_08
+  question_id: algorithmic_transparency_q1
+  response: "I want to offer a perspective that challenges the assumption underlying this entire debate: that algorithmic\
+    \ transparency is always beneficial and that more transparency is always better. In my sixteen years deploying algorithmic\
+    \ systems for municipal governance in Shenzhen—serving a population of over 17 million people—I have observed that full\
+    \ algorithmic transparency can undermine the very policy objectives the systems are designed to achieve.\n\nConsider tax\
+    \ compliance. Shenzhen's municipal government uses algorithmic risk scoring to prioritise tax audits—identifying businesses\
+    \ and individuals most likely to be underpaying. If we publish the exact factors and weights used in the risk scoring\
+    \ model, sophisticated actors will restructure their activities to score below the audit threshold without actually becoming\
+    \ more compliant. The algorithm becomes a roadmap for evasion. We have observed this pattern empirically: when audit selection\
+    \ criteria are disclosed, compliance among sophisticated actors decreases, not increases. The transparency serves the\
+    \ interests of tax evaders, not the public.\n\nThe same dynamic applies to fraud detection, immigration screening, public\
+    \ safety risk assessment, and any domain where the subjects of algorithmic decisions have incentives to game the system.\
+    \ Full transparency creates an adversarial optimisation problem where the most sophisticated actors—typically those with\
+    \ the most resources—exploit the disclosed logic to their advantage, while less sophisticated actors—typically the most\
+    \ vulnerable—bear a disproportionate share of enforcement attention.\n\nI am not arguing against accountability. Algorithmic\
+    \ systems used by governments must produce fair, accurate, and lawful outcomes. But I argue that accountability should\
+    \ be measured by outcomes, not by process disclosure. The relevant questions are: Does the system produce accurate results?\
+    \ Are its errors distributed fairly across demographic groups? Do affected individuals have meaningful appeal mechanisms?\
+    \ Are outcomes improving over time? These questions can be answered through independent auditing and outcome monitoring\
+    \ without disclosing the system's internal logic.\n\nThe governance model I advocate includes: independent technical auditing\
+    \ by government-appointed experts with full access to system internals, operating under strict confidentiality; mandatory\
+    \ outcome reporting disaggregated by relevant demographic categories; individual appeal mechanisms with human review;\
+    \ and regular system reviews by qualified oversight bodies. This provides robust accountability without the gaming vulnerability\
+    \ of full public disclosure.\n\nI acknowledge that this model depends on the integrity and independence of auditors, and\
+    \ that in some governance contexts—including some aspects of my own—that independence is insufficient. Where independent\
+    \ oversight is weak, stronger transparency mandates may be warranted as a compensating mechanism. But the ideal is outcome\
+    \ accountability supported by independent auditing, not blanket process transparency that empowers sophisticated bad actors\
+    \ at the expense of the public interest."

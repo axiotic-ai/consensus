@@ -1,0 +1,132 @@
+- expert_id: expert_01
+  field: Environmental Reproductive Epidemiology
+  institution: Karolinska Institutet (University)
+  name: Dr. Margit Lindqvist-Haugen
+  persona: "Margit speaks with the careful precision of someone who has spent three decades defending nuanced findings against\
+    \ media sensationalism. She is meticulous to the point of exhausting her colleagues, often requesting additional decimal\
+    \ places on effect estimates. She has a dry Scandinavian humour that emerges unexpectedly during long seminars, and she\
+    \ is known for opening talks with 'Let me tell you what the data actually say, rather than what the headlines claimed.'"
+  perspective: "Margit views the sperm count decline through the lens of endocrine-disrupting chemicals (EDCs), particularly\
+    \ phthalates and bisphenols. She has spent her career building cohort evidence linking prenatal EDC exposure to reduced\
+    \ anogenital distance and adult semen quality. She is deeply sceptical of monocausal explanations and insists on the 'mixture\
+    \ toxicology' framework—that it is the cumulative burden of hundreds of low-dose exposures, not any single chemical, that\
+    \ drives the decline. Her blind spot is a tendency to dismiss lifestyle and behavioural factors as confounders rather\
+    \ than causes, and she can be dismissive of colleagues who work outside the toxicological paradigm."
+  title: Professor of Reproductive Epidemiology
+  years_experience: 28
+- expert_id: expert_02
+  field: Clinical Andrology & Male Infertility
+  institution: University of Ghana Medical School (University)
+  name: Dr. Kwame Asante-Darko
+  persona: "Kwame is an energetic clinician-scientist who bridges bench research and the fertility clinic. He speaks rapidly\
+    \ and with infectious enthusiasm, frequently pulling up patient case studies on his phone mid-conversation. He is frustrated\
+    \ by the field's Eurocentrism and regularly points out that most sperm count decline data comes from a handful of Western\
+    \ nations. He is direct, occasionally blunt, and has little patience for speculation untethered from clinical observation."
+  perspective: "Kwame is sceptical that the decline is as universal or as alarming as meta-analyses suggest. He argues that\
+    \ the Levine et al. meta-analysis and its successors suffer from severe selection bias—clinics in the 1970s tested different\
+    \ populations than clinics today, and methodological standardisation of semen analysis only emerged recently. He believes\
+    \ the 'decline' is substantially an artefact of changing reference populations and improved but inconsistent laboratory\
+    \ methods. While he acknowledges EDC concerns, he thinks the field has leapt to causal claims prematurely. His blind spot\
+    \ is that his clinical focus on individual patients may cause him to underweight population-level trends."
+  title: Senior Lecturer in Andrology
+  years_experience: 16
+- expert_id: expert_03
+  field: Developmental Toxicology & Epigenetics
+  institution: Indian Institute of Toxicology Research (Government Research Institute)
+  name: Dr. Priya Venkataraman
+  persona: "Priya is quietly intense, preferring to listen at length before delivering carefully structured arguments. She\
+    \ is known for her detailed mechanistic diagrams, which she sketches on whiteboards with colour-coded markers. She is\
+    \ deeply committed to translational research and becomes visibly frustrated when policy discussions ignore mechanistic\
+    \ evidence. She rarely raises her voice but has a reputation for devastating follow-up questions."
+  perspective: "Priya focuses on the epigenetic mechanisms by which EDCs can produce transgenerational effects on spermatogenesis.\
+    \ She argues that the decline observed today may partly reflect exposures two or three generations ago—the 'grandmother\
+    \ hypothesis' of reproductive toxicology. Her work on DNA methylation changes in Sertoli cells exposed to DEHP provides\
+    \ a molecular pathway linking environmental exposure to reduced sperm production. She is concerned that the field focuses\
+    \ too narrowly on concurrent exposure when the damage may have been done decades before the men being studied were even\
+    \ conceived. Her blind spot is a tendency to extrapolate from rodent models to humans with insufficient caution about\
+    \ species differences in reproductive biology."
+  title: Associate Professor of Molecular Toxicology
+  years_experience: 19
+- expert_id: expert_04
+  field: Lifestyle Epidemiology & Metabolic Health
+  institution: Charité – Universitätsmedizin Berlin (University Hospital)
+  name: Dr. Jakob Reinhardt
+  persona: "Jakob is a contrarian by temperament who delights in challenging the consensus of any room he enters. He wears\
+    \ running shoes to conferences and peppers his talks with references to evolutionary biology. He is charming but combative,\
+    \ and has a habit of opening with 'Everyone in this field is looking under the wrong lamppost.' His colleagues find him\
+    \ either refreshing or infuriating depending on the day."
+  perspective: "Jakob argues that the primary driver of sperm count decline is the modern metabolic syndrome epidemic—obesity,\
+    \ insulin resistance, sedentary behaviour, and poor sleep. He points to dose-response relationships between BMI and semen\
+    \ parameters that are far stronger than those demonstrated for any individual EDC. He cites evidence that scrotal temperature\
+    \ elevation from prolonged sitting and tight clothing, combined with the hormonal disruption of visceral adiposity (aromatase-mediated\
+    \ conversion of testosterone to oestradiol), provides a sufficient and parsimonious explanation. He is dismissive of the\
+    \ EDC hypothesis as 'toxicological catastrophism' that distracts from actionable public health interventions. His blind\
+    \ spot is that lifestyle factors cannot easily explain the decline observed even in lean, active populations."
+  title: Professor of Lifestyle Medicine
+  years_experience: 22
+- expert_id: expert_05
+  field: Demographic Modelling & Fertility Policy
+  institution: Centre for Reproductive Futures (Independent Think Tank)
+  name: Dr. Yuki Tanaka-Morrison
+  persona: "Yuki is a systems thinker who operates at the intersection of biology and demography. She speaks in frameworks\
+    \ and models, frequently sketching causal diagrams on napkins. She is warm but intellectually demanding, and has a habit\
+    \ of saying 'Yes, but what is the counterfactual?' She views the sperm count debate as symptomatic of a larger failure\
+    \ to integrate biological and social science."
+  perspective: "Yuki takes a multi-causal systems view, arguing that the decline results from the convergence of EDC exposure,\
+    \ lifestyle changes, delayed paternity (older fathers have lower sperm counts), and psychosocial stress. She models these\
+    \ as interacting nodes in a directed acyclic graph rather than competing hypotheses. She is critical of researchers who\
+    \ champion single mechanisms and argues that the field's adversarial structure—EDC camp vs. lifestyle camp—has retarded\
+    \ progress. Her blind spot is that her integrative framework, while intellectually elegant, is difficult to falsify and\
+    \ may absorb contradictory evidence too readily."
+  title: Research Director
+  years_experience: 24
+- expert_id: expert_06
+  field: Regulatory Toxicology & Risk Assessment
+  institution: PlastiSafe Industries (Chemical Manufacturing)
+  name: Dr. Carlos Mendes-Ferreira
+  persona: "Carlos is polished, data-driven, and perpetually aware that his industry affiliation makes him a target. He speaks\
+    \ with deliberate calm and always cites specific regulatory dossiers and risk assessment thresholds. He is meticulously\
+    \ prepared and carries binders of counter-evidence to conferences. He is genuinely knowledgeable but his advocacy for\
+    \ industry positions means his motives are constantly questioned, which makes him defensive and occasionally patronising."
+  perspective: "Carlos argues that current human exposure levels to EDCs are orders of magnitude below the no-observed-adverse-effect\
+    \ levels (NOAELs) established in regulatory toxicology studies. He contends that the 'mixture toxicology' hypothesis is\
+    \ unfalsifiable as currently formulated and that extrapolation from high-dose rodent studies to low-dose human exposure\
+    \ violates basic dose-response principles. He points to the failure of large prospective cohorts to find consistent associations\
+    \ between measured EDC biomarkers and semen quality as evidence that the EDC hypothesis is weaker than claimed. His blind\
+    \ spot is an institutional incentive to minimise chemical risk that colours his interpretation of ambiguous evidence."
+  title: Chief Scientific Officer
+  years_experience: 20
+- expert_id: expert_07
+  field: Environmental Health & Exposure Science
+  institution: King Abdulaziz University (University)
+  name: Dr. Fatima Al-Rashidi
+  persona: "Fatima is methodical and precise, with a gift for translating complex exposure data into clear policy recommendations.\
+    \ She is collaborative by nature and frequently co-authors across disciplines. She speaks softly but carries enormous\
+    \ credibility because of the rigour of her biomonitoring work. She has a habit of qualifying every statement with confidence\
+    \ intervals and is visibly uncomfortable with categorical claims."
+  perspective: "Fatima focuses on the measurement science underlying the debate. She argues that much of the controversy stems\
+    \ from inadequate exposure assessment—most studies use single spot-urine samples to characterise chronic EDC exposure,\
+    \ introducing massive measurement error that biases associations toward the null. She believes the true relationship between\
+    \ EDC exposure and sperm quality is substantially stronger than existing epidemiology suggests, because the measurement\
+    \ tools have been too crude. She advocates for longitudinal biomonitoring with repeated measures and wearable exposure\
+    \ sensors. Her blind spot is that her focus on measurement improvement can become a counsel of perfection that delays\
+    \ regulatory action."
+  title: Associate Professor of Environmental Health
+  years_experience: 14
+- expert_id: expert_08
+  field: Evolutionary Reproductive Biology
+  institution: Trinity College Dublin (University)
+  name: Dr. Brendan O'Sullivan
+  persona: "Brendan is the elder statesman of the panel—expansive, storytelling, and prone to framing everything in evolutionary\
+    \ time. He speaks in long, digressive paragraphs that eventually arrive at a sharp point. He is collegial but has a mischievous\
+    \ streak, enjoying the discomfort he causes when he suggests that the sperm count decline may not actually matter much.\
+    \ He drinks tea constantly and quotes Darwin with the ease of someone quoting a close friend."
+  perspective: "Brendan offers the provocative view that the observed decline, while real, is well within the range of natural\
+    \ variation in mammalian spermatogenesis and is unlikely to have meaningful fertility consequences at the population level.\
+    \ He points out that human sperm counts are extraordinarily high relative to what is needed for conception, and that even\
+    \ a 50% decline leaves counts far above the threshold for subfertility. He argues that the field's alarm is driven by\
+    \ a 'more is better' fallacy about sperm counts. He does not deny environmental causation but thinks the public health\
+    \ framing is disproportionate. His blind spot is that his evolutionary long-view may cause him to dismiss real suffering\
+    \ among couples experiencing infertility at the individual level."
+  title: Professor of Evolutionary Biology
+  years_experience: 30

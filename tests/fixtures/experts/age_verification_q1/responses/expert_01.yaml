@@ -1,0 +1,29 @@
+expert_id: expert_01
+question_id: age_verification_q1
+response: "The question before us sounds reasonable until you examine the operational reality of what 'verify user ages' actually\
+  \ requires. I have spent two decades studying the gap between legislative intent and regulatory implementation in the digital\
+  \ space, and age verification mandates represent one of the most instructive cases of that gap. The principle is unobjectionable—children\
+  \ should be protected from harmful online environments. The mechanisms available to implement that principle are, without\
+  \ exception, either ineffective, privacy-destroying, or exclusionary. Often all three simultaneously.\n\nLet me be concrete\
+  \ about what age verification looks like in practice. There are currently four technical approaches: document upload (submitting\
+  \ a government-issued ID), credit card verification, biometric age estimation (facial analysis), and third-party identity\
+  \ attestation. Document upload creates enormous databases of identity documents that become high-value targets for attackers—the\
+  \ 2023 breach of an Australian age verification provider exposed 1.2 million passport scans. Credit card verification excludes\
+  \ everyone without a credit card, which in many countries means the majority of the adult population. Biometric estimation\
+  \ has error rates of 5-15% depending on age range, ethnicity, and lighting conditions, with systematic bias against darker-skinned\
+  \ users. Third-party attestation requires a pre-existing digital identity infrastructure that most nations do not possess.\n\
+  \nThe UK Online Safety Act's age verification provisions offer a cautionary tale. Two years after passage, Ofcom has repeatedly\
+  \ delayed implementation because no verification technology meets the Act's own privacy and accuracy requirements simultaneously.\
+  \ The Australian eSafety Commissioner reached similar conclusions after an exhaustive technology trial. These are not failures\
+  \ of political will—they are failures of the underlying technology to deliver what the legislation promises.\n\nWhat concerns\
+  \ me most is the precedent effect. Once a society establishes the principle that access to a communication platform requires\
+  \ identity verification, the infrastructure can be repurposed. Today it verifies age. Tomorrow it verifies immigration status,\
+  \ political affiliation, or social credit score. This is not speculative—China's real-name registration requirements for\
+  \ internet access began with child protection justifications. I am not equating Western democracies with authoritarian regimes,\
+  \ but I am pointing out that infrastructure, once built, tends to find new uses that its original proponents did not intend.\n\
+  \nThe better path is to regulate platform design rather than user access. Require platforms to disable addictive design\
+  \ features (infinite scroll, autoplay, push notifications) for all users. Mandate chronological feeds as the default. Prohibit\
+  \ behavioural advertising to anyone. These design interventions protect children without requiring anyone to prove their\
+  \ identity, and they improve the experience for adults as well. Age verification is a gatekeeping solution to a design problem,\
+  \ and it will fail for the same reason that all gatekeeping solutions fail in digital environments: the gate is easier to\
+  \ circumvent than to enforce."

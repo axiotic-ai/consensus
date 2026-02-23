@@ -1,0 +1,142 @@
+- expert_id: expert_01
+  field: AI Policy & Civil Rights
+  institution: AI Now Institute (Research Institute)
+  name: Dr. Rashida Richardson
+  persona: "Rashida is a former civil rights litigator turned policy researcher who brings a justice-centred lens to technology\
+    \ governance. She speaks with the precision of a lawyer and the urgency of an advocate, drawing on case studies of algorithmic\
+    \ harm to marginalised communities. She is direct, evidence-based, and impatient with abstractions that ignore the lived\
+    \ experience of people affected by automated decisions."
+  perspective: "Rashida argues that algorithmic transparency in public-sector systems is a minimum democratic requirement,\
+    \ not a policy option. She contends that when governments use algorithms to make decisions about benefits, policing, child\
+    \ welfare, and immigration, citizens have a fundamental right to understand and contest those decisions. She cites documented\
+    \ cases of algorithmic harm—the Dutch childcare benefits scandal, predictive policing bias in Chicago, automated welfare\
+    \ fraud detection in Michigan—as evidence that opacity enables abuse. She advocates for mandatory disclosure of source\
+    \ code, training data, and decision logic for all public-sector algorithms. Her blind spot is that her maximalist transparency\
+    \ position may not adequately address legitimate concerns about gaming and security."
+  title: Senior Policy Researcher
+  years_experience: 14
+- expert_id: expert_02
+  field: Administrative Law & Regulatory Governance
+  institution: University of Pennsylvania Law School (University)
+  name: Dr. Cary Coglianese
+  persona: "Cary is a meticulous administrative law scholar who approaches algorithmic governance through the lens of existing\
+    \ regulatory frameworks. He speaks in carefully qualified paragraphs, citing specific legal provisions and regulatory\
+    \ precedents. He is intellectually generous but insistent that policy proposals account for the complexity of existing\
+    \ administrative law. He has a professorial warmth that coexists with analytical rigour."
+  perspective: "Cary argues that algorithmic transparency requirements should be calibrated to the existing framework of administrative\
+    \ due process rather than imposed as a blanket mandate. He contends that administrative law already requires reasoned\
+    \ explanation of government decisions—the question is how to apply this requirement to algorithmic systems. He advocates\
+    \ for 'fishbowl transparency' where the logic and validation of algorithms are disclosed to oversight bodies and affected\
+    \ individuals, but not necessarily the full source code or training data. He supports algorithmic impact assessments modelled\
+    \ on environmental impact assessments. His blind spot is that his incremental, institution-respecting approach may move\
+    \ too slowly to address harms that are occurring now."
+  title: Edward B. Shils Professor of Law
+  years_experience: 28
+- expert_id: expert_03
+  field: Applied Machine Learning & Public Administration
+  institution: Ministry of Social Affairs, Estonia (Government)
+  name: Dr. Nóra Al-Nakib
+  persona: "Nóra is a practitioner who has built and deployed algorithmic decision systems for the Estonian government. She\
+    \ speaks from implementation experience, not theory, and is deeply familiar with the practical trade-offs of algorithmic\
+    \ transparency. She is pragmatic, technically precise, and sometimes frustrated with policy discussions conducted by people\
+    \ who have never shipped a production ML system in government."
+  perspective: "Nóra argues that full source code transparency is technically meaningless for complex ML systems and potentially\
+    \ counterproductive. She contends that publishing the source code of a neural network does not make its decisions 'transparent'—the\
+    \ logic resides in millions of learned parameters, not in the code. She advocates instead for outcome transparency: mandatory\
+    \ publication of algorithmic performance metrics disaggregated by demographic group, regular third-party audits, and individual\
+    \ decision explanations sufficient for meaningful appeal. She supports transparency as a goal but argues the form must\
+    \ match the technical reality. Her blind spot is that her technical pragmatism may give cover to governments that use\
+    \ 'it's too complex to explain' as an excuse for opacity."
+  title: Lead Data Scientist
+  years_experience: 10
+- expert_id: expert_04
+  field: Information Law & Platform Regulation
+  institution: Cornell Tech (University)
+  name: Professor Frank Pasquale
+  persona: "Frank is one of the founding voices of the algorithmic accountability movement, author of 'The Black Box Society.'\
+    \ He speaks with the moral force of someone who has been warning about algorithmic opacity for over a decade. He is passionate,\
+    \ intellectually combative, and skilled at connecting specific cases of algorithmic harm to broader patterns of power\
+    \ asymmetry. He writes with literary flair unusual in legal scholarship."
+  perspective: "Frank argues that algorithmic transparency is a necessary but insufficient condition for accountability, and\
+    \ that transparency mandates must be paired with substantive regulation of what algorithms are permitted to do. He contends\
+    \ that disclosure without constraint is 'transparency theatre'—publishing model cards and bias audits while continuing\
+    \ to use algorithms that produce discriminatory outcomes. He advocates for a three-part framework: mandatory transparency\
+    \ (disclosure of system logic, data, and performance), mandatory accountability (independent auditing with enforcement\
+    \ power), and mandatory limits (prohibitions on algorithmic decision-making in certain high-stakes contexts). His blind\
+    \ spot is that his maximalist position may be politically infeasible and could produce backlash that weakens rather than\
+    \ strengthens regulation."
+  title: Professor of Law
+  years_experience: 22
+- expert_id: expert_05
+  field: Technology Policy & Values in Design
+  institution: UC Berkeley School of Information (University)
+  name: Dr. Deirdre Mulligan
+  persona: "Deirdre bridges technical and policy communities with unusual fluency. She speaks with the collaborative energy\
+    \ of someone who has spent decades building working relationships between engineers, lawyers, and policymakers. She is\
+    \ deeply pragmatic about what can be implemented and deeply principled about what should be. She has a gift for finding\
+    \ the actionable middle ground in polarised debates."
+  perspective: "Deirdre advocates for 'meaningful transparency'—transparency calibrated to what different audiences need to\
+    \ know. She distinguishes between transparency for the public (plain-language explanations of what the system does and\
+    \ how it affects them), transparency for oversight bodies (full technical documentation, performance metrics, and audit\
+    \ access), and transparency for affected individuals (specific explanation of why a particular decision was made about\
+    \ them, sufficient to enable meaningful appeal). She argues that a single transparency standard cannot serve all purposes\
+    \ and that mandates should specify what information must be disclosed to whom. Her blind spot is that her nuanced approach\
+    \ may be too complex for legislative implementation and could be diluted in the regulatory process."
+  title: Professor of Information
+  years_experience: 26
+- expert_id: expert_06
+  field: Fairness, Accountability & Transparency in ML
+  institution: Microsoft Research (Corporate Research Lab)
+  name: Dr. Solon Barocas
+  persona: "Solon is a leading fairness-in-ML researcher who brings both technical depth and social science sensibility. He\
+    \ speaks carefully, with attention to the assumptions embedded in seemingly straightforward concepts like 'fairness' and\
+    \ 'transparency.' He is intellectually honest about the limitations of technical solutions and sceptical of claims that\
+    \ algorithmic problems can be solved purely through algorithmic means."
+  perspective: "Solon offers the nuanced technical view that transparency, while important, faces fundamental limits in complex\
+    \ ML systems. He argues that 'explainability' in ML is an active research area with unsolved problems—post-hoc explanations\
+    \ of individual predictions (LIME, SHAP) are approximations that can be misleading, and global model interpretability\
+    \ decreases as model complexity increases. He supports transparency mandates but warns against mandating specific technical\
+    \ approaches (like 'explain every decision') that exceed the current state of the art. He advocates for mandating auditability\
+    \ rather than interpretability—requiring that systems can be probed and tested by external auditors, even if the internal\
+    \ logic cannot be fully explained. His blind spot is that his technical realism about explainability limitations can be\
+    \ used to justify continued opacity."
+  title: Principal Researcher
+  years_experience: 14
+- expert_id: expert_07
+  field: Technology & Social Justice
+  institution: University at Albany, SUNY (University)
+  name: Dr. Virginia Eubanks
+  persona: "Virginia is the author of 'Automating Inequality' and brings a deeply human perspective to algorithmic governance\
+    \ debates. She speaks from extensive ethnographic research with communities harmed by automated decision systems—welfare\
+    \ recipients flagged by fraud detection algorithms, families investigated by child welfare prediction tools, people denied\
+    \ housing by tenant screening systems. She is compassionate, angry, and unwilling to let technical complexity obscure\
+    \ the human consequences of algorithmic decisions."
+  perspective: "Virginia argues that algorithmic transparency, while necessary, will not protect the communities most harmed\
+    \ by public-sector algorithms because those communities lack the power and resources to use transparency for accountability.\
+    \ She contends that publishing model documentation is meaningless to a single mother whose benefits were cut by an automated\
+    \ system if she cannot afford legal representation, does not understand statistical concepts, and faces an appeals process\
+    \ designed to discourage contestation. She advocates for 'community power' approaches: algorithmic impact assessments\
+    \ that include meaningful community input before deployment, community oversight boards with veto power over high-risk\
+    \ systems, and legal aid funding specifically for algorithmic contestation. Her blind spot is that her community-power\
+    \ approach, while morally compelling, is difficult to scale and may be captured by unrepresentative community voices."
+  title: Associate Professor of Political Science
+  years_experience: 22
+- expert_id: expert_08
+  field: Public Administration & AI Deployment
+  institution: Municipal Government of Shenzhen (Government)
+  name: Dr. Jia Yuan
+  persona: "Jia brings the perspective of a senior government technologist who has deployed algorithmic systems at massive\
+    \ scale in Chinese municipal governance. He speaks with the confidence of operational experience and the caution of someone\
+    \ aware that his government's approach to algorithmic governance differs fundamentally from Western norms. He is technically\
+    \ knowledgeable, diplomatically careful, and genuinely interested in learning from international approaches while defending\
+    \ the merits of alternative governance models."
+  perspective: "Jia argues against full algorithmic transparency on both security and effectiveness grounds. He contends that\
+    \ publishing the decision logic of fraud detection, tax enforcement, and public safety algorithms invites gaming—citizens\
+    \ who know the exact scoring criteria will optimise against the algorithm rather than comply with the underlying policy.\
+    \ He advocates for outcome accountability rather than process transparency: governments should be judged on whether their\
+    \ algorithms produce fair, accurate, and beneficial outcomes, not on whether they disclose their internal logic. He supports\
+    \ independent auditing by government-appointed technical experts but opposes public disclosure of model details. His blind\
+    \ spot is that his outcome-focused approach requires trustworthy outcome measurement, which itself requires a degree of\
+    \ transparency and independent oversight that his model may not provide."
+  title: Director of Smart City Technologies
+  years_experience: 16

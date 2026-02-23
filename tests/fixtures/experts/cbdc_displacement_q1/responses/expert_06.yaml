@@ -1,0 +1,27 @@
+expert_id: expert_06
+question_id: cbdc_displacement_q1
+response: "My research at the BIS Innovation Hub has focused on modelling the macroeconomic effects of CBDC design choices,\
+  \ and the central finding is that the displacement question has no single answer—it has a design-dependent answer that varies\
+  \ across a wide parameter space.\n\nWe have modelled CBDC introduction across 15 scenarios varying three key parameters:\
+  \ interest rate on CBDC holdings (0% to policy rate), holding limits (€1,000 to unlimited), and conversion friction (instant\
+  \ to T+1 settlement between CBDC and deposits). The results span an enormous range. Under the most conservative design (0%\
+  \ interest, €1,000 limit, T+1 conversion), deposit displacement is negligible—less than 2% of total deposits migrate. Under\
+  \ the most aggressive design (policy rate interest, no limit, instant conversion), displacement reaches 40-60% of retail\
+  \ deposits within five years of launch, triggering a credit contraction that our models estimate would reduce GDP growth\
+  \ by 0.5-1.5 percentage points annually during the transition.\n\nThe critical insight is non-linearity. There are threshold\
+  \ effects where small changes in design parameters produce large changes in displacement outcomes. The most sensitive parameter\
+  \ is the interest rate on CBDC holdings. At 0%, CBDC functions purely as a payment instrument and displacement is minimal.\
+  \ At even 50 basis points below the policy rate, CBDC becomes an attractive savings vehicle for risk-averse depositors,\
+  \ and displacement accelerates sharply. The holding limit is the second most sensitive parameter, but its effect is partially\
+  \ offset by the ease of circumvention—our behavioural models suggest that determined depositors can effectively bypass holding\
+  \ limits of up to €5,000 through household allocation strategies.\n\nThe crisis scenario is where the design parameters\
+  \ matter most. In our stress tests simulating a banking crisis comparable to 2008, CBDC designs without interest but with\
+  \ limits above €3,000 experienced deposit outflows 3-5 times faster than the same scenario without CBDC. The reason is straightforward:\
+  \ CBDC provides a frictionless flight-to-safety channel that did not exist in 2008. In 2008, frightened depositors queued\
+  \ outside Northern Rock because moving money was slow and difficult. In a CBDC world, the same depositors can move their\
+  \ funds to central bank money with a smartphone tap.\n\nMy assessment is that central banks have sufficient design tools\
+  \ to prevent steady-state displacement, but the crisis-state dynamics are genuinely dangerous and underappreciated. Within\
+  \ 20 years, the most significant effect of CBDCs on banking will not be the steady displacement of deposits but the structural\
+  \ increase in bank run risk—the knowledge that depositors can exit instantaneously will require banks to hold more liquidity,\
+  \ raise deposit rates, and maintain thinner margins, which will gradually erode their competitive position even if actual\
+  \ deposit flight remains limited."

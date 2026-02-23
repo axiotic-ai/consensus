@@ -1,0 +1,29 @@
+expert_id: expert_04
+question_id: age_verification_q1
+response: "I want to address the technical objections to age verification head-on, because I believe they are based on an\
+  \ understanding of the technology that is approximately five years out of date. The privacy concerns are real—or rather,\
+  \ they were real under older verification architectures. The current generation of privacy-preserving verification systems\
+  \ resolves the core tension between knowing a user's age and knowing their identity.\n\nHere is how it works in practice.\
+  \ A user presents an identity document to a trusted verification provider—not to the platform. The provider confirms that\
+  \ the document is genuine and that the holder meets an age threshold (for example, 'over 13' or 'over 18'). The provider\
+  \ then issues a cryptographic attestation—a zero-knowledge proof—that confirms the age threshold without revealing the user's\
+  \ name, date of birth, document number, or any other identifying information. The platform receives only a binary signal:\
+  \ 'this user has been verified as meeting the age threshold.' The provider does not know which platform the user is accessing.\
+  \ The platform does not know who the user is. No centralised database of identity documents is required.\n\nThe EU Digital\
+  \ Identity Wallet, scheduled for deployment across all member states, provides exactly this infrastructure. Estonia has\
+  \ operated a similar system for over a decade. The UK's trust framework for digital identity, while slower to deploy, enables\
+  \ the same architecture. The criticism that 'age verification requires uploading your passport to Facebook' is a straw man\
+  \ that describes a 2019 technology landscape, not the 2026 reality.\n\nI must acknowledge the limitations. Coverage is not\
+  \ universal—the system works in jurisdictions with digital identity infrastructure, which excludes significant populations\
+  \ in the Global South. Performance at scale has not been fully tested. And the cryptographic guarantees depend on the integrity\
+  \ of the trusted verification providers, which must be independently audited and regulated. These are real engineering challenges,\
+  \ not fundamental impossibilities.\n\nThe commercial reality is also worth stating plainly. My company builds age verification\
+  \ technology, and I profit from mandates. I have disclosed this. But the existence of a commercial incentive does not invalidate\
+  \ the technical argument. Seatbelt manufacturers profit from seatbelt mandates; this does not mean seatbelts are ineffective.\
+  \ The question is whether the technology works, whether it can be deployed at acceptable privacy cost, and whether the alternative—continued\
+  \ unverified access—produces worse outcomes. On all three questions, I believe the evidence favours verification.\n\nWhat\
+  \ I would advocate is a phased, standards-based mandate. Require platforms to verify age using any method that meets defined\
+  \ privacy, accuracy, and accessibility standards. Do not prescribe a specific technology—this allows the market to innovate.\
+  \ Provide a transition period for jurisdictions without digital identity infrastructure, during which alternative methods\
+  \ (such as parental attestation or carrier-based age signals) can serve as interim measures. The perfect should not be the\
+  \ enemy of the good, and the current system of zero verification is very far from good."

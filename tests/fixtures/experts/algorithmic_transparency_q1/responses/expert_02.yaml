@@ -1,0 +1,28 @@
+expert_id: expert_02
+question_id: algorithmic_transparency_q1
+response: "The question of mandating algorithmic transparency for public-sector decision-making must be situated within the\
+  \ existing framework of administrative due process, which already imposes transparency and accountability requirements on\
+  \ government decisions. The challenge is not whether transparency is required—it is—but how to operationalise transparency\
+  \ requirements for algorithmic systems in ways that are legally coherent, technically feasible, and consistent with existing\
+  \ administrative law principles.\n\nAdministrative law, in most democratic systems, requires that government agencies provide\
+  \ reasoned explanations for their decisions, particularly decisions that affect individual rights or entitlements. In the\
+  \ United States, the Administrative Procedure Act requires agencies to engage in reasoned decision-making and to explain\
+  \ the basis for their actions. The EU's General Data Protection Regulation provides a right to explanation for automated\
+  \ decisions. These existing requirements apply, in principle, to algorithmic decisions. The question is implementation.\n\
+  \nI advocate for an approach I call 'fishbowl transparency,' adapted from the concept in administrative law. Government\
+  \ agencies using algorithmic decision systems should be required to: (1) publish a comprehensive Algorithmic Impact Assessment\
+  \ before deployment, describing the system's purpose, logic, data sources, expected accuracy, and anticipated disparate\
+  \ impacts; (2) provide affected individuals with an explanation of the factors that contributed to their specific decision,\
+  \ in language they can understand, with a meaningful opportunity to contest the decision before a human reviewer; (3) submit\
+  \ to regular independent audits by technically qualified oversight bodies with the authority to examine the full system\
+  \ (including source code and training data) under appropriate confidentiality protections; and (4) publish aggregate performance\
+  \ statistics disaggregated by relevant demographic categories on a regular schedule.\n\nNote what this framework does not\
+  \ require: publication of source code or model weights to the general public. I share my colleague Dr. Al-Nakib's concern\
+  \ that publishing the source code of a neural network does not produce meaningful transparency for non-technical audiences\
+  \ and may create gaming vulnerabilities. The 'transparency' that matters for democratic accountability is not the ability\
+  \ of citizens to read Python code—it is the ability of citizens to understand why a decision was made about them, the ability\
+  \ of oversight bodies to audit the system's performance, and the ability of policymakers to assess whether the system serves\
+  \ the public interest.\n\nThis calibrated approach respects the existing administrative law framework, addresses the legitimate\
+  \ concerns about gaming and security, and provides meaningful accountability at multiple levels. It is less dramatic than\
+  \ a blanket transparency mandate, but it is more likely to produce actual accountability because it specifies what information\
+  \ must be disclosed, to whom, and for what purpose."

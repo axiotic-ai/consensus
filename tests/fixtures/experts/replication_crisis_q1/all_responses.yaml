@@ -1,0 +1,222 @@
+- expert_id: expert_01
+  question_id: replication_crisis_q1
+  response: "The replication crisis in psychology is primarily an incentive-structure problem. The methodological failures—underpowered\
+    \ studies, p-hacking, selective reporting, HARKing—are symptoms, not causes. They persist because the academic reward\
+    \ system actively selects for them. Fix the incentives, and the methodology will follow. Fix only the methodology while\
+    \ leaving incentives unchanged, and researchers will find new ways to produce the results the system demands.\n\nConsider\
+    \ what an early-career researcher in psychology faces. To secure a tenure-track position, they need publications in high-impact\
+    \ journals. High-impact journals publish surprising, novel, statistically significant results. A well-powered, pre-registered\
+    \ study that finds a null result is unpublishable in these journals. A study that replicates a previous finding is unpublishable.\
+    \ A study with a small, uncertain effect that honestly reports its limitations is unpublishable. The system tells early-career\
+    \ researchers, with crystalline clarity: produce surprising significant results or leave the profession. Under these conditions,\
+    \ p-hacking is not pathological—it is adaptive. Researchers who refuse to play the game are selected out; those who play\
+    \ it are selected in. The methodological failures are the equilibrium strategy in a broken game.\n\nThe evidence for this\
+    \ interpretation is strong. When journals introduced Registered Reports—where papers are accepted based on the methods\
+    \ before results are known—the rate of statistically significant results dropped from roughly 96% to 44%. This is not\
+    \ because Registered Reports attract worse researchers or less interesting questions. It is because removing the incentive\
+    \ to produce significant results dramatically reduces the rate at which significant results are produced. The difference\
+    \ between 96% and 44% is not methodology—the statistical tools are identical. It is incentives.\n\nThe reforms I advocate\
+    \ are structural, not methodological. Hiring and promotion committees should evaluate research quality, not journal prestige.\
+    \ Funding agencies should reward replication and null results, not just novel findings. Journals should adopt Registered\
+    \ Reports as their primary article format. Universities should count pre-registrations, open data deposits, and replication\
+    \ contributions in tenure files. These changes are beginning to happen, but they are happening too slowly because the\
+    \ people who benefit most from the current system—senior researchers who built careers under the old rules—control the\
+    \ institutions that would need to change.\n\nMethodological reforms—pre-registration, larger samples, open data—are necessary\
+    \ complements to incentive reform. But they are not sufficient on their own. A pre-registration requirement without incentive\
+    \ change produces perfunctory pre-registrations that are deviated from without consequence. A sample size requirement\
+    \ without incentive change produces large-sample studies with p-hacked analyses. The methodology only works when the incentive\
+    \ structure rewards using it honestly."
+- expert_id: expert_02
+  question_id: replication_crisis_q1
+  response: "The replication crisis is primarily a methodological problem. I reach this conclusion not from theory but from\
+    \ data—specifically, from a decade of forensic analysis of the published literature using tools that reveal the statistical\
+    \ fingerprints of questionable research practices.\n\nP-curve analysis, which I developed with my colleagues, examines\
+    \ the distribution of statistically significant p-values in a set of studies. Under genuine effects, p-values should be\
+    \ right-skewed—concentrated near zero, with fewer values just below .05. Under p-hacking (selective reporting of analyses\
+    \ that happen to reach significance), p-values cluster just below .05 in ways that are diagnostic. When we applied p-curve\
+    \ to broad swathes of the social psychology literature, we found that many research areas showed the telltale clustering\
+    \ that indicates p-hacking. The effect is not subtle—in some subfields, the published evidence base contains more noise\
+    \ than signal.\n\nThis is a methodological problem because the specific practices that produce false positives—running\
+    \ multiple analyses and reporting only significant ones, adding or removing covariates until p < .05, testing multiple\
+    \ dependent variables and reporting only those that 'work,' collecting data until significance is reached and then stopping—are\
+    \ methodological choices. They are not inevitable consequences of the incentive structure. Researchers in other fields\
+    \ face similar publication pressures and do not p-hack at the same rates, because their methodological norms are stronger.\
+    \ Pre-registration, which fixes the analysis plan before data collection, eliminates the most common forms of p-hacking\
+    \ mechanically—not by changing incentives but by removing the degrees of freedom that make p-hacking possible.\n\nThe\
+    \ incentive-structure argument—that researchers p-hack because the system rewards significant results—is partially correct\
+    \ but insufficient. It explains why researchers might be motivated to p-hack but not why they are able to do so. The ability\
+    \ is a function of methodological standards. In clinical medicine, pre-registration in trial registries has been mandatory\
+    \ since 2005, and outcome switching—reporting different outcomes than those pre-registered—is detectable and sanctionable.\
+    \ In psychology, until recently, there was no norm of pre-registration, no expectation of fixed analysis plans, and no\
+    \ mechanism for detecting outcome switching. The problem was not just that the incentives were bad—it was that the methodological\
+    \ infrastructure to prevent exploitation of bad incentives did not exist.\n\nMy prescription is methodological: mandatory\
+    \ pre-registration for confirmatory research, standardised analysis plans, required justification of sample sizes, and\
+    \ routine p-curve analysis of published literatures to identify areas with questionable evidential value. These tools\
+    \ work regardless of the incentive structure because they constrain the behaviours that produce false positives, just\
+    \ as randomisation and blinding constrain bias in clinical trials regardless of the pharmaceutical industry's incentives\
+    \ to find positive results."
+- expert_id: expert_03
+  question_id: replication_crisis_q1
+  response: "I want to argue that the methodological and incentive dimensions are more deeply entangled than the clean 'methodology\
+    \ vs. incentives' framing suggests, and that the most tractable intervention point is education—statistical literacy among\
+    \ practising researchers.\n\nHere is a fact that should alarm anyone who cares about the quality of psychological research:\
+    \ the majority of published psychology papers misinterpret their own statistical results. Studies have documented that\
+    \ researchers routinely confuse statistical significance with practical significance, misinterpret confidence intervals,\
+    \ believe that p-values indicate the probability that the null hypothesis is true, and do not understand the relationship\
+    \ between sample size and statistical power. These are not obscure technical points—they are fundamental to the logic\
+    \ of the statistical tools that researchers use every day. A researcher who does not understand what a p-value means cannot\
+    \ be expected to use p-values responsibly, regardless of the incentive structure.\n\nGraduate training in statistics in\
+    \ most psychology programmes is shockingly inadequate. Students learn to run t-tests and ANOVAs in SPSS without developing\
+    \ a conceptual understanding of what these tests do, what their assumptions are, or when they are appropriate. They learn\
+    \ null hypothesis significance testing as a ritual—collect data, run test, check if p < .05, report result—without understanding\
+    \ the inferential logic. Many researchers learn more about statistics from YouTube tutorials than from formal training.\
+    \ This is not a critique of individual researchers—it is a critique of a training infrastructure that produces professionals\
+    \ who use tools they do not understand.\n\nI advocate for mandatory statistical competency standards for psychology researchers—not\
+    \ as a gate-keeping mechanism but as a quality assurance mechanism. Researchers should demonstrate understanding of: the\
+    \ logic of statistical inference (frequentist and Bayesian), the distinction between confirmatory and exploratory analysis,\
+    \ power analysis and sample size justification, equivalence testing for demonstrating null effects, and the principles\
+    \ of pre-registration and analytical transparency. These should be requirements for PhD qualification, for publication\
+    \ in major journals, and for grant funding.\n\nThis is not a complete solution. Education alone will not overcome perverse\
+    \ incentives—researchers who understand p-values perfectly well can still choose to p-hack under publication pressure.\
+    \ But I believe the evidence suggests that a substantial fraction of questionable research practices arise from ignorance\
+    \ rather than dishonesty. Researchers run multiple analyses because they genuinely believe this is the correct way to\
+    \ 'explore the data.' They report only significant results because they genuinely believe non-significant results are\
+    \ uninformative. Addressing this ignorance is both more tractable and less accusatory than reforming the global academic\
+    \ incentive structure."
+- expert_id: expert_04
+  question_id: replication_crisis_q1
+  response: "The replication crisis is neither primarily methodological nor primarily an incentive-structure problem. It is\
+    \ an infrastructure problem. The scientific communication system—the journals, the peer review process, the promotion\
+    \ metrics, the funding mechanisms—was designed in the 17th century and has been incrementally patched ever since. It is\
+    \ structurally incapable of supporting the kind of science we need, and the methodological and incentive failures are\
+    \ both consequences of this infrastructure deficit.\n\nConsider what a well-functioning scientific infrastructure would\
+    \ look like for psychology. Studies would be pre-registered before data collection, with the analysis plan, sample size\
+    \ justification, and hypotheses publicly committed. Data and materials would be openly shared as a default. Peer review\
+    \ would evaluate the methods and rationale before results are known, removing publication bias at the source. Replication\
+    \ studies would be valued and publishable. Null results would be systematically archived and accessible. Cumulative meta-analyses\
+    \ would be continuously updated as new evidence arrives. The entire process would be transparent and auditable.\n\nNow\
+    \ compare that ideal to the current system. Pre-registration is optional and uncommon. Data sharing is rare and often\
+    \ incomplete. Peer review occurs after results are known, creating unavoidable bias toward significant findings. Replication\
+    \ studies are difficult to publish. Null results disappear into file drawers. Meta-analyses are published as one-off papers\
+    \ rather than living documents. The infrastructure does not support good science—it was not designed to.\n\nThe Center\
+    \ for Open Science has spent a decade building the missing infrastructure: the Open Science Framework for pre-registration\
+    \ and data sharing, Registered Reports as a publication format, the TOP Guidelines for journal transparency, the SCORE\
+    \ project for replication prioritisation. These are not methodological tools and they are not incentive reforms—they are\
+    \ infrastructure that enables both. Pre-registration is a piece of infrastructure that constrains analytical flexibility\
+    \ (methodology) and removes the incentive to produce significant results (incentives). Open data is infrastructure that\
+    \ enables replication (methodology) and creates accountability for honest reporting (incentives). The infrastructure is\
+    \ the layer that connects methodology to incentives.\n\nMy assessment is that we are approximately 30% of the way through\
+    \ the infrastructure transition. Pre-registration rates have increased from near zero in 2012 to roughly 10-15% of psychology\
+    \ studies. Registered Reports are offered by over 300 journals. Data sharing mandates are spreading. But the default remains\
+    \ the old system, and changing defaults in a decentralised system of thousands of journals, departments, and funding agencies\
+    \ is a generational project. The crisis will not be resolved by a single reform—methodological, incentive, or otherwise.\
+    \ It will be resolved when the infrastructure of science is redesigned to make good practices easier than bad practices."
+- expert_id: expert_05
+  question_id: replication_crisis_q1
+  response: "The replication crisis is, at its heart, a research integrity crisis. I have watched this field for forty years,\
+    \ and what I have observed is not a sudden breakdown but the gradual accumulation of sloppiness, negligence, and institutional\
+    \ permissiveness that eventually became visible when someone had the courage to actually try replicating published findings.\n\
+    \nLet me be specific about what I mean by 'research integrity crisis,' because the term is broader than fraud. Fraud—fabrication\
+    \ and falsification—is rare and is not the primary driver of non-replication. The primary drivers are what I call 'systemic\
+    \ negligence': underpowered studies conducted because no one requires power calculations; flexible analysis pipelines\
+    \ where researchers try multiple approaches and report what works without disclosing the exploration; selective reporting\
+    \ where non-significant outcomes are simply omitted from manuscripts; inadequate supervision where graduate students learn\
+    \ questionable practices from their advisors who learned them from their advisors; and a peer review system that applies\
+    \ no meaningful methodological scrutiny to manuscripts in prestige journals.\n\nI want to draw particular attention to\
+    \ the supervision problem, because it is almost entirely absent from the methodology-vs-incentives debate. In many psychology\
+    \ laboratories, the principal investigator designs the study and publishes the paper, but the data collection and analysis\
+    \ are conducted by graduate students or postdocs with minimal oversight. These junior researchers are under enormous pressure\
+    \ to produce results and have received inadequate statistical training. When they encounter ambiguous data, they make\
+    \ analytical choices that favour significant results—not because they are dishonest, but because they do not know what\
+    \ else to do and their supervisors have not taught them. The PI signs off on the paper without examining the raw data\
+    \ or the analysis scripts. This is negligence, and it is endemic.\n\nThe solution requires institutional accountability.\
+    \ Research integrity officers should have real investigative power and institutional independence. PIs should be responsible\
+    \ for the integrity of all work produced under their supervision, with consequences for repeated failures to replicate.\
+    \ Data sharing should be mandatory, not optional, so that analytical decisions are auditable. Journal editors should implement\
+    \ statistical review by qualified methodologists, not rely on peer reviewers who may share the same methodological blind\
+    \ spots as the authors.\n\nI am impatient with the view that this is 'just incentives' because it lets individuals off\
+    \ the hook. Researchers are not automata responding to incentive gradients—they are professionals with responsibilities.\
+    \ A physician who performs unnecessary surgery because the fee-for-service model incentivises it is not exonerated by\
+    \ the incentive structure—they are held professionally accountable. Researchers who publish underpowered, selectively\
+    \ reported studies should face equivalent professional consequences, regardless of what the incentive structure rewards."
+- expert_id: expert_06
+  question_id: replication_crisis_q1
+  response: "I want to offer a perspective that will be unpopular in this room: the crisis narrative has been overstated,\
+    \ the reforms are producing their own pathologies, and the field is in danger of over-correcting in ways that will impoverish\
+    \ psychological science for a generation.\n\nLet me be clear about what I am not saying. I am not saying that the replication\
+    \ failures documented in the Reproducibility Project, Many Labs, and subsequent initiatives are unreal. They are real.\
+    \ Some prominent findings in social psychology—ego depletion, facial feedback, social priming—have not replicated, and\
+    \ this is a serious problem. I am saying that the generalisation from these specific failures to a narrative of systemic\
+    \ crisis across all of psychology is unwarranted by the evidence.\n\nThe Reproducibility Project: Psychology replicated\
+    \ 100 studies and found that 36% produced significant results in the expected direction, compared to 97% of the original\
+    \ studies. This is frequently cited as evidence that 'psychology has a replication crisis.' But the sample was not representative\
+    \ of psychology—it was drawn from three journals in 2008, with a heavy overrepresentation of social psychology. Cognitive\
+    \ psychology, psychophysics, developmental psychology, and clinical psychology were underrepresented. When replication\
+    \ rates are examined by subfield, the picture is heterogeneous: cognitive studies replicated at substantially higher rates\
+    \ than social studies. The 'crisis in psychology' is substantially a crisis in social psychology, generalised to the entire\
+    \ discipline.\n\nMore concerning to me are the emerging pathologies of the reform movement. Pre-registration, when applied\
+    \ rigidly, can straitjacket exploratory research—the kind of serendipitous discovery that has produced many of psychology's\
+    \ most important insights. The emphasis on large samples and high statistical power makes research prohibitively expensive\
+    \ for unfunded researchers, creating an equity problem. The cultural pressure to pre-register everything has produced\
+    \ a cottage industry of pro-forma pre-registrations that are vague enough to accommodate any analytical choice—'pre-registration\
+    \ theatre' that satisfies the form without the substance. And the public shaming of researchers whose work fails to replicate\
+    \ has created a climate of fear that discourages risk-taking.\n\nThe field needs reform. It does not need a revolution\
+    \ that throws out exploratory research, stigmatises small samples, and treats every non-replication as evidence of misconduct.\
+    \ My recommendation is targeted: strengthen methodological standards specifically in the areas where replication failures\
+    \ are concentrated, invest in large-scale replication of influential findings, and resist the temptation to impose a one-size-fits-all\
+    \ methodological regime on a discipline whose subfields have very different methodological needs."
+- expert_id: expert_07
+  question_id: replication_crisis_q1
+  response: "As a historian and philosopher of science, I want to place the replication crisis in a longer temporal frame,\
+    \ because doing so reveals that the crisis is neither unique to psychology nor mysterious in its origins. It is the predictable\
+    \ consequence of a structural change in the economics of academic knowledge production that occurred across all sciences\
+    \ beginning in the 1980s.\n\nThe structural change was the quantification of academic output. Before the 1980s, academic\
+    \ careers in most disciplines were evaluated primarily through qualitative peer assessment—senior colleagues read your\
+    \ work, judged its quality, and made promotion decisions on that basis. This system was imperfect (nepotistic, biased,\
+    \ subjective), but it did not create systematic pressure to maximise publication volume. Beginning in the 1980s, and accelerating\
+    \ through the 1990s and 2000s, quantitative metrics—publication counts, journal impact factors, h-indices, citation counts—became\
+    \ the dominant currency of academic evaluation. This created a market for 'publishable units' in which the incentive was\
+    \ to maximise the number of publications rather than the quality of each.\n\nPsychology was particularly vulnerable to\
+    \ this structural change because of three features of the discipline: small typical sample sizes (making it cheap to produce\
+    \ studies), weak methodological gatekeeping (unlike medicine, there was no tradition of trial registration), and a theoretical\
+    \ landscape that generates a nearly infinite number of testable hypotheses (unlike physics, where the hypothesis space\
+    \ is constrained by mathematical theory). These features made it possible to produce large numbers of publishable units\
+    \ cheaply, and the metric system rewarded exactly that.\n\nThe crisis emerged not because psychologists suddenly became\
+    \ less rigorous but because the structural conditions selected for low-rigour research at increasing rates over four decades.\
+    \ The same dynamics have produced analogous crises in other fields: the 'irreproducibility crisis' in preclinical biomedical\
+    \ research, the 'garbage in, garbage out' problem in machine learning, the 'replication deficit' in economics. Psychology\
+    \ was simply the first discipline where a critical mass of reformers emerged to systematically document the problem.\n\
+    \nThe implication is that the solution must be structural, not just disciplinary. Changing the methodology of psychology\
+    \ without changing the metric system that evaluates academic careers is treating the symptom while ignoring the disease.\
+    \ The reforms I advocate are cross-disciplinary: replace publication-count metrics with quality-weighted assessments,\
+    \ create funding streams specifically for replication, reform journal business models to eliminate the artificial scarcity\
+    \ that drives impact factor competition, and develop evaluation frameworks that reward cumulative knowledge building over\
+    \ novelty. These are institutional changes that require action from funding agencies, universities, and governments—not\
+    \ just from individual researchers."
+- expert_id: expert_08
+  question_id: replication_crisis_q1
+  response: "My contribution to this debate comes from a specific empirical finding that I believe reveals a dimension of\
+    \ the crisis that neither the 'methodology' nor the 'incentives' camp adequately addresses: the problem of analytical\
+    \ variability—the fact that reasonable researchers, given the same data and the same research question, reach substantively\
+    \ different conclusions.\n\nIn the Many Analysts project, we gave 29 research teams the same dataset and the same research\
+    \ question: 'Are dark-skinned soccer players more likely to receive red cards than light-skinned players?' The teams used\
+    \ different but defensible analytical approaches—different covariates, different model specifications, different definitions\
+    \ of 'dark-skinned.' The estimated effect sizes ranged from essentially zero to a large and highly significant effect.\
+    \ Twenty of the 29 teams found a significant effect; nine did not. All teams were competent researchers using standard\
+    \ methods. The variation was not produced by p-hacking, fraud, or incompetence—it was produced by the legitimate, unavoidable\
+    \ analytical choices that every researcher makes when analysing complex data.\n\nThis finding has profound implications\
+    \ for the replication crisis debate. If 29 competent teams cannot agree on the answer to a single question from a single\
+    \ dataset, then the published literature—where each study represents one team's analytical path through the garden of\
+    \ forking paths—will necessarily contain substantial variability that looks like inconsistency but is actually analytical\
+    \ diversity. Some of what we call 'failed replications' may not be methodological failures at all—they may be different\
+    \ teams making different but equally defensible analytical choices that lead to different conclusions.\n\nNeither pre-registration\
+    \ nor incentive reform fully addresses this problem. Pre-registration constrains the analyst to a specific path through\
+    \ the garden, which reduces degrees of freedom but also means the result depends on which path was chosen. A different\
+    \ pre-registered analysis might yield a different conclusion. Incentive reform motivates honest analysis but does not\
+    \ resolve the fact that honest analysis can produce divergent results.\n\nThe solution I advocate is multiverse analysis—systematically\
+    \ reporting results across all plausible analytical specifications. Instead of reporting a single estimate from a single\
+    \ model, researchers would report the distribution of estimates across all defensible models. If the conclusion is robust\
+    \ across specifications, we can be confident in it. If it is sensitive to analytical choices, we know the evidence is\
+    \ ambiguous. This approach does not replace pre-registration—it complements it by revealing whether the pre-registered\
+    \ result is robust or fragile. The replication crisis is not only about bad methods or bad incentives—it is about the\
+    \ inherent ambiguity of complex empirical inference, and our tools need to reflect that ambiguity honestly."

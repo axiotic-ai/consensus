@@ -1,0 +1,26 @@
+expert_id: expert_01
+question_id: algorithmic_transparency_q1
+response: "Governments should absolutely mandate algorithmic transparency for public-sector decision-making systems, and the\
+  \ fact that this is still a question rather than a settled principle reflects the degree to which we have normalised the\
+  \ use of opaque automated systems to make decisions that profoundly affect people's lives.\n\nLet me ground this in concrete\
+  \ cases, because the abstract debate about 'transparency vs. gaming' evaporates when you look at what actually happens when\
+  \ governments deploy algorithmic systems without transparency. In the Netherlands, the Toeslagenaffaire—the childcare benefits\
+  \ scandal—used a risk-scoring algorithm to flag parents for fraud investigation. The algorithm disproportionately targeted\
+  \ parents with dual nationality, parents with low incomes, and parents who made minor administrative errors. Over 26,000\
+  \ families were falsely accused of fraud, forced to repay tens of thousands of euros, and subjected to aggressive collection\
+  \ actions. The algorithm's logic was opaque to the parents, to their advocates, to members of parliament, and even to many\
+  \ officials within the tax authority. The government fell. The scandal could not have reached this scale if the algorithm\
+  \ had been subject to meaningful transparency requirements.\n\nIn Michigan, the MiDAS system for unemployment fraud detection\
+  \ generated over 40,000 false fraud accusations between 2013 and 2015, with a 93% error rate. People lost their homes, their\
+  \ savings, and their credit ratings because an algorithm incorrectly flagged them as fraudsters and the state automatically\
+  \ garnished their wages. The system operated without transparency, without meaningful appeal mechanisms, and without independent\
+  \ audit. When the errors were eventually discovered, the state had already inflicted billions of dollars in harm on its\
+  \ own citizens.\n\nThese are not edge cases. They are the predictable consequences of deploying opaque decision systems\
+  \ at scale without accountability mechanisms. Transparency is the foundation of accountability—you cannot contest a decision\
+  \ you cannot understand, audit a system you cannot examine, or reform a process whose logic is hidden.\n\nThe mandate I\
+  \ advocate requires: publication of the decision logic (not necessarily source code, but a complete description of the factors\
+  \ used, the weights applied, and the thresholds set), disclosure of training data sources and demographic composition, regular\
+  \ publication of performance metrics disaggregated by race, gender, income, and other protected characteristics, mandatory\
+  \ individual decision explanations sufficient for meaningful appeal, and independent technical auditing with the authority\
+  \ to halt deployment if the system fails fairness or accuracy standards. This is not a radical proposal—it is the minimum\
+  \ that democratic accountability requires when governments automate decisions about people's liberty, benefits, and safety."

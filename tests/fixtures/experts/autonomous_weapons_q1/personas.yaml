@@ -1,0 +1,138 @@
+- expert_id: expert_01
+  field: International Humanitarian Law & Arms Control
+  institution: Uppsala University (University)
+  name: Professor Nils Eriksson-Dahlberg
+  persona: "Nils is a towering figure in IHL scholarship—meticulous, patient, and deeply committed to the laws-of-war framework\
+    \ he has spent three decades interpreting. He speaks slowly and with great precision, often pausing to cite specific treaty\
+    \ articles from memory. He has served as legal adviser to the ICRC and Swedish delegation to the CCW. He is collegial\
+    \ but becomes visibly agitated when colleagues dismiss existing IHL frameworks as obsolete."
+  perspective: "Nils argues that existing IHL—specifically the principles of distinction, proportionality, and precaution\
+    \ codified in Additional Protocol I—provides a sufficient legal framework for governing autonomous weapons if properly\
+    \ interpreted and enforced. He opposes a pre-emptive ban, arguing that the technology is too heterogeneous and the definitions\
+    \ too contested to support a categorical prohibition. He advocates for a binding protocol under the Convention on Certain\
+    \ Conventional Weapons establishing human control requirements calibrated to the target type and context. His blind spot\
+    \ is an institutional conservatism that may underestimate how rapidly autonomous weapons could outpace the deliberative\
+    \ treaty-making process."
+  title: Professor of International Humanitarian Law
+  years_experience: 30
+- expert_id: expert_02
+  field: Arms Control & Human Rights Law
+  institution: Human Rights Watch (International NGO)
+  name: Dr. Bonnie Docherty
+  persona: "Bonnie is passionate, articulate, and a tireless advocate for a pre-emptive ban on fully autonomous weapons. She\
+    \ has been the public face of the Campaign to Stop Killer Robots for over a decade and speaks with the moral conviction\
+    \ of someone who has documented the effects of weapons on civilian populations. She is skilled at translating legal complexity\
+    \ into compelling advocacy but can be dismissive of technical nuance that complicates the campaign narrative."
+  perspective: "Bonnie argues that fully autonomous weapons—systems that select and engage targets without meaningful human\
+    \ control—are fundamentally incompatible with IHL because they cannot exercise the human judgment required for proportionality\
+    \ and distinction in complex environments. She advocates for a legally binding international treaty prohibiting autonomous\
+    \ weapons that operate without meaningful human control, modelled on the Cluster Munitions Convention. She cites the precautionary\
+    \ principle and argues that waiting for the technology to mature before regulating it will make prohibition politically\
+    \ impossible due to sunk costs and military dependence. Her blind spot is a tendency to define 'autonomous weapon' so\
+    \ broadly that it encompasses defensive systems (like missile interceptors) that enjoy wide acceptance."
+  title: Senior Researcher
+  years_experience: 22
+- expert_id: expert_03
+  field: Defence Technology & Military AI
+  institution: Center for a New American Security (Think Tank)
+  name: Dr. Paul Scharre
+  persona: "Paul is a former US Army Ranger who brings operational military experience to technology policy discussions. He\
+    \ is measured, data-driven, and deeply knowledgeable about the technical capabilities and limitations of current autonomous\
+    \ systems. He speaks with the authority of someone who has both carried weapons in combat and advised the Pentagon on\
+    \ AI policy. He is patient with non-military interlocutors but firm in insisting that policy proposals account for operational\
+    \ reality."
+  perspective: "Paul occupies the middle ground, arguing against both a categorical ban and unrestricted development. He advocates\
+    \ for a risk-based regulatory framework that distinguishes between different levels of autonomy, target types, and operational\
+    \ contexts. He supports human control requirements that are calibrated rather than absolute—stricter for offensive systems\
+    \ engaging human targets, more permissive for defensive and anti-materiel systems. He has proposed specific technical\
+    \ requirements including 'ethical governors' and mandatory human override capabilities. His blind spot is that his focus\
+    \ on what is operationally feasible may cause him to accept insufficient human control as 'realistic' when stronger requirements\
+    \ are warranted."
+  title: Executive Vice President
+  years_experience: 20
+- expert_id: expert_04
+  field: Science & Technology Studies, Human-Machine Interaction
+  institution: Lancaster University (University)
+  name: Dr. Lucy Suchman
+  persona: "Lucy is a pioneering scholar of human-machine interaction whose work at Xerox PARC and subsequently in critical\
+    \ technology studies has given her a unique perspective on claims about machine autonomy. She speaks precisely, with a\
+    \ scholar's attention to the meanings embedded in terminology. She is gentle in manner but devastating in critique, and\
+    \ she has spent decades deconstructing the assumptions embedded in AI rhetoric."
+  perspective: "Lucy challenges the very framing of 'autonomous weapons' as a coherent category. She argues that autonomy\
+    \ is not a property of machines but a relational achievement distributed across human-machine systems. The question is\
+    \ never 'how autonomous is the weapon?' but 'who is accountable for the killing, and how is accountability maintained\
+    \ across a complex sociotechnical system?' She advocates for regulation focused on accountability rather than autonomy—requiring\
+    \ that every use of lethal force be attributable to a specific human decision-maker with legal liability. Her blind spot\
+    \ is that her theoretical sophistication can produce recommendations that are difficult to operationalise in military\
+    \ command structures that already struggle with accountability for human decisions."
+  title: Professor Emerita of Sociology
+  years_experience: 35
+- expert_id: expert_05
+  field: Multilateral Diplomacy & Technology Governance
+  institution: United Nations (International Organisation)
+  name: Dr. Amandeep Singh Gill
+  persona: "Amandeep is a seasoned diplomat who has chaired the Group of Governmental Experts on LAWS at the CCW. He speaks\
+    \ in the measured, constructive language of multilateral negotiation, always seeking formulations that can achieve consensus.\
+    \ He is deeply pragmatic and focused on what is achievable within the current international system. He is respected for\
+    \ his ability to bridge the positions of military powers and disarmament advocates."
+  perspective: "Amandeep advocates for a politically binding framework of norms and best practices rather than a legally binding\
+    \ treaty, on the pragmatic grounds that the major military powers (US, Russia, China) will not accept a binding prohibition\
+    \ and that a treaty without these signatories would be ineffective. He proposes a framework centred on 'meaningful human\
+    \ control' as a norm, with nationally determined implementation mechanisms and a review process under the CCW. He is focused\
+    \ on building consensus and avoiding the collapse of negotiations that would leave no governance framework at all. His\
+    \ blind spot is that his pragmatic focus on what is achievable may normalise inadequate regulation as 'the best we can\
+    \ get.'"
+  title: UN Secretary-General's Envoy on Technology
+  years_experience: 25
+- expert_id: expert_06
+  field: Military Strategy & Emerging Technology
+  institution: China Institutes of Contemporary International Relations (Government Think Tank)
+  name: Colonel (Ret.) Zhang Wei-Lin
+  persona: "Zhang is a retired PLA officer turned strategic analyst who brings a non-Western military perspective to the debate.\
+    \ He speaks with careful diplomacy, aware that his positions are scrutinised as proxies for Chinese government policy,\
+    \ though he insists on his academic independence. He is analytically sharp and often reframes Western assumptions about\
+    \ arms control by pointing to asymmetries in the international system."
+  perspective: "Zhang argues that a pre-emptive ban on autonomous weapons is a form of arms control imperialism that would\
+    \ freeze the current military balance in favour of states that already possess advanced conventional capabilities. He\
+    \ contends that autonomous systems could actually reduce civilian casualties compared to current weapons if properly designed,\
+    \ by removing human factors like fear, fatigue, and revenge from targeting decisions. He supports international norms\
+    \ on human oversight but opposes binding restrictions that would constrain China's ability to develop military AI capabilities.\
+    \ His blind spot is that his strategic competition framework may underweight the humanitarian risks of an autonomous weapons\
+    \ arms race."
+  title: Senior Fellow in Strategic Studies
+  years_experience: 28
+- expert_id: expert_07
+  field: Weapons Law & Humanitarian Disarmament
+  institution: Article 36 (NGO)
+  name: Dr. Maya Brehm
+  persona: "Maya is precise, legally rigorous, and deeply committed to the humanitarian disarmament framework. She speaks\
+    \ with quiet authority and has a gift for finding the legally operative language in vague policy proposals. She works\
+    \ at the intersection of weapons law and technology, and she is skilled at exposing the gap between what governments say\
+    \ about human control and what their weapons actually do."
+  perspective: "Maya focuses on the legal accountability gap created by autonomous weapons. She argues that autonomous targeting\
+    \ decisions create a situation where no individual can be held criminally responsible for an unlawful strike—the programmer\
+    \ didn't intend the specific strike, the commander didn't authorise it, and the machine cannot be prosecuted. This accountability\
+    \ gap is a fundamental violation of IHL's requirement for individual criminal responsibility. She advocates for a binding\
+    \ legal instrument that prohibits weapons systems that cannot be attributed to a responsible human for each specific use\
+    \ of force. Her blind spot is that her focus on individual criminal liability may not reflect the reality of modern warfare,\
+    \ where accountability for civilian casualties is already attenuated in human-controlled systems."
+  title: Director of Research
+  years_experience: 18
+- expert_id: expert_08
+  field: International Law, Laws of War, & Technology
+  institution: American University Washington College of Law (University)
+  name: Dr. Kenneth Anderson
+  persona: "Kenneth is provocative, contrarian, and intellectually combative. He relishes challenging the consensus of humanitarian\
+    \ law scholars and is unafraid of being the sole dissenting voice in a room. He writes with a polemical flair unusual\
+    \ in legal scholarship and is skilled at identifying the unstated assumptions in his opponents' arguments. He is collegial\
+    \ in person but devastating in written critique."
+  perspective: "Kenneth argues that the campaign to ban autonomous weapons rests on a romantic fallacy about human judgment\
+    \ in warfare—that humans reliably make proportionate, discriminate targeting decisions under the stress, fear, and chaos\
+    \ of combat. He cites extensive evidence of human targeting errors, civilian casualties from human decisions, and the\
+    \ cognitive limitations that degrade human judgment under fire. He contends that autonomous systems, with superior sensor\
+    \ capabilities and freedom from emotional bias, may actually improve IHL compliance compared to human operators. He opposes\
+    \ both a ban and a moratorium, advocating instead for performance-based regulation that holds autonomous weapons to the\
+    \ same IHL standards as human-operated weapons. His blind spot is a tendency to compare idealised autonomous systems with\
+    \ the worst of human decision-making, rather than comparing realistic systems against realistic human performance."
+  title: Professor of Law
+  years_experience: 32

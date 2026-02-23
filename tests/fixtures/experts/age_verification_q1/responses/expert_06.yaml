@@ -1,0 +1,29 @@
+expert_id: expert_06
+question_id: age_verification_q1
+response: "In thirty years of data protection work, I have observed a consistent pattern: surveillance infrastructure built\
+  \ for benign purposes is invariably expanded to serve purposes its creators did not intend. The UK's CCTV network was installed\
+  \ to prevent IRA bombing campaigns; it is now used for congestion charging, fly-tipping enforcement, and automated facial\
+  \ recognition. The US PATRIOT Act's metadata collection authorities, justified by counter-terrorism, were used to investigate\
+  \ drug trafficking, tax evasion, and immigration violations. This is not cynicism—it is institutional behaviour. Capabilities,\
+  \ once created, attract use cases.\n\nAge verification infrastructure is surveillance infrastructure. Regardless of the\
+  \ cryptographic architecture employed, the system creates a dependency between access to communication platforms and interaction\
+  \ with an identity verification system. This interaction generates metadata—timestamps, platform identifiers, verification\
+  \ frequency—that is valuable to state actors and criminals alike. The zero-knowledge proof architecture described by my\
+  \ colleague is theoretically sound but requires a chain of trust that includes the verification provider, the standards\
+  \ body, and the regulatory authority overseeing both. Each link in that chain is a potential point of compromise or coercion.\n\
+  \nI support age verification in principle. I drafted the UK's Age Appropriate Design Code, which requires platforms to establish\
+  \ the age of their users with 'a level of certainty appropriate to the risks.' But I insist on a critical architectural\
+  \ constraint: verification must occur at the device level, not the platform level, and must not create any centralised database\
+  \ or audit trail. The user's device should hold a cryptographic attestation of age that can be presented to any platform\
+  \ without the platform or any third party learning the user's identity. This is technically achievable but requires mandating\
+  \ device-level identity infrastructure that neither Apple nor Google has commercial incentive to provide without regulatory\
+  \ compulsion.\n\nThe risk I am most concerned about is regulatory ratchet. Once age verification is mandated for social\
+  \ media access, the infrastructure will be extended to other online services—news comments, e-commerce, email. The justification\
+  \ will evolve from 'protecting children' to 'preventing fraud' to 'ensuring accountability.' Within a decade, anonymous\
+  \ internet access will be technically impossible in jurisdictions with verification mandates. For those of us who believe\
+  \ that the right to anonymous communication is foundational to democratic society, this is not an acceptable trade-off,\
+  \ even in service of child protection.\n\nI advocate instead for a device-level age signal—a binary 'this device is used\
+  \ by a minor' flag set during device setup, controlled by the parent or guardian, and communicated to platforms via a standardised\
+  \ protocol. This provides platforms with the information they need to apply age-appropriate design without creating identity\
+  \ verification infrastructure. It is imperfect—teenagers will circumvent it—but it is proportionate, privacy-preserving,\
+  \ and does not create the surveillance substrate that I fear."

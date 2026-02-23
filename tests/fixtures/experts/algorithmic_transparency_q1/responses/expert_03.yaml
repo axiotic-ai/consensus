@@ -1,0 +1,26 @@
+expert_id: expert_03
+question_id: algorithmic_transparency_q1
+response: "I have built and deployed algorithmic decision systems for the Estonian government for ten years, and I want to\
+  \ inject some operational reality into a debate that is often conducted at a level of abstraction that bears little relationship\
+  \ to how these systems actually work.\n\nThe demand for 'algorithmic transparency' in public-sector systems sounds straightforward\
+  \ until you try to implement it. What does transparency mean for a gradient-boosted decision tree with 500 features and\
+  \ 10,000 leaf nodes? Publishing the source code gives you a few hundred lines of Python that call scikit-learn functions—this\
+  \ tells you nothing about the decision logic. Publishing the model parameters gives you a serialised binary file that no\
+  \ human can interpret. Publishing the training data may violate privacy regulations (it contains personal information about\
+  \ citizens), and even if disclosed, understanding how specific training examples influenced specific model behaviours requires\
+  \ technical expertise that neither citizens nor most policymakers possess.\n\nWhat I advocate, based on implementation experience,\
+  \ is outcome transparency rather than process transparency. For each algorithmic system deployed in Estonian public administration,\
+  \ we publish: a plain-language description of what the system does and what factors it considers; performance metrics (accuracy,\
+  \ false positive rate, false negative rate) disaggregated by demographic groups, updated quarterly; every individual who\
+  \ receives an algorithmic decision receives a specific explanation of the factors that most influenced their decision, generated\
+  \ by a post-hoc explanation method; an appeals process where a human reviewer can override the algorithmic decision with\
+  \ full access to the system's reasoning; and annual third-party audits by independent technical experts who can examine\
+  \ the full system, including source code and training data, under NDA.\n\nThis approach produces meaningful accountability\
+  \ without the theatre of publishing incomprehensible model files. It focuses on what citizens actually need—understanding\
+  \ of how decisions about them are made and the ability to contest those decisions—rather than what advocates demand—full\
+  \ disclosure of technical artefacts that few can interpret.\n\nI acknowledge the limitation: this approach requires trust\
+  \ in the auditing process and the independence of auditors. If the government appoints captured auditors, outcome transparency\
+  \ becomes a performance of accountability rather than the substance of it. The safeguard is institutional design: auditors\
+  \ must be genuinely independent, adequately resourced, and empowered to halt system deployment if they identify problems.\
+  \ Estonia's digital governance infrastructure, built on two decades of e-government experience, provides this institutional\
+  \ capacity. Not all governments will, and in those contexts, stronger mandates may be warranted."
