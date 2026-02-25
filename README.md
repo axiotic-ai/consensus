@@ -1,6 +1,6 @@
 # consensus
 
-Python library for **LLM-assisted synthesis** in a **Delphi-style expert consultation** process, aimed at producing a higher-signal and more transparent “scientific opinion” artefact for UK government policy decision-making.
+Python library for **LLM-assisted synthesis** in a **Delphi-style expert consultation** process, aimed at producing a higher-signal and more transparent "scientific opinion" artefact for UK government policy decision-making.
 
 This repo is intentionally **library-first**: structured inputs in, structured YAML artefacts out.
 
@@ -31,27 +31,47 @@ The synthesis pipeline supports multiple strategies, allowing comparison of diff
 - **`tests/`**: unit + golden scaffolding + fixtures
 - **`schemas/`**, **`eval/`**, **`research/`**, **`docs/`**: contracts, evaluation metadata, exploratory work, documentation
 
-## Quickstart (dev)
+## Installation
 
-Create/activate a virtualenv (recommended), then:
+> **For the install team**: see **[docs/INSTALLATION.md](docs/INSTALLATION.md)** for the full guide including Docker, local Python, and conda options.
+
+### Quickstart — Docker (recommended)
 
 ```bash
-python -m pip install -U pip
-python -m pip install -e ".[dev,test]"
-pytest -v
+git clone <repo-url> consensus && cd consensus
+
+# 1. Configure secrets
+cp .env.example .env
+#    → set OPENROUTER_API_KEY and CONSENSUS_MODEL in .env
+
+# 2. Build
+docker compose build
+
+# 3. Run against bundled test data
+docker compose run --rm pipeline \
+    --responses /data/all_responses.yaml \
+    --question  /data/question.yaml \
+    --output    /artefacts/test_run \
+    --method    diffusion
 ```
 
-If you don’t want editable installs, you can run tests via:
+Outputs appear in `./artefacts/` on the host.
+
+### Quickstart — Local Python (dev)
 
 ```bash
-PYTHONPATH=src pytest -v
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,test]"
+
+export OPENROUTER_API_KEY="sk-or-v1-..."
+export CONSENSUS_MODEL="anthropic/claude-sonnet-4"
+
+pytest -v   # verify everything works
 ```
 
 ## Running the Pipeline
 
-You can run the synthesis pipeline on test data using the provided script.
-
-### 1. Diffusion Strategy (TTD)
+### Diffusion strategy (default — highest quality)
 
 ```bash
 PYTHONPATH=src python scripts/test_pipeline.py \
@@ -61,7 +81,7 @@ PYTHONPATH=src python scripts/test_pipeline.py \
     --method diffusion
 ```
 
-### 2. Single Prompt Strategy
+### Single prompt strategy (faster baseline)
 
 ```bash
 PYTHONPATH=src python scripts/test_pipeline.py \
@@ -73,13 +93,17 @@ PYTHONPATH=src python scripts/test_pipeline.py \
 
 ## Configuration
 
-All configuration is via environment variables (no secrets committed).
+All configuration is via environment variables — no secrets committed.
 
-- **`CONSENSUS_MODEL`**: model identifier used by the LLM client (**required**)
-- **`CONSENSUS_TIMEOUT`**: request timeout seconds (default: `60`)
-- **`CONSENSUS_MAX_RETRIES`**: retry attempts (default: `3`)
-- **`CONSENSUS_MAX_TOKENS`**: max response tokens (default: `4096`)
-- **`OPENROUTER_API_KEY`**: OpenRouter API key (required for OpenRouter adapter)
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `OPENROUTER_API_KEY` | ✅ | — | OpenRouter API key |
+| `CONSENSUS_MODEL` | ✅ | — | Model identifier (e.g. `anthropic/claude-sonnet-4`) |
+| `CONSENSUS_TIMEOUT` | No | `60` | Request timeout (seconds) |
+| `CONSENSUS_MAX_RETRIES` | No | `3` | Retry attempts on errors |
+| `CONSENSUS_MAX_TOKENS` | No | `4096` | Max response tokens |
+
+See `.env.example` for a template.
 
 ## Outputs / artefacts
 

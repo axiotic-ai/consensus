@@ -1,0 +1,62 @@
+# consensus — .dockerignore
+# Keep the build context lean — exclude everything not needed in the image.
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtualenvs / conda
+.venv/
+venv/
+env/
+.conda/
+
+# Build artefacts
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Test outputs / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Synthesis artefacts (large, not needed in image)
+artefacts/
+artifacts/
+
+# Secrets / local config
+.env
+*.env.*
+!.env.example
+
+# Docs / research / eval (not needed to run)
+docs/
+research/
+eval/
+ARCHITECTURE.md
+PR-DESCRIPTION.md
+SETUP.md
+
+# Editor / OS cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Conda setup script (not needed in Docker)
+setup_env.sh

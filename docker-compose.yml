@@ -1,0 +1,55 @@
+## consensus — docker-compose.yml
+##
+## Quickstart:
+##   1. cp .env.example .env        # and fill in your API key + model
+##   2. docker compose run pipeline --help
+##   3. docker compose run pipeline \
+##        --responses /data/all_responses.yaml \
+##        --question  /data/question.yaml \
+##        --output    /artefacts/run_001
+##
+## See docs/INSTALLATION.md for full usage guide.
+
+services:
+
+  # ── Main synthesis pipeline ──────────────────────────────────────────────
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: consensus:latest
+    env_file:
+      - .env
+    environment:
+      # These can also be set in .env (env_file above)
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?Set OPENROUTER_API_KEY in .env}
+      CONSENSUS_MODEL: ${CONSENSUS_MODEL:-anthropic/claude-sonnet-4}
+      CONSENSUS_TIMEOUT: ${CONSENSUS_TIMEOUT:-60}
+      CONSENSUS_MAX_RETRIES: ${CONSENSUS_MAX_RETRIES:-3}
+      CONSENSUS_MAX_TOKENS: ${CONSENSUS_MAX_TOKENS:-4096}
+    volumes:
+      # Mount your input data here:
+      - ${DATA_DIR:-./tests/fixtures/experts/ai_education_q1}:/data:ro
+      # Outputs land here on the host:
+      - ${ARTEFACTS_DIR:-./artefacts}:/artefacts
+    # Override CMD at run-time:
+    #   docker compose run pipeline --responses /data/all_responses.yaml ...
+    command: ["--help"]
+
+  # ── Convenience: run the test suite ─────────────────────────────────────
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder        # has dev/test extras
+    image: consensus:test
+    working_dir: /build
+    environment:
+      PYTHONPATH: /build/src
+      # Tests that need LLM calls will skip if these are absent
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      CONSENSUS_MODEL: ${CONSENSUS_MODEL:-anthropic/claude-sonnet-4}
+    command: ["python", "-m", "pytest", "-v", "--tb=short", "tests/"]
+    profiles:
+      - test
