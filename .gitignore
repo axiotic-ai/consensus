@@ -65,6 +65,7 @@ research/.ipynb_checkpoints/
 # Environment and secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
