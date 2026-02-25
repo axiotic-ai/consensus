@@ -18,7 +18,7 @@
 
 # ── Stage 1: builder — full dev/test environment ──────────────────────────────
 # This stage is used directly by the `test` service in docker-compose.yml
-FROM python:3.11-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /build
 
@@ -41,7 +41,7 @@ ENV PYTHONPATH=/build/src
 
 
 # ── Stage 2: final runtime image — slim, no test deps ─────────────────────────
-FROM python:3.11-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 LABEL org.opencontainers.image.title="consensus"
 LABEL org.opencontainers.image.description="Delphi-style expert consultation synthesis pipeline"

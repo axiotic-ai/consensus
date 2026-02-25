@@ -101,60 +101,96 @@ docker compose run --rm pipeline --help
 
 ---
 
-## Option 2 — Local Python (development)
+## Option 2 — Local Python (no Docker)
 
-Use this if you're contributing to the codebase or want a tight edit-run loop.
+Use this path if Docker is not available, or if you're developing / contributing to the codebase.
 
 ### Requirements
 
-- Python **3.11 or 3.12**
-- `pip` ≥ 23
+| Requirement | Version |
+|---|---|
+| **Python** | **3.14** (required) |
+| **pip** | ≥ 24 |
+| **git** | any recent version |
 
-### 2.1 Create a virtual environment
+> **Installing Python 3.14:**
+> - **macOS** — `brew install python@3.14` (Homebrew) or download from [python.org](https://www.python.org/downloads/)
+> - **Ubuntu / Debian** — `sudo apt install python3.14 python3.14-venv python3.14-dev` (may need the [deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa))
+> - **Windows** — download the installer from [python.org](https://www.python.org/downloads/); tick "Add Python to PATH"
+> - **conda** — `conda install python=3.14` (or see Option 3 below)
 
-**venv (built-in):**
+### 2.1 Clone the repo
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-# or: .venv\Scripts\activate     # Windows
+git clone <repo-url> consensus
+cd consensus
 ```
+
+### 2.2 Create a virtual environment
+
+**venv (recommended, built-in):**
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate        # macOS / Linux
+# or: .venv\Scripts\activate     # Windows (Command Prompt)
+# or: .venv\Scripts\Activate.ps1 # Windows (PowerShell)
+```
+
+You should see `(.venv)` in your prompt confirming the environment is active.
 
 **conda:**
 
 ```bash
-conda create -n consensus python=3.11 -y
+conda create -n consensus python=3.14 -y
 conda activate consensus
 ```
 
-### 2.2 Install the package
+### 2.3 Install the package
 
 ```bash
-# Development install (editable, includes dev + test extras):
+# Full install — includes test suite and dev tools (recommended):
 pip install -e ".[dev,test]"
 
-# Or minimal runtime-only install:
+# Runtime-only install (for production / deploy use):
 pip install -e .
 ```
 
-### 2.3 Set environment variables
+This installs the `consensus` package in editable mode, so local source changes take effect immediately.
+
+### 2.4 Configure environment variables
 
 ```bash
 export OPENROUTER_API_KEY="sk-or-v1-your-key-here"
 export CONSENSUS_MODEL="anthropic/claude-sonnet-4"
+
+# Optional tuning:
+export CONSENSUS_TIMEOUT=60
+export CONSENSUS_MAX_RETRIES=3
+export CONSENSUS_MAX_TOKENS=4096
 ```
 
-Add to `~/.zshrc` / `~/.bashrc` to make permanent.
+**Persist across sessions** — add the above to `~/.zshrc`, `~/.bashrc`, or `~/.profile` (macOS/Linux), or set via System Properties → Environment Variables (Windows).
 
-### 2.4 Verify
+Alternatively, create a `.env` file from the template and source it:
+
+```bash
+cp .env.example .env
+# Edit .env with your key and model
+source .env    # or use: set -a; source .env; set +a
+```
+
+### 2.5 Verify the install
 
 ```bash
 pytest -v
 ```
 
-All tests should pass (LLM-dependent tests are skipped when `OPENROUTER_API_KEY` is absent).
+Expected output: all 369 tests passing (LLM-dependent tests skip gracefully when no API key is set).
 
-### 2.5 Run the pipeline locally
+### 2.6 Run the pipeline locally
+
+**Using bundled sample data** (works out of the box):
 
 ```bash
 PYTHONPATH=src python scripts/test_pipeline.py \
@@ -162,6 +198,24 @@ PYTHONPATH=src python scripts/test_pipeline.py \
   --question  tests/fixtures/experts/ai_education_q1/question.yaml \
   --output    artefacts/test_run \
   --method    diffusion
+```
+
+**Using your own data:**
+
+```bash
+PYTHONPATH=src python scripts/test_pipeline.py \
+  --responses /path/to/all_responses.yaml \
+  --question  /path/to/question.yaml \
+  --output    artefacts/my_run \
+  --method    diffusion
+```
+
+Outputs land in `artefacts/my_run/` — see [Output Artefacts](#output-artefacts).
+
+### 2.7 All pipeline options
+
+```bash
+PYTHONPATH=src python scripts/test_pipeline.py --help
 ```
 
 ---
@@ -175,7 +229,7 @@ The `setup_env.sh` script handles conda installation and environment creation in
 conda activate consensus
 ```
 
-Then follow steps 2.3–2.5 above.
+Then follow steps 2.4–2.7 above.
 
 ---
 

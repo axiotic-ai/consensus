@@ -60,7 +60,7 @@ Outputs appear in `./artefacts/` on the host.
 ### Quickstart — Local Python (dev)
 
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate
+python3.14 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,test]"
 
 export OPENROUTER_API_KEY="sk-or-v1-..."
