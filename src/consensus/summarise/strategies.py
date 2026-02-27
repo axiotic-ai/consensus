@@ -910,6 +910,7 @@ class CommitteeStrategy:
             cost_summary=cost_summary,
             verification_summary=verification_summary,
             provenance_summary=provenance_summary_obj,
+            deliberation=deliberation,
         )
 
     @staticmethod

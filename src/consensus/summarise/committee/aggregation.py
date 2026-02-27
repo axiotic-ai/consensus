@@ -104,6 +104,21 @@ def _parse_synthesis_xml(
     areas_disagree = _parse_areas("areas_of_disagreement", "area")
     uncertainties = _parse_areas("uncertainties", "uncertainty")
 
+    # Parse minority reports (appended to uncertainties until Synthesis gains a field)
+    minority_reports: list[str] = []
+    mr_elem = root.find("minority_reports")
+    if mr_elem is not None:
+        for report in mr_elem.findall("report"):
+            expert_id = report.get("expert_id", "unknown")
+            support = report.get("support_count", "1")
+            position = _text(report.find("position"))
+            if position:
+                minority_reports.append(
+                    f"[Minority: {expert_id}, support={support}] {position}"
+                )
+        if minority_reports:
+            logger.info("Parsed %d minority reports", len(minority_reports))
+
     narrative = _text(root.find("narrative"))
 
     return Synthesis(
@@ -118,7 +133,7 @@ def _parse_synthesis_xml(
         claims=tuple(claims),
         areas_of_agreement=areas_agree,
         areas_of_disagreement=areas_disagree,
-        uncertainties=uncertainties,
+        uncertainties=uncertainties + tuple(minority_reports),
         narrative=narrative,
         narrative_statements=(),
     )
@@ -171,6 +186,14 @@ async def run_aggregation(
 
         try:
             xml_str = extract_xml_block(llm_response.content, target_tag="synthesis")
+
+            # Save raw XML for debugging
+            import tempfile
+            from pathlib import Path as _Path
+            _debug_path = _Path(tempfile.gettempdir()) / "raw_aggregator_output.xml"
+            _debug_path.write_text(xml_str)
+            logger.info("Saved raw aggregator XML to %s", _debug_path)
+
             synthesis = _parse_synthesis_xml(
                 xml_str,
                 context,
