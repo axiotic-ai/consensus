@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Literal, Optional, Protocol, runtime_checkable
+from typing import Any, Literal, Optional, Protocol, runtime_checkable
 
 
 @runtime_checkable
@@ -298,3 +298,4 @@ class PipelineResult:
     verification_summary: Optional[VerificationSummary] = None
     provenance_summary: Optional[ProvenanceSummary] = None
     cost_summary: Optional[dict] = None
+    deliberation: Any = None

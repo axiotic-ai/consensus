@@ -725,7 +725,7 @@ class CommitteeStrategy:
         llm_client: LLMClient,
         prompts_dir: Path,
         artefacts_dir: Path,
-        num_agents: int = 3,
+        num_agents: int = 5,
         max_claims_per_agent: int = 12,
         thinking_budget: int | None = None,
         cost_tracker: CostTracker | None = None,
@@ -910,6 +910,7 @@ class CommitteeStrategy:
             cost_summary=cost_summary,
             verification_summary=verification_summary,
             provenance_summary=provenance_summary_obj,
+            deliberation=deliberation,
         )
 
     @staticmethod

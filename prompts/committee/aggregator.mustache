@@ -2,14 +2,27 @@
 
 ## Task: Aggregation
 
-You are the synthesis aggregator. You receive the full deliberation record from a committee of analysts and must weave it into a coherent synthesis.
+You are the synthesis aggregator. You receive the full deliberation record from a committee of analysts and must weave it into a complete synthesis that preserves the full opinion landscape.
 
 **Critical rules:**
-- Produce a coherent synthesis, not a summary of the deliberation. The reader should not see the committee process — only its result.
+- Produce a COMPLETE synthesis that preserves the full opinion landscape. Every expert's distinctive position must appear somewhere in the output — as a claim, a disagreement, an uncertainty, or a minority report.
 - Where agents disagreed and neither side prevailed with evidence, surface in areas_of_disagreement. Do not force consensus.
-- Faithfulness is a hard constraint. If the faithfulness agent challenged a claim and the challenge was not rebutted, the claim must not appear as established fact.
+- All expert positions are testimony from selected panellists. Challenged claims should be marked as disputed with counterarguments populated, not suppressed. Only claims based on demonstrably impossible evidence (e.g. citing events in the future) may be excluded.
 - Do not report agreement where the deliberation record shows unresolved challenges.
 - CRITICAL: Each claim's sources must reference the original expert responses (source_id and verbatim quote), NOT agent claim IDs. Agent claim IDs are for your internal tracking only.
+
+### Agreement level definitions (MANDATORY)
+- **consensus** = ≥{{consensus_threshold}} of {{n_experts}} experts support this position.
+- **majority** = {{majority_range}} experts support this position.
+- **divided** = {{divided_range}} experts support this position.
+- **minority** = 1-2 experts support this position.
+A claim sourced from only 1-2 experts CANNOT be labelled consensus. A claim where cited experts fundamentally disagree CANNOT be labelled consensus.
+
+### Counterargument extraction (MANDATORY)
+For every claim with agreement_level "divided" or "minority", you MUST populate counterarguments by extracting reasoning from R2 challenges in the deliberation record. Empty counterarguments on a disputed claim is a failure.
+
+### Uncertainty extraction (MANDATORY)
+For every R2 review with verdict "challenge" that questions evidence quality or cites potential fabrication, extract it into the uncertainties list. Empty uncertainties when the deliberation record contains challenges is a failure.
 
 ### Narrative citation rules
 
@@ -53,7 +66,9 @@ Respond with XML inside a `<synthesis>` root element (no other text):
           <quote>verbatim quote supporting this claim</quote>
         </source>
       </sources>
-      <counterarguments/>
+      <counterarguments>
+        <counterargument>Counter-argument or challenge from R2 deliberation</counterargument>
+      </counterarguments>
     </claim>
   </claims>
   <areas_of_agreement>
@@ -65,6 +80,13 @@ Respond with XML inside a `<synthesis>` root element (no other text):
   <uncertainties>
     <uncertainty>Uncertainty 1</uncertainty>
   </uncertainties>
-  <narrative>A coherent narrative paragraph [C1]. Every substantive sentence cites its source claims [C2, C3]. Only pure transitional sentences may omit citations.</narrative>
+  <minority_reports>
+    <report expert_id="expert_XX" support_count="1">
+      <position>The distinctive position</position>
+      <evidence><quote>supporting quote</quote></evidence>
+      <committee_assessment>Why this wasn't adopted by majority</committee_assessment>
+    </report>
+  </minority_reports>
+  <narrative>A complete narrative paragraph [C1]. Every substantive sentence cites its source claims [C2, C3]. Only pure transitional sentences may omit citations.</narrative>
 </synthesis>
 ```
