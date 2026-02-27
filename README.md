@@ -15,9 +15,9 @@ This repo is intentionally **library-first**: structured inputs in, structured Y
 
 The synthesis pipeline supports multiple strategies, allowing comparison of different summarisation approaches:
 
-1.  **Diffusion (Default)**: Uses Test-Time Diffusion (TTD) to iteratively extract an argumentation graph and refine the synthesis. Best for high-stakes, audit-heavy outputs.
-2.  **Single Prompt**: A baseline one-shot approach using a structured prompt. Faster and cheaper, but may lack depth and traceability robustness.
-3.  **Committee (Planned)**: A multi-agent debate approach (coming soon).
+1.  **Committee (Default, K=5)**: Five parallel deliberation agents (faithfulness, completeness, tension, structure, rigour) produce independent analyses, cross-review in Round 2, then a single aggregator synthesises with dynamic agreement thresholds scaled to panel size. Best for balanced representation and auditability.
+2.  **Diffusion (TTD)**: Uses Test-Time Diffusion to iteratively extract an argumentation graph and refine the synthesis. Higher source coverage but more verbose output.
+3.  **Single Prompt**: A baseline one-shot approach using a structured prompt. Faster and cheaper, but may lack depth and traceability robustness.
 
 ## Repo layout (high level)
 
@@ -51,7 +51,17 @@ PYTHONPATH=src pytest -v
 
 You can run the synthesis pipeline on test data using the provided script.
 
-### 1. Diffusion Strategy (TTD)
+### 1. Committee Strategy (Default)
+
+```bash
+PYTHONPATH=src python scripts/test_pipeline.py \
+    --responses tests/fixtures/experts/ai_education_q1/all_responses.yaml \
+    --question tests/fixtures/experts/ai_education_q1/question.yaml \
+    --output artefacts/test_run_committee \
+    --method committee
+```
+
+### 2. Diffusion Strategy (TTD)
 
 ```bash
 PYTHONPATH=src python scripts/test_pipeline.py \
@@ -61,7 +71,7 @@ PYTHONPATH=src python scripts/test_pipeline.py \
     --method diffusion
 ```
 
-### 2. Single Prompt Strategy
+### 3. Single Prompt Strategy
 
 ```bash
 PYTHONPATH=src python scripts/test_pipeline.py \
@@ -91,7 +101,7 @@ They should include provenance fields such as `schema_version`, `generated_at`, 
 
 ## Status
 
-The core pipeline is **functional and tested**. The diffusion strategy runs end-to-end: graph extraction from expert responses, structured synthesis generation, and narrative generation via TTD critique/refine loop. Single-prompt strategy also works as a fast baseline. The committee strategy remains planned.
+The core pipeline is **functional and tested** (485 unit tests). Both Committee (K=5) and TTD strategies run end-to-end. Committee is the default and recommended strategy, producing structured synthesis with deliberation records, counterarguments, graduated agreement levels, and minority position tracking. Single-prompt strategy also works as a fast baseline.
 
 ## License
 
