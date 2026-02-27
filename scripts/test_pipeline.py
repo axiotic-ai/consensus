@@ -369,6 +369,21 @@ async def main_async() -> int:
         
     save_yaml(metadata, args.output / "metadata.yaml")
 
+    # Generate trajectory summary for TTD runs
+    if args.method == "diffusion":
+        checkpoints_dir = args.output / ".checkpoints"
+        if checkpoints_dir.exists():
+            try:
+                from scripts.backfill_trajectory_summaries import build_trajectory_summary
+                traj_summary = build_trajectory_summary(checkpoints_dir)
+                summary_path = args.output / "trajectory_summary.json"
+                import json
+                with open(summary_path, "w") as f:
+                    json.dump(traj_summary, f, indent=2)
+                logger.info("Trajectory summary saved to: %s", summary_path)
+            except Exception as e:
+                logger.warning("Failed to generate trajectory summary: %s", e)
+
     logger.info("=== Pipeline Complete ===")
     logger.info("Output saved to: %s", args.output)
     return 0
