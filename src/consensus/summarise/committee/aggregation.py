@@ -168,10 +168,22 @@ async def run_aggregation(
     formatted_responses = format_expert_responses(list(responses))
     deliberation_json = deliberation_to_json(deliberation)
 
+    n_experts = len(formatted_responses)
+    # Compute agreement thresholds based on panel size
+    consensus_threshold = max(2, int(n_experts * 0.75))  # ~75%
+    majority_low = max(2, int(n_experts * 0.5))
+    majority_high = consensus_threshold - 1
+    divided_low = max(2, int(n_experts * 0.3))
+    divided_high = majority_low - 1
+
     prompt = prompt_renderer.render(
         question=context.question_text,
         expert_responses=formatted_responses,
         deliberation_record=deliberation_json,
+        n_experts=n_experts,
+        consensus_threshold=consensus_threshold,
+        majority_range=f"{majority_low}-{majority_high}",
+        divided_range=f"{divided_low}-{divided_high}",
     )
 
     stage_tag = "committee_aggregation"

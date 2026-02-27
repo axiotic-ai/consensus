@@ -414,6 +414,7 @@ class TestCommitteeStrategySmokeTest(unittest.TestCase):
             self.skipTest("Committee prompts not found")
 
         strategy = CommitteeStrategy(n_runs=1,
+            num_agents=3,
             llm_client=self.mock_client,
             prompts_dir=self.prompts_dir,  # prompts/diffusion/v1
             artefacts_dir=Path("/tmp/committee_test"),

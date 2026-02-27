@@ -186,7 +186,7 @@ EXTENDED_PERSONAS: tuple[PersonaConfig, ...] = (
 )
 
 
-def get_personas(num_agents: int = 3) -> tuple[PersonaConfig, ...]:
+def get_personas(num_agents: int = 5) -> tuple[PersonaConfig, ...]:
     """Return the appropriate persona set for the given agent count.
 
     Args:

@@ -12,9 +12,9 @@ You are the synthesis aggregator. You receive the full deliberation record from 
 - CRITICAL: Each claim's sources must reference the original expert responses (source_id and verbatim quote), NOT agent claim IDs. Agent claim IDs are for your internal tracking only.
 
 ### Agreement level definitions (MANDATORY)
-- **consensus** = ≥7 of 9 experts support this position.
-- **majority** = 5-6 experts support this position.
-- **divided** = 3-4 experts support this position.
+- **consensus** = ≥{{consensus_threshold}} of {{n_experts}} experts support this position.
+- **majority** = {{majority_range}} experts support this position.
+- **divided** = {{divided_range}} experts support this position.
 - **minority** = 1-2 experts support this position.
 A claim sourced from only 1-2 experts CANNOT be labelled consensus. A claim where cited experts fundamentally disagree CANNOT be labelled consensus.
 
