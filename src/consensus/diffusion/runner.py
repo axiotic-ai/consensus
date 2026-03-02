@@ -65,7 +65,7 @@ class TTDConfig:
         top_k_choices: Discrete top_k values to choose from.
     """
 
-    n_initial_drafts: int = 2
+    n_initial_drafts: int = 5
     n_denoise_steps: int = 2
     retrieval_top_k: int = 25
     use_fitness_feedback: bool = True

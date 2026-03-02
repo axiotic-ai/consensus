@@ -107,7 +107,7 @@ class TestTTDConfig:
     def test_default_config(self) -> None:
         """Default config has sensible values."""
         config = TTDConfig()
-        assert config.n_initial_drafts == 2
+        assert config.n_initial_drafts == 5
         assert config.n_denoise_steps == 2
         assert config.retrieval_top_k == 25
 
