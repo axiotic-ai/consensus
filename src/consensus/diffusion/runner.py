@@ -362,16 +362,19 @@ class TTDManager(Generic[T]):
             and self._config.use_fitness_feedback
             and len(states) > 1
         ):
-            logger.info("Re-evaluating fitness on %d final drafts", len(states))
-            for state in states:
-                set_llm_context(trajectory=state.trajectory_id, phase="fitness_final")
+            logger.info("Re-evaluating fitness on %d final drafts (parallel)", len(states))
+
+            async def _eval_final(st: DiffusionState[T]) -> None:
+                set_llm_context(trajectory=st.trajectory_id, phase="fitness_final")
                 final_eval = await self._tasks.fitness_evaluator.evaluate(
-                    draft=state.current_draft,
+                    draft=st.current_draft,
                     responses=responses,
                     question=question,
                 )
-                state.record_final_fitness(final_eval)
+                st.record_final_fitness(final_eval)
                 clear_llm_context()
+
+            await asyncio.gather(*[_eval_final(s) for s in states])
 
         # Stage 3: Weighted-sum selection (sort candidates best-first)
         if (
