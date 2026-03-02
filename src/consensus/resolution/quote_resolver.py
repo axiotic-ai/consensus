@@ -189,6 +189,8 @@ class QuoteResolver:
                 sources=tuple(new_sources),
                 agreement_level=claim.agreement_level,
                 counterarguments=claim.counterarguments,
+                corroboration_count=claim.corroboration_count,
+                panel_size=claim.panel_size,
             ))
 
         return Synthesis(
@@ -204,6 +206,7 @@ class QuoteResolver:
             areas_of_agreement=synthesis.areas_of_agreement,
             areas_of_disagreement=synthesis.areas_of_disagreement,
             uncertainties=synthesis.uncertainties,
+            minority_reports=synthesis.minority_reports,
             narrative=synthesis.narrative,
             narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
         )

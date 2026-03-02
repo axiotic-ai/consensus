@@ -100,6 +100,8 @@ def _verify_synthesis_quotes(
             sources=tuple(new_sources),
             agreement_level=claim.agreement_level,
             counterarguments=claim.counterarguments,
+            corroboration_count=claim.corroboration_count,
+            panel_size=claim.panel_size,
         ))
 
     return Synthesis(
@@ -115,6 +117,7 @@ def _verify_synthesis_quotes(
         areas_of_agreement=synthesis.areas_of_agreement,
         areas_of_disagreement=synthesis.areas_of_disagreement,
         uncertainties=synthesis.uncertainties,
+        minority_reports=synthesis.minority_reports,
         narrative=synthesis.narrative,
         narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
     )
@@ -353,6 +356,7 @@ class DiffusionStrategy:
             areas_of_agreement=synthesis.areas_of_agreement,
             areas_of_disagreement=synthesis.areas_of_disagreement,
             uncertainties=synthesis.uncertainties,
+            minority_reports=synthesis.minority_reports,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )
@@ -818,6 +822,48 @@ class CommitteeStrategy:
 
         synthesis, deliberation = await orchestrator.orchestrate(context, responses)
 
+        # --- Expert coverage gate (single revision pass) ---
+        from consensus.summarise.committee.aggregation import (
+            check_expert_coverage,
+            run_revision,
+        )
+
+        coverage, missing = check_expert_coverage(synthesis, responses)
+        logger.info(
+            "Expert coverage: %.0f%% (%d/%d), missing: %s",
+            coverage * 100,
+            len(responses) - len(missing),
+            len(responses),
+            sorted(missing) if missing else "none",
+        )
+
+        if missing:
+            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
+            revision_template = committee_dir / "aggregator_revision.mustache"
+            if revision_template.exists():
+                renderer_rev = PromptRenderer(revision_template, partials_dir=partials_dir)
+                synthesis = await run_revision(
+                    llm_client=self._llm_client,
+                    prompt_renderer=renderer_rev,
+                    synthesis=synthesis,
+                    missing_expert_ids=missing,
+                    responses=responses,
+                    context=context,
+                    cost_tracker=cost_tracker,
+                    panel_size=len(responses),
+                )
+                # Re-check coverage after revision
+                coverage2, missing2 = check_expert_coverage(synthesis, responses)
+                logger.info(
+                    "Post-revision coverage: %.0f%% (%d/%d), still missing: %s",
+                    coverage2 * 100,
+                    len(responses) - len(missing2),
+                    len(responses),
+                    sorted(missing2) if missing2 else "none",
+                )
+            else:
+                logger.warning("Revision template not found at %s — skipping revision", revision_template)
+
         # --- Post-processing (shared with DiffusionStrategy) ---
 
         # 1. Quote resolution
@@ -884,6 +930,7 @@ class CommitteeStrategy:
             areas_of_agreement=synthesis.areas_of_agreement,
             areas_of_disagreement=synthesis.areas_of_disagreement,
             uncertainties=synthesis.uncertainties,
+            minority_reports=synthesis.minority_reports,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )

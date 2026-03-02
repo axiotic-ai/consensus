@@ -240,3 +240,111 @@ async def run_aggregation(
     raise ValueError(
         f"Committee aggregation failed after {MAX_RETRIES + 1} attempts"
     )
+
+
+def check_expert_coverage(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+) -> tuple[float, set[str]]:
+    """Check which experts are represented in the synthesis.
+
+    Returns:
+        (coverage_fraction, missing_expert_ids)
+    """
+    expert_ids = {
+        getattr(r, "expert_id", getattr(r, "response_id", ""))
+        for r in responses
+    }
+
+    # Experts referenced in claim sources
+    covered = set()
+    for claim in synthesis.claims:
+        for src in claim.sources:
+            covered.add(src.source_id)
+
+    # Experts referenced in minority reports
+    for mr in synthesis.minority_reports:
+        for eid in mr.expert_ids:
+            covered.add(eid)
+
+    missing = expert_ids - covered
+    coverage = 1.0 - (len(missing) / len(expert_ids)) if expert_ids else 1.0
+    return coverage, missing
+
+
+async def run_revision(
+    llm_client: LLMClient,
+    prompt_renderer: PromptRenderer,
+    synthesis: Synthesis,
+    missing_expert_ids: set[str],
+    responses: Sequence[ExpertResponse],
+    context: SynthesisContext,
+    cost_tracker: CostTracker,
+    panel_size: int,
+) -> Synthesis:
+    """Run a revision aggregator call to incorporate missing experts.
+
+    Args:
+        llm_client: LLM client for generation.
+        prompt_renderer: Renderer for the revision template.
+        synthesis: Original synthesis missing some experts.
+        missing_expert_ids: Expert IDs not represented.
+        responses: All expert responses.
+        context: Synthesis context.
+        cost_tracker: Cost tracking instance.
+        panel_size: Total number of experts.
+
+    Returns:
+        Revised Synthesis with missing experts incorporated.
+    """
+    from consensus.io.xml_io import extract_xml_block as _extract_xml
+
+    formatted_responses = format_expert_responses(list(responses))
+
+    # Format original synthesis claims as XML for the revision prompt
+    claims_summary = []
+    for c in synthesis.claims:
+        sources_str = ", ".join(s.source_id for s in c.sources)
+        claims_summary.append(f"- [{c.claim_id}] ({c.agreement_level}, sources: {sources_str}) {c.text}")
+
+    minority_summary = []
+    for mr in synthesis.minority_reports:
+        minority_summary.append(f"- [{', '.join(mr.expert_ids)}] {mr.position}")
+
+    prompt = prompt_renderer.render(
+        question=context.question_text,
+        expert_responses=formatted_responses,
+        missing_expert_ids=sorted(missing_expert_ids),
+        original_claims="\n".join(claims_summary),
+        original_minority_reports="\n".join(minority_summary) if minority_summary else "(none)",
+        original_uncertainties="\n".join(f"- {u}" for u in synthesis.uncertainties) if synthesis.uncertainties else "(none)",
+        n_experts=panel_size,
+    )
+
+    llm_response = await llm_client.a_generate(prompt)
+    cost_tracker.record_call(
+        stage="committee_revision",
+        input_tokens=llm_response.prompt_tokens or 0,
+        output_tokens=llm_response.completion_tokens or 0,
+    )
+
+    try:
+        xml_str = _extract_xml(llm_response.content, target_tag="synthesis")
+        revised = _parse_synthesis_xml(
+            xml_str,
+            context,
+            model=llm_response.model,
+            prompt_version=prompt_renderer.version,
+            panel_size=panel_size,
+        )
+        if revised.claims:
+            logger.info(
+                "Revision complete: %d claims (was %d), %d minority reports (was %d)",
+                len(revised.claims), len(synthesis.claims),
+                len(revised.minority_reports), len(synthesis.minority_reports),
+            )
+            return revised
+    except Exception as e:
+        logger.warning("Revision parse failed: %s — keeping original synthesis", e)
+
+    return synthesis
