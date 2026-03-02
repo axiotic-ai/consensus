@@ -50,6 +50,21 @@ class SourceReference:
 
 
 @dataclass(frozen=True)
+class MinorityReport:
+    """A minority report preserving a dissenting expert's distinctive position.
+
+    Attributes:
+        expert_ids: Identifiers of the expert(s) holding this position.
+        position: The distinctive position or claim.
+        reasoning: Why this position wasn't adopted by the majority.
+    """
+
+    expert_ids: tuple[str, ...] = field(default_factory=tuple)
+    position: str = ""
+    reasoning: str = ""
+
+
+@dataclass(frozen=True)
 class Claim:
     """A synthesised claim with explicit traceability.
 
@@ -164,6 +179,7 @@ class Synthesis:
     areas_of_agreement: tuple[str, ...]
     areas_of_disagreement: tuple[str, ...]
     uncertainties: tuple[str, ...] = field(default_factory=tuple)
+    minority_reports: tuple[MinorityReport, ...] = field(default_factory=tuple)
     narrative: str = ""
     narrative_statements: tuple[NarrativeStatement, ...] = field(default_factory=tuple)
 
