@@ -11,7 +11,7 @@ import logging
 import xml.etree.ElementTree as ET
 from dataclasses import replace
 from datetime import datetime, timezone
-from typing import Sequence
+from typing import Any, Sequence
 
 from consensus.domain.models import (
     Claim,
@@ -282,6 +282,7 @@ async def run_revision(
     context: SynthesisContext,
     cost_tracker: CostTracker,
     panel_size: int,
+    graph_context: str | None = None,
 ) -> Synthesis:
     """Run a revision aggregator call to incorporate missing experts.
 
@@ -312,7 +313,7 @@ async def run_revision(
     for mr in synthesis.minority_reports:
         minority_summary.append(f"- [{', '.join(mr.expert_ids)}] {mr.position}")
 
-    prompt = prompt_renderer.render(
+    render_kwargs: dict[str, Any] = dict(
         question=context.question_text,
         expert_responses=formatted_responses,
         missing_expert_ids=sorted(missing_expert_ids),
@@ -321,6 +322,9 @@ async def run_revision(
         original_uncertainties="\n".join(f"- {u}" for u in synthesis.uncertainties) if synthesis.uncertainties else "(none)",
         n_experts=panel_size,
     )
+    if graph_context:
+        render_kwargs["graph_context"] = graph_context
+    prompt = prompt_renderer.render(**render_kwargs)
 
     llm_response = await llm_client.a_generate(prompt)
     cost_tracker.record_call(

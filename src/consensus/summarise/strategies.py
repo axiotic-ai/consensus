@@ -385,6 +385,24 @@ class DiffusionStrategy:
             revision_template = self._prompts_dir / "committee" / "aggregator_revision.mustache"
             if revision_template.exists():
                 renderer_rev = PromptRenderer(revision_template)
+
+                # Build graph context for missing experts (TTD-specific enrichment)
+                graph_lines: list[str] = []
+                for eid in sorted(missing):
+                    expert_claims = [
+                        n.text for n in graph.nodes
+                        if n.node_type == "claim" and eid in n.sources
+                    ]
+                    if expert_claims:
+                        graph_lines.append(f"**{eid}** contributed these positions:")
+                        for i, ct in enumerate(expert_claims[:8], 1):
+                            graph_lines.append(f"  {i}. {ct}")
+                        if len(expert_claims) > 8:
+                            graph_lines.append(f"  ... (+{len(expert_claims) - 8} more)")
+                    else:
+                        graph_lines.append(f"**{eid}**: (no claim nodes found in graph)")
+                graph_context_str = "\n".join(graph_lines) if graph_lines else None
+
                 synthesis = await run_revision(
                     llm_client=self._llm_client,
                     prompt_renderer=renderer_rev,
@@ -394,6 +412,7 @@ class DiffusionStrategy:
                     context=context,
                     cost_tracker=self._cost_tracker,
                     panel_size=len(responses),
+                    graph_context=graph_context_str,
                 )
                 coverage2, missing2 = check_expert_coverage(synthesis, responses)
                 logger.info(
