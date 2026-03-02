@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol, Sequence, runtime_checkable
@@ -295,6 +296,12 @@ class DiffusionStrategy:
             len(synthesis.areas_of_agreement),
             len(synthesis.areas_of_disagreement),
         )
+
+        # Enrich claims with panel_size (number of input experts)
+        panel_size = len(responses)
+        synthesis = replace(synthesis, claims=tuple(
+            replace(c, panel_size=panel_size) for c in synthesis.claims
+        ))
 
         # Stage 2.5: Quote resolution (dimensional confinement)
         logger.info("Stage 2.5: Resolving quotes via dimensional confinement")

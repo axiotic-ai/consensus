@@ -997,6 +997,18 @@ class SynthesisMerger:
                 len(all_sources),
             )
 
+        # Enrich claims with corroboration_count (mechanical, from merged sources)
+        enriched_claims: list[Claim] = []
+        for claim in all_claims.values():
+            unique_experts = {
+                s.source_id for s in claim.sources
+                if s.source_id not in ("system", "system_resolution")
+            }
+            enriched_claims.append(replace(
+                claim,
+                corroboration_count=len(unique_experts),
+            ))
+
         # Construct the interim synthesis object
         return Synthesis(
             schema_version=template.schema_version,
@@ -1007,7 +1019,7 @@ class SynthesisMerger:
             model=template.model,
             prompt_version=template.prompt_version,
             code_version=template.code_version,
-            claims=tuple(all_claims.values()),
+            claims=tuple(enriched_claims),
             areas_of_agreement=tuple(all_agreement),
             areas_of_disagreement=tuple(all_disagreement),
             uncertainties=tuple(all_uncertainties),
