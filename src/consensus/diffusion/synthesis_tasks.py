@@ -684,11 +684,10 @@ class SynthesisDenoiser:
                     if ac.text and ac.text.strip():
                         new_counterarguments.append(ac.text.strip())
 
-                claims[idx] = Claim(
-                    claim_id=claim.claim_id,
+                claims[idx] = replace(
+                    claim,
                     text=new_text,
                     sources=tuple(new_sources),
-                    agreement_level=claim.agreement_level,
                     counterarguments=tuple(new_counterarguments),
                 )
 
@@ -704,20 +703,10 @@ class SynthesisDenoiser:
 
         claims = [c for c in claims if c.claim_id not in removed_ids]
 
-        return Synthesis(
-            schema_version=draft.schema_version,
-            study_id=draft.study_id,
-            round_id=draft.round_id,
-            question_id=draft.question_id,
+        return replace(
+            draft,
             generated_at=datetime.now(timezone.utc),
-            model=draft.model,
-            prompt_version=draft.prompt_version,
-            code_version=draft.code_version,
             claims=tuple(claims),
-            areas_of_agreement=draft.areas_of_agreement,
-            areas_of_disagreement=draft.areas_of_disagreement,
-            uncertainties=draft.uncertainties,
-            narrative=draft.narrative,
         )
 
     async def _resolve_patch(

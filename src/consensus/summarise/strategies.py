@@ -48,6 +48,7 @@ from consensus.domain.models import (
     Synthesis,
     VerificationSummary,
     Claim,
+    MinorityReport,
     SourceReference,
 )
 from consensus.io.checkpoints import CheckpointManager
@@ -95,33 +96,9 @@ def _verify_synthesis_quotes(
                 matched_text=result.matched_text,
             ))
 
-        new_claims.append(Claim(
-            claim_id=claim.claim_id,
-            text=claim.text,
-            sources=tuple(new_sources),
-            agreement_level=claim.agreement_level,
-            counterarguments=claim.counterarguments,
-            corroboration_count=claim.corroboration_count,
-            panel_size=claim.panel_size,
-        ))
+        new_claims.append(replace(claim, sources=tuple(new_sources)))
 
-    return Synthesis(
-        schema_version=synthesis.schema_version,
-        study_id=synthesis.study_id,
-        round_id=synthesis.round_id,
-        question_id=synthesis.question_id,
-        generated_at=synthesis.generated_at,
-        model=synthesis.model,
-        prompt_version=synthesis.prompt_version,
-        code_version=synthesis.code_version,
-        claims=tuple(new_claims),
-        areas_of_agreement=synthesis.areas_of_agreement,
-        areas_of_disagreement=synthesis.areas_of_disagreement,
-        uncertainties=synthesis.uncertainties,
-        minority_reports=synthesis.minority_reports,
-        narrative=synthesis.narrative,
-        narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
-    )
+    return replace(synthesis, claims=tuple(new_claims))
 
 
 def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
@@ -152,6 +129,70 @@ def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
         failed_count=failed,
         absent_count=absent,
     )
+
+def _compute_minority_reports(
+    synthesis: Synthesis,
+    graph: ArgumentationGraph,
+    responses: Sequence[ExpertResponse],
+) -> Synthesis:
+    """Identify experts not represented in synthesis and build minority reports from graph.
+
+    Mechanically compares experts referenced in synthesis claims against all input
+    experts. For each missing expert, extracts their positions from graph nodes
+    where they are a source. Zero LLM calls.
+    """
+    all_experts = {
+        getattr(r, "expert_id", getattr(r, "response_id", ""))
+        for r in responses
+    }
+
+    # Experts already covered in claims
+    covered = {
+        s.source_id for c in synthesis.claims for s in c.sources
+        if s.source_id not in ("system", "system_resolution")
+    }
+    # Also covered if already in existing minority reports
+    for mr in synthesis.minority_reports:
+        covered.update(mr.expert_ids)
+
+    missing = all_experts - covered
+    if not missing:
+        return synthesis
+
+    # Build a map: expert_id → list of graph node texts (claims only)
+    expert_positions: dict[str, list[str]] = {eid: [] for eid in missing}
+    for node in graph.nodes:
+        if node.node_type != "claim":
+            continue
+        for src_id in node.sources:
+            if src_id in expert_positions:
+                expert_positions[src_id].append(node.text)
+
+    # Build MinorityReport for each missing expert with graph-derived positions
+    new_reports: list[MinorityReport] = list(synthesis.minority_reports)
+    for expert_id in sorted(missing):
+        positions = expert_positions.get(expert_id, [])
+        if positions:
+            # Concatenate positions (take up to 5 to avoid bloat)
+            position_text = " | ".join(positions[:5])
+            if len(positions) > 5:
+                position_text += f" | ... (+{len(positions) - 5} more)"
+        else:
+            position_text = "(no claim nodes found in graph)"
+
+        new_reports.append(MinorityReport(
+            expert_ids=(expert_id,),
+            position=position_text,
+            reasoning="Position not adopted into majority synthesis.",
+        ))
+
+    logger.info(
+        "Minority reports: %d expert(s) not in synthesis claims, %d reports built from graph",
+        len(missing), len(missing),
+    )
+
+    return replace(synthesis, minority_reports=tuple(new_reports))
+
 
 @runtime_checkable
 class SynthesisContext(Protocol):
@@ -365,6 +406,9 @@ class DiffusionStrategy:
             else:
                 logger.warning("Revision template not found at %s — skipping", revision_template)
 
+        # Compute minority reports mechanically from the graph
+        synthesis = _compute_minority_reports(synthesis, graph, responses)
+
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
         narrative = await self._generate_narrative_ttd(context, synthesis, responses, checkpoint_manager)
@@ -389,20 +433,12 @@ class DiffusionStrategy:
             )
 
         # Fill in context fields and narrative
-        synthesis = Synthesis(
-            schema_version=synthesis.schema_version,
+        synthesis = replace(
+            synthesis,
             study_id=context.study_id,
             round_id=context.round_id,
             question_id=context.question_id,
-            generated_at=synthesis.generated_at,
-            model=synthesis.model,
-            prompt_version=synthesis.prompt_version,
             code_version=context.code_version,
-            claims=synthesis.claims,
-            areas_of_agreement=synthesis.areas_of_agreement,
-            areas_of_disagreement=synthesis.areas_of_disagreement,
-            uncertainties=synthesis.uncertainties,
-            minority_reports=synthesis.minority_reports,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )
@@ -963,20 +999,12 @@ class CommitteeStrategy:
             narrative = synthesis.narrative
 
         # 5. Rebuild synthesis with narrative statements
-        synthesis = Synthesis(
-            schema_version=synthesis.schema_version,
+        synthesis = replace(
+            synthesis,
             study_id=context.study_id,
             round_id=context.round_id,
             question_id=context.question_id,
-            generated_at=synthesis.generated_at,
-            model=synthesis.model,
-            prompt_version=synthesis.prompt_version,
             code_version=context.code_version,
-            claims=synthesis.claims,
-            areas_of_agreement=synthesis.areas_of_agreement,
-            areas_of_disagreement=synthesis.areas_of_disagreement,
-            uncertainties=synthesis.uncertainties,
-            minority_reports=synthesis.minority_reports,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )

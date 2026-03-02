@@ -183,30 +183,6 @@ class QuoteResolver:
                     # Keep existing quote if not resolved (system sources, etc.)
                     new_sources.append(ref)
 
-            new_claims.append(Claim(
-                claim_id=claim.claim_id,
-                text=claim.text,
-                sources=tuple(new_sources),
-                agreement_level=claim.agreement_level,
-                counterarguments=claim.counterarguments,
-                corroboration_count=claim.corroboration_count,
-                panel_size=claim.panel_size,
-            ))
+            new_claims.append(replace(claim, sources=tuple(new_sources)))
 
-        return Synthesis(
-            schema_version=synthesis.schema_version,
-            study_id=synthesis.study_id,
-            round_id=synthesis.round_id,
-            question_id=synthesis.question_id,
-            generated_at=synthesis.generated_at,
-            model=synthesis.model,
-            prompt_version=synthesis.prompt_version,
-            code_version=synthesis.code_version,
-            claims=tuple(new_claims),
-            areas_of_agreement=synthesis.areas_of_agreement,
-            areas_of_disagreement=synthesis.areas_of_disagreement,
-            uncertainties=synthesis.uncertainties,
-            minority_reports=synthesis.minority_reports,
-            narrative=synthesis.narrative,
-            narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
-        )
+        return replace(synthesis, claims=tuple(new_claims))
