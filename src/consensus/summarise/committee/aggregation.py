@@ -93,7 +93,7 @@ def _parse_synthesis_xml(
                 agreement_level=agreement,
                 counterarguments=tuple(counterargs),
                 corroboration_count=corroboration_count,
-                panel_size=panel_size if corroboration_count is not None else None,
+                panel_size=panel_size,
             ))
 
     # Parse string list sections
