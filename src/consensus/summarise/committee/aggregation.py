@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Sequence
 
@@ -338,6 +339,21 @@ async def run_revision(
             panel_size=panel_size,
         )
         if revised.claims:
+            # Merge minority reports: union of original and revised (don't lose originals)
+            original_keys = {(mr.expert_ids, mr.position) for mr in synthesis.minority_reports}
+            merged_reports = list(synthesis.minority_reports)
+            for mr in revised.minority_reports:
+                if (mr.expert_ids, mr.position) not in original_keys:
+                    merged_reports.append(mr)
+            if len(merged_reports) != len(revised.minority_reports):
+                logger.info(
+                    "Preserved minority reports: %d original + %d new = %d merged",
+                    len(synthesis.minority_reports),
+                    len(merged_reports) - len(synthesis.minority_reports),
+                    len(merged_reports),
+                )
+            revised = replace(revised, minority_reports=tuple(merged_reports))
+
             logger.info(
                 "Revision complete: %d claims (was %d), %d minority reports (was %d)",
                 len(revised.claims), len(synthesis.claims),
