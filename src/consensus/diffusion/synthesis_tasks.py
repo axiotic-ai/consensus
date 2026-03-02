@@ -536,15 +536,9 @@ class SynthesisDenoiser:
                     if item_elem.text:
                         uncertainties_list.append(item_elem.text.strip())
             
-            return Synthesis(
-                schema_version=draft.schema_version,
-                study_id=draft.study_id,
-                round_id=draft.round_id,
-                question_id=draft.question_id,
+            return replace(
+                draft,
                 generated_at=datetime.now(timezone.utc),
-                model=draft.model,
-                prompt_version=draft.prompt_version,
-                code_version=draft.code_version,
                 claims=tuple(claims),
                 areas_of_agreement=tuple(areas_of_agreement),
                 areas_of_disagreement=tuple(areas_of_disagreement),
@@ -808,11 +802,9 @@ class SynthesisDenoiser:
                         )
 
             # Create enhanced claim
-            enhanced = Claim(
-                claim_id=claim.claim_id,
-                text=claim.text,
+            enhanced = replace(
+                claim,
                 sources=claim.sources + tuple(additional_sources),
-                agreement_level=claim.agreement_level,
                 counterarguments=claim.counterarguments + tuple(additional_counter),
             )
             enhanced_claims.append(enhanced)
@@ -825,18 +817,10 @@ class SynthesisDenoiser:
                 if uncertainty not in new_uncertainties:
                     new_uncertainties.append(uncertainty)
 
-        return Synthesis(
-            schema_version=draft.schema_version,
-            study_id=draft.study_id,
-            round_id=draft.round_id,
-            question_id=draft.question_id,
+        return replace(
+            draft,
             generated_at=datetime.now(timezone.utc),
-            model=draft.model,
-            prompt_version=draft.prompt_version,
-            code_version=draft.code_version,
             claims=tuple(enhanced_claims),
-            areas_of_agreement=draft.areas_of_agreement,
-            areas_of_disagreement=draft.areas_of_disagreement,
             uncertainties=tuple(new_uncertainties),
             narrative="",
         )
@@ -915,9 +899,8 @@ class SynthesisMerger:
                     else:
                         level = existing.agreement_level
 
-                    all_claims[key] = Claim(
-                        claim_id=existing.claim_id,
-                        text=existing.text,
+                    all_claims[key] = replace(
+                        existing,
                         sources=tuple(unique_sources),
                         agreement_level=level,
                         counterarguments=tuple(set(merged_counter)),
@@ -999,15 +982,9 @@ class SynthesisMerger:
             ))
 
         # Construct the interim synthesis object
-        return Synthesis(
-            schema_version=template.schema_version,
-            study_id=template.study_id,
-            round_id=template.round_id,
-            question_id=template.question_id,
+        return replace(
+            template,
             generated_at=datetime.now(timezone.utc),
-            model=template.model,
-            prompt_version=template.prompt_version,
-            code_version=template.code_version,
             claims=tuple(enriched_claims),
             areas_of_agreement=tuple(all_agreement),
             areas_of_disagreement=tuple(all_disagreement),
