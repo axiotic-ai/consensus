@@ -11,6 +11,9 @@ You are the synthesis aggregator. You receive the full deliberation record from 
 - Do not report agreement where the deliberation record shows unresolved challenges.
 - CRITICAL: Each claim's sources must reference the original expert responses (source_id and verbatim quote), NOT agent claim IDs. Agent claim IDs are for your internal tracking only.
 
+### Corroboration counting (MANDATORY)
+For each claim, count how many of the {{n_experts}} experts support this position. Include the count as a `corroboration_count` attribute on the claim element. Include claims supported by a single expert — label them with the count, do not filter them. A claim held by 1 expert is valid testimony.
+
 ### Agreement level definitions (MANDATORY)
 - **consensus** = ≥{{consensus_threshold}} of {{n_experts}} experts support this position.
 - **majority** = {{majority_range}} experts support this position.
@@ -59,7 +62,7 @@ Respond with XML inside a `<synthesis>` root element (no other text):
 ```xml
 <synthesis>
   <claims>
-    <claim id="C1" agreement="consensus">
+    <claim id="C1" agreement="consensus" corroboration_count="7">
       <text>Synthesised claim text</text>
       <sources>
         <source expert_id="expert_01">

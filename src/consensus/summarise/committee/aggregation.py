@@ -48,6 +48,7 @@ def _parse_synthesis_xml(
     context: SynthesisContext,
     model: str,
     prompt_version: str,
+    panel_size: int | None = None,
 ) -> Synthesis:
     """Parse aggregator XML output into a Synthesis dataclass."""
     root = ET.fromstring(xml_str)
@@ -59,6 +60,8 @@ def _parse_synthesis_xml(
         for claim_elem in claims_elem.findall("claim"):
             claim_id = claim_elem.get("id", "unknown")
             agreement = claim_elem.get("agreement", "divided")
+            raw_corroboration = claim_elem.get("corroboration_count")
+            corroboration_count = int(raw_corroboration) if raw_corroboration and raw_corroboration.isdigit() else None
             text = _text(claim_elem.find("text"))
 
             sources: list[SourceReference] = []
@@ -88,6 +91,8 @@ def _parse_synthesis_xml(
                 sources=tuple(sources),
                 agreement_level=agreement,
                 counterarguments=tuple(counterargs),
+                corroboration_count=corroboration_count,
+                panel_size=panel_size if corroboration_count is not None else None,
             ))
 
     # Parse string list sections
@@ -215,6 +220,7 @@ async def run_aggregation(
                 context,
                 model=llm_response.model,
                 prompt_version=prompt_renderer.version,
+                panel_size=n_experts,
             )
 
             if synthesis.claims:

@@ -120,6 +120,8 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     ),
                     agreement_level=c["agreement_level"],
                     counterarguments=tuple(c["counterarguments"]),
+                    corroboration_count=c.get("corroboration_count"),
+                    panel_size=c.get("panel_size"),
                 )
                 for c in data["claims"]
             ),

@@ -84,6 +84,8 @@ class Claim:
     sources: tuple[SourceReference, ...]
     agreement_level: Literal["consensus", "majority", "divided", "minority"]
     counterarguments: tuple[str, ...] = field(default_factory=tuple)
+    corroboration_count: int | None = None
+    panel_size: int | None = None
 
 
 @dataclass(frozen=True)
