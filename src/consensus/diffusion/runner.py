@@ -82,6 +82,8 @@ class TTDConfig:
     max_llm_calls: int = 1000
     cost_budget_usd: float | None = None
     fitness_final_only: bool = False
+    early_stopping: bool = False
+    early_stopping_threshold: float = 0.01
     incremental_resolve: bool = True
 
 
@@ -591,6 +593,28 @@ class TTDManager(Generic[T]):
                 changes_summary=changes_summary,
                 fitness_evaluation=fitness_evaluation,
             )
+
+            # Early stopping: check fitness improvement between steps
+            if (
+                self._config.early_stopping
+                and fitness_evaluation is not None
+                and len(state.steps) >= 2
+            ):
+                prev_eval = state.steps[-2].fitness_evaluation
+                if prev_eval is not None:
+                    prev_score = sum(s.score for s in prev_eval.all_scores()) / len(prev_eval.all_scores())
+                    curr_score = sum(s.score for s in fitness_evaluation.all_scores()) / len(fitness_evaluation.all_scores())
+                    delta = curr_score - prev_score
+                    if delta < self._config.early_stopping_threshold:
+                        logger.info(
+                            "[%s] Early stopping at step %d/%d: fitness delta %.4f < threshold %.4f",
+                            state.trajectory_id, step + 1, state.total_steps,
+                            delta, self._config.early_stopping_threshold,
+                        )
+                        if checkpoint_manager and stage:
+                            checkpoint_manager.save_trajectory_step(stage, state)
+                            checkpoint_manager.save_trajectory(stage, state)
+                        break
 
             if checkpoint_manager and stage:
                 # Save per-step checkpoint for evolution tracking
