@@ -54,7 +54,6 @@ class TTDConfig:
         n_initial_drafts: Number of parallel candidate drafts to generate.
         n_denoise_steps: Number of denoising iterations per candidate.
         retrieval_top_k: Number of items to retrieve per denoising step.
-        parallel_execution: Whether to execute trajectories in parallel.
         use_fitness_feedback: Whether to include fitness feedback in denoising.
         selection_weights: Per-stage weight overrides for weighted-sum selection.
             Keys are stage names (e.g. "graph"), values are dimension→weight dicts.
@@ -69,7 +68,6 @@ class TTDConfig:
     n_initial_drafts: int = 2
     n_denoise_steps: int = 2
     retrieval_top_k: int = 25
-    parallel_execution: bool = False  # Sequential by default for simplicity
     use_fitness_feedback: bool = True
     selection_weights: dict[str, dict[str, float]] | None = None
     fitness_threshold: int = 3  # Dimensions scoring <= this get feedback

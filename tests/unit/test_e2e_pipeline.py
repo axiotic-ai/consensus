@@ -394,7 +394,6 @@ class TestE2EPipeline:
             n_initial_drafts=1,
             n_denoise_steps=1,
             retrieval_top_k=5,
-            parallel_execution=False,
             use_fitness_feedback=True,
             randomize_sampling=False,
             max_stage_seconds=300,

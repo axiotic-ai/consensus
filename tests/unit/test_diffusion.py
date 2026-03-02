@@ -107,10 +107,9 @@ class TestTTDConfig:
     def test_default_config(self) -> None:
         """Default config has sensible values."""
         config = TTDConfig()
-        assert config.n_initial_drafts == 3
-        assert config.n_denoise_steps == 3
+        assert config.n_initial_drafts == 2
+        assert config.n_denoise_steps == 2
         assert config.retrieval_top_k == 25
-        assert config.parallel_execution is False
 
     def test_custom_config(self) -> None:
         """Custom config values are respected."""
