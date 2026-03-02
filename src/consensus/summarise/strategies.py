@@ -326,6 +326,45 @@ class DiffusionStrategy:
             verified_count, total_quotes,
         )
 
+        # Expert coverage gate (shared with Committee — single revision pass)
+        from consensus.summarise.committee.aggregation import (
+            check_expert_coverage,
+            run_revision,
+        )
+
+        coverage, missing = check_expert_coverage(synthesis, responses)
+        logger.info(
+            "TTD expert coverage: %.0f%% (%d/%d), missing: %s",
+            coverage * 100, len(responses) - len(missing),
+            len(responses), sorted(missing) if missing else "none",
+        )
+
+        if missing:
+            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
+            revision_template = self._prompts_dir / "committee" / "aggregator_revision.mustache"
+            if revision_template.exists():
+                renderer_rev = PromptRenderer(revision_template)
+                synthesis = await run_revision(
+                    llm_client=self._llm_client,
+                    prompt_renderer=renderer_rev,
+                    synthesis=synthesis,
+                    missing_expert_ids=missing,
+                    responses=responses,
+                    context=context,
+                    cost_tracker=self._cost_tracker,
+                    panel_size=len(responses),
+                )
+                coverage2, missing2 = check_expert_coverage(synthesis, responses)
+                logger.info(
+                    "TTD post-revision coverage: %.0f%% (%d/%d), still missing: %s",
+                    coverage2 * 100, len(responses) - len(missing2),
+                    len(responses), sorted(missing2) if missing2 else "none",
+                )
+                # Re-verify quotes after revision
+                synthesis = _verify_synthesis_quotes(synthesis, responses)
+            else:
+                logger.warning("Revision template not found at %s — skipping", revision_template)
+
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
         narrative = await self._generate_narrative_ttd(context, synthesis, responses, checkpoint_manager)
