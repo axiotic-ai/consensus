@@ -418,6 +418,7 @@ class TestCommitteeStrategySmokeTest(unittest.TestCase):
             llm_client=self.mock_client,
             prompts_dir=self.prompts_dir,  # prompts/diffusion/v1
             artefacts_dir=Path("/tmp/committee_test"),
+            extract_graph=False,  # Disable parallel graph extraction in smoke test (mock responses are ordered)
         )
 
         class FakeContext:

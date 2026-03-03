@@ -9,10 +9,12 @@ of different approaches:
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 from dataclasses import replace
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Protocol, Sequence, runtime_checkable
 
@@ -192,6 +194,11 @@ def _compute_minority_reports(
     )
 
     return replace(synthesis, minority_reports=tuple(new_reports))
+
+
+def _text_similarity(a: str, b: str) -> float:
+    """Compute text similarity ratio between two strings (0.0–1.0)."""
+    return SequenceMatcher(None, a.lower().strip(), b.lower().strip()).ratio()
 
 
 @runtime_checkable
@@ -837,6 +844,7 @@ class CommitteeStrategy:
         checkpoint_manager: CheckpointManager | None = None,
         n_runs: int = 3,
         merge_best: bool = False,
+        extract_graph: bool = True,
     ) -> None:
         self._llm_client = llm_client
         self._prompts_dir = prompts_dir
@@ -848,6 +856,7 @@ class CommitteeStrategy:
         self._checkpoint_manager = checkpoint_manager
         self._n_runs = n_runs
         self._merge_best = merge_best
+        self._extract_graph_enabled = extract_graph
 
     async def run(
         self,
@@ -921,7 +930,28 @@ class CommitteeStrategy:
             thinking_budget=self._thinking_budget,
         )
 
-        synthesis, deliberation = await orchestrator.orchestrate(context, responses)
+        # Run orchestration and graph extraction in parallel
+        # Graph extraction completes within R1's shadow (~8-13s vs ~20-30s)
+        extracted_graph: ArgumentationGraph | None = None
+
+        if self._extract_graph_enabled:
+            async def _safe_extract_graph() -> ArgumentationGraph | None:
+                """Graph extraction with graceful failure."""
+                try:
+                    return await self._extract_graph(context, responses)
+                except Exception:
+                    logger.warning(
+                        "Parallel graph extraction failed; will fall back to deliberation graph",
+                        exc_info=True,
+                    )
+                    return None
+
+            (synthesis, deliberation), extracted_graph = await asyncio.gather(
+                orchestrator.orchestrate(context, responses),
+                _safe_extract_graph(),
+            )
+        else:
+            synthesis, deliberation = await orchestrator.orchestrate(context, responses)
 
         # --- Expert coverage gate (single revision pass) ---
         from consensus.summarise.committee.aggregation import (
@@ -993,8 +1023,26 @@ class CommitteeStrategy:
             verified_count, total_quotes,
         )
 
-        # 3. Build argumentation graph from deliberation record
-        graph = self._build_graph_from_deliberation(deliberation, context, model_name)
+        # 3. Use extracted graph if available, else fall back to deliberation-derived graph
+        if extracted_graph is not None:
+            graph = replace(
+                extracted_graph,
+                study_id=context.study_id,
+                round_id=context.round_id,
+                question_id=context.question_id,
+                code_version=context.code_version,
+            )
+            logger.info(
+                "Using extracted graph: %d nodes, %d edges",
+                len(graph.nodes), len(graph.edges),
+            )
+            # Mechanical enrichment: corroboration counts + minority reports
+            synthesis = self._enrich_from_graph(synthesis, graph, responses)
+        else:
+            logger.warning(
+                "Graph extraction unavailable; falling back to deliberation-derived graph"
+            )
+            graph = self._build_graph_from_deliberation(deliberation, context, model_name)
 
         # 4. Narrative: parse statements + sanitise
         narrative_statements, provenance = parse_narrative_to_statements(
@@ -1052,6 +1100,93 @@ class CommitteeStrategy:
             provenance_summary=provenance_summary_obj,
             deliberation=deliberation,
         )
+
+    async def _extract_graph(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> ArgumentationGraph:
+        """Extract argumentation graph from expert responses (no TTD denoise).
+
+        Reuses GraphDraftGenerator with n_drafts=1: extract per-expert graphs
+        in parallel, merge, resolve cross-expert edges, verify quotes.
+        Runs in parallel with Round 1 at zero added wall-clock cost.
+        """
+        # Locate extraction template
+        graph_template = self._prompts_dir / "graph" / "extraction_single.mustache"
+        if not graph_template.exists():
+            for parent in self._prompts_dir.parents:
+                candidate = parent / "graph" / "extraction_single.mustache"
+                if candidate.exists():
+                    graph_template = candidate
+                    break
+
+        renderer = PromptRenderer(graph_template)
+        generator = GraphDraftGenerator(
+            llm_client=self._llm_client,
+            prompt_renderer=renderer,
+            code_version=context.code_version,
+        )
+
+        # Single draft — extract + merge + resolve, no TTD denoise
+        drafts = await generator.generate(
+            question=context.question_text,
+            responses=responses,
+            n_drafts=1,
+        )
+        graph = drafts[0]
+        logger.info(
+            "Graph extraction complete (committee parallel): %d nodes, %d edges",
+            len(graph.nodes), len(graph.edges),
+        )
+        return graph
+
+    def _enrich_from_graph(
+        self,
+        synthesis: Synthesis,
+        graph: ArgumentationGraph,
+        responses: Sequence[ExpertResponse],
+    ) -> Synthesis:
+        """Add mechanical corroboration counts and minority reports from graph.
+
+        Mechanical counts OVERWRITE LLM-reported corroboration counts.
+        Text similarity threshold 0.6 (conservative — false negatives undercount).
+        """
+        panel_size = len(responses)
+
+        # Corroboration: match claims to graph nodes by text overlap
+        new_claims: list[Claim] = []
+        for claim in synthesis.claims:
+            matching = [
+                n for n in graph.nodes
+                if n.node_type == "claim"
+                and _text_similarity(claim.text, n.text) > 0.6
+            ]
+            if matching:
+                sources = set()
+                for n in matching:
+                    sources.update(n.sources)
+                sources.discard("system")
+                sources.discard("system_resolution")
+                new_claims.append(replace(
+                    claim,
+                    corroboration_count=len(sources),
+                    panel_size=panel_size,
+                ))
+            else:
+                new_claims.append(replace(claim, panel_size=panel_size))
+
+        enriched = replace(synthesis, claims=tuple(new_claims))
+
+        # Minority reports: experts not covered in any claim source
+        enriched = _compute_minority_reports(enriched, graph, responses)
+
+        logger.info(
+            "Mechanical enrichment: %d claims enriched with corroboration counts",
+            sum(1 for c in new_claims if c.corroboration_count > 0),
+        )
+
+        return enriched
 
     @staticmethod
     def _build_graph_from_deliberation(
