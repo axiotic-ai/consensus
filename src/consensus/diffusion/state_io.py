@@ -38,6 +38,27 @@ def _convert_tuples(obj: Any) -> Any:
     return obj
 
 
+def inject_evidence_density(claim_dict: dict[str, Any]) -> dict[str, Any]:
+    """Add evidence_density to a serialised claim dict.
+
+    Computes per-expert passage count and word count from existing sources.
+    Pure presentation-layer annotation — does not modify the domain model.
+    Returns the claim_dict (mutated in place) for chaining convenience.
+    """
+    density: dict[str, dict[str, int]] = {}
+    for src in claim_dict.get("sources", []):
+        sid = src.get("source_id", "")
+        if sid in ("system", "system_resolution"):
+            continue
+        entry = density.setdefault(sid, {"passage_count": 0, "word_count": 0})
+        entry["passage_count"] += 1
+        quote = src.get("quote", "")
+        entry["word_count"] += len(quote.split())
+    if density:
+        claim_dict["evidence_density"] = density
+    return claim_dict
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
@@ -51,6 +72,8 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
     if isinstance(artefact, Synthesis):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
         d["type"] = "synthesis"
+        for claim in d.get("claims", []):
+            inject_evidence_density(claim)
         return d
 
     raise TypeError(f"Unsupported artefact type: {type(artefact)}")

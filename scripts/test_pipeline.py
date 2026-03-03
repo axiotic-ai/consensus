@@ -49,6 +49,7 @@ from consensus.llm.openrouter import OpenRouterClient
 from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
 from consensus.diffusion.runner import TTDConfig
 from consensus.io.checkpoints import CheckpointManager
+from consensus.diffusion.state_io import inject_evidence_density
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -134,6 +135,10 @@ def save_yaml(data: Any, path: Path) -> None:
     # Convert dataclasses to dicts for serialization
     if hasattr(data, "__dataclass_fields__"):
         data = _dataclass_to_dict(data)
+
+    if isinstance(data, dict) and data.get("claims"):
+        for claim in data["claims"]:
+            inject_evidence_density(claim)
 
     with open(path, "w") as f:
         yaml.dump(
