@@ -176,8 +176,6 @@ def _compute_minority_reports(
     for mr in synthesis.minority_reports:
         existing_expert_ids.update(mr.expert_ids)
     missing -= existing_expert_ids  # Remove any that already have reports
-    if not missing:
-        return synthesis
 
     new_reports: list[MinorityReport] = list(synthesis.minority_reports)
     for expert_id in sorted(missing):
@@ -196,12 +194,24 @@ def _compute_minority_reports(
             reasoning="Position not adopted into majority synthesis.",
         ))
 
+    # Final dedup: keep first report per expert_id (LLM-generated preferred over mechanical)
+    # Only skip if ALL experts in a report are already covered — preserves multi-expert reports
+    # that introduce at least one new expert
+    seen_experts: set[str] = set()
+    deduped_reports: list[MinorityReport] = []
+    for mr in new_reports:
+        report_experts = set(mr.expert_ids)
+        if report_experts.issubset(seen_experts):
+            continue
+        seen_experts.update(mr.expert_ids)
+        deduped_reports.append(mr)
+
     logger.info(
-        "Minority reports: %d expert(s) not in synthesis claims, %d reports built from graph",
-        len(missing), len(missing),
+        "Minority reports: %d expert(s) not in synthesis claims, %d reports total (%d deduped)",
+        len(missing), len(deduped_reports), len(new_reports) - len(deduped_reports),
     )
 
-    return replace(synthesis, minority_reports=tuple(new_reports))
+    return replace(synthesis, minority_reports=tuple(deduped_reports))
 
 
 def _text_similarity(a: str, b: str) -> float:
