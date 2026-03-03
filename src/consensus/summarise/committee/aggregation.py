@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import logging
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 from datetime import datetime, timezone
-from typing import Sequence
+from typing import Any, Sequence
 
 from consensus.domain.models import (
     Claim,
     ExpertResponse,
+    MinorityReport,
     SCHEMA_VERSION,
     SourceReference,
     Synthesis,
@@ -47,6 +49,7 @@ def _parse_synthesis_xml(
     context: SynthesisContext,
     model: str,
     prompt_version: str,
+    panel_size: int | None = None,
 ) -> Synthesis:
     """Parse aggregator XML output into a Synthesis dataclass."""
     root = ET.fromstring(xml_str)
@@ -58,6 +61,8 @@ def _parse_synthesis_xml(
         for claim_elem in claims_elem.findall("claim"):
             claim_id = claim_elem.get("id", "unknown")
             agreement = claim_elem.get("agreement", "divided")
+            raw_corroboration = claim_elem.get("corroboration_count")
+            corroboration_count = int(raw_corroboration) if raw_corroboration and raw_corroboration.isdigit() else None
             text = _text(claim_elem.find("text"))
 
             sources: list[SourceReference] = []
@@ -87,6 +92,8 @@ def _parse_synthesis_xml(
                 sources=tuple(sources),
                 agreement_level=agreement,
                 counterarguments=tuple(counterargs),
+                corroboration_count=corroboration_count,
+                panel_size=panel_size,
             ))
 
     # Parse string list sections
@@ -104,18 +111,20 @@ def _parse_synthesis_xml(
     areas_disagree = _parse_areas("areas_of_disagreement", "area")
     uncertainties = _parse_areas("uncertainties", "uncertainty")
 
-    # Parse minority reports (appended to uncertainties until Synthesis gains a field)
-    minority_reports: list[str] = []
+    # Parse minority reports into first-class MinorityReport objects
+    minority_reports: list[MinorityReport] = []
     mr_elem = root.find("minority_reports")
     if mr_elem is not None:
         for report in mr_elem.findall("report"):
             expert_id = report.get("expert_id", "unknown")
-            support = report.get("support_count", "1")
             position = _text(report.find("position"))
+            reasoning = _text(report.find("committee_assessment"))
             if position:
-                minority_reports.append(
-                    f"[Minority: {expert_id}, support={support}] {position}"
-                )
+                minority_reports.append(MinorityReport(
+                    expert_ids=(expert_id,),
+                    position=position,
+                    reasoning=reasoning,
+                ))
         if minority_reports:
             logger.info("Parsed %d minority reports", len(minority_reports))
 
@@ -133,7 +142,8 @@ def _parse_synthesis_xml(
         claims=tuple(claims),
         areas_of_agreement=areas_agree,
         areas_of_disagreement=areas_disagree,
-        uncertainties=uncertainties + tuple(minority_reports),
+        uncertainties=uncertainties,
+        minority_reports=tuple(minority_reports),
         narrative=narrative,
         narrative_statements=(),
     )
@@ -211,6 +221,7 @@ async def run_aggregation(
                 context,
                 model=llm_response.model,
                 prompt_version=prompt_renderer.version,
+                panel_size=n_experts,
             )
 
             if synthesis.claims:
@@ -230,3 +241,130 @@ async def run_aggregation(
     raise ValueError(
         f"Committee aggregation failed after {MAX_RETRIES + 1} attempts"
     )
+
+
+def check_expert_coverage(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+) -> tuple[float, set[str]]:
+    """Check which experts are represented in the synthesis.
+
+    Returns:
+        (coverage_fraction, missing_expert_ids)
+    """
+    expert_ids = {
+        getattr(r, "expert_id", getattr(r, "response_id", ""))
+        for r in responses
+    }
+
+    # Experts referenced in claim sources
+    covered = set()
+    for claim in synthesis.claims:
+        for src in claim.sources:
+            covered.add(src.source_id)
+
+    # Experts referenced in minority reports
+    for mr in synthesis.minority_reports:
+        for eid in mr.expert_ids:
+            covered.add(eid)
+
+    missing = expert_ids - covered
+    coverage = 1.0 - (len(missing) / len(expert_ids)) if expert_ids else 1.0
+    return coverage, missing
+
+
+async def run_revision(
+    llm_client: LLMClient,
+    prompt_renderer: PromptRenderer,
+    synthesis: Synthesis,
+    missing_expert_ids: set[str],
+    responses: Sequence[ExpertResponse],
+    context: SynthesisContext,
+    cost_tracker: CostTracker,
+    panel_size: int,
+    graph_context: str | None = None,
+) -> Synthesis:
+    """Run a revision aggregator call to incorporate missing experts.
+
+    Args:
+        llm_client: LLM client for generation.
+        prompt_renderer: Renderer for the revision template.
+        synthesis: Original synthesis missing some experts.
+        missing_expert_ids: Expert IDs not represented.
+        responses: All expert responses.
+        context: Synthesis context.
+        cost_tracker: Cost tracking instance.
+        panel_size: Total number of experts.
+
+    Returns:
+        Revised Synthesis with missing experts incorporated.
+    """
+    from consensus.io.xml_io import extract_xml_block as _extract_xml
+
+    formatted_responses = format_expert_responses(list(responses))
+
+    # Format original synthesis claims as XML for the revision prompt
+    claims_summary = []
+    for c in synthesis.claims:
+        sources_str = ", ".join(s.source_id for s in c.sources)
+        claims_summary.append(f"- [{c.claim_id}] ({c.agreement_level}, sources: {sources_str}) {c.text}")
+
+    minority_summary = []
+    for mr in synthesis.minority_reports:
+        minority_summary.append(f"- [{', '.join(mr.expert_ids)}] {mr.position}")
+
+    render_kwargs: dict[str, Any] = dict(
+        question=context.question_text,
+        expert_responses=formatted_responses,
+        missing_expert_ids=sorted(missing_expert_ids),
+        original_claims="\n".join(claims_summary),
+        original_minority_reports="\n".join(minority_summary) if minority_summary else "(none)",
+        original_uncertainties="\n".join(f"- {u}" for u in synthesis.uncertainties) if synthesis.uncertainties else "(none)",
+        n_experts=panel_size,
+    )
+    if graph_context:
+        render_kwargs["graph_context"] = graph_context
+    prompt = prompt_renderer.render(**render_kwargs)
+
+    llm_response = await llm_client.a_generate(prompt)
+    cost_tracker.record_call(
+        stage="committee_revision",
+        input_tokens=llm_response.prompt_tokens or 0,
+        output_tokens=llm_response.completion_tokens or 0,
+    )
+
+    try:
+        xml_str = _extract_xml(llm_response.content, target_tag="synthesis")
+        revised = _parse_synthesis_xml(
+            xml_str,
+            context,
+            model=llm_response.model,
+            prompt_version=prompt_renderer.version,
+            panel_size=panel_size,
+        )
+        if revised.claims:
+            # Merge minority reports: union of original and revised (don't lose originals)
+            original_keys = {(mr.expert_ids, mr.position) for mr in synthesis.minority_reports}
+            merged_reports = list(synthesis.minority_reports)
+            for mr in revised.minority_reports:
+                if (mr.expert_ids, mr.position) not in original_keys:
+                    merged_reports.append(mr)
+            if len(merged_reports) != len(revised.minority_reports):
+                logger.info(
+                    "Preserved minority reports: %d original + %d new = %d merged",
+                    len(synthesis.minority_reports),
+                    len(merged_reports) - len(synthesis.minority_reports),
+                    len(merged_reports),
+                )
+            revised = replace(revised, minority_reports=tuple(merged_reports))
+
+            logger.info(
+                "Revision complete: %d claims (was %d), %d minority reports (was %d)",
+                len(revised.claims), len(synthesis.claims),
+                len(revised.minority_reports), len(synthesis.minority_reports),
+            )
+            return revised
+    except Exception as e:
+        logger.warning("Revision parse failed: %s — keeping original synthesis", e)
+
+    return synthesis

@@ -54,7 +54,6 @@ class TTDConfig:
         n_initial_drafts: Number of parallel candidate drafts to generate.
         n_denoise_steps: Number of denoising iterations per candidate.
         retrieval_top_k: Number of items to retrieve per denoising step.
-        parallel_execution: Whether to execute trajectories in parallel.
         use_fitness_feedback: Whether to include fitness feedback in denoising.
         selection_weights: Per-stage weight overrides for weighted-sum selection.
             Keys are stage names (e.g. "graph"), values are dimension→weight dicts.
@@ -66,10 +65,9 @@ class TTDConfig:
         top_k_choices: Discrete top_k values to choose from.
     """
 
-    n_initial_drafts: int = 3
-    n_denoise_steps: int = 3
+    n_initial_drafts: int = 5
+    n_denoise_steps: int = 2
     retrieval_top_k: int = 25
-    parallel_execution: bool = False  # Sequential by default for simplicity
     use_fitness_feedback: bool = True
     selection_weights: dict[str, dict[str, float]] | None = None
     fitness_threshold: int = 3  # Dimensions scoring <= this get feedback
@@ -82,6 +80,8 @@ class TTDConfig:
     max_llm_calls: int = 1000
     cost_budget_usd: float | None = None
     fitness_final_only: bool = False
+    early_stopping: bool = False
+    early_stopping_threshold: float = 0.01
     incremental_resolve: bool = True
 
 
@@ -362,16 +362,19 @@ class TTDManager(Generic[T]):
             and self._config.use_fitness_feedback
             and len(states) > 1
         ):
-            logger.info("Re-evaluating fitness on %d final drafts", len(states))
-            for state in states:
-                set_llm_context(trajectory=state.trajectory_id, phase="fitness_final")
+            logger.info("Re-evaluating fitness on %d final drafts (parallel)", len(states))
+
+            async def _eval_final(st: DiffusionState[T]) -> None:
+                set_llm_context(trajectory=st.trajectory_id, phase="fitness_final")
                 final_eval = await self._tasks.fitness_evaluator.evaluate(
-                    draft=state.current_draft,
+                    draft=st.current_draft,
                     responses=responses,
                     question=question,
                 )
-                state.record_final_fitness(final_eval)
+                st.record_final_fitness(final_eval)
                 clear_llm_context()
+
+            await asyncio.gather(*[_eval_final(s) for s in states])
 
         # Stage 3: Weighted-sum selection (sort candidates best-first)
         if (
@@ -588,6 +591,28 @@ class TTDManager(Generic[T]):
                 changes_summary=changes_summary,
                 fitness_evaluation=fitness_evaluation,
             )
+
+            # Early stopping: check fitness improvement between steps
+            if (
+                self._config.early_stopping
+                and fitness_evaluation is not None
+                and len(state.steps) >= 2
+            ):
+                prev_eval = state.steps[-2].fitness_evaluation
+                if prev_eval is not None:
+                    prev_score = sum(s.score for s in prev_eval.all_scores()) / len(prev_eval.all_scores())
+                    curr_score = sum(s.score for s in fitness_evaluation.all_scores()) / len(fitness_evaluation.all_scores())
+                    delta = curr_score - prev_score
+                    if delta < self._config.early_stopping_threshold:
+                        logger.info(
+                            "[%s] Early stopping at step %d/%d: fitness delta %.4f < threshold %.4f",
+                            state.trajectory_id, step + 1, state.total_steps,
+                            delta, self._config.early_stopping_threshold,
+                        )
+                        if checkpoint_manager and stage:
+                            checkpoint_manager.save_trajectory_step(stage, state)
+                            checkpoint_manager.save_trajectory(stage, state)
+                        break
 
             if checkpoint_manager and stage:
                 # Save per-step checkpoint for evolution tracking

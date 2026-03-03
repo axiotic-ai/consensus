@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol, Sequence, runtime_checkable
@@ -47,6 +48,7 @@ from consensus.domain.models import (
     Synthesis,
     VerificationSummary,
     Claim,
+    MinorityReport,
     SourceReference,
 )
 from consensus.io.checkpoints import CheckpointManager
@@ -94,30 +96,9 @@ def _verify_synthesis_quotes(
                 matched_text=result.matched_text,
             ))
 
-        new_claims.append(Claim(
-            claim_id=claim.claim_id,
-            text=claim.text,
-            sources=tuple(new_sources),
-            agreement_level=claim.agreement_level,
-            counterarguments=claim.counterarguments,
-        ))
+        new_claims.append(replace(claim, sources=tuple(new_sources)))
 
-    return Synthesis(
-        schema_version=synthesis.schema_version,
-        study_id=synthesis.study_id,
-        round_id=synthesis.round_id,
-        question_id=synthesis.question_id,
-        generated_at=synthesis.generated_at,
-        model=synthesis.model,
-        prompt_version=synthesis.prompt_version,
-        code_version=synthesis.code_version,
-        claims=tuple(new_claims),
-        areas_of_agreement=synthesis.areas_of_agreement,
-        areas_of_disagreement=synthesis.areas_of_disagreement,
-        uncertainties=synthesis.uncertainties,
-        narrative=synthesis.narrative,
-        narrative_statements=synthesis.narrative_statements if hasattr(synthesis, 'narrative_statements') else (),
-    )
+    return replace(synthesis, claims=tuple(new_claims))
 
 
 def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
@@ -148,6 +129,70 @@ def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
         failed_count=failed,
         absent_count=absent,
     )
+
+def _compute_minority_reports(
+    synthesis: Synthesis,
+    graph: ArgumentationGraph,
+    responses: Sequence[ExpertResponse],
+) -> Synthesis:
+    """Identify experts not represented in synthesis and build minority reports from graph.
+
+    Mechanically compares experts referenced in synthesis claims against all input
+    experts. For each missing expert, extracts their positions from graph nodes
+    where they are a source. Zero LLM calls.
+    """
+    all_experts = {
+        getattr(r, "expert_id", getattr(r, "response_id", ""))
+        for r in responses
+    }
+
+    # Experts already covered in claims
+    covered = {
+        s.source_id for c in synthesis.claims for s in c.sources
+        if s.source_id not in ("system", "system_resolution")
+    }
+    # Also covered if already in existing minority reports
+    for mr in synthesis.minority_reports:
+        covered.update(mr.expert_ids)
+
+    missing = all_experts - covered
+    if not missing:
+        return synthesis
+
+    # Build a map: expert_id → list of graph node texts (claims only)
+    expert_positions: dict[str, list[str]] = {eid: [] for eid in missing}
+    for node in graph.nodes:
+        if node.node_type != "claim":
+            continue
+        for src_id in node.sources:
+            if src_id in expert_positions:
+                expert_positions[src_id].append(node.text)
+
+    # Build MinorityReport for each missing expert with graph-derived positions
+    new_reports: list[MinorityReport] = list(synthesis.minority_reports)
+    for expert_id in sorted(missing):
+        positions = expert_positions.get(expert_id, [])
+        if positions:
+            # Concatenate positions (take up to 5 to avoid bloat)
+            position_text = " | ".join(positions[:5])
+            if len(positions) > 5:
+                position_text += f" | ... (+{len(positions) - 5} more)"
+        else:
+            position_text = "(no claim nodes found in graph)"
+
+        new_reports.append(MinorityReport(
+            expert_ids=(expert_id,),
+            position=position_text,
+            reasoning="Position not adopted into majority synthesis.",
+        ))
+
+    logger.info(
+        "Minority reports: %d expert(s) not in synthesis claims, %d reports built from graph",
+        len(missing), len(missing),
+    )
+
+    return replace(synthesis, minority_reports=tuple(new_reports))
+
 
 @runtime_checkable
 class SynthesisContext(Protocol):
@@ -293,6 +338,12 @@ class DiffusionStrategy:
             len(synthesis.areas_of_disagreement),
         )
 
+        # Enrich claims with panel_size (number of input experts)
+        panel_size = len(responses)
+        synthesis = replace(synthesis, claims=tuple(
+            replace(c, panel_size=panel_size) for c in synthesis.claims
+        ))
+
         # Stage 2.5: Quote resolution (dimensional confinement)
         logger.info("Stage 2.5: Resolving quotes via dimensional confinement")
         from consensus.resolution.quote_resolver import QuoteResolver
@@ -315,6 +366,67 @@ class DiffusionStrategy:
             "Quote verification: %d/%d quotes verified or paraphrased",
             verified_count, total_quotes,
         )
+
+        # Expert coverage gate (shared with Committee — single revision pass)
+        from consensus.summarise.committee.aggregation import (
+            check_expert_coverage,
+            run_revision,
+        )
+
+        coverage, missing = check_expert_coverage(synthesis, responses)
+        logger.info(
+            "TTD expert coverage: %.0f%% (%d/%d), missing: %s",
+            coverage * 100, len(responses) - len(missing),
+            len(responses), sorted(missing) if missing else "none",
+        )
+
+        if missing:
+            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
+            revision_template = self._prompts_dir / "committee" / "aggregator_revision.mustache"
+            if revision_template.exists():
+                renderer_rev = PromptRenderer(revision_template)
+
+                # Build graph context for missing experts (TTD-specific enrichment)
+                graph_lines: list[str] = []
+                for eid in sorted(missing):
+                    expert_claims = [
+                        n.text for n in graph.nodes
+                        if n.node_type == "claim" and eid in n.sources
+                    ]
+                    if expert_claims:
+                        graph_lines.append(f"**{eid}** contributed these positions:")
+                        for i, ct in enumerate(expert_claims[:8], 1):
+                            graph_lines.append(f"  {i}. {ct}")
+                        if len(expert_claims) > 8:
+                            graph_lines.append(f"  ... (+{len(expert_claims) - 8} more)")
+                    else:
+                        graph_lines.append(f"**{eid}**: (no claim nodes found in graph)")
+                graph_context_str = "\n".join(graph_lines) if graph_lines else None
+
+                synthesis = await run_revision(
+                    llm_client=self._llm_client,
+                    prompt_renderer=renderer_rev,
+                    synthesis=synthesis,
+                    missing_expert_ids=missing,
+                    responses=responses,
+                    context=context,
+                    cost_tracker=self._cost_tracker,
+                    panel_size=len(responses),
+                    graph_context=graph_context_str,
+                )
+                coverage2, missing2 = check_expert_coverage(synthesis, responses)
+                logger.info(
+                    "TTD post-revision coverage: %.0f%% (%d/%d), still missing: %s",
+                    coverage2 * 100, len(responses) - len(missing2),
+                    len(responses), sorted(missing2) if missing2 else "none",
+                )
+                # Re-verify quotes after revision
+                synthesis = _verify_synthesis_quotes(synthesis, responses)
+            else:
+                logger.warning("Revision template not found at %s — skipping", revision_template)
+
+        # Compute minority reports mechanically from the graph
+        synthesis = _compute_minority_reports(synthesis, graph, responses)
 
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
@@ -340,19 +452,12 @@ class DiffusionStrategy:
             )
 
         # Fill in context fields and narrative
-        synthesis = Synthesis(
-            schema_version=synthesis.schema_version,
+        synthesis = replace(
+            synthesis,
             study_id=context.study_id,
             round_id=context.round_id,
             question_id=context.question_id,
-            generated_at=synthesis.generated_at,
-            model=synthesis.model,
-            prompt_version=synthesis.prompt_version,
             code_version=context.code_version,
-            claims=synthesis.claims,
-            areas_of_agreement=synthesis.areas_of_agreement,
-            areas_of_disagreement=synthesis.areas_of_disagreement,
-            uncertainties=synthesis.uncertainties,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )
@@ -818,6 +923,48 @@ class CommitteeStrategy:
 
         synthesis, deliberation = await orchestrator.orchestrate(context, responses)
 
+        # --- Expert coverage gate (single revision pass) ---
+        from consensus.summarise.committee.aggregation import (
+            check_expert_coverage,
+            run_revision,
+        )
+
+        coverage, missing = check_expert_coverage(synthesis, responses)
+        logger.info(
+            "Expert coverage: %.0f%% (%d/%d), missing: %s",
+            coverage * 100,
+            len(responses) - len(missing),
+            len(responses),
+            sorted(missing) if missing else "none",
+        )
+
+        if missing:
+            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
+            revision_template = committee_dir / "aggregator_revision.mustache"
+            if revision_template.exists():
+                renderer_rev = PromptRenderer(revision_template, partials_dir=partials_dir)
+                synthesis = await run_revision(
+                    llm_client=self._llm_client,
+                    prompt_renderer=renderer_rev,
+                    synthesis=synthesis,
+                    missing_expert_ids=missing,
+                    responses=responses,
+                    context=context,
+                    cost_tracker=cost_tracker,
+                    panel_size=len(responses),
+                )
+                # Re-check coverage after revision
+                coverage2, missing2 = check_expert_coverage(synthesis, responses)
+                logger.info(
+                    "Post-revision coverage: %.0f%% (%d/%d), still missing: %s",
+                    coverage2 * 100,
+                    len(responses) - len(missing2),
+                    len(responses),
+                    sorted(missing2) if missing2 else "none",
+                )
+            else:
+                logger.warning("Revision template not found at %s — skipping revision", revision_template)
+
         # --- Post-processing (shared with DiffusionStrategy) ---
 
         # 1. Quote resolution
@@ -871,19 +1018,12 @@ class CommitteeStrategy:
             narrative = synthesis.narrative
 
         # 5. Rebuild synthesis with narrative statements
-        synthesis = Synthesis(
-            schema_version=synthesis.schema_version,
+        synthesis = replace(
+            synthesis,
             study_id=context.study_id,
             round_id=context.round_id,
             question_id=context.question_id,
-            generated_at=synthesis.generated_at,
-            model=synthesis.model,
-            prompt_version=synthesis.prompt_version,
             code_version=context.code_version,
-            claims=synthesis.claims,
-            areas_of_agreement=synthesis.areas_of_agreement,
-            areas_of_disagreement=synthesis.areas_of_disagreement,
-            uncertainties=synthesis.uncertainties,
             narrative=narrative,
             narrative_statements=narrative_statements,
         )

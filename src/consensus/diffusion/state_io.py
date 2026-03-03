@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import Any
 
 from consensus.domain.models import (
+    MinorityReport,
     NarrativeStatement,
     ArgumentationGraph,
     Claim,
@@ -119,12 +120,22 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     ),
                     agreement_level=c["agreement_level"],
                     counterarguments=tuple(c["counterarguments"]),
+                    corroboration_count=c.get("corroboration_count"),
+                    panel_size=c.get("panel_size"),
                 )
                 for c in data["claims"]
             ),
             areas_of_agreement=tuple(data["areas_of_agreement"]),
             areas_of_disagreement=tuple(data["areas_of_disagreement"]),
             uncertainties=tuple(data.get("uncertainties", [])),
+            minority_reports=tuple(
+                MinorityReport(
+                    expert_ids=tuple(mr.get("expert_ids", ())),
+                    position=mr.get("position", ""),
+                    reasoning=mr.get("reasoning", ""),
+                )
+                for mr in data.get("minority_reports", [])
+            ),
             narrative=data.get("narrative", ""),
             narrative_statements=tuple(
                 NarrativeStatement(
