@@ -171,6 +171,14 @@ def _compute_minority_reports(
                 expert_positions[src_id].append(node.text)
 
     # Build MinorityReport for each missing expert with graph-derived positions
+    # Deduplicate: collect all expert_ids already in existing reports
+    existing_expert_ids: set[str] = set()
+    for mr in synthesis.minority_reports:
+        existing_expert_ids.update(mr.expert_ids)
+    missing -= existing_expert_ids  # Remove any that already have reports
+    if not missing:
+        return synthesis
+
     new_reports: list[MinorityReport] = list(synthesis.minority_reports)
     for expert_id in sorted(missing):
         positions = expert_positions.get(expert_id, [])
@@ -197,8 +205,24 @@ def _compute_minority_reports(
 
 
 def _text_similarity(a: str, b: str) -> float:
-    """Compute text similarity ratio between two strings (0.0–1.0)."""
-    return SequenceMatcher(None, a.lower().strip(), b.lower().strip()).ratio()
+    """Compute text similarity ratio between two strings (0.0–1.0).
+
+    Uses SequenceMatcher ratio (>=0.75) AND Jaccard word overlap (>=0.3)
+    to prevent thematic matches from inflating corroboration counts.
+    """
+    a_clean, b_clean = a.lower().strip(), b.lower().strip()
+    seq_ratio = SequenceMatcher(None, a_clean, b_clean).ratio()
+    if seq_ratio < 0.75:
+        return 0.0
+    # Jaccard on word sets as secondary filter
+    words_a = set(a_clean.split())
+    words_b = set(b_clean.split())
+    if not words_a or not words_b:
+        return seq_ratio
+    jaccard = len(words_a & words_b) / len(words_a | words_b)
+    if jaccard < 0.3:
+        return 0.0
+    return seq_ratio
 
 
 @runtime_checkable
