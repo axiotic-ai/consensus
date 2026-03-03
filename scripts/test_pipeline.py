@@ -240,6 +240,11 @@ async def main_async() -> int:
         help="Merge top 2 committee runs instead of picking the best",
     )
 
+    parser.add_argument(
+        "--no-graph", action="store_true",
+        help="Disable parallel graph extraction for Committee (baseline comparison)",
+    )
+
     args = parser.parse_args()
 
     # Validate arguments
@@ -297,6 +302,7 @@ async def main_async() -> int:
         method=args.method,
         committee_n_runs=args.committee_runs,
         committee_merge=args.committee_merge,
+        extract_graph=not getattr(args, 'no_graph', False),
     )
 
     context = PipelineContext(
