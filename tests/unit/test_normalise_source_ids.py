@@ -96,3 +96,43 @@ def test_colon_separator():
     responses = _responses("expert_01")
     result = _normalise_source_ids(syn, responses)
     assert result.claims[0].sources[0].source_id == "expert_01"
+
+
+def test_new_prefix_with_expert_id():
+    """new_{expert_id}_{node} should map to expert_id."""
+    syn = _make_synthesis([
+        [("new_expert_01_c002_a", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_02")
+    result = _normalise_source_ids(syn, responses)
+    assert result.claims[0].sources[0].source_id == "expert_01"
+
+
+def test_new_prefix_with_evidence_suffix():
+    """new_{expert_id}_{node}:evidence_0 should map to expert_id."""
+    syn = _make_synthesis([
+        [("new_expert_01_c002_a:evidence_0", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_02")
+    result = _normalise_source_ids(syn, responses)
+    assert result.claims[0].sources[0].source_id == "expert_01"
+
+
+def test_new_prefix_no_expert_match():
+    """new_{unknown} should be preserved as-is."""
+    syn = _make_synthesis([
+        [("new_bond_consensus_b:evidence_0", "quote")],
+    ])
+    responses = _responses("expert_01")
+    result = _normalise_source_ids(syn, responses)
+    assert result.claims[0].sources[0].source_id == "new_bond_consensus_b:evidence_0"
+
+
+def test_new_prefix_non_expert_with_evidence():
+    """new_c02_004b:evidence_0 - no expert match, preserved."""
+    syn = _make_synthesis([
+        [("new_c02_004b:evidence_0", "quote")],
+    ])
+    responses = _responses("expert_01")
+    result = _normalise_source_ids(syn, responses)
+    assert result.claims[0].sources[0].source_id == "new_c02_004b:evidence_0"

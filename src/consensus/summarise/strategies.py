@@ -111,11 +111,27 @@ def _normalise_source_ids(
     sorted_ids = sorted(valid_ids, key=len, reverse=True)
 
     def _normalise(source_id: str) -> str:
+        # Strip :evidence_N (or similar) suffix first
+        bare = source_id.split(":")[0] if ":" in source_id else source_id
+
+        # Strip 'new_' prefix (graph denoiser generates new_{node_id})
+        if bare.startswith("new_"):
+            bare = bare[4:]
+
+        # Try matching against known expert IDs
+        for eid in sorted_ids:
+            if bare == eid:
+                return eid
+            if bare.startswith(eid + "_") or bare.startswith(eid + ":"):
+                return eid
+
+        # Also try original source_id without stripping (backward compat)
         for eid in sorted_ids:
             if source_id == eid:
                 return eid
             if source_id.startswith(eid + "_") or source_id.startswith(eid + ":"):
                 return eid
+
         return source_id
 
     def _dedup_sources(sources: tuple[SourceReference, ...]) -> tuple[SourceReference, ...]:
