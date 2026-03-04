@@ -59,12 +59,28 @@ class RoundOrchestrator:
         self,
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
+        graph_summary: str | None = None,
     ) -> tuple[Synthesis, DeliberationRecord]:
         """Run all three committee rounds and return Synthesis + record.
+
+        Args:
+            context: Synthesis context.
+            responses: Expert responses.
+            graph_summary: Optional compact graph text to inject into aggregation.
 
         Returns:
             (synthesis, deliberation_record) tuple.
         """
+        deliberation = await self.deliberate(context, responses)
+        synthesis = await self.aggregate(deliberation, context, responses, graph_summary=graph_summary)
+        return synthesis, deliberation
+
+    async def deliberate(
+        self,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+    ) -> DeliberationRecord:
+        """Run R1 (independent analysis) and R2 (cross-review), return deliberation record."""
         t0 = time.monotonic()
 
         # --- Round 1: Independent analysis (parallel) ---
@@ -147,7 +163,7 @@ class RoundOrchestrator:
         logger.info("Round 2 complete: %.1fs", t2 - t1)
 
         # --- Build deliberation record ---
-        deliberation = DeliberationRecord(
+        return DeliberationRecord(
             round_1_claims={
                 p.name: c for p, c in zip(active_personas, round1_claims)
             },
@@ -164,8 +180,26 @@ class RoundOrchestrator:
             },
         )
 
-        # --- Aggregation ---
+    async def aggregate(
+        self,
+        deliberation: DeliberationRecord,
+        context: SynthesisContext,
+        responses: Sequence[ExpertResponse],
+        graph_summary: str | None = None,
+    ) -> Synthesis:
+        """Run the aggregation round to produce a final Synthesis.
+
+        Args:
+            deliberation: Full deliberation record from rounds 1 and 2.
+            context: Synthesis context.
+            responses: Expert responses.
+            graph_summary: Optional compact graph text to inject into the prompt.
+
+        Returns:
+            Synthesis dataclass.
+        """
         logger.info("Committee Aggregation: weaving deliberation into synthesis")
+        t0 = time.monotonic()
         synthesis = await run_aggregation(
             self._llm_client,
             self._renderer_agg,
@@ -174,10 +208,11 @@ class RoundOrchestrator:
             responses,
             self._cost_tracker,
             self._thinking_budget,
+            graph_summary=graph_summary,
         )
 
         self._cost_tracker.log_stage_summary("committee_aggregation")
-        t3 = time.monotonic()
-        logger.info("Aggregation complete: %.1fs (total %.1fs)", t3 - t2, t3 - t0)
+        t1 = time.monotonic()
+        logger.info("Aggregation complete: %.1fs", t1 - t0)
 
-        return synthesis, deliberation
+        return synthesis

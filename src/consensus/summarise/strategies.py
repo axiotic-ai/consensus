@@ -92,6 +92,7 @@ def _enrich_citations(synthesis: Synthesis) -> Synthesis:
 def _normalise_source_ids(
     synthesis: Synthesis,
     responses: Sequence[ExpertResponse],
+    graph: ArgumentationGraph | None = None,
 ) -> Synthesis:
     """Normalise graph node IDs back to plain expert IDs.
 
@@ -106,6 +107,12 @@ def _normalise_source_ids(
     }
     if not valid_ids:
         return synthesis
+
+    # Build node→sources lookup from graph for fallback resolution
+    node_sources: dict[str, tuple[str, ...]] = {}
+    if graph:
+        for node in graph.nodes:
+            node_sources[node.node_id] = node.sources
 
     # Sort longest-first so 'expert_01' doesn't match before 'expert_010'
     sorted_ids = sorted(valid_ids, key=len, reverse=True)
@@ -131,6 +138,12 @@ def _normalise_source_ids(
                 return eid
             if source_id.startswith(eid + "_") or source_id.startswith(eid + ":"):
                 return eid
+
+        # Fallback: resolve via graph node provenance
+        if source_id in node_sources:
+            expert_sources = [s for s in node_sources[source_id] if s in valid_ids]
+            if expert_sources:
+                return expert_sources[0]
 
         return source_id
 
@@ -493,7 +506,7 @@ class DiffusionStrategy:
         )
 
         # Normalise graph node IDs back to plain expert IDs
-        synthesis = _normalise_source_ids(synthesis, responses)
+        synthesis = _normalise_source_ids(synthesis, responses, graph=graph)
 
         # Enrich claims with panel_size (number of input experts)
         panel_size = len(responses)
@@ -1083,8 +1096,9 @@ class CommitteeStrategy:
             thinking_budget=self._thinking_budget,
         )
 
-        # Run orchestration and graph extraction in parallel
-        # Graph extraction completes within R1's shadow (~8-13s vs ~20-30s)
+        # Run graph extraction in parallel with deliberation (R1+R2).
+        # Graph extraction (~8-13s) completes within R1's shadow (~20-30s).
+        # After deliberation, await graph and inject summary into aggregation.
         extracted_graph: ArgumentationGraph | None = None
 
         if self._extract_graph_enabled:
@@ -1099,9 +1113,22 @@ class CommitteeStrategy:
                     )
                     return None
 
-            (synthesis, deliberation), extracted_graph = await asyncio.gather(
-                orchestrator.orchestrate(context, responses),
-                _safe_extract_graph(),
+            # Phase A: graph + deliberation in parallel
+            graph_task = asyncio.create_task(_safe_extract_graph())
+            deliberation = await orchestrator.deliberate(context, responses)
+
+            # Phase B: await graph, inject into aggregation
+            try:
+                extracted_graph = await asyncio.wait_for(graph_task, timeout=120)
+            except (asyncio.TimeoutError, Exception) as e:
+                logger.warning("Graph extraction timed out or failed: %s — proceeding without graph", e)
+                extracted_graph = None
+
+            graph_summary = self._compact_graph_summary(extracted_graph) if extracted_graph else None
+            if graph_summary:
+                logger.info("Injecting graph summary (%d chars) into aggregation prompt", len(graph_summary))
+            synthesis = await orchestrator.aggregate(
+                deliberation, context, responses, graph_summary=graph_summary,
             )
         else:
             synthesis, deliberation = await orchestrator.orchestrate(context, responses)
@@ -1294,6 +1321,48 @@ class CommitteeStrategy:
         )
         return graph
 
+    @staticmethod
+    def _compact_graph_summary(graph: ArgumentationGraph) -> str | None:
+        """Render extracted graph as compact text for the aggregator prompt.
+
+        Returns None if graph has no claim nodes.
+        """
+        claims = [n for n in graph.nodes if n.node_type == "claim"]
+        if not claims:
+            return None
+
+        lines = [
+            f"# Argumentation Graph ({len(claims)} claims, {len(graph.edges)} relationships)\n",
+            "## Claims\n",
+        ]
+        for c in claims:
+            experts = ", ".join(c.sources) if c.sources else "unknown"
+            lines.append(f"- [{c.node_id}] {c.text}  (from: {experts})")
+
+        if graph.edges:
+            lines.append(f"\n## Relationships\n")
+            for e in graph.edges:
+                lines.append(f"- {e.from_node} --{e.edge_type}--> {e.to_node}")
+
+        # Corroboration summary
+        from collections import Counter
+        source_counts = {c.node_id: len(c.sources) for c in claims}
+        strong = sorted(k for k, v in source_counts.items() if v >= 3)
+        contested = sorted(k for k, v in source_counts.items() if v == 1)
+        if strong:
+            lines.append(f"\n## Strong corroboration (3+ experts): {', '.join(strong)}")
+        if contested:
+            lines.append(f"## Single-expert claims: {', '.join(contested)}")
+
+        # Conflicts from attack edges
+        attacks = [e for e in graph.edges if e.edge_type == "attacks"]
+        if attacks:
+            lines.append(f"\n## Conflicts ({len(attacks)} attack edges)")
+            for e in attacks[:10]:
+                lines.append(f"- {e.from_node} attacks {e.to_node}")
+
+        return "\n".join(lines)
+
     def _enrich_from_graph(
         self,
         synthesis: Synthesis,
@@ -1305,6 +1374,9 @@ class CommitteeStrategy:
         Mechanical counts OVERWRITE LLM-reported corroboration counts.
         Text similarity threshold 0.6 (conservative — false negatives undercount).
         """
+        # Normalise source IDs using graph provenance
+        synthesis = _normalise_source_ids(synthesis, responses, graph=graph)
+
         panel_size = len(responses)
 
         # Corroboration: match claims to graph nodes by text overlap

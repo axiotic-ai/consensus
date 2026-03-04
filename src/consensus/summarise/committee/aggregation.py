@@ -157,6 +157,7 @@ async def run_aggregation(
     responses: Sequence[ExpertResponse],
     cost_tracker: CostTracker,
     thinking_budget: int | None = None,
+    graph_summary: str | None = None,
 ) -> Synthesis:
     """Run the aggregation round to produce a final Synthesis.
 
@@ -186,7 +187,7 @@ async def run_aggregation(
     divided_low = max(2, int(n_experts * 0.3))
     divided_high = majority_low - 1
 
-    prompt = prompt_renderer.render(
+    render_kwargs: dict[str, Any] = dict(
         question=context.question_text,
         expert_responses=formatted_responses,
         deliberation_record=deliberation_json,
@@ -195,6 +196,9 @@ async def run_aggregation(
         majority_range=f"{majority_low}-{majority_high}",
         divided_range=f"{divided_low}-{divided_high}",
     )
+    if graph_summary:
+        render_kwargs["graph_summary"] = graph_summary
+    prompt = prompt_renderer.render(**render_kwargs)
 
     stage_tag = "committee_aggregation"
 

@@ -118,8 +118,8 @@ def test_new_prefix_with_evidence_suffix():
     assert result.claims[0].sources[0].source_id == "expert_01"
 
 
-def test_new_prefix_no_expert_match():
-    """new_{unknown} should be preserved as-is."""
+def test_new_prefix_no_expert_match_no_graph():
+    """new_{unknown} without graph should be preserved as-is."""
     syn = _make_synthesis([
         [("new_bond_consensus_b:evidence_0", "quote")],
     ])
@@ -128,11 +128,104 @@ def test_new_prefix_no_expert_match():
     assert result.claims[0].sources[0].source_id == "new_bond_consensus_b:evidence_0"
 
 
-def test_new_prefix_non_expert_with_evidence():
-    """new_c02_004b:evidence_0 - no expert match, preserved."""
+def test_new_prefix_non_expert_no_graph():
+    """new_c02_004b:evidence_0 without graph - no expert match, preserved."""
     syn = _make_synthesis([
         [("new_c02_004b:evidence_0", "quote")],
     ])
     responses = _responses("expert_01")
     result = _normalise_source_ids(syn, responses)
     assert result.claims[0].sources[0].source_id == "new_c02_004b:evidence_0"
+
+
+# --- Graph-based provenance resolution ---
+
+from consensus.domain.models import ArgumentationGraph, GraphNode
+
+
+def _make_graph(node_specs: list[tuple[str, tuple[str, ...]]]) -> ArgumentationGraph:
+    """Build a minimal graph from (node_id, sources) pairs."""
+    from datetime import datetime, timezone
+    nodes = tuple(
+        GraphNode(node_id=nid, node_type="claim", text="text", sources=srcs)
+        for nid, srcs in node_specs
+    )
+    return ArgumentationGraph(
+        schema_version="1.0",
+        study_id="test",
+        round_id="1",
+        question_id="q1",
+        generated_at=datetime.now(timezone.utc),
+        model="test",
+        prompt_version="1",
+        code_version="test",
+        nodes=nodes,
+        edges=(),
+    )
+
+
+def test_graph_resolves_new_bond_consensus():
+    """new_bond_consensus_b resolved via graph node sources."""
+    syn = _make_synthesis([
+        [("new_bond_consensus_b", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_04")
+    graph = _make_graph([("new_bond_consensus_b", ("expert_04",))])
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    assert result.claims[0].sources[0].source_id == "expert_04"
+
+
+def test_graph_resolves_new_c02_004b():
+    """new_c02_004b resolved via graph node sources."""
+    syn = _make_synthesis([
+        [("new_c02_004b", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_02")
+    graph = _make_graph([("new_c02_004b", ("expert_02",))])
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    assert result.claims[0].sources[0].source_id == "expert_02"
+
+
+def test_graph_resolves_with_evidence_suffix():
+    """new_c02_004b:evidence_0 — strips suffix then resolves via graph."""
+    syn = _make_synthesis([
+        [("new_c02_004b:evidence_0", "quote")],
+    ])
+    responses = _responses("expert_02")
+    graph = _make_graph([("new_c02_004b", ("expert_02",))])
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    assert result.claims[0].sources[0].source_id == "expert_02"
+
+
+def test_graph_multi_source_picks_valid():
+    """Graph node with multiple sources — picks first valid expert."""
+    syn = _make_synthesis([
+        [("new_consensus_x", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_03")
+    graph = _make_graph([("new_consensus_x", ("expert_03", "expert_01"))])
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    assert result.claims[0].sources[0].source_id in ("expert_01", "expert_03")
+
+
+def test_graph_no_valid_source_preserved():
+    """Graph node sources don't match any response — preserved as-is."""
+    syn = _make_synthesis([
+        [("new_orphan_node", "quote")],
+    ])
+    responses = _responses("expert_01")
+    graph = _make_graph([("new_orphan_node", ("expert_99",))])
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    assert result.claims[0].sources[0].source_id == "new_orphan_node"
+
+
+def test_prefix_match_still_preferred_over_graph():
+    """Prefix matching should still work even when graph is provided."""
+    syn = _make_synthesis([
+        [("new_expert_01_c002_a", "quote")],
+    ])
+    responses = _responses("expert_01", "expert_02")
+    graph = _make_graph([("expert_01_c002_a", ("expert_02",))])  # graph says expert_02
+    result = _normalise_source_ids(syn, responses, graph=graph)
+    # Prefix match wins: expert_01
+    assert result.claims[0].sources[0].source_id == "expert_01"

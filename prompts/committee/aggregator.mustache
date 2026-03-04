@@ -53,6 +53,19 @@ Sentences without citations will be flagged as unsubstantiated. Only introductor
 {{/evidence}}
 {{/expert_responses}}
 
+{{#graph_summary}}
+### Argumentation Graph (Mechanically Extracted)
+
+The following graph was independently extracted from the expert responses.
+Use it as ground truth about the argumentation structure — corroboration,
+conflicts, and relationships between claims. Where the graph confirms
+patterns you see in the deliberation, strengthen those conclusions.
+Where it reveals conflicts or minority positions, ensure they appear
+in your synthesis.
+
+{{{graph_summary}}}
+
+{{/graph_summary}}
 ### Deliberation Record
 {{{deliberation_record}}}
 
