@@ -89,6 +89,78 @@ def _enrich_citations(synthesis: Synthesis) -> Synthesis:
     return replace(synthesis, claims=tuple(new_claims))
 
 
+def _normalise_source_ids(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+) -> Synthesis:
+    """Normalise graph node IDs back to plain expert IDs.
+
+    TTD graph extraction namespaces node IDs as ``{expert_id}_{node_id}``
+    (e.g. ``expert_01_c001``) or ``{expert_id}_{node_id}:evidence_0``.
+    This function strips those suffixes so that synthesis output only
+    contains canonical expert IDs.
+    """
+    valid_ids = {
+        getattr(r, "expert_id", getattr(r, "response_id", ""))
+        for r in responses
+    }
+    if not valid_ids:
+        return synthesis
+
+    # Sort longest-first so 'expert_01' doesn't match before 'expert_010'
+    sorted_ids = sorted(valid_ids, key=len, reverse=True)
+
+    def _normalise(source_id: str) -> str:
+        for eid in sorted_ids:
+            if source_id == eid:
+                return eid
+            if source_id.startswith(eid + "_") or source_id.startswith(eid + ":"):
+                return eid
+        return source_id
+
+    def _dedup_sources(sources: tuple[SourceReference, ...]) -> tuple[SourceReference, ...]:
+        seen: set[tuple[str, str]] = set()
+        result: list[SourceReference] = []
+        for s in sources:
+            key = (s.source_id, s.quote)
+            if key not in seen:
+                seen.add(key)
+                result.append(s)
+        return tuple(result)
+
+    new_claims = []
+    for claim in synthesis.claims:
+        new_sources = tuple(replace(s, source_id=_normalise(s.source_id)) for s in claim.sources)
+        new_sources = _dedup_sources(new_sources)
+        new_claims.append(replace(claim, sources=new_sources))
+
+    # Also normalise areas_of_agreement and areas_of_disagreement source_ids
+    new_agreements = []
+    for area in synthesis.areas_of_agreement:
+        if hasattr(area, 'sources') and area.sources:
+            new_src = tuple(replace(s, source_id=_normalise(s.source_id)) for s in area.sources)
+            new_src = _dedup_sources(new_src)
+            new_agreements.append(replace(area, sources=new_src))
+        else:
+            new_agreements.append(area)
+
+    new_disagreements = []
+    for area in synthesis.areas_of_disagreement:
+        if hasattr(area, 'sources') and area.sources:
+            new_src = tuple(replace(s, source_id=_normalise(s.source_id)) for s in area.sources)
+            new_src = _dedup_sources(new_src)
+            new_disagreements.append(replace(area, sources=new_src))
+        else:
+            new_disagreements.append(area)
+
+    return replace(
+        synthesis,
+        claims=tuple(new_claims),
+        areas_of_agreement=tuple(new_agreements),
+        areas_of_disagreement=tuple(new_disagreements),
+    )
+
+
 def _verify_synthesis_quotes(
     synthesis: Synthesis,
     responses: Sequence[ExpertResponse],
@@ -403,6 +475,9 @@ class DiffusionStrategy:
             len(synthesis.areas_of_agreement),
             len(synthesis.areas_of_disagreement),
         )
+
+        # Normalise graph node IDs back to plain expert IDs
+        synthesis = _normalise_source_ids(synthesis, responses)
 
         # Enrich claims with panel_size (number of input experts)
         panel_size = len(responses)
