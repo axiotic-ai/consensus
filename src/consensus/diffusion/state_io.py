@@ -72,6 +72,25 @@ def inject_evidence_density(claim_dict: dict[str, Any]) -> dict[str, Any]:
     return claim_dict
 
 
+def inject_evidence_types(graph_dict: dict[str, Any]) -> dict[str, Any]:
+    """Annotate serialised evidence_quote nodes with their extracted type.
+
+    Presentation-layer only. Skips nodes without type annotation
+    (silence over absence).
+    """
+    # Build lookup from node_annotations
+    type_map: dict[str, str] = {}
+    for ann in graph_dict.get("node_annotations", []):
+        if len(ann) == 3 and ann[1] == "evidence_type":
+            type_map[ann[0]] = ann[2]
+    if type_map:
+        for node in graph_dict.get("nodes", []):
+            node_id = node.get("node_id")
+            if node_id and node_id in type_map:
+                node["evidence_type"] = type_map[node_id]
+    return graph_dict
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
@@ -80,6 +99,7 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
     if isinstance(artefact, ArgumentationGraph):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
         d = _strip_empty_external_references(d)
+        inject_evidence_types(d)
         d["type"] = "graph"
         return d
 

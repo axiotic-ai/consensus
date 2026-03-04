@@ -58,7 +58,7 @@ Provide your extraction in the following XML format:
       </evidence>
     </node>
 
-    <node id="e001" type="evidence_quote">
+    <node id="e001" type="evidence_quote" evidence_type="research_finding">
       <text>Verbatim evidence or example from response</text>
       <sources>
         <source>{{expert_id}}</source>
@@ -88,6 +88,7 @@ Provide your extraction in the following XML format:
 4. **Completeness**: Extract all substantive claims - don't cherry-pick.
 5. **Neutrality**: Do not evaluate or judge claims, just extract them faithfully.
 6. **Preserve Voice**: Use the expert's own words in quotes. Never substitute synonyms, fix grammar, or rephrase.
+7. **Evidence Type**: For evidence_quote nodes, include evidence_type when the category is clear (research_finding, personal_experience, case_study, statistic). Omit if uncertain.
 
 ## Node ID Conventions
 
