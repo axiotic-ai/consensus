@@ -64,6 +64,31 @@ from consensus.verification.quote_verifier import verify_quote
 
 logger = logging.getLogger(__name__)
 
+def _enrich_citations(synthesis: Synthesis) -> Synthesis:
+    """Extract external references (URLs, DOIs, bracketed citations) from all source quotes.
+
+    Iterates claims → sources, calls extract_external_references on each quote,
+    and returns a new Synthesis with enriched SourceReferences via replace().
+    Shared between DiffusionStrategy and CommitteeStrategy.
+    """
+    from consensus.summarise.citations import extract_external_references
+
+    new_claims: list[Claim] = []
+    for claim in synthesis.claims:
+        new_sources: list[SourceReference] = []
+        for src in claim.sources:
+            if src.external_references:
+                new_sources.append(src)
+                continue
+            ext_refs = extract_external_references(src.quote)
+            if ext_refs:
+                new_sources.append(replace(src, external_references=ext_refs))
+            else:
+                new_sources.append(src)
+        new_claims.append(replace(claim, sources=tuple(new_sources)))
+    return replace(synthesis, claims=tuple(new_claims))
+
+
 def _verify_synthesis_quotes(
     synthesis: Synthesis,
     responses: Sequence[ExpertResponse],
@@ -465,6 +490,9 @@ class DiffusionStrategy:
                 synthesis = _verify_synthesis_quotes(synthesis, responses)
             else:
                 logger.warning("Revision template not found at %s — skipping", revision_template)
+
+        # Citation extraction: extract external references from verified quotes
+        synthesis = _enrich_citations(synthesis)
 
         # Compute minority reports mechanically from the graph
         synthesis = _compute_minority_reports(synthesis, graph, responses)
@@ -1210,21 +1238,10 @@ class CommitteeStrategy:
             else:
                 new_claims.append(replace(claim, panel_size=panel_size))
 
-        # Citation pass-through: extract external references from quotes
-        from consensus.summarise.citations import extract_external_references
-        citation_enriched: list[Claim] = []
-        for claim in new_claims:
-            new_sources = []
-            for src in claim.sources:
-                ext_refs = extract_external_references(src.quote)
-                if ext_refs:
-                    new_sources.append(replace(src, external_references=ext_refs))
-                else:
-                    new_sources.append(src)
-            citation_enriched.append(replace(claim, sources=tuple(new_sources)))
-        new_claims = citation_enriched
-
         enriched = replace(synthesis, claims=tuple(new_claims))
+
+        # Citation pass-through: extract external references from quotes
+        enriched = _enrich_citations(enriched)
 
         # Minority reports: experts not covered in any claim source
         enriched = _compute_minority_reports(enriched, graph, responses)
