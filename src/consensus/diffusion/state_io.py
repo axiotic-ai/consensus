@@ -38,6 +38,40 @@ def _convert_tuples(obj: Any) -> Any:
     return obj
 
 
+def _strip_empty_external_references(obj: Any) -> Any:
+    """Remove external_references keys when empty (silence over absence)."""
+    if isinstance(obj, dict):
+        return {
+            k: _strip_empty_external_references(v)
+            for k, v in obj.items()
+            if not (k == "external_references" and (v is None or v == [] or v == ()))
+        }
+    if isinstance(obj, list):
+        return [_strip_empty_external_references(item) for item in obj]
+    return obj
+
+
+def inject_evidence_density(claim_dict: dict[str, Any]) -> dict[str, Any]:
+    """Add evidence_density to a serialised claim dict.
+
+    Computes per-expert passage count and word count from existing sources.
+    Pure presentation-layer annotation — does not modify the domain model.
+    Returns the claim_dict (mutated in place) for chaining convenience.
+    """
+    density: dict[str, dict[str, int]] = {}
+    for src in claim_dict.get("sources", []):
+        sid = src.get("source_id", "")
+        if sid in ("system", "system_resolution"):
+            continue
+        entry = density.setdefault(sid, {"passage_count": 0, "word_count": 0})
+        entry["passage_count"] += 1
+        quote = src.get("quote", "")
+        entry["word_count"] += len(quote.split())
+    if density:
+        claim_dict["evidence_density"] = density
+    return claim_dict
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
@@ -45,12 +79,16 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
 
     if isinstance(artefact, ArgumentationGraph):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d = _strip_empty_external_references(d)
         d["type"] = "graph"
         return d
 
     if isinstance(artefact, Synthesis):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d = _strip_empty_external_references(d)
         d["type"] = "synthesis"
+        for claim in d.get("claims", []):
+            inject_evidence_density(claim)
         return d
 
     raise TypeError(f"Unsupported artefact type: {type(artefact)}")
@@ -163,6 +201,7 @@ def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:
         verification_status=status,
         match_score=data.get("match_score", -1.0),
         matched_text=data.get("matched_text"),
+        external_references=tuple(data.get("external_references", ())),
     )
 
 

@@ -73,6 +73,7 @@ class SynthesisPipeline:
         method: Literal["diffusion", "single_prompt", "committee"] = "diffusion",
         committee_n_runs: int = 1,
         committee_merge: bool = False,
+        extract_graph: bool = True,
     ) -> None:
         """Initialize the pipeline.
 
@@ -134,6 +135,7 @@ class SynthesisPipeline:
                 cost_tracker=CostTracker(model_name=getattr(llm_config, "model", "")),
                 n_runs=self._committee_n_runs,
                 merge_best=self._committee_merge,
+                extract_graph=extract_graph,
             )
         else:
             raise ValueError(f"Unknown synthesis method: {method}")

@@ -47,6 +47,7 @@ class SourceReference:
     verification_status: str = "unverified"  # verified | paraphrased | failed | absent | unverified
     match_score: float = -1.0
     matched_text: Optional[str] = None
+    external_references: tuple[str, ...] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True)
