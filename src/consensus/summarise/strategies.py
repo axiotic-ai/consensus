@@ -1210,6 +1210,20 @@ class CommitteeStrategy:
             else:
                 new_claims.append(replace(claim, panel_size=panel_size))
 
+        # Citation pass-through: extract external references from quotes
+        from consensus.summarise.citations import extract_external_references
+        citation_enriched: list[Claim] = []
+        for claim in new_claims:
+            new_sources = []
+            for src in claim.sources:
+                ext_refs = extract_external_references(src.quote)
+                if ext_refs:
+                    new_sources.append(replace(src, external_references=ext_refs))
+                else:
+                    new_sources.append(src)
+            citation_enriched.append(replace(claim, sources=tuple(new_sources)))
+        new_claims = citation_enriched
+
         enriched = replace(synthesis, claims=tuple(new_claims))
 
         # Minority reports: experts not covered in any claim source

@@ -38,6 +38,19 @@ def _convert_tuples(obj: Any) -> Any:
     return obj
 
 
+def _strip_empty_external_references(obj: Any) -> Any:
+    """Remove external_references keys when empty (silence over absence)."""
+    if isinstance(obj, dict):
+        return {
+            k: _strip_empty_external_references(v)
+            for k, v in obj.items()
+            if not (k == "external_references" and (v is None or v == [] or v == ()))
+        }
+    if isinstance(obj, list):
+        return [_strip_empty_external_references(item) for item in obj]
+    return obj
+
+
 def inject_evidence_density(claim_dict: dict[str, Any]) -> dict[str, Any]:
     """Add evidence_density to a serialised claim dict.
 
@@ -66,11 +79,13 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
 
     if isinstance(artefact, ArgumentationGraph):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d = _strip_empty_external_references(d)
         d["type"] = "graph"
         return d
 
     if isinstance(artefact, Synthesis):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
+        d = _strip_empty_external_references(d)
         d["type"] = "synthesis"
         for claim in d.get("claims", []):
             inject_evidence_density(claim)
@@ -186,6 +201,7 @@ def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:
         verification_status=status,
         match_score=data.get("match_score", -1.0),
         matched_text=data.get("matched_text"),
+        external_references=tuple(data.get("external_references", ())),
     )
 
 
