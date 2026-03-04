@@ -91,6 +91,30 @@ def inject_evidence_types(graph_dict: dict[str, Any]) -> dict[str, Any]:
     return graph_dict
 
 
+def inject_evidence_types_to_synthesis(synth_dict: dict[str, Any]) -> dict[str, Any]:
+    """Annotate serialised claims with evidence type summaries from claim_annotations.
+
+    Presentation-layer only. Adds an evidence_types dict to each claim
+    summarising evidence type counts (e.g. {"research_finding": 2, "case_study": 1}).
+    """
+    annotations = synth_dict.get("claim_annotations", [])
+    if not annotations:
+        return synth_dict
+    # Build per-claim evidence type counts
+    type_counts: dict[str, dict[str, int]] = {}
+    for ann in annotations:
+        if len(ann) == 3 and ann[1] == "evidence_type":
+            claim_id, _, ev_type = ann
+            counts = type_counts.setdefault(claim_id, {})
+            counts[ev_type] = counts.get(ev_type, 0) + 1
+    if type_counts:
+        for claim in synth_dict.get("claims", []):
+            claim_id = claim.get("claim_id")
+            if claim_id and claim_id in type_counts:
+                claim["evidence_types"] = type_counts[claim_id]
+    return synth_dict
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
@@ -109,6 +133,7 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
         d["type"] = "synthesis"
         for claim in d.get("claims", []):
             inject_evidence_density(claim)
+        inject_evidence_types_to_synthesis(d)
         return d
 
     raise TypeError(f"Unsupported artefact type: {type(artefact)}")

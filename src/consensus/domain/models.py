@@ -185,6 +185,7 @@ class Synthesis:
     minority_reports: tuple[MinorityReport, ...] = field(default_factory=tuple)
     narrative: str = ""
     narrative_statements: tuple[NarrativeStatement, ...] = field(default_factory=tuple)
+    claim_annotations: tuple[tuple[str, str, str], ...] = field(default_factory=tuple)  # (claim_id, key, value)
 
 
 

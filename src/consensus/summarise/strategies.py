@@ -1238,7 +1238,28 @@ class CommitteeStrategy:
             else:
                 new_claims.append(replace(claim, panel_size=panel_size))
 
-        enriched = replace(synthesis, claims=tuple(new_claims))
+        # Evidence type annotations: propagate from graph nodes to claims
+        ev_type_map: dict[str, str] = {}
+        for ann in graph.node_annotations:
+            if len(ann) == 3 and ann[1] == "evidence_type":
+                ev_type_map[ann[0]] = ann[2]
+
+        claim_annotations: list[tuple[str, str, str]] = []
+        for claim in new_claims:
+            matching_ev = [
+                n for n in graph.nodes
+                if n.node_type == "evidence_quote"
+                and any(
+                    _text_similarity(claim.text, n.text) > 0.4
+                    or any(_text_similarity(src.quote, n.text) > 0.6 for src in claim.sources if src.quote)
+                    for _ in [None]
+                )
+                and n.node_id in ev_type_map
+            ]
+            for n in matching_ev:
+                claim_annotations.append((claim.claim_id, "evidence_type", ev_type_map[n.node_id]))
+
+        enriched = replace(synthesis, claims=tuple(new_claims), claim_annotations=tuple(claim_annotations))
 
         # Citation pass-through: extract external references from quotes
         enriched = _enrich_citations(enriched)
