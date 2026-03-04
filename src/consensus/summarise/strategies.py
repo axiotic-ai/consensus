@@ -1342,9 +1342,16 @@ class CommitteeStrategy:
             lines.append(f"- [{c.node_id}] {c.text}  (from: {experts})")
 
         if graph.edges:
+            # Build edge strength lookup from annotations
+            strength_map: dict[str, str] = {}
+            for ann in graph.node_annotations:
+                if len(ann) == 3 and ann[1] == "edge_strength":
+                    strength_map[ann[0]] = ann[2]
             lines.append(f"\n## Relationships\n")
             for e in graph.edges:
-                lines.append(f"- {e.from_node} --{e.edge_type}--> {e.to_node}")
+                strength = strength_map.get(e.edge_id, "")
+                strength_label = f" [{strength}]" if strength else ""
+                lines.append(f"- {e.from_node} --{e.edge_type}{strength_label}--> {e.to_node}")
 
         # Corroboration summary
         from collections import Counter
@@ -1361,7 +1368,9 @@ class CommitteeStrategy:
         if attacks:
             lines.append(f"\n## Conflicts ({len(attacks)} attack edges)")
             for e in attacks[:10]:
-                lines.append(f"- {e.from_node} attacks {e.to_node}")
+                strength = strength_map.get(e.edge_id, "")
+                strength_label = f" [{strength}]" if strength else ""
+                lines.append(f"- {e.from_node} attacks{strength_label} {e.to_node}")
 
         return "\n".join(lines)
 

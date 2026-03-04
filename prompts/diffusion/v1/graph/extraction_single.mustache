@@ -68,7 +68,8 @@ Provide your extraction in the following XML format:
 
   <edges>
     <!-- Edge types: supports | attacks | refines | about | depends_on -->
-    <edge id="x001" type="supports" from="e001" to="c001">
+    <!-- Strength: strong (central argument), moderate (significant point), weak (passing mention/caveat) -->
+    <edge id="x001" type="supports" strength="strong" from="e001" to="c001">
       <sources>
         <source>{{expert_id}}</source>
       </sources>
@@ -89,6 +90,7 @@ Provide your extraction in the following XML format:
 5. **Neutrality**: Do not evaluate or judge claims, just extract them faithfully.
 6. **Preserve Voice**: Use the expert's own words in quotes. Never substitute synonyms, fix grammar, or rephrase.
 7. **Evidence Type**: For evidence_quote nodes, include evidence_type when the category is clear (research_finding, personal_experience, case_study, statistic). Omit if uncertain.
+8. **Edge Strength**: Include strength attribute on edges — `strong` for central arguments, `moderate` for significant points, `weak` for passing mentions or caveats. This helps downstream consumers distinguish fundamental rebuttals from minor qualifications.
 
 ## Node ID Conventions
 

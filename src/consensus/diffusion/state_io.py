@@ -88,6 +88,16 @@ def inject_evidence_types(graph_dict: dict[str, Any]) -> dict[str, Any]:
             node_id = node.get("node_id")
             if node_id and node_id in type_map:
                 node["evidence_type"] = type_map[node_id]
+    # Also inject edge strengths
+    strength_map: dict[str, str] = {}
+    for ann in graph_dict.get("node_annotations", []):
+        if len(ann) == 3 and ann[1] == "edge_strength":
+            strength_map[ann[0]] = ann[2]
+    if strength_map:
+        for edge in graph_dict.get("edges", []):
+            edge_id = edge.get("edge_id")
+            if edge_id and edge_id in strength_map:
+                edge["strength"] = strength_map[edge_id]
     return graph_dict
 
 

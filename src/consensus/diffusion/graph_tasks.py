@@ -500,6 +500,11 @@ class GraphDraftGenerator:
                             if quote_text:
                                 evidence.append(SourceReference(source_id=expert_id, quote=quote_text))
 
+                    # Extract edge strength annotation
+                    edge_strength = edge_elem.get("strength")
+                    if edge_strength in ("strong", "moderate", "weak"):
+                        node_annotations.append((edge_id, "edge_strength", edge_strength))
+
                     edges.append(GraphEdge(
                         edge_id=edge_id,
                         edge_type=edge_type, # type: ignore
@@ -898,6 +903,11 @@ class GraphDenoiser:
                     raise ValueError(f"Edge references non-existent from_node: {from_node}")
                 if to_node not in node_map and to_node not in new_node_ids:
                     raise ValueError(f"Edge references non-existent to_node: {to_node}")
+
+                # Extract edge strength annotation
+                edge_strength = edge_elem.get("strength")
+                if edge_strength in ("strong", "moderate", "weak"):
+                    node_annotations.append((edge_id, "edge_strength", edge_strength))
 
                 new_edge = GraphEdge(
                     edge_id=edge_id,
