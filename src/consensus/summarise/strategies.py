@@ -140,10 +140,12 @@ def _normalise_source_ids(
                 return eid
 
         # Fallback: resolve via graph node provenance
-        if source_id in node_sources:
-            expert_sources = [s for s in node_sources[source_id] if s in valid_ids]
-            if expert_sources:
-                return expert_sources[0]
+        # Try the original source_id, then stripped variants
+        for candidate in dict.fromkeys([source_id, source_id.split(":")[0], bare, f"new_{bare}"]):
+            if candidate in node_sources:
+                expert_sources = [s for s in node_sources[candidate] if s in valid_ids]
+                if expert_sources:
+                    return expert_sources[0]
 
         return source_id
 
