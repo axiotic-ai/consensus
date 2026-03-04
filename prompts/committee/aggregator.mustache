@@ -54,14 +54,17 @@ Sentences without citations will be flagged as unsubstantiated. Only introductor
 {{/expert_responses}}
 
 {{#graph_summary}}
-### Argumentation Graph (Mechanically Extracted)
+### Argumentation Graph (Supplementary Structural Analysis)
 
-The following graph was independently extracted from the expert responses.
-Use it as ground truth about the argumentation structure — corroboration,
-conflicts, and relationships between claims. Where the graph confirms
-patterns you see in the deliberation, strengthen those conclusions.
-Where it reveals conflicts or minority positions, ensure they appear
-in your synthesis.
+The following graph was extracted from the expert responses by a separate LLM pass.
+It may contain errors — treat it as supplementary analysis, not ground truth.
+
+Use it to:
+- **Populate counterarguments**: Where the graph shows attack edges, ensure those conflicts appear in your counterargument fields.
+- **Identify minority positions**: Where the graph shows claims from only 1-2 experts, ensure those appear as minority claims or in minority reports.
+- **Cross-check corroboration**: The graph's source attributions can help verify which experts support which claims.
+
+Do NOT use the graph to override agreement_level classification. Agreement levels must be determined by corroboration_count (how many experts support the claim), not by the presence or absence of attack edges. A claim supported by 7/8 experts is consensus even if one expert disagrees.
 
 {{{graph_summary}}}
 
