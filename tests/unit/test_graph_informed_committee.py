@@ -38,24 +38,26 @@ class TestCompactGraphSummary:
         ])
         result = CommitteeStrategy._compact_graph_summary(graph)
         assert result is not None
-        assert "[C1]" in result
-        assert "[C2]" in result
-        assert "expert_01, expert_02" in result
+        assert "Claim one" in result
+        assert "Claim two" in result
+        assert "experts 1, 2" in result
         assert "2 claims" in result
+        assert "SINGLE-EXPERT" in result  # Claim two has only 1 source
 
     def test_edges_rendered(self):
         graph = _make_graph(
             nodes=[
-                GraphNode(node_id="C1", node_type="claim", text="A", sources=("e1",)),
-                GraphNode(node_id="C2", node_type="claim", text="B", sources=("e2",)),
+                GraphNode(node_id="C1", node_type="claim", text="Attacker claim", sources=("e1",)),
+                GraphNode(node_id="C2", node_type="claim", text="Target claim", sources=("e2",)),
             ],
             edges=[
                 GraphEdge(edge_id="E1", edge_type="attacks", from_node="C1", to_node="C2", sources=("e1",)),
             ],
         )
         result = CommitteeStrategy._compact_graph_summary(graph)
-        assert "C1 --attacks--> C2" in result
-        assert "Conflicts" in result
+        assert "Challenged by" in result
+        assert "Attacker claim" in result
+        assert "1 conflicts" in result
 
     def test_corroboration_summary(self):
         graph = _make_graph(nodes=[
@@ -63,7 +65,7 @@ class TestCompactGraphSummary:
             GraphNode(node_id="C2", node_type="claim", text="Solo", sources=("e4",)),
         ])
         result = CommitteeStrategy._compact_graph_summary(graph)
-        assert "Strong corroboration" in result
-        assert "C1" in result
-        assert "Single-expert" in result
-        assert "C2" in result
+        assert "Popular" in result
+        assert "3/" in result  # 3 out of total
+        assert "SINGLE-EXPERT" in result
+        assert "Solo" in result

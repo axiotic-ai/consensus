@@ -1314,53 +1314,112 @@ class CommitteeStrategy:
 
     @staticmethod
     def _compact_graph_summary(graph: ArgumentationGraph) -> str | None:
-        """Render extracted graph as compact text for the aggregator prompt.
+        """Render extracted graph as LLM-readable text for the aggregator prompt.
+
+        Structures output per-claim with inline text (no opaque IDs).
+        Only attack edges are included — supports/refines/depends_on are noise.
+        Hard cap at 40,000 characters with progressive degradation.
 
         Returns None if graph has no claim nodes.
         """
+        _CHAR_CAP = 40_000
+
         claims = [n for n in graph.nodes if n.node_type == "claim"]
         if not claims:
             return None
 
-        lines = [
-            f"# Argumentation Graph ({len(claims)} claims, {len(graph.edges)} relationships)\n",
-            "## Claims\n",
-        ]
-        for c in claims:
-            experts = ", ".join(c.sources) if c.sources else "unknown"
-            lines.append(f"- [{c.node_id}] {c.text}  (from: {experts})")
+        # Build lookup structures
+        node_map: dict[str, GraphNode] = {n.node_id: n for n in graph.nodes}
 
-        if graph.edges:
-            # Build edge strength lookup from annotations
-            strength_map: dict[str, str] = {}
-            for ann in graph.node_annotations:
-                if len(ann) == 3 and ann[1] == "edge_strength":
-                    strength_map[ann[0]] = ann[2]
-            lines.append(f"\n## Relationships\n")
-            for e in graph.edges:
-                strength = strength_map.get(e.edge_id, "")
-                strength_label = f" [{strength}]" if strength else ""
-                lines.append(f"- {e.from_node} --{e.edge_type}{strength_label}--> {e.to_node}")
+        # Edge strength from annotations
+        strength_map: dict[str, str] = {}
+        for ann in graph.node_annotations:
+            if len(ann) == 3 and ann[1] == "edge_strength":
+                strength_map[ann[0]] = ann[2]
 
-        # Corroboration summary
-        source_counts = {c.node_id: len(c.sources) for c in claims}
-        strong = sorted(k for k, v in source_counts.items() if v >= 3)
-        contested = sorted(k for k, v in source_counts.items() if v == 1)
-        if strong:
-            lines.append(f"\n## Strong corroboration (3+ experts): {', '.join(strong)}")
-        if contested:
-            lines.append(f"## Single-expert claims: {', '.join(contested)}")
-
-        # Conflicts from attack edges
+        # Only attack edges matter for aggregation
         attacks = [e for e in graph.edges if e.edge_type == "attacks"]
-        if attacks:
-            lines.append(f"\n## Conflicts ({len(attacks)} attack edges)")
-            for e in attacks[:10]:
-                strength = strength_map.get(e.edge_id, "")
-                strength_label = f" [{strength}]" if strength else ""
-                lines.append(f"- {e.from_node} attacks{strength_label} {e.to_node}")
 
-        return "\n".join(lines)
+        # Index attacks by target claim
+        attacks_on: dict[str, list[GraphEdge]] = {}
+        for e in attacks:
+            attacks_on.setdefault(e.to_node, []).append(e)
+
+        def _truncate(text: str, limit: int = 80) -> str:
+            return text[:limit].rstrip() + "…" if len(text) > limit else text
+
+        def _expert_label(sources: tuple[str, ...]) -> str:
+            """Turn ('expert_03', 'expert_07') into 'experts 3, 7'."""
+            nums = sorted({s.split("_")[-1].lstrip("0") or "0" for s in sources})
+            return f"expert{'s' if len(nums) != 1 else ''} {', '.join(nums)}"
+
+        def _render_claims(claim_list: list[GraphNode], text_limit: int = 80) -> str:
+            total_experts = len({s for c in claims for s in c.sources})
+            lines = [
+                f"# Argumentation Graph ({len(claims)} claims, {len(attacks)} conflicts)\n",
+            ]
+            for c in claim_list:
+                n_sources = len(c.sources)
+                label = _expert_label(c.sources) if c.sources else "unknown"
+                single_flag = " ⚠ SINGLE-EXPERT" if n_sources == 1 else ""
+                lines.append(
+                    f"CLAIM: \"{_truncate(c.text, text_limit)}\"\n"
+                    f"  Supported by: {label} ({n_sources}/{total_experts}){single_flag}"
+                )
+                # Inline attack edges targeting this claim
+                for atk in attacks_on.get(c.node_id, []):
+                    attacker = node_map.get(atk.from_node)
+                    if not attacker:
+                        continue
+                    strength = strength_map.get(atk.edge_id, "")
+                    strength_label = f" [{strength}]" if strength else ""
+                    atk_label = _expert_label(attacker.sources) if attacker.sources else "unknown"
+                    lines.append(
+                        f"  Challenged by: {atk_label} — \"{_truncate(attacker.text, text_limit)}\"{strength_label}"
+                    )
+                lines.append("")  # blank separator
+
+            return "\n".join(lines)
+
+        # --- Progressive degradation to fit under cap ---
+
+        # Pass 1: full render
+        result = _render_claims(claims)
+        if len(result) <= _CHAR_CAP:
+            return result
+
+        # Pass 2: drop high-consensus claims (≥5 experts)
+        logger.warning(
+            "Graph summary exceeds %d chars (%d); dropping consensus claims",
+            _CHAR_CAP, len(result),
+        )
+        reduced = [c for c in claims if len(c.sources) < 5]
+        if not reduced:
+            reduced = claims  # keep all if everything is high-consensus
+        result = _render_claims(reduced)
+        if len(result) <= _CHAR_CAP:
+            return result
+
+        # Pass 3: drop weak attack edges
+        logger.warning("Graph summary still over cap; dropping weak attacks")
+        weak_edge_ids = {eid for eid, s in strength_map.items() if s == "weak"}
+        attacks_on = {
+            nid: [e for e in edges if e.edge_id not in weak_edge_ids]
+            for nid, edges in attacks_on.items()
+        }
+        result = _render_claims(reduced)
+        if len(result) <= _CHAR_CAP:
+            return result
+
+        # Pass 4: aggressively truncate claim text
+        logger.warning("Graph summary still over cap; truncating claim text to 40 chars")
+        result = _render_claims(reduced, text_limit=40)
+        if len(result) <= _CHAR_CAP:
+            return result
+
+        # Final: hard truncate
+        logger.warning("Graph summary hard-truncated to %d chars", _CHAR_CAP)
+        return result[:_CHAR_CAP]
 
     def _enrich_from_graph(
         self,
