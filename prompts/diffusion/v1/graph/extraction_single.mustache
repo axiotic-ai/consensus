@@ -89,7 +89,13 @@ Provide your extraction in the following XML format:
 4. **Completeness**: Extract all substantive claims - don't cherry-pick.
 5. **Neutrality**: Do not evaluate or judge claims, just extract them faithfully.
 6. **Preserve Voice**: Use the expert's own words in quotes. Never substitute synonyms, fix grammar, or rephrase.
-7. **Evidence Type**: For evidence_quote nodes, include evidence_type when the category is clear (research_finding, personal_experience, case_study, statistic). Omit if uncertain.
+7. **Evidence Type (MANDATORY)**: Every evidence_quote node MUST include an evidence_type attribute. Valid values:
+   - `research_finding` — Cites or describes results from a formal study, experiment, or systematic analysis
+   - `statistical` — Contains specific numbers, percentages, or quantitative data
+   - `case_study` — Describes a specific real-world instance, deployment, or named example
+   - `anecdotal` — Personal experience, informal observation, or hypothetical scenario
+   - `expert_opinion` — Assertion based on professional expertise without cited evidence
+   - `unknown` — Evidence type is ambiguous, mixed, or doesn't fit the above categories
 8. **Edge Strength**: Include strength attribute on edges — `strong` for central arguments, `moderate` for significant points, `weak` for passing mentions or caveats. This helps downstream consumers distinguish fundamental rebuttals from minor qualifications.
 
 ## Node ID Conventions
