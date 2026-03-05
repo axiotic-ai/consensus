@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from typing import Sequence
 
 from consensus.domain.models import ExpertResponse
@@ -66,7 +65,6 @@ async def run_round_one(
     responses: Sequence[ExpertResponse],
     max_claims: int,
     cost_tracker: CostTracker,
-    thinking_budget: int | None = None,
 ) -> tuple[AgentClaim, ...]:
     """Run Round 1 for a single agent persona.
 
@@ -81,7 +79,6 @@ async def run_round_one(
         responses: Expert responses to analyse.
         max_claims: Maximum claims per agent.
         cost_tracker: Cost tracking instance.
-        thinking_budget: Optional thinking budget tokens.
 
     Returns:
         Tuple of validated AgentClaim instances.

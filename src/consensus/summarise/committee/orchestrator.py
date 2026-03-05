@@ -43,7 +43,6 @@ class RoundOrchestrator:
         max_claims_per_agent: int,
         cost_tracker: CostTracker,
         checkpoint_manager: CheckpointManager | None,
-        thinking_budget: int | None,
     ) -> None:
         self._llm_client = llm_client
         self._renderer_r1 = prompt_renderer_r1
@@ -53,7 +52,6 @@ class RoundOrchestrator:
         self._max_claims = max_claims_per_agent
         self._cost_tracker = cost_tracker
         self._checkpoint_manager = checkpoint_manager
-        self._thinking_budget = thinking_budget
 
     async def orchestrate(
         self,
@@ -94,7 +92,6 @@ class RoundOrchestrator:
                 responses,
                 self._max_claims,
                 self._cost_tracker,
-                self._thinking_budget,
             )
             for persona in self._personas
         ], return_exceptions=True)
@@ -144,7 +141,6 @@ class RoundOrchestrator:
                 context,
                 responses,
                 self._cost_tracker,
-                self._thinking_budget,
             )
             for i in range(len(active_personas))
         ], return_exceptions=True)
@@ -207,7 +203,6 @@ class RoundOrchestrator:
             context,
             responses,
             self._cost_tracker,
-            self._thinking_budget,
             graph_summary=graph_summary,
         )
 

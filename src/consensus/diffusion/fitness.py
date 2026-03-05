@@ -726,6 +726,9 @@ class LLMFitnessEvaluator(Generic[T]):
 
         Strips markdown code fences before searching for the XML envelope.
         """
+        # Guard against None content (empty LLM response)
+        if text is None:
+            return "<fitness_evaluation><score>3</score><rationale>Empty LLM response</rationale></fitness_evaluation>"
         # Strip markdown code fences before searching
         text = re.sub(r'`{3}(?:xml)?\s*\n?', '', text)
 

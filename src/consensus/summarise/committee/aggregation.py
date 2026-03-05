@@ -156,7 +156,6 @@ async def run_aggregation(
     context: SynthesisContext,
     responses: Sequence[ExpertResponse],
     cost_tracker: CostTracker,
-    thinking_budget: int | None = None,
     graph_summary: str | None = None,
 ) -> Synthesis:
     """Run the aggregation round to produce a final Synthesis.
@@ -168,7 +167,6 @@ async def run_aggregation(
         context: Synthesis context.
         responses: Expert responses.
         cost_tracker: Cost tracking instance.
-        thinking_budget: Optional thinking budget tokens.
 
     Returns:
         Synthesis dataclass.
@@ -212,13 +210,6 @@ async def run_aggregation(
 
         try:
             xml_str = extract_xml_block(llm_response.content, target_tag="synthesis")
-
-            # Save raw XML for debugging
-            import tempfile
-            from pathlib import Path as _Path
-            _debug_path = _Path(tempfile.gettempdir()) / "raw_aggregator_output.xml"
-            _debug_path.write_text(xml_str)
-            logger.info("Saved raw aggregator XML to %s", _debug_path)
 
             synthesis = _parse_synthesis_xml(
                 xml_str,

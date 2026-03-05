@@ -64,6 +64,20 @@ from consensus.verification.quote_verifier import verify_quote
 
 logger = logging.getLogger(__name__)
 
+# Fitness evaluation dimension constants
+GRAPH_FITNESS_DIMENSIONS = [
+    "groundedness", "coverage", "atomicity",
+    "non_redundancy", "relation_coherence", "dissent_preservation",
+]
+SYNTHESIS_FITNESS_DIMENSIONS = [
+    "completeness", "dissent_visibility", "faithfulness",
+    "neutrality", "structural_clarity", "traceability",
+]
+NARRATIVE_FITNESS_DIMENSIONS = [
+    "completeness", "dissent_visibility", "faithfulness",
+    "neutrality", "structural_clarity", "traceability",
+]
+
 def _enrich_citations(synthesis: Synthesis) -> Synthesis:
     """Extract external references (URLs, DOIs, bracketed citations) from all source quotes.
 
@@ -363,6 +377,104 @@ def _text_similarity(a: str, b: str) -> float:
     return seq_ratio
 
 
+async def _post_process_synthesis(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+    graph: ArgumentationGraph,
+    *,
+    context: "SynthesisContext",
+    llm_client: LLMClient,
+    quote_resolve_template: Path,
+    revision_template: Path,
+    revision_partials_dir: Path | None = None,
+    cost_tracker: CostTracker | None = None,
+    graph_context: str | None = None,
+) -> Synthesis:
+    """Shared post-processing pipeline for TTD and Committee strategies.
+
+    Unified order:
+    1. Normalise source IDs (graph node IDs → expert IDs)
+    2. Enrich panel_size on claims
+    3. Quote resolution (dimensional confinement)
+    4. Quote verification against original responses
+    5. Expert coverage gate → optional revision pass → re-verify
+    6. Citation extraction (URLs, DOIs, bracketed refs)
+    7. Minority reports from graph
+    """
+    from consensus.resolution.quote_resolver import QuoteResolver
+    from consensus.summarise.committee.aggregation import check_expert_coverage, run_revision
+
+    panel_size = len(responses)
+
+    # 1. Normalise source IDs
+    synthesis = _normalise_source_ids(synthesis, responses, graph=graph)
+
+    # 2. Panel size enrichment
+    synthesis = replace(synthesis, claims=tuple(
+        replace(c, panel_size=panel_size) for c in synthesis.claims
+    ))
+
+    # 3. Quote resolution
+    logger.info("Post-processing: quote resolution via dimensional confinement")
+    quote_renderer = PromptRenderer(quote_resolve_template)
+    resolver = QuoteResolver(llm_client=llm_client, prompt_renderer=quote_renderer)
+    synthesis = await resolver.resolve(synthesis, responses)
+
+    # 4. Quote verification
+    synthesis = _verify_synthesis_quotes(synthesis, responses)
+    verified_count = sum(
+        1 for c in synthesis.claims for s in c.sources
+        if s.verification_status in ("verified", "paraphrased")
+    )
+    total_quotes = sum(len(c.sources) for c in synthesis.claims)
+    logger.info(
+        "Quote verification: %d/%d quotes verified or paraphrased",
+        verified_count, total_quotes,
+    )
+
+    # 5. Expert coverage gate
+    coverage, missing = check_expert_coverage(synthesis, responses)
+    logger.info(
+        "Expert coverage: %.0f%% (%d/%d), missing: %s",
+        coverage * 100, len(responses) - len(missing),
+        len(responses), sorted(missing) if missing else "none",
+    )
+
+    if missing:
+        if revision_template.exists():
+            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
+            renderer_rev = PromptRenderer(revision_template, partials_dir=revision_partials_dir)
+            synthesis = await run_revision(
+                llm_client=llm_client,
+                prompt_renderer=renderer_rev,
+                synthesis=synthesis,
+                missing_expert_ids=missing,
+                responses=responses,
+                context=context,
+                cost_tracker=cost_tracker,
+                panel_size=panel_size,
+                graph_context=graph_context,
+            )
+            coverage2, missing2 = check_expert_coverage(synthesis, responses)
+            logger.info(
+                "Post-revision coverage: %.0f%% (%d/%d), still missing: %s",
+                coverage2 * 100, len(responses) - len(missing2),
+                len(responses), sorted(missing2) if missing2 else "none",
+            )
+            # Re-verify quotes after revision
+            synthesis = _verify_synthesis_quotes(synthesis, responses)
+        else:
+            logger.warning("Revision template not found at %s — skipping", revision_template)
+
+    # 6. Citation extraction
+    synthesis = _enrich_citations(synthesis)
+
+    # 7. Minority reports
+    synthesis = _compute_minority_reports(synthesis, graph, responses)
+
+    return synthesis
+
+
 @runtime_checkable
 class SynthesisContext(Protocol):
     """Protocol matching PipelineContext attributes needed by strategies."""
@@ -507,101 +619,42 @@ class DiffusionStrategy:
             len(synthesis.areas_of_disagreement),
         )
 
-        # Normalise graph node IDs back to plain expert IDs
-        synthesis = _normalise_source_ids(synthesis, responses, graph=graph)
+        # Shared post-processing: normalise → panel_size → quote resolve →
+        # verify → coverage/revision → citations → minority reports
+        logger.info("Stage 2.5: Post-processing synthesis")
 
-        # Enrich claims with panel_size (number of input experts)
-        panel_size = len(responses)
-        synthesis = replace(synthesis, claims=tuple(
-            replace(c, panel_size=panel_size) for c in synthesis.claims
-        ))
+        # Build graph context for revision (TTD-specific: enrich with graph node positions)
+        def _build_graph_context(missing_ids: set[str]) -> str | None:
+            graph_lines: list[str] = []
+            for eid in sorted(missing_ids):
+                expert_claims = [
+                    n.text for n in graph.nodes
+                    if n.node_type == "claim" and eid in n.sources
+                ]
+                if expert_claims:
+                    graph_lines.append(f"**{eid}** contributed these positions:")
+                    for i, ct in enumerate(expert_claims[:8], 1):
+                        graph_lines.append(f"  {i}. {ct}")
+                    if len(expert_claims) > 8:
+                        graph_lines.append(f"  ... (+{len(expert_claims) - 8} more)")
+                else:
+                    graph_lines.append(f"**{eid}**: (no claim nodes found in graph)")
+            return "\n".join(graph_lines) if graph_lines else None
 
-        # Stage 2.5: Quote resolution (dimensional confinement)
-        logger.info("Stage 2.5: Resolving quotes via dimensional confinement")
-        from consensus.resolution.quote_resolver import QuoteResolver
-        quote_renderer = PromptRenderer(self._prompts_dir / "synthesis" / "quote_resolve.mustache")
-        resolver = QuoteResolver(
+        # Pre-compute graph context for all experts (revision will filter to missing)
+        from consensus.summarise.committee.aggregation import check_expert_coverage as _cov_check
+        _, pre_missing = _cov_check(synthesis, responses)
+        graph_context_str = _build_graph_context(pre_missing) if pre_missing else None
+
+        synthesis = await _post_process_synthesis(
+            synthesis, responses, graph,
+            context=context,
             llm_client=self._llm_client,
-            prompt_renderer=quote_renderer,
+            quote_resolve_template=self._prompts_dir / "synthesis" / "quote_resolve.mustache",
+            revision_template=self._prompts_dir / "committee" / "aggregator_revision.mustache",
+            cost_tracker=self._cost_tracker,
+            graph_context=graph_context_str,
         )
-        synthesis = await resolver.resolve(synthesis, responses)
-        logger.info("Quote resolution complete")
-
-        # Verify synthesis quotes against original expert responses
-        synthesis = _verify_synthesis_quotes(synthesis, responses)
-        verified_count = sum(
-            1 for c in synthesis.claims for s in c.sources
-            if s.verification_status in ("verified", "paraphrased")
-        )
-        total_quotes = sum(len(c.sources) for c in synthesis.claims)
-        logger.info(
-            "Quote verification: %d/%d quotes verified or paraphrased",
-            verified_count, total_quotes,
-        )
-
-        # Expert coverage gate (shared with Committee — single revision pass)
-        from consensus.summarise.committee.aggregation import (
-            check_expert_coverage,
-            run_revision,
-        )
-
-        coverage, missing = check_expert_coverage(synthesis, responses)
-        logger.info(
-            "TTD expert coverage: %.0f%% (%d/%d), missing: %s",
-            coverage * 100, len(responses) - len(missing),
-            len(responses), sorted(missing) if missing else "none",
-        )
-
-        if missing:
-            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
-            revision_template = self._prompts_dir / "committee" / "aggregator_revision.mustache"
-            if revision_template.exists():
-                renderer_rev = PromptRenderer(revision_template)
-
-                # Build graph context for missing experts (TTD-specific enrichment)
-                graph_lines: list[str] = []
-                for eid in sorted(missing):
-                    expert_claims = [
-                        n.text for n in graph.nodes
-                        if n.node_type == "claim" and eid in n.sources
-                    ]
-                    if expert_claims:
-                        graph_lines.append(f"**{eid}** contributed these positions:")
-                        for i, ct in enumerate(expert_claims[:8], 1):
-                            graph_lines.append(f"  {i}. {ct}")
-                        if len(expert_claims) > 8:
-                            graph_lines.append(f"  ... (+{len(expert_claims) - 8} more)")
-                    else:
-                        graph_lines.append(f"**{eid}**: (no claim nodes found in graph)")
-                graph_context_str = "\n".join(graph_lines) if graph_lines else None
-
-                synthesis = await run_revision(
-                    llm_client=self._llm_client,
-                    prompt_renderer=renderer_rev,
-                    synthesis=synthesis,
-                    missing_expert_ids=missing,
-                    responses=responses,
-                    context=context,
-                    cost_tracker=self._cost_tracker,
-                    panel_size=len(responses),
-                    graph_context=graph_context_str,
-                )
-                coverage2, missing2 = check_expert_coverage(synthesis, responses)
-                logger.info(
-                    "TTD post-revision coverage: %.0f%% (%d/%d), still missing: %s",
-                    coverage2 * 100, len(responses) - len(missing2),
-                    len(responses), sorted(missing2) if missing2 else "none",
-                )
-                # Re-verify quotes after revision
-                synthesis = _verify_synthesis_quotes(synthesis, responses)
-            else:
-                logger.warning("Revision template not found at %s — skipping", revision_template)
-
-        # Citation extraction: extract external references from verified quotes
-        synthesis = _enrich_citations(synthesis)
-
-        # Compute minority reports mechanically from the graph
-        synthesis = _compute_minority_reports(synthesis, graph, responses)
 
         # Stage 3: Generate narrative via TTD
         logger.info("Stage 3: Generating narrative from synthesis")
@@ -698,10 +751,7 @@ class DiffusionStrategy:
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, GraphFitnessEvaluation
         
-        dimensions = [
-            "groundedness", "coverage", "atomicity", 
-            "non_redundancy", "relation_coherence", "dissent_preservation"
-        ]
+        dimensions = GRAPH_FITNESS_DIMENSIONS
         
         fitness_renderers = {
             dim: PromptRenderer(self._prompts_dir / "graph" / "fitness_evaluation" / f"{dim}.mustache")
@@ -776,10 +826,7 @@ class DiffusionStrategy:
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
         
-        dimensions = [
-            "completeness", "dissent_visibility", "faithfulness",
-            "neutrality", "structural_clarity", "traceability"
-        ]
+        dimensions = SYNTHESIS_FITNESS_DIMENSIONS
         
         fitness_renderers = {
             dim: PromptRenderer(self._prompts_dir / "synthesis" / "fitness_evaluation" / f"{dim}.mustache")
@@ -849,10 +896,7 @@ class DiffusionStrategy:
 
         from consensus.diffusion.fitness import LLMFitnessEvaluator, SynthesisFitnessEvaluation
         
-        dimensions = [
-            "completeness", "dissent_visibility", "faithfulness",
-            "neutrality", "structural_clarity", "traceability"
-        ]
+        dimensions = NARRATIVE_FITNESS_DIMENSIONS
         
         fitness_renderers = {
             dim: PromptRenderer(self._prompts_dir / "narrative" / "fitness_evaluation" / f"{dim}.mustache")
@@ -1007,7 +1051,6 @@ class CommitteeStrategy:
         artefacts_dir: Path,
         num_agents: int = 5,
         max_claims_per_agent: int = 12,
-        thinking_budget: int | None = None,
         cost_tracker: CostTracker | None = None,
         checkpoint_manager: CheckpointManager | None = None,
         n_runs: int = 3,
@@ -1019,7 +1062,6 @@ class CommitteeStrategy:
         self._artefacts_dir = artefacts_dir
         self._num_agents = num_agents
         self._max_claims_per_agent = max_claims_per_agent
-        self._thinking_budget = thinking_budget
         self._cost_tracker = cost_tracker
         self._checkpoint_manager = checkpoint_manager
         self._n_runs = n_runs
@@ -1095,7 +1137,6 @@ class CommitteeStrategy:
             max_claims_per_agent=self._max_claims_per_agent,
             cost_tracker=cost_tracker,
             checkpoint_manager=self._checkpoint_manager,
-            thinking_budget=self._thinking_budget,
         )
 
         # Run graph extraction in parallel with deliberation (R1+R2).
@@ -1354,7 +1395,6 @@ class CommitteeStrategy:
                 lines.append(f"- {e.from_node} --{e.edge_type}{strength_label}--> {e.to_node}")
 
         # Corroboration summary
-        from collections import Counter
         source_counts = {c.node_id: len(c.sources) for c in claims}
         strong = sorted(k for k, v in source_counts.items() if v >= 3)
         contested = sorted(k for k, v in source_counts.items() if v == 1)
