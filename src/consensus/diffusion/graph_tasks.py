@@ -150,6 +150,7 @@ def verify_graph_quotes(
         code_version=graph.code_version,
         nodes=tuple(new_nodes),
         edges=tuple(new_edges),
+        node_annotations=graph.node_annotations,
     )
 
     summary = VerificationSummary(
@@ -679,6 +680,15 @@ class GraphDraftGenerator:
                     evidence=edge.evidence
                 ))
 
+        # Remap node_annotations through merges and filter to surviving nodes
+        final_node_ids = {n.node_id for n in final_nodes}
+        final_edge_ids = {e.edge_id for e in final_edges}
+        remapped_annotations: list[tuple[str, str, str]] = []
+        for node_id, key, value in graph.node_annotations:
+            mapped_id = remap.get(node_id, node_id)
+            if mapped_id in final_node_ids or mapped_id in final_edge_ids:
+                remapped_annotations.append((mapped_id, key, value))
+
         return ArgumentationGraph(
             schema_version=graph.schema_version,
             study_id=graph.study_id,
@@ -690,6 +700,7 @@ class GraphDraftGenerator:
             code_version=graph.code_version,
             nodes=tuple(final_nodes),
             edges=tuple(final_edges),
+            node_annotations=tuple(remapped_annotations),
         )
 
 
@@ -1187,6 +1198,7 @@ class GraphDenoiser:
                 code_version=draft.code_version,
                 nodes=tuple(nodes),
                 edges=tuple(edges),
+                node_annotations=draft.node_annotations,
             )
             
         except Exception as e:
@@ -1326,6 +1338,7 @@ class GraphDenoiser:
             code_version=draft.code_version,
             nodes=tuple(new_nodes),
             edges=tuple(new_edges),
+            node_annotations=draft.node_annotations,
         )
 
 
@@ -1398,6 +1411,11 @@ class GraphMerger:
                 if key not in all_edges:
                     all_edges[key] = edge
 
+        # Merge node_annotations from all candidates
+        all_annotations: list[tuple[str, str, str]] = []
+        for state in candidates:
+            all_annotations.extend(state.current_draft.node_annotations)
+
         return ArgumentationGraph(
             schema_version=template.schema_version,
             study_id=template.study_id,
@@ -1409,5 +1427,6 @@ class GraphMerger:
             code_version=template.code_version,
             nodes=tuple(all_nodes.values()),
             edges=tuple(all_edges.values()),
+            node_annotations=tuple(all_annotations),
         )
 
