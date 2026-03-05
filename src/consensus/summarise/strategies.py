@@ -633,10 +633,8 @@ class DiffusionStrategy:
                 ]
                 if expert_claims:
                     graph_lines.append(f"**{eid}** contributed these positions:")
-                    for i, ct in enumerate(expert_claims[:8], 1):
+                    for i, ct in enumerate(expert_claims, 1):
                         graph_lines.append(f"  {i}. {ct}")
-                    if len(expert_claims) > 8:
-                        graph_lines.append(f"  ... (+{len(expert_claims) - 8} more)")
                 else:
                     graph_lines.append(f"**{eid}**: (no claim nodes found in graph)")
             return "\n".join(graph_lines) if graph_lines else None
