@@ -191,6 +191,9 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                 )
                 for e in data["edges"]
             ),
+            node_annotations=tuple(
+                tuple(ann) for ann in data.get("node_annotations", [])
+            ),
         )
 
     if expected_type == "synthesis":
@@ -238,6 +241,9 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     sanitised=ns.get("sanitised", False),
                 )
                 for ns in data.get("narrative_statements", [])
+            ),
+            claim_annotations=tuple(
+                tuple(ann) for ann in data.get("claim_annotations", [])
             ),
         )
 
