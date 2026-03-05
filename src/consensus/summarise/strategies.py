@@ -1317,91 +1317,50 @@ class CommitteeStrategy:
         """Render extracted graph as compact text for the aggregator prompt.
 
         Returns None if graph has no claim nodes.
-        Produces a ≤5k char summary focused on attack edges, high-degree
-        claims, and minority positions. Supports edges are omitted (implicit
-        in corroboration counts).
         """
-        _MAX_CHARS = 5000
-
         claims = [n for n in graph.nodes if n.node_type == "claim"]
         if not claims:
             return None
 
-        # Build edge strength lookup
-        strength_map: dict[str, str] = {}
-        for ann in graph.node_annotations:
-            if len(ann) == 3 and ann[1] == "edge_strength":
-                strength_map[ann[0]] = ann[2]
+        lines = [
+            f"# Argumentation Graph ({len(claims)} claims, {len(graph.edges)} relationships)\n",
+            "## Claims\n",
+        ]
+        for c in claims:
+            experts = ", ".join(c.sources) if c.sources else "unknown"
+            lines.append(f"- [{c.node_id}] {c.text}  (from: {experts})")
 
-        # Only attack/conflict edges
-        attacks = [e for e in graph.edges if e.edge_type == "attacks"]
-
-        # Sort attacks: strong first, then moderate, then weak/unknown
-        _strength_order = {"strong": 0, "moderate": 1, "weak": 2}
-        attacks.sort(key=lambda e: _strength_order.get(strength_map.get(e.edge_id, ""), 3))
-
-        # Source counts per claim
-        source_counts = {c.node_id: len(c.sources) for c in claims}
-
-        # Identify important claims: high-degree (most attack involvement) + minority (≤2 sources)
-        attack_degree: dict[str, int] = {}
-        for e in attacks:
-            attack_degree[e.from_node] = attack_degree.get(e.from_node, 0) + 1
-            attack_degree[e.to_node] = attack_degree.get(e.to_node, 0) + 1
-
-        minority = {c.node_id for c in claims if len(c.sources) <= 2}
-        top_contested = sorted(attack_degree, key=lambda k: attack_degree[k], reverse=True)[:15]
-        important_ids = set(top_contested) | minority
-
-        # Map node_id -> node for quick lookup
-        node_map = {c.node_id: c for c in claims}
-
-        # Truncate claim text helper
-        def _trunc(text: str, limit: int = 80) -> str:
-            return text[:limit].rstrip() + ("…" if len(text) > limit else "")
-
-        # --- Build output ---
-        total_attacks = len(attacks)
-        lines = [f"# Graph Summary ({len(claims)} claims, {total_attacks} attacks)\n"]
-
-        # Key claims section
-        shown_claims = [node_map[nid] for nid in top_contested if nid in node_map]
-        # Add minority nodes not already in top_contested
-        for nid in sorted(minority):
-            if nid in node_map and nid not in top_contested:
-                shown_claims.append(node_map[nid])
-
-        if shown_claims:
-            lines.append("## Key Claims\n")
-            for c in shown_claims[:20]:
-                experts = ", ".join(sorted(c.sources)[:5]) if c.sources else "?"
-                deg = attack_degree.get(c.node_id, 0)
-                tag = f" [minority]" if c.node_id in minority else ""
-                lines.append(f"- [{c.node_id}] {_trunc(c.text)} (src: {experts}, attacks: {deg}){tag}")
+        if graph.edges:
+            # Build edge strength lookup from annotations
+            strength_map: dict[str, str] = {}
+            for ann in graph.node_annotations:
+                if len(ann) == 3 and ann[1] == "edge_strength":
+                    strength_map[ann[0]] = ann[2]
+            lines.append(f"\n## Relationships\n")
+            for e in graph.edges:
+                strength = strength_map.get(e.edge_id, "")
+                strength_label = f" [{strength}]" if strength else ""
+                lines.append(f"- {e.from_node} --{e.edge_type}{strength_label}--> {e.to_node}")
 
         # Corroboration summary
-        strong_corr = sorted(k for k, v in source_counts.items() if v >= 3)
-        if strong_corr:
-            lines.append(f"\n## Strong corroboration (3+): {', '.join(strong_corr[:20])}")
+        source_counts = {c.node_id: len(c.sources) for c in claims}
+        strong = sorted(k for k, v in source_counts.items() if v >= 3)
+        contested = sorted(k for k, v in source_counts.items() if v == 1)
+        if strong:
+            lines.append(f"\n## Strong corroboration (3+ experts): {', '.join(strong)}")
+        if contested:
+            lines.append(f"## Single-expert claims: {', '.join(contested)}")
 
-        # Attack edges (most important part)
+        # Conflicts from attack edges
+        attacks = [e for e in graph.edges if e.edge_type == "attacks"]
         if attacks:
-            lines.append(f"\n## Conflicts ({total_attacks} attack edges)\n")
-            for e in attacks:
-                s = strength_map.get(e.edge_id, "")
-                label = f" [{s}]" if s else ""
-                lines.append(f"- {e.from_node} →{label} {e.to_node}")
-                # Hard cap check
-                if len("\n".join(lines)) > _MAX_CHARS - 200:
-                    remaining = total_attacks - attacks.index(e) - 1
-                    if remaining > 0:
-                        lines.append(f"  ... +{remaining} weaker attack edges truncated")
-                    break
+            lines.append(f"\n## Conflicts ({len(attacks)} attack edges)")
+            for e in attacks[:10]:
+                strength = strength_map.get(e.edge_id, "")
+                strength_label = f" [{strength}]" if strength else ""
+                lines.append(f"- {e.from_node} attacks{strength_label} {e.to_node}")
 
-        result = "\n".join(lines)
-        if len(result) > _MAX_CHARS:
-            result = result[:_MAX_CHARS - 30] + "\n... [truncated to 5k chars]"
-        return result
+        return "\n".join(lines)
 
     def _enrich_from_graph(
         self,

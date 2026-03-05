@@ -54,7 +54,7 @@ class TestCompactGraphSummary:
             ],
         )
         result = CommitteeStrategy._compact_graph_summary(graph)
-        assert "C1 →" in result and "C2" in result
+        assert "C1 --attacks--> C2" in result
         assert "Conflicts" in result
 
     def test_corroboration_summary(self):
@@ -65,5 +65,5 @@ class TestCompactGraphSummary:
         result = CommitteeStrategy._compact_graph_summary(graph)
         assert "Strong corroboration" in result
         assert "C1" in result
-        assert "minority" in result
+        assert "Single-expert" in result
         assert "C2" in result
