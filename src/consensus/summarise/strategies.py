@@ -1098,7 +1098,6 @@ class CommitteeStrategy:
         )
         from consensus.summarise.committee.orchestrator import RoundOrchestrator
         from consensus.summarise.committee.personas import get_personas
-        from consensus.resolution.quote_resolver import QuoteResolver
 
         logger.info(
             "Starting CommitteeStrategy run. Study=%s, Round=%s, Question=%s",
@@ -1176,77 +1175,9 @@ class CommitteeStrategy:
         else:
             synthesis, deliberation = await orchestrator.orchestrate(context, responses)
 
-        # --- Expert coverage gate (single revision pass) ---
-        from consensus.summarise.committee.aggregation import (
-            check_expert_coverage,
-            run_revision,
-        )
+        # --- Post-processing (shared pipeline) ---
 
-        coverage, missing = check_expert_coverage(synthesis, responses)
-        logger.info(
-            "Expert coverage: %.0f%% (%d/%d), missing: %s",
-            coverage * 100,
-            len(responses) - len(missing),
-            len(responses),
-            sorted(missing) if missing else "none",
-        )
-
-        if missing:
-            logger.info("Triggering revision pass for %d missing expert(s)", len(missing))
-            revision_template = committee_dir / "aggregator_revision.mustache"
-            if revision_template.exists():
-                renderer_rev = PromptRenderer(revision_template, partials_dir=partials_dir)
-                synthesis = await run_revision(
-                    llm_client=self._llm_client,
-                    prompt_renderer=renderer_rev,
-                    synthesis=synthesis,
-                    missing_expert_ids=missing,
-                    responses=responses,
-                    context=context,
-                    cost_tracker=cost_tracker,
-                    panel_size=len(responses),
-                )
-                # Re-check coverage after revision
-                coverage2, missing2 = check_expert_coverage(synthesis, responses)
-                logger.info(
-                    "Post-revision coverage: %.0f%% (%d/%d), still missing: %s",
-                    coverage2 * 100,
-                    len(responses) - len(missing2),
-                    len(responses),
-                    sorted(missing2) if missing2 else "none",
-                )
-            else:
-                logger.warning("Revision template not found at %s — skipping revision", revision_template)
-
-        # --- Post-processing (shared with DiffusionStrategy) ---
-
-        # 1. Quote resolution
-        logger.info("Committee post-processing: quote resolution")
-        # quote_resolve template lives under diffusion prompts layout
-        quote_resolve_path = self._prompts_dir / "synthesis" / "quote_resolve.mustache"
-        if not quote_resolve_path.exists():
-            # Try diffusion/v1 layout
-            quote_resolve_path = self._prompts_dir / "diffusion" / "v1" / "synthesis" / "quote_resolve.mustache"
-        quote_renderer = PromptRenderer(quote_resolve_path)
-        resolver = QuoteResolver(
-            llm_client=self._llm_client,
-            prompt_renderer=quote_renderer,
-        )
-        synthesis = await resolver.resolve(synthesis, responses)
-
-        # 2. Quote verification
-        synthesis = _verify_synthesis_quotes(synthesis, responses)
-        verified_count = sum(
-            1 for c in synthesis.claims for s in c.sources
-            if s.verification_status in ("verified", "paraphrased")
-        )
-        total_quotes = sum(len(c.sources) for c in synthesis.claims)
-        logger.info(
-            "Quote verification: %d/%d quotes verified or paraphrased",
-            verified_count, total_quotes,
-        )
-
-        # 3. Use extracted graph if available, else fall back to deliberation-derived graph
+        # Resolve graph: use extracted graph if available, else deliberation-derived
         if extracted_graph is not None:
             graph = replace(
                 extracted_graph,
@@ -1259,13 +1190,30 @@ class CommitteeStrategy:
                 "Using extracted graph: %d nodes, %d edges",
                 len(graph.nodes), len(graph.edges),
             )
-            # Mechanical enrichment: corroboration counts + minority reports
-            synthesis = self._enrich_from_graph(synthesis, graph, responses)
         else:
             logger.warning(
                 "Graph extraction unavailable; falling back to deliberation-derived graph"
             )
             graph = self._build_graph_from_deliberation(deliberation, context, model_name)
+
+        # Resolve quote_resolve template path (fallback chain)
+        quote_resolve_path = self._prompts_dir / "synthesis" / "quote_resolve.mustache"
+        if not quote_resolve_path.exists():
+            quote_resolve_path = self._prompts_dir / "diffusion" / "v1" / "synthesis" / "quote_resolve.mustache"
+
+        synthesis = await _post_process_synthesis(
+            synthesis, responses, graph,
+            context=context,
+            llm_client=self._llm_client,
+            quote_resolve_template=quote_resolve_path,
+            revision_template=committee_dir / "aggregator_revision.mustache",
+            revision_partials_dir=partials_dir,
+            cost_tracker=cost_tracker,
+        )
+
+        # Committee-specific enrichment: corroboration counts + evidence types
+        if extracted_graph is not None:
+            synthesis = self._enrich_from_graph(synthesis, graph, responses)
 
         # 4. Narrative: parse statements + sanitise
         narrative_statements, provenance = parse_narrative_to_statements(
@@ -1420,16 +1368,14 @@ class CommitteeStrategy:
         graph: ArgumentationGraph,
         responses: Sequence[ExpertResponse],
     ) -> Synthesis:
-        """Add mechanical corroboration counts and minority reports from graph.
+        """Add mechanical corroboration counts and evidence type annotations from graph.
 
         Mechanical counts OVERWRITE LLM-reported corroboration counts.
         Text similarity threshold 0.6 (conservative — false negatives undercount).
+
+        Note: normalisation, panel_size, citations, and minority reports are handled
+        by the shared _post_process_synthesis() pipeline.
         """
-        # Normalise source IDs using graph provenance
-        synthesis = _normalise_source_ids(synthesis, responses, graph=graph)
-
-        panel_size = len(responses)
-
         # Corroboration: match claims to graph nodes by text overlap
         new_claims: list[Claim] = []
         for claim in synthesis.claims:
@@ -1447,10 +1393,9 @@ class CommitteeStrategy:
                 new_claims.append(replace(
                     claim,
                     corroboration_count=len(sources),
-                    panel_size=panel_size,
                 ))
             else:
-                new_claims.append(replace(claim, panel_size=panel_size))
+                new_claims.append(claim)
 
         # Evidence type annotations: propagate from graph nodes to claims
         ev_type_map: dict[str, str] = {}
@@ -1474,12 +1419,6 @@ class CommitteeStrategy:
                 claim_annotations.append((claim.claim_id, "evidence_type", ev_type_map[n.node_id]))
 
         enriched = replace(synthesis, claims=tuple(new_claims), claim_annotations=tuple(claim_annotations))
-
-        # Citation pass-through: extract external references from quotes
-        enriched = _enrich_citations(enriched)
-
-        # Minority reports: experts not covered in any claim source
-        enriched = _compute_minority_reports(enriched, graph, responses)
 
         logger.info(
             "Mechanical enrichment: %d claims enriched with corroboration counts",
