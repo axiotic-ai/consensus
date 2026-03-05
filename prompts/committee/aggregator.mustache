@@ -54,17 +54,26 @@ Sentences without citations will be flagged as unsubstantiated. Only introductor
 {{/expert_responses}}
 
 {{#graph_summary}}
-### Argumentation Graph (Supplementary Structural Analysis)
+### Argumentation Graph (Structural Evidence)
 
 The following graph was extracted from the expert responses by a separate LLM pass.
-It may contain errors — treat it as supplementary analysis, not ground truth.
+It is authoritative for **relationships between claims** (attack/support edges) but NOT for agreement classification. It may contain extraction errors in claim text — always prefer the original expert wording above.
 
-Use it to:
-- **Populate counterarguments**: Where the graph shows attack edges, ensure those conflicts appear in your counterargument fields.
-- **Identify minority positions**: Where the graph shows claims from only 1-2 experts, ensure those appear as minority claims or in minority reports.
-- **Cross-check corroboration**: The graph's source attributions can help verify which experts support which claims.
+You MUST use this graph as follows:
 
-Do NOT use the graph to override agreement_level classification. Agreement levels must be determined by corroboration_count (how many experts support the claim), not by the presence or absence of attack edges. A claim supported by 7/8 experts is consensus even if one expert disagrees.
+1. **Extract counterarguments from attack edges (MANDATORY)**: For every attack edge in the graph, the attacking claim MUST appear as a counterargument on the target claim. Stronger edges demand more prominent treatment:
+   - `[strong]` attacks → lead counterargument, quote the attacking expert directly
+   - `[moderate]` attacks → include as counterargument with reasoning
+   - `[weak]` attacks → include as noted objection
+   An attack edge with no corresponding counterargument in your output is a **failure**.
+
+2. **Surface minority positions from graph structure (MANDATORY)**: Claims that appear in the graph with only 1-2 source experts MUST appear in minority_reports. Claims that receive multiple attack edges but few support edges indicate contested minority positions — flag these in areas_of_disagreement.
+
+3. **Use support edges to verify corroboration**: Where the graph shows support relationships between experts' claims, use this to cross-check your corroboration_count. Support edges confirm shared positions.
+
+4. **Map conflict clusters to disagreement areas**: Where the graph shows clusters of mutual attack edges, each cluster represents a distinct axis of disagreement. Ensure areas_of_disagreement reflects the conflict structure visible in the graph.
+
+⚠️ **FIREWALL: agreement_level is determined ONLY by corroboration_count** — how many of the {{n_experts}} experts support the claim. Attack edges do NOT reduce agreement level. A claim supported by 7/8 experts is consensus even if one expert attacks it; the attack appears as a counterargument, not as a downgrade.
 
 {{{graph_summary}}}
 
