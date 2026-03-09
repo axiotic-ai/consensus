@@ -197,7 +197,10 @@ async def run_subset(
     )
 
     t0 = time.monotonic()
-    synthesis, deliberation = await orchestrator.orchestrate(context, responses)
+    exclude = os.environ.get("MOBIUS_EXCLUDE_EXPERT_RESPONSES", "0") == "1"
+    synthesis, deliberation = await orchestrator.orchestrate(
+        context, responses, exclude_expert_responses=exclude,
+    )
     elapsed = time.monotonic() - t0
 
     # Save synthesis

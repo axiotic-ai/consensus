@@ -157,6 +157,7 @@ async def run_aggregation(
     responses: Sequence[ExpertResponse],
     cost_tracker: CostTracker,
     graph_summary: str | None = None,
+    exclude_expert_responses: bool = False,
 ) -> Synthesis:
     """Run the aggregation round to produce a final Synthesis.
 
@@ -178,6 +179,14 @@ async def run_aggregation(
     deliberation_json = deliberation_to_json(deliberation)
 
     n_experts = len(formatted_responses)
+
+    # When excluding expert responses, the aggregator works only from
+    # committee deliberation (R1 claims + R2 reviews).  The expert_responses
+    # template variable is set to an empty list so the Mustache section
+    # renders nothing, but n_experts is preserved for threshold math.
+    if exclude_expert_responses:
+        formatted_responses = []
+        logger.info("Excluding raw expert responses from aggregation prompt")
     # Compute agreement thresholds based on panel size
     consensus_threshold = max(2, int(n_experts * 0.75))  # ~75%
     majority_low = max(2, int(n_experts * 0.5))

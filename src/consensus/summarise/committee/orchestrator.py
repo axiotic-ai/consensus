@@ -58,6 +58,7 @@ class RoundOrchestrator:
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
         graph_summary: str | None = None,
+        exclude_expert_responses: bool = False,
     ) -> tuple[Synthesis, DeliberationRecord]:
         """Run all three committee rounds and return Synthesis + record.
 
@@ -65,12 +66,17 @@ class RoundOrchestrator:
             context: Synthesis context.
             responses: Expert responses.
             graph_summary: Optional compact graph text to inject into aggregation.
+            exclude_expert_responses: If True, omit raw expert text from aggregation prompt.
 
         Returns:
             (synthesis, deliberation_record) tuple.
         """
         deliberation = await self.deliberate(context, responses)
-        synthesis = await self.aggregate(deliberation, context, responses, graph_summary=graph_summary)
+        synthesis = await self.aggregate(
+            deliberation, context, responses,
+            graph_summary=graph_summary,
+            exclude_expert_responses=exclude_expert_responses,
+        )
         return synthesis, deliberation
 
     async def deliberate(
@@ -186,6 +192,7 @@ class RoundOrchestrator:
         context: SynthesisContext,
         responses: Sequence[ExpertResponse],
         graph_summary: str | None = None,
+        exclude_expert_responses: bool = False,
     ) -> Synthesis:
         """Run the aggregation round to produce a final Synthesis.
 
@@ -208,6 +215,7 @@ class RoundOrchestrator:
             responses,
             self._cost_tracker,
             graph_summary=graph_summary,
+            exclude_expert_responses=exclude_expert_responses,
         )
 
         self._cost_tracker.log_stage_summary("committee_aggregation")
