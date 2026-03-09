@@ -186,6 +186,20 @@ EXTENDED_PERSONAS: tuple[PersonaConfig, ...] = (
 )
 
 
+ALL_PERSONAS = {
+    'F': FAITHFULNESS_PERSONA,
+    'C': COMPLETENESS_PERSONA,
+    'T': TENSION_PERSONA,
+    'S': STRUCTURAL_COHERENCE_PERSONA,
+    'R': EVIDENTIAL_RIGOUR_PERSONA,
+}
+
+
+def get_persona_subset(keys: str) -> tuple[PersonaConfig, ...]:
+    """Return personas for given key string, e.g. 'FCT' or 'FR'."""
+    return tuple(ALL_PERSONAS[k] for k in keys)
+
+
 def get_personas(num_agents: int = 5) -> tuple[PersonaConfig, ...]:
     """Return the appropriate persona set for the given agent count.
 

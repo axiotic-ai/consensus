@@ -1066,6 +1066,51 @@ class CommitteeStrategy:
         self._merge_best = merge_best
         self._extract_graph_enabled = extract_graph
 
+    def _save_deliberation_per_persona(
+        self,
+        deliberation: "DeliberationRecord",
+        context: SynthesisContext,
+    ) -> None:
+        """Save per-persona R1 claims and R2 reviews as YAML for Möbius decomposition."""
+        from consensus.summarise.committee.models import (
+            claim_to_dict,
+            review_to_dict,
+            DeliberationRecord,
+        )
+        from consensus.io.yaml_io import save_yaml
+
+        out_dir = self._artefacts_dir / "committee_personas"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        # Round 1 per-persona
+        for agent_name, claims in deliberation.round_1_claims.items():
+            data = {
+                "persona": agent_name,
+                "round": 1,
+                "num_claims": len(claims),
+                "claims": [claim_to_dict(c) for c in claims],
+            }
+            save_yaml(data, out_dir / f"r1_{agent_name}.yaml")
+
+        # Round 2 per-persona
+        for agent_name, reviews in deliberation.round_2_reviews.items():
+            if not reviews:
+                continue
+            data = {
+                "persona": agent_name,
+                "round": 2,
+                "num_reviews": len(reviews),
+                "reviews": [review_to_dict(r) for r in reviews],
+            }
+            save_yaml(data, out_dir / f"r2_{agent_name}.yaml")
+
+        logger.info(
+            "Saved per-persona deliberation to %s (%d R1, %d R2 files)",
+            out_dir,
+            len(deliberation.round_1_claims),
+            sum(1 for r in deliberation.round_2_reviews.values() if r),
+        )
+
     async def run(
         self,
         context: SynthesisContext,
@@ -1172,6 +1217,9 @@ class CommitteeStrategy:
             )
         else:
             synthesis, deliberation = await orchestrator.orchestrate(context, responses)
+
+        # --- Save per-persona deliberation outputs for Möbius decomposition ---
+        self._save_deliberation_per_persona(deliberation, context)
 
         # --- Post-processing (shared pipeline) ---
 
