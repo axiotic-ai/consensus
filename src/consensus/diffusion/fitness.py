@@ -465,6 +465,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 
+from consensus.io.xml_io import extract_xml_block
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
@@ -724,28 +725,17 @@ class LLMFitnessEvaluator(Generic[T]):
     def _extract_xml(self, text: str) -> str:
         """Extract XML block from LLM response.
 
-        Strips markdown code fences before searching for the XML envelope.
+        Delegates to the shared ``extract_xml_block`` utility; keeps the
+        None-guard and graceful-degradation behaviour that callers depend on.
         """
-        # Guard against None content (empty LLM response)
         if text is None:
             return "<fitness_evaluation><score>3</score><rationale>Empty LLM response</rationale></fitness_evaluation>"
-        # Strip markdown code fences before searching
-        text = re.sub(r'`{3}(?:xml)?\s*\n?', '', text)
-
-        start_tag = "<fitness_evaluation>"
-        end_tag = "</fitness_evaluation>"
-        
-        start = text.find(start_tag)
-        if start == -1:
+        try:
+            return extract_xml_block(text, target_tag="fitness_evaluation")
+        except ValueError:
+            # No recognisable XML — return stripped text so the regex
+            # fallback in the caller can still attempt extraction.
             return text.strip()
-
-        end = text.find(end_tag, start)
-        if end == -1:
-            # If start tag exists but no end tag, take everything after start
-            # Trying to be robust to truncation
-            return text[start:] + end_tag
-            
-        return text[start : end + len(end_tag)].strip()
 
     def _default_score(self, dimension: str, reason: str) -> FitnessScore:
         """Return a sentinel score (None) for a dimension that failed to parse."""

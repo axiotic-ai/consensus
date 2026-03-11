@@ -10,6 +10,7 @@ import logging
 from typing import TYPE_CHECKING, Callable, Generic, TypeVar
 
 
+from consensus.io.xml_io import extract_xml_block
 from consensus.diffusion.protocols import (
     IdentifiedGap,
     RetrievalResult,
@@ -109,25 +110,16 @@ class LLMGapIdentifier(Generic[T]):
         return gaps
 
     def _extract_xml(self, text: str) -> str:
-        """Extract XML block from LLM response."""
-        start_tag = "<gaps>"
-        end_tag = "</gaps>"
-        
-        start = text.find(start_tag)
-        if start == -1:
-            # Try finding xml code block
-            if "```xml" in text:
-                s = text.find("```xml") + 6
-                e = text.find("```", s)
-                if e > s:
-                    return text[s:e].strip()
-            return text.strip()
+        """Extract XML block from LLM response.
 
-        end = text.find(end_tag, start)
-        if end == -1:
-            return text[start:] + end_tag
-            
-        return text[start : end + len(end_tag)].strip()
+        Delegates to the shared ``extract_xml_block`` utility.
+        """
+        try:
+            return extract_xml_block(text, target_tag="gaps")
+        except ValueError:
+            # No recognisable XML — return stripped text so the caller
+            # can handle the parse failure gracefully.
+            return text.strip()
 
 
 
