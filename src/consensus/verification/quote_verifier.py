@@ -109,8 +109,8 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
 
     # Performance guard: Levenshtein sliding window is O(n*m*q).
     # Only attempt for short quotes against short sources.
-    if q_len > 500 or len(norm_source) > 50000 or q_len * len(norm_source) > 5000000:
-        logger.debug(
+    if q_len > 1000 or len(norm_source) > 100000 or q_len * len(norm_source) > 20000000:
+        logger.info(
             "Near-match skipped (performance cap): quote_len=%d, source_len=%d",
             q_len, len(norm_source),
         )
@@ -120,7 +120,7 @@ def verify_quote(quote: str, source_text: str) -> VerificationResult:
     best_dist = float("inf")
     best_substr = ""
     threshold = max(1, int(q_len * 0.10))
-    step = max(1, q_len // 4)  # sample every quarter-quote-length
+    step = max(1, q_len // 8)  # sample every eighth-quote-length
 
     for start in range(0, max(1, len(norm_source) - q_len + 1), step):
         window = norm_source[start : start + q_len]
