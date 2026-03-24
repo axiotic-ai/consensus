@@ -20,6 +20,7 @@ from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import (
+    ArgumentationGraph,
     Claim,
     ExpertResponse,
     SourceReference,
@@ -30,7 +31,7 @@ from consensus.io.xml_io import extract_xml_block, parse_xml, parse_gap_elements
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
-from consensus.summarise.template_utils import format_expert_responses, format_synthesis_for_template
+from consensus.summarise.template_utils import format_expert_responses, format_graph_for_template, format_synthesis_for_template
 
 
 class SynthesisDraftGenerator:
@@ -45,6 +46,8 @@ class SynthesisDraftGenerator:
         llm_client: LLMClient,
         prompt_renderer: PromptRenderer,
         code_version: str,
+        graph: ArgumentationGraph | None = None,
+        use_graph_draft: bool = True,
     ) -> None:
         """Initialize the generator.
 
@@ -52,10 +55,14 @@ class SynthesisDraftGenerator:
             llm_client: Client for LLM calls.
             prompt_renderer: Renderer for prompt templates.
             code_version: Git commit hash for provenance.
+            graph: Optional argumentation graph for graph-based drafting.
+            use_graph_draft: Whether to use graph-based template when graph is available.
         """
         self._llm_client = llm_client
         self._prompt_renderer = prompt_renderer
         self._code_version = code_version
+        self._graph = graph
+        self._use_graph_draft = use_graph_draft
 
     async def generate(
         self,
@@ -94,11 +101,42 @@ class SynthesisDraftGenerator:
             )
             
             # Generate synthesis via LLM
-            prompt = self._prompt_renderer.render(
-                question=question,
-                responses=format_expert_responses(list(responses)),
-                response_count=len(responses),
-            )
+            if self._graph is not None and self._use_graph_draft:
+                # Graph-based drafting: use compressed graph representation
+                graph_template_path = self._prompt_renderer.template_path.parent / "draft_graph.mustache"
+                graph_renderer = PromptRenderer(graph_template_path)
+                graph_data = format_graph_for_template(self._graph)
+                
+                # Identify nodes with unverified evidence for quality gating
+                unverified_nodes = []
+                for node in self._graph.nodes:
+                    for ev in node.evidence:
+                        if ev.verification_status in ("failed", "unverified"):
+                            unverified_nodes.append({
+                                "node_id": node.node_id,
+                                "text": node.text[:100],
+                            })
+                            break
+                
+                prompt = graph_renderer.render(
+                    question=question,
+                    expert_count=len(responses),
+                    graph=graph_data,
+                    has_unverified_nodes=bool(unverified_nodes),
+                    unverified_nodes=unverified_nodes,
+                    target_length="500-800",
+                )
+                logger.info(
+                    "Using graph-based draft template (%d nodes, %d edges)",
+                    len(self._graph.nodes),
+                    len(self._graph.edges),
+                )
+            else:
+                prompt = self._prompt_renderer.render(
+                    question=question,
+                    responses=format_expert_responses(list(responses)),
+                    response_count=len(responses),
+                )
             llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
             if not llm_response.content or not llm_response.content.strip():
                 raise RuntimeError(
@@ -677,10 +715,21 @@ class SynthesisDenoiser:
                     if ac.text and ac.text.strip():
                         new_counterarguments.append(ac.text.strip())
 
+                # Deduplicate sources by (expert_id, normalised_quote)
+                _seen: set[tuple[str, str]] = set()
+                _deduped: list[SourceReference] = []
+                for _s in new_sources:
+                    _bid = _s.source_id.split("_c")[0] if "_c" in _s.source_id else _s.source_id
+                    _nq = (_s.quote or "").strip().lower()[:200]
+                    _dk = (_bid, _nq)
+                    if _dk not in _seen:
+                        _seen.add(_dk)
+                        _deduped.append(_s)
+
                 claims[idx] = replace(
                     claim,
                     text=new_text,
-                    sources=tuple(new_sources),
+                    sources=tuple(_deduped),
                     counterarguments=tuple(new_counterarguments),
                 )
 
@@ -865,6 +914,16 @@ class SynthesisMerger:
         # Use first candidate as template
         template = candidates[0].current_draft
 
+        # Compute panel_size: number of unique experts across all candidates
+        _all_expert_ids: set[str] = set()
+        for state in candidates:
+            for claim in state.current_draft.claims:
+                for src in claim.sources:
+                    if src.source_id not in ("system", "system_resolution"):
+                        _all_expert_ids.add(src.source_id)
+        panel_size = max(len(_all_expert_ids), 1)
+        logging.getLogger(__name__).info("Merger: panel_size=%d (unique experts across candidates)", panel_size)
+
         # Collect all claims, keyed by text
         # Prefix claim IDs with trajectory index for uniqueness
         all_claims: dict[str, Claim] = {}
@@ -881,22 +940,33 @@ class SynthesisMerger:
                     merged_sources = existing.sources + claim.sources
                     merged_counter = existing.counterarguments + claim.counterarguments
 
-                    # Deduplicate sources by source_id
-                    seen_sources: set[str] = set()
+                    # Deduplicate sources by (expert_id, normalised_quote)
+                    # to prevent the same expert's identical quote from
+                    # inflating counts via multiple graph-node IDs.
+                    seen_sources: set[tuple[str, str]] = set()
                     unique_sources: list[SourceReference] = []
                     for src in merged_sources:
-                        if src.source_id not in seen_sources:
-                            seen_sources.add(src.source_id)
+                        base_id = src.source_id.split("_c")[0] if "_c" in src.source_id else src.source_id
+                        norm_quote = (src.quote or "").strip().lower()[:200]
+                        dedup_key = (base_id, norm_quote)
+                        if dedup_key not in seen_sources:
+                            seen_sources.add(dedup_key)
                             unique_sources.append(src)
 
-                    # Recalculate agreement level based on merged sources
+                    # Recalculate agreement level using panel-size-relative
+                    # thresholds (matches aggregation.py approach).
+                    # consensus: ≥75% of panel, majority: 50-74%,
+                    # divided: 30-49%, minority: <30%
                     n_sources = len(unique_sources)
-                    if n_sources >= 3:
+                    source_ratio = n_sources / panel_size if panel_size > 0 else 0.0
+                    if source_ratio >= 0.75:
                         level = "consensus"
-                    elif n_sources == 2:
+                    elif source_ratio >= 0.50:
                         level = "majority"
+                    elif source_ratio >= 0.30:
+                        level = "divided"
                     else:
-                        level = existing.agreement_level
+                        level = "minority"  # deterministic: <30% sources → minority
 
                     all_claims[key] = replace(
                         existing,
