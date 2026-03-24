@@ -20,7 +20,6 @@ from consensus.config import SamplingConfig
 from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import (
-    ArgumentationGraph,
     Claim,
     ExpertResponse,
     SourceReference,

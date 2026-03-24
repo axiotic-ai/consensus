@@ -13,10 +13,11 @@ import re
 from typing import Sequence
 
 from consensus.config import SamplingConfig
+from consensus.domain.errors import ValidationError
 from consensus.diffusion.protocols import RetrievalResult, IdentifiedGap
 from consensus.diffusion.state import DiffusionState
 from consensus.domain.models import NarrativeStatement, ProvenanceSummary, Synthesis
-from consensus.io.xml_io import extract_xml_block, parse_xml, parse_gap_elements
+from consensus.io.xml_io import extract_xml_block, parse_gap_elements
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
 from consensus.summarise.prompts import PromptRenderer
@@ -192,7 +193,7 @@ class NarrativeMerger:
     async def merge(self, candidates: Sequence[DiffusionState[str]]) -> str:
         """Merge multiple narrative drafts into a final version."""
         if not candidates:
-            raise ValueError("No narrative candidates")
+            raise ValidationError("No narrative candidates", field="candidates")
             
         template_path = self._prompt_renderer.template_path.parent / "narrative_final_merge.mustache"
         renderer = PromptRenderer(template_path)

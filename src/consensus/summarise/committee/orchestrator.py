@@ -15,7 +15,7 @@ from consensus.domain.models import ExpertResponse, Synthesis
 from consensus.io.checkpoints import CheckpointManager
 from consensus.llm.client import LLMClient
 from consensus.llm.cost_tracker import CostTracker
-from consensus.summarise.committee.aggregation import run_aggregation
+from consensus.summarise.committee.aggregation import run_aggregation, run_two_pass_aggregation
 from consensus.summarise.committee.models import (
     AgentClaim,
     CrossReviewResult,
@@ -43,11 +43,17 @@ class RoundOrchestrator:
         max_claims_per_agent: int,
         cost_tracker: CostTracker,
         checkpoint_manager: CheckpointManager | None,
+        two_pass: bool = False,
+        prompt_renderer_pass1: PromptRenderer | None = None,
+        prompt_renderer_pass2: PromptRenderer | None = None,
     ) -> None:
         self._llm_client = llm_client
         self._renderer_r1 = prompt_renderer_r1
         self._renderer_r2 = prompt_renderer_r2
         self._renderer_agg = prompt_renderer_agg
+        self._two_pass = two_pass
+        self._renderer_pass1 = prompt_renderer_pass1
+        self._renderer_pass2 = prompt_renderer_pass2
         self._personas = list(personas)
         self._max_claims = max_claims_per_agent
         self._cost_tracker = cost_tracker
@@ -205,18 +211,31 @@ class RoundOrchestrator:
         Returns:
             Synthesis dataclass.
         """
-        logger.info("Committee Aggregation: weaving deliberation into synthesis")
+        logger.info("Committee Aggregation: weaving deliberation into synthesis (two_pass=%s)", self._two_pass)
         t0 = time.monotonic()
-        synthesis = await run_aggregation(
-            self._llm_client,
-            self._renderer_agg,
-            deliberation,
-            context,
-            responses,
-            self._cost_tracker,
-            graph_summary=graph_summary,
-            exclude_expert_responses=exclude_expert_responses,
-        )
+        if self._two_pass and self._renderer_pass1 and self._renderer_pass2:
+            synthesis = await run_two_pass_aggregation(
+                self._llm_client,
+                self._renderer_pass1,
+                self._renderer_pass2,
+                deliberation,
+                context,
+                responses,
+                self._cost_tracker,
+                graph_summary=graph_summary,
+                exclude_expert_responses=exclude_expert_responses,
+            )
+        else:
+            synthesis = await run_aggregation(
+                self._llm_client,
+                self._renderer_agg,
+                deliberation,
+                context,
+                responses,
+                self._cost_tracker,
+                graph_summary=graph_summary,
+                exclude_expert_responses=exclude_expert_responses,
+            )
 
         self._cost_tracker.log_stage_summary("committee_aggregation")
         t1 = time.monotonic()

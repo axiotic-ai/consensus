@@ -1042,6 +1042,8 @@ class CommitteeStrategy:
     with binding negative constraints to prevent echo-chamber convergence.
     """
 
+    _GRAPH_EXTRACTION_TIMEOUT: int = 300  # seconds; raised from 120 for N≥50
+
     def __init__(
         self,
         llm_client: LLMClient,
@@ -1054,6 +1056,7 @@ class CommitteeStrategy:
         n_runs: int = 3,
         merge_best: bool = False,
         extract_graph: bool = True,
+        two_pass: bool = False,
     ) -> None:
         self._llm_client = llm_client
         self._prompts_dir = prompts_dir
@@ -1065,6 +1068,7 @@ class CommitteeStrategy:
         self._n_runs = n_runs
         self._merge_best = merge_best
         self._extract_graph_enabled = extract_graph
+        self._two_pass = two_pass
 
     def _save_deliberation_per_persona(
         self,
@@ -1170,6 +1174,22 @@ class CommitteeStrategy:
 
         personas = get_personas(self._num_agents)
 
+        # Build two-pass renderers if enabled
+        renderer_pass1 = None
+        renderer_pass2 = None
+        if self._two_pass:
+            pass1_path = committee_dir / "claim_extractor.mustache"
+            pass2_path = committee_dir / "claim_synthesiser.mustache"
+            if pass1_path.exists() and pass2_path.exists():
+                renderer_pass1 = PromptRenderer(pass1_path, partials_dir=partials_dir)
+                renderer_pass2 = PromptRenderer(pass2_path, partials_dir=partials_dir)
+                logger.info("Two-pass aggregation enabled with claim_extractor + claim_synthesiser templates")
+            else:
+                logger.warning(
+                    "Two-pass aggregation requested but templates missing (pass1=%s, pass2=%s); falling back to single-pass",
+                    pass1_path.exists(), pass2_path.exists(),
+                )
+
         orchestrator = RoundOrchestrator(
             llm_client=self._llm_client,
             prompt_renderer_r1=renderer_r1,
@@ -1179,6 +1199,9 @@ class CommitteeStrategy:
             max_claims_per_agent=self._max_claims_per_agent,
             cost_tracker=cost_tracker,
             checkpoint_manager=self._checkpoint_manager,
+            two_pass=self._two_pass and renderer_pass1 is not None,
+            prompt_renderer_pass1=renderer_pass1,
+            prompt_renderer_pass2=renderer_pass2,
         )
 
         # Run graph extraction in parallel with deliberation (R1+R2).
@@ -1204,7 +1227,7 @@ class CommitteeStrategy:
 
             # Phase B: await graph, inject into aggregation
             try:
-                extracted_graph = await asyncio.wait_for(graph_task, timeout=120)
+                extracted_graph = await asyncio.wait_for(graph_task, timeout=self._GRAPH_EXTRACTION_TIMEOUT)
             except (asyncio.TimeoutError, Exception) as e:
                 logger.warning("Graph extraction timed out or failed: %s — proceeding without graph", e)
                 extracted_graph = None
@@ -1356,6 +1379,23 @@ class CommitteeStrategy:
             "Graph extraction complete (committee parallel): %d nodes, %d edges",
             len(graph.nodes), len(graph.edges),
         )
+
+        # Coverage gate: ensure all experts represented
+        represented = {s for n in graph.nodes for s in n.sources if n.node_type == "claim"}
+        all_experts = {getattr(r, 'expert_id', getattr(r, 'response_id', f'expert_{i}')) for i, r in enumerate(responses)}
+        missing = all_experts - represented
+
+        if missing:
+            logger.warning("Graph missing %d/%d experts: %s — re-extracting", len(missing), len(all_experts), missing)
+            missing_responses = [r for r in responses if getattr(r, 'expert_id', getattr(r, 'response_id', '')) in missing]
+            if missing_responses:
+                supp_drafts = await generator.generate(question=context.question_text, responses=missing_responses, n_drafts=1)
+                graph = generator._merge_graphs([graph, supp_drafts[0]])
+                if len(responses) > 1:
+                    graph = await generator._resolve_relationships(context.question_text, graph)
+                graph, _ = verify_graph_quotes(graph, responses)
+                logger.info("Coverage gate: re-extracted %d missing experts, now %d nodes, %d edges", len(missing), len(graph.nodes), len(graph.edges))
+
         return graph
 
     @staticmethod
@@ -1434,14 +1474,14 @@ class CommitteeStrategy:
         if len(result) <= _CHAR_CAP:
             return result
 
-        # Pass 2: drop high-consensus claims (≥5 experts)
+        # Pass 2: drop low-consensus claims (<5 experts), preserving high-consensus signals
         logger.warning(
-            "Graph summary exceeds %d chars (%d); dropping consensus claims",
+            "Graph summary exceeds %d chars (%d); dropping low-consensus claims",
             _CHAR_CAP, len(result),
         )
-        reduced = [c for c in claims if len(c.sources) < 5]
+        reduced = [c for c in claims if len(c.sources) >= 5]
         if not reduced:
-            reduced = claims  # keep all if everything is high-consensus
+            reduced = claims  # keep all if nothing reaches threshold
         result = _render_claims(reduced)
         if len(result) <= _CHAR_CAP:
             return result

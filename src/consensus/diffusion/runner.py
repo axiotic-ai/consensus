@@ -26,7 +26,6 @@ from consensus.diffusion.protocols import (
     DraftGenerator,
     GapIdentifier,
     GapResolver,
-    IdentifiedGap,
     Merger,
     Retriever,
 )

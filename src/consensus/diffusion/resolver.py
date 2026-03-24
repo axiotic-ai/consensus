@@ -205,7 +205,7 @@ class LLMGapResolver(Generic[T]):
         # Parse the output into the artefact type
         try:
             return self._output_parser(response.content)
-        except Exception as e:
+        except (ET.ParseError, ValueError, KeyError) as e:
             logger.error("Failed to parse gap resolution output: %s", e)
             # Return the original draft on failure
             return draft

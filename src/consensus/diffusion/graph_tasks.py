@@ -266,18 +266,25 @@ class GraphDraftGenerator:
             f" (temp={sampling.temperature:.2f})" if sampling else ""
         )
         
-        # Phase 1: Map (Extract from each expert in parallel)
+        # Phase 1: Map (Extract from each expert with bounded concurrency)
+        _EXTRACT_CONCURRENCY = 10
+        sem = asyncio.Semaphore(_EXTRACT_CONCURRENCY)
+
+        async def _bounded_extract(resp, draft_idx, samp):
+            async with sem:
+                return await self._a_extract_single_expert(question, resp, draft_idx, samp)
+
         tasks = []
         for j, response in enumerate(responses):
             expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
             logger.info("  [draft_%d] [%d/%d] Queueing extraction for %s", draft_num, j + 1, len(responses), expert_id)
             task = asyncio.create_task(
-                self._a_extract_single_expert(question, response, draft_index, sampling),
+                _bounded_extract(response, draft_index, sampling),
                 name=f"draft_{draft_num}_extract_{expert_id}",
             )
             tasks.append(task)
 
-        # Run parallel extraction
+        # Run parallel extraction (max 10 concurrent)
         expert_graphs = await asyncio.gather(*tasks)
         
         # Log results

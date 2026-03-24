@@ -111,7 +111,7 @@ class CheckpointManager:
             drafts = [deserialize_artefact(d, artefact_type) for d in data]
             logger.info("Loaded %d initial drafts for stage '%s' from checkpoint", len(drafts), stage)
             return drafts
-        except Exception as e:
+        except (OSError, ValueError, KeyError, TypeError) as e:
             logger.warning("Failed to load initial drafts from %s: %s", path, e)
             return None
 
@@ -169,7 +169,7 @@ class CheckpointManager:
             state = DiffusionState.from_dict(data, artefact_type)
             logger.debug("Loaded trajectory checkpoint: %s (stage=%s)", trajectory_id, stage)
             return state
-        except Exception as e:
+        except (OSError, ValueError, KeyError, TypeError) as e:
             logger.warning("Failed to load trajectory %s from %s: %s", trajectory_id, path, e)
             return None
 
@@ -192,7 +192,7 @@ class CheckpointManager:
             state = TTDStageState.from_dict(data)
             logger.debug("Loaded stage state: %s (stage=%s)", path, stage)
             return state
-        except Exception as e:
+        except (OSError, ValueError, KeyError, TypeError) as e:
             logger.warning("Failed to load stage state from %s: %s", path, e)
             return None
 

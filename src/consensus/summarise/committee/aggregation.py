@@ -13,6 +13,8 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any, Sequence
 
+from consensus.domain.errors import ConsensusError
+
 from consensus.domain.models import (
     Claim,
     ExpertResponse,
@@ -193,6 +195,7 @@ async def run_aggregation(
     majority_high = consensus_threshold - 1
     divided_low = max(2, int(n_experts * 0.3))
     divided_high = majority_low - 1
+    minority_high = divided_low - 1
 
     render_kwargs: dict[str, Any] = dict(
         question=context.question_text,
@@ -202,6 +205,7 @@ async def run_aggregation(
         consensus_threshold=consensus_threshold,
         majority_range=f"{majority_low}-{majority_high}",
         divided_range=f"{divided_low}-{divided_high}",
+        minority_range=f"1-{minority_high}",
     )
     if graph_summary:
         render_kwargs["graph_summary"] = graph_summary
@@ -242,8 +246,134 @@ async def run_aggregation(
             if attempt < MAX_RETRIES:
                 continue
 
-    raise ValueError(
+    raise ConsensusError(
         f"Committee aggregation failed after {MAX_RETRIES + 1} attempts"
+    )
+
+
+async def run_two_pass_aggregation(
+    llm_client: LLMClient,
+    prompt_renderer_pass1: PromptRenderer,
+    prompt_renderer_pass2: PromptRenderer,
+    deliberation: DeliberationRecord,
+    context: SynthesisContext,
+    responses: Sequence[ExpertResponse],
+    cost_tracker: CostTracker,
+    graph_summary: str | None = None,
+    exclude_expert_responses: bool = False,
+) -> Synthesis:
+    """Run two-pass aggregation: extraction → synthesis.
+
+    Pass 1 extracts a claim inventory (lightweight XML).
+    Pass 2 elaborates claims with quotes, counterarguments, and narrative.
+
+    Args:
+        llm_client: LLM client for generation.
+        prompt_renderer_pass1: Renderer for claim_extractor.mustache.
+        prompt_renderer_pass2: Renderer for claim_synthesiser.mustache.
+        deliberation: Full deliberation record from rounds 1 and 2.
+        context: Synthesis context.
+        responses: Expert responses.
+        cost_tracker: Cost tracking instance.
+        graph_summary: Optional graph text for the prompt.
+        exclude_expert_responses: If True, omit raw expert text.
+
+    Returns:
+        Synthesis dataclass.
+
+    Raises:
+        ConsensusError: If either pass fails after retries.
+    """
+    formatted_responses = format_expert_responses(list(responses))
+    deliberation_json = deliberation_to_json(deliberation)
+
+    n_experts = len(formatted_responses)
+
+    if exclude_expert_responses:
+        formatted_responses = []
+        logger.info("Excluding raw expert responses from two-pass aggregation prompt")
+
+    consensus_threshold = max(2, int(n_experts * 0.75))
+    majority_low = max(2, int(n_experts * 0.5))
+    majority_high = consensus_threshold - 1
+    divided_low = max(2, int(n_experts * 0.3))
+    divided_high = majority_low - 1
+
+    render_kwargs: dict[str, Any] = dict(
+        question=context.question_text,
+        expert_responses=formatted_responses,
+        deliberation_record=deliberation_json,
+        n_experts=n_experts,
+        consensus_threshold=consensus_threshold,
+        majority_range=f"{majority_low}-{majority_high}",
+        divided_range=f"{divided_low}-{divided_high}",
+        minority_range=f"1-{minority_high}",
+    )
+    if graph_summary:
+        render_kwargs["graph_summary"] = graph_summary
+
+    # --- Pass 1: Claim Extraction ---
+    logger.info("Two-pass aggregation: starting Pass 1 (claim extraction)")
+    pass1_prompt = prompt_renderer_pass1.render(**render_kwargs)
+
+    pass_1_claims: str | None = None
+    for attempt in range(MAX_RETRIES + 1):
+        llm_response = await llm_client.a_generate(pass1_prompt)
+        cost_tracker.record_call(
+            stage="committee_aggregation_pass1",
+            input_tokens=llm_response.prompt_tokens or 0,
+            output_tokens=llm_response.completion_tokens or 0,
+        )
+        try:
+            pass_1_claims = extract_xml_block(llm_response.content, target_tag="claim_inventory")
+            # Validate it parses as XML
+            ET.fromstring(pass_1_claims)
+            logger.info("Pass 1 complete: extracted claim inventory (%d chars)", len(pass_1_claims))
+            break
+        except (ET.ParseError, ValueError, KeyError) as e:
+            logger.warning("Pass 1 parse failure on attempt %d: %s", attempt + 1, e)
+            if attempt >= MAX_RETRIES:
+                raise ConsensusError(
+                    f"Two-pass aggregation Pass 1 failed after {MAX_RETRIES + 1} attempts"
+                ) from e
+
+    assert pass_1_claims is not None  # guaranteed by loop logic
+
+    # --- Pass 2: Claim Elaboration + Synthesis ---
+    logger.info("Two-pass aggregation: starting Pass 2 (synthesis)")
+    render_kwargs["pass_1_claims"] = pass_1_claims
+    pass2_prompt = prompt_renderer_pass2.render(**render_kwargs)
+
+    for attempt in range(MAX_RETRIES + 1):
+        llm_response = await llm_client.a_generate(pass2_prompt)
+        cost_tracker.record_call(
+            stage="committee_aggregation_pass2",
+            input_tokens=llm_response.prompt_tokens or 0,
+            output_tokens=llm_response.completion_tokens or 0,
+        )
+        try:
+            xml_str = extract_xml_block(llm_response.content, target_tag="synthesis")
+            synthesis = _parse_synthesis_xml(
+                xml_str,
+                context,
+                model=llm_response.model,
+                prompt_version=prompt_renderer_pass2.version,
+                panel_size=n_experts,
+            )
+            if synthesis.claims:
+                logger.info(
+                    "Two-pass aggregation complete: %d claims, narrative length %d",
+                    len(synthesis.claims), len(synthesis.narrative),
+                )
+                return synthesis
+            logger.warning("Pass 2 produced no claims on attempt %d", attempt + 1)
+        except (ET.ParseError, ValueError, KeyError) as e:
+            logger.warning("Pass 2 parse failure on attempt %d: %s", attempt + 1, e)
+            if attempt < MAX_RETRIES:
+                continue
+
+    raise ConsensusError(
+        f"Two-pass aggregation Pass 2 failed after {MAX_RETRIES + 1} attempts"
     )
 
 

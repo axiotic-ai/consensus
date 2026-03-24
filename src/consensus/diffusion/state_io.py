@@ -6,6 +6,7 @@ import dataclasses
 from datetime import datetime
 from typing import Any
 
+from consensus.domain.errors import ValidationError
 from consensus.domain.models import (
     MinorityReport,
     NarrativeStatement,
@@ -247,7 +248,7 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
             ),
         )
 
-    raise ValueError(f"Unknown expected_type: {expected_type}")
+    raise ValidationError(f"Unknown expected_type: {expected_type}", field="expected_type")
 
 
 def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:
