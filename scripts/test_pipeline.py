@@ -236,6 +236,11 @@ async def main_async() -> int:
     )
 
     parser.add_argument(
+        "--fitness-final-only", action="store_true",
+        help="Only evaluate fitness on the final step (reduces LLM calls for TTD)",
+    )
+
+    parser.add_argument(
         "--committee-runs", type=int, default=3,
         help="Number of parallel Committee runs for best-of-N ensemble (default: 3)",
     )
@@ -283,6 +288,8 @@ async def main_async() -> int:
         ttd_kwargs["n_initial_drafts"] = args.n_drafts
     if args.n_steps is not None:
         ttd_kwargs["n_denoise_steps"] = args.n_steps
+    if args.fitness_final_only:
+        ttd_kwargs["fitness_final_only"] = True
     
     ttd_config = TTDConfig(**ttd_kwargs)
 

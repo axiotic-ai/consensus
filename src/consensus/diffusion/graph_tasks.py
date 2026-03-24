@@ -150,6 +150,7 @@ def verify_graph_quotes(
         code_version=graph.code_version,
         nodes=tuple(new_nodes),
         edges=tuple(new_edges),
+        node_annotations=graph.node_annotations,
     )
 
     summary = VerificationSummary(
@@ -265,18 +266,25 @@ class GraphDraftGenerator:
             f" (temp={sampling.temperature:.2f})" if sampling else ""
         )
         
-        # Phase 1: Map (Extract from each expert in parallel)
+        # Phase 1: Map (Extract from each expert with bounded concurrency)
+        _EXTRACT_CONCURRENCY = 10
+        sem = asyncio.Semaphore(_EXTRACT_CONCURRENCY)
+
+        async def _bounded_extract(resp, draft_idx, samp):
+            async with sem:
+                return await self._a_extract_single_expert(question, resp, draft_idx, samp)
+
         tasks = []
         for j, response in enumerate(responses):
             expert_id = getattr(response, "expert_id", getattr(response, "response_id", f"expert_{j+1}"))
             logger.info("  [draft_%d] [%d/%d] Queueing extraction for %s", draft_num, j + 1, len(responses), expert_id)
             task = asyncio.create_task(
-                self._a_extract_single_expert(question, response, draft_index, sampling),
+                _bounded_extract(response, draft_index, sampling),
                 name=f"draft_{draft_num}_extract_{expert_id}",
             )
             tasks.append(task)
 
-        # Run parallel extraction
+        # Run parallel extraction (max 10 concurrent)
         expert_graphs = await asyncio.gather(*tasks)
         
         # Log results
@@ -439,6 +447,7 @@ class GraphDraftGenerator:
 
         nodes: list[GraphNode] = []
         edges: list[GraphEdge] = []
+        node_annotations: list[tuple[str, str, str]] = []
 
         # Parse Nodes
         nodes_elem = root.find("nodes")
@@ -451,6 +460,12 @@ class GraphDraftGenerator:
                 node_type = node_elem.get("type", "claim")
                 text_elem = node_elem.find("text")
                 text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
+
+                # Extract evidence_type annotation for evidence_quote nodes
+                if node_type == "evidence_quote":
+                    ev_type = node_elem.get("evidence_type")
+                    if ev_type in ("research_finding", "personal_experience", "case_study", "statistic"):
+                        node_annotations.append((node_id, "evidence_type", ev_type))
 
                 # Sources should be strictly the expert
                 sources = (expert_id,)
@@ -493,6 +508,11 @@ class GraphDraftGenerator:
                             if quote_text:
                                 evidence.append(SourceReference(source_id=expert_id, quote=quote_text))
 
+                    # Extract edge strength annotation
+                    edge_strength = edge_elem.get("strength")
+                    if edge_strength in ("strong", "moderate", "weak"):
+                        node_annotations.append((edge_id, "edge_strength", edge_strength))
+
                     edges.append(GraphEdge(
                         edge_id=edge_id,
                         edge_type=edge_type, # type: ignore
@@ -511,15 +531,18 @@ class GraphDraftGenerator:
             code_version=self._code_version,
             nodes=tuple(nodes),
             edges=tuple(edges),
+            node_annotations=tuple(node_annotations),
         )
 
     def _merge_graphs(self, graphs: list[ArgumentationGraph]) -> ArgumentationGraph:
         """Merge multiple graphs into one (concatenation)."""
         all_nodes = []
         all_edges = []
+        all_annotations: list[tuple[str, str, str]] = []
         for g in graphs:
             all_nodes.extend(g.nodes)
             all_edges.extend(g.edges)
+            all_annotations.extend(g.node_annotations)
         
         # Basic container
         if not graphs:
@@ -543,6 +566,7 @@ class GraphDraftGenerator:
             code_version=self._code_version,
             nodes=tuple(all_nodes),
             edges=tuple(all_edges),
+            node_annotations=tuple(all_annotations),
         )
 
     async def _resolve_relationships(
@@ -663,6 +687,15 @@ class GraphDraftGenerator:
                     evidence=edge.evidence
                 ))
 
+        # Remap node_annotations through merges and filter to surviving nodes
+        final_node_ids = {n.node_id for n in final_nodes}
+        final_edge_ids = {e.edge_id for e in final_edges}
+        remapped_annotations: list[tuple[str, str, str]] = []
+        for node_id, key, value in graph.node_annotations:
+            mapped_id = remap.get(node_id, node_id)
+            if mapped_id in final_node_ids or mapped_id in final_edge_ids:
+                remapped_annotations.append((mapped_id, key, value))
+
         return ArgumentationGraph(
             schema_version=graph.schema_version,
             study_id=graph.study_id,
@@ -674,6 +707,7 @@ class GraphDraftGenerator:
             code_version=graph.code_version,
             nodes=tuple(final_nodes),
             edges=tuple(final_edges),
+            node_annotations=tuple(remapped_annotations),
         )
 
 
@@ -818,6 +852,7 @@ class GraphDenoiser:
         # Deep copy to avoid mutating original
         nodes = list(copy.deepcopy(draft.nodes))
         edges = list(copy.deepcopy(draft.edges))
+        node_annotations = list(draft.node_annotations)
         node_map = {n.node_id: i for i, n in enumerate(nodes)}
         edge_map = {e.edge_id: i for i, e in enumerate(edges)}
 
@@ -859,6 +894,12 @@ class GraphDenoiser:
                                 match_score=-1.0,
                             ))
 
+                # Extract evidence_type annotation for evidence_quote nodes
+                if node_type == "evidence_quote":
+                    ev_type = node_elem.get("evidence_type")
+                    if ev_type in ("research_finding", "personal_experience", "case_study", "statistic"):
+                        node_annotations.append((node_id, "evidence_type", ev_type))
+
                 new_node = GraphNode(
                     node_id=node_id,
                     node_type=node_type,  # type: ignore
@@ -880,6 +921,11 @@ class GraphDenoiser:
                     raise ValueError(f"Edge references non-existent from_node: {from_node}")
                 if to_node not in node_map and to_node not in new_node_ids:
                     raise ValueError(f"Edge references non-existent to_node: {to_node}")
+
+                # Extract edge strength annotation
+                edge_strength = edge_elem.get("strength")
+                if edge_strength in ("strong", "moderate", "weak"):
+                    node_annotations.append((edge_id, "edge_strength", edge_strength))
 
                 new_edge = GraphEdge(
                     edge_id=edge_id,
@@ -986,6 +1032,10 @@ class GraphDenoiser:
                  and e.from_node not in removed_node_ids
                  and e.to_node not in removed_node_ids]
 
+        # Filter out annotations for removed nodes
+        remaining_node_ids = {n.node_id for n in nodes}
+        node_annotations = [a for a in node_annotations if a[0] in remaining_node_ids]
+
         return ArgumentationGraph(
             schema_version=draft.schema_version,
             study_id=draft.study_id,
@@ -997,6 +1047,7 @@ class GraphDenoiser:
             code_version=draft.code_version,
             nodes=tuple(nodes),
             edges=tuple(edges),
+            node_annotations=tuple(node_annotations),
         )
 
     async def resolve(
@@ -1154,6 +1205,7 @@ class GraphDenoiser:
                 code_version=draft.code_version,
                 nodes=tuple(nodes),
                 edges=tuple(edges),
+                node_annotations=draft.node_annotations,
             )
             
         except Exception as e:
@@ -1293,6 +1345,7 @@ class GraphDenoiser:
             code_version=draft.code_version,
             nodes=tuple(new_nodes),
             edges=tuple(new_edges),
+            node_annotations=draft.node_annotations,
         )
 
 
@@ -1365,6 +1418,11 @@ class GraphMerger:
                 if key not in all_edges:
                     all_edges[key] = edge
 
+        # Merge node_annotations from all candidates
+        all_annotations: list[tuple[str, str, str]] = []
+        for state in candidates:
+            all_annotations.extend(state.current_draft.node_annotations)
+
         return ArgumentationGraph(
             schema_version=template.schema_version,
             study_id=template.study_id,
@@ -1376,5 +1434,6 @@ class GraphMerger:
             code_version=template.code_version,
             nodes=tuple(all_nodes.values()),
             edges=tuple(all_edges.values()),
+            node_annotations=tuple(all_annotations),
         )
 

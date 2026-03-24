@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from typing import Sequence
 
 from consensus.domain.models import ExpertResponse
@@ -41,7 +40,6 @@ async def run_round_two(
     context: SynthesisContext,
     responses: Sequence[ExpertResponse],
     cost_tracker: CostTracker,
-    thinking_budget: int | None = None,
 ) -> tuple[CrossReviewResult, ...]:
     """Run Round 2 cross-review for a single agent persona.
 
@@ -54,7 +52,6 @@ async def run_round_two(
         context: Synthesis context.
         responses: Expert responses (for verification).
         cost_tracker: Cost tracking instance.
-        thinking_budget: Optional thinking budget tokens.
 
     Returns:
         Tuple of CrossReviewResult instances.

@@ -6,6 +6,7 @@ import dataclasses
 from datetime import datetime
 from typing import Any
 
+from consensus.domain.errors import ValidationError
 from consensus.domain.models import (
     MinorityReport,
     NarrativeStatement,
@@ -72,6 +73,59 @@ def inject_evidence_density(claim_dict: dict[str, Any]) -> dict[str, Any]:
     return claim_dict
 
 
+def inject_evidence_types(graph_dict: dict[str, Any]) -> dict[str, Any]:
+    """Annotate serialised evidence_quote nodes with their extracted type.
+
+    Presentation-layer only. Skips nodes without type annotation
+    (silence over absence).
+    """
+    # Build lookup from node_annotations
+    type_map: dict[str, str] = {}
+    for ann in graph_dict.get("node_annotations", []):
+        if len(ann) == 3 and ann[1] == "evidence_type":
+            type_map[ann[0]] = ann[2]
+    if type_map:
+        for node in graph_dict.get("nodes", []):
+            node_id = node.get("node_id")
+            if node_id and node_id in type_map:
+                node["evidence_type"] = type_map[node_id]
+    # Also inject edge strengths
+    strength_map: dict[str, str] = {}
+    for ann in graph_dict.get("node_annotations", []):
+        if len(ann) == 3 and ann[1] == "edge_strength":
+            strength_map[ann[0]] = ann[2]
+    if strength_map:
+        for edge in graph_dict.get("edges", []):
+            edge_id = edge.get("edge_id")
+            if edge_id and edge_id in strength_map:
+                edge["strength"] = strength_map[edge_id]
+    return graph_dict
+
+
+def inject_evidence_types_to_synthesis(synth_dict: dict[str, Any]) -> dict[str, Any]:
+    """Annotate serialised claims with evidence type summaries from claim_annotations.
+
+    Presentation-layer only. Adds an evidence_types dict to each claim
+    summarising evidence type counts (e.g. {"research_finding": 2, "case_study": 1}).
+    """
+    annotations = synth_dict.get("claim_annotations", [])
+    if not annotations:
+        return synth_dict
+    # Build per-claim evidence type counts
+    type_counts: dict[str, dict[str, int]] = {}
+    for ann in annotations:
+        if len(ann) == 3 and ann[1] == "evidence_type":
+            claim_id, _, ev_type = ann
+            counts = type_counts.setdefault(claim_id, {})
+            counts[ev_type] = counts.get(ev_type, 0) + 1
+    if type_counts:
+        for claim in synth_dict.get("claims", []):
+            claim_id = claim.get("claim_id")
+            if claim_id and claim_id in type_counts:
+                claim["evidence_types"] = type_counts[claim_id]
+    return synth_dict
+
+
 def serialize_artefact(artefact: object) -> dict[str, Any]:
     """Serialize ArgumentationGraph, Synthesis, or narrative (str) to a dict."""
     if isinstance(artefact, str):
@@ -80,6 +134,7 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
     if isinstance(artefact, ArgumentationGraph):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
         d = _strip_empty_external_references(d)
+        inject_evidence_types(d)
         d["type"] = "graph"
         return d
 
@@ -89,6 +144,7 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
         d["type"] = "synthesis"
         for claim in d.get("claims", []):
             inject_evidence_density(claim)
+        inject_evidence_types_to_synthesis(d)
         return d
 
     raise TypeError(f"Unsupported artefact type: {type(artefact)}")
@@ -135,6 +191,9 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                     ),
                 )
                 for e in data["edges"]
+            ),
+            node_annotations=tuple(
+                tuple(ann) for ann in data.get("node_annotations", [])
             ),
         )
 
@@ -184,9 +243,12 @@ def deserialize_artefact(data: dict[str, Any], expected_type: str) -> object:
                 )
                 for ns in data.get("narrative_statements", [])
             ),
+            claim_annotations=tuple(
+                tuple(ann) for ann in data.get("claim_annotations", [])
+            ),
         )
 
-    raise ValueError(f"Unknown expected_type: {expected_type}")
+    raise ValidationError(f"Unknown expected_type: {expected_type}", field="expected_type")
 
 
 def _deserialize_source_reference(data: dict[str, Any]) -> SourceReference:

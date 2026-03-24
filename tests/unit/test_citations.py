@@ -81,6 +81,49 @@ def test_bracketed_ref_year_suffix():
     assert extract_external_references(text) == ("[Smith, 2020a]",)
 
 
+def test_wikipedia_url_with_parentheses():
+    text = "See https://en.wikipedia.org/wiki/Thing_(concept) for more."
+    assert extract_external_references(text) == (
+        "https://en.wikipedia.org/wiki/Thing_(concept)",
+    )
+
+
+def test_wikipedia_url_nested_parentheses():
+    text = "Ref: https://en.wikipedia.org/wiki/Delphi_(methodology) is relevant."
+    refs = extract_external_references(text)
+    assert refs == ("https://en.wikipedia.org/wiki/Delphi_(methodology)",)
+
+
+def test_bare_citation_et_al():
+    text = "As shown by Levine et al. 2017 the method works."
+    assert "Levine et al. 2017" in extract_external_references(text)
+
+
+def test_bare_citation_single_author():
+    text = "Smith 2020 demonstrated this effect."
+    assert "Smith 2020" in extract_external_references(text)
+
+
+def test_bare_citation_two_authors():
+    text = "Johnson and Lee 2019 found evidence."
+    assert "Johnson and Lee 2019" in extract_external_references(text)
+
+
+def test_bare_citation_no_false_positive_lowercase_prefix():
+    text = "the 2020 report was clear."
+    assert extract_external_references(text) == ()
+
+
+def test_bare_citation_no_false_positive_section():
+    text = "Section 2024 covers this topic."
+    assert extract_external_references(text) == ()
+
+
+def test_bare_citation_no_false_positive_year_only():
+    text = "in 2023 we found results."
+    assert extract_external_references(text) == ()
+
+
 def test_deduplication():
     text = "Visit https://example.com and again https://example.com"
     assert extract_external_references(text) == ("https://example.com",)

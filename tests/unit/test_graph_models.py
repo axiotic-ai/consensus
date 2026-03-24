@@ -198,3 +198,58 @@ class TestArgumentationGraph:
 
 
 
+
+
+class TestEvidenceTypeRoundTrip:
+    """Verify evidence_type annotations survive serialisation round-trip."""
+
+    def test_serialize_injects_evidence_type_on_nodes(self):
+        from consensus.diffusion.state_io import serialize_artefact
+        g = ArgumentationGraph(
+            schema_version=SCHEMA_VERSION,
+            study_id="s", round_id="r", question_id="q",
+            generated_at=datetime.now(timezone.utc),
+            model="m", prompt_version="v1", code_version="c",
+            nodes=(GraphNode(node_id="N1", node_type="evidence_quote", text="t", sources=("s1",)),),
+            edges=(),
+            node_annotations=(("N1", "evidence_type", "research_finding"),),
+        )
+        d = serialize_artefact(g)
+        node = [n for n in d["nodes"] if n["node_id"] == "N1"][0]
+        assert node["evidence_type"] == "research_finding"
+
+    def test_round_trip_preserves_annotations(self):
+        from consensus.diffusion.state_io import serialize_artefact, deserialize_artefact
+        annotations = (
+            ("N1", "evidence_type", "case_study"),
+            ("E1", "edge_strength", "strong"),
+        )
+        g = ArgumentationGraph(
+            schema_version=SCHEMA_VERSION,
+            study_id="s", round_id="r", question_id="q",
+            generated_at=datetime.now(timezone.utc),
+            model="m", prompt_version="v1", code_version="c",
+            nodes=(GraphNode(node_id="N1", node_type="evidence_quote", text="t", sources=("s1",)),),
+            edges=(GraphEdge(edge_id="E1", edge_type="supports", from_node="N1", to_node="N1", sources=("s1",)),),
+            node_annotations=annotations,
+        )
+        d = serialize_artefact(g)
+        g2 = deserialize_artefact(d, "graph")
+        assert g2.node_annotations == annotations
+
+    def test_verify_graph_quotes_preserves_annotations(self):
+        from consensus.diffusion.graph_tasks import verify_graph_quotes
+        from consensus.domain.models import ExpertResponse
+        annotations = (("N1", "evidence_type", "expert_opinion"),)
+        g = ArgumentationGraph(
+            schema_version=SCHEMA_VERSION,
+            study_id="s", round_id="r", question_id="q",
+            generated_at=datetime.now(timezone.utc),
+            model="m", prompt_version="v1", code_version="c",
+            nodes=(GraphNode(node_id="N1", node_type="evidence_quote", text="t", sources=("e1",)),),
+            edges=(),
+            node_annotations=annotations,
+        )
+        resp = ExpertResponse(response_id="e1", claims=(), evidence=())
+        verified, _ = verify_graph_quotes(g, [resp])
+        assert verified.node_annotations == annotations

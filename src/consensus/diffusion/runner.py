@@ -26,7 +26,6 @@ from consensus.diffusion.protocols import (
     DraftGenerator,
     GapIdentifier,
     GapResolver,
-    IdentifiedGap,
     Merger,
     Retriever,
 )
@@ -757,26 +756,6 @@ class TTDManager(Generic[T]):
         )
 
         return state.current_draft, state
-
-
-def log_run_manifest(
-    config: TTDConfig,
-    model: str,
-    strategy: str,
-    n_experts: int,
-    question_id: str,
-    estimated_calls: int,
-) -> None:
-    """Log a human-readable run manifest at pipeline start."""
-    logger.info("=== Pipeline Run Manifest ===")
-    logger.info("Model: %s", model)
-    logger.info("Strategy: %s", strategy)
-    logger.info(
-        "TTD Config: N=%d, S=%d, retrieval_top_k=%d",
-        config.n_initial_drafts, config.n_denoise_steps, config.retrieval_top_k,
-    )
-    logger.info("Input: %d experts, question_id=%s", n_experts, question_id)
-    logger.info("Estimated calls: %d", estimated_calls)
 
 
 class TTDRunner(Generic[T]):

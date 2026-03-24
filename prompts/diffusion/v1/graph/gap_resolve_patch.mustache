@@ -83,7 +83,7 @@ Produce a `<patch>` XML document that resolves the identified gaps.
       <sources><source>source_id</source></sources>
       <evidence><quote source="source_id">Exact verbatim quote</quote></evidence>
     </node>
-    <edge id="new_e1" type="supports|attacks|refines|about|depends_on" from="new_n1" to="existing_node_id"/>
+    <edge id="new_e1" type="supports|attacks|refines|about|depends_on" strength="strong|moderate|weak" from="new_n1" to="existing_node_id"/>
   </add>
   <!-- MODIFY existing nodes/edges (use IDs from graph above) -->
   <modify>
@@ -116,7 +116,7 @@ Given a graph with nodes `expert_01_c001`, `expert_02_c003`, and edge `e001`:
       <sources><source>expert_03</source></sources>
       <evidence><quote source="expert_03">studies show a 15% improvement in test scores for at-risk students using AI tutors</quote></evidence>
     </node>
-    <edge id="new_e1" type="supports" from="new_n1" to="expert_01_c001"/>
+    <edge id="new_e1" type="supports" strength="strong" from="new_n1" to="expert_01_c001"/>
   </add>
   <modify>
     <node id="expert_02_c003">

@@ -14,6 +14,7 @@ import logging
 from typing import Any, Sequence
 
 from consensus.diffusion.protocols import RetrievalResult
+from consensus.domain.errors import ValidationError
 from consensus.domain.models import ArgumentationGraph, ExpertResponse
 
 logger = logging.getLogger(__name__)
@@ -38,7 +39,7 @@ class HybridRetriever:
             response_weight: Weight for response-sourced results (0-1).
         """
         if not (0 <= graph_weight <= 1 and 0 <= response_weight <= 1):
-            raise ValueError("Weights must be between 0 and 1")
+            raise ValidationError("Weights must be between 0 and 1", field="graph_weight/response_weight")
 
         self._graph_weight = graph_weight
         self._response_weight = response_weight
