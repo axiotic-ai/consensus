@@ -26,6 +26,7 @@ from consensus.domain.models import (
     VerificationSummary,
     SCHEMA_VERSION,
 )
+from consensus.domain.utils import deduplicate_sources
 from consensus.verification.quote_verifier import verify_quote
 from consensus.io.xml_io import extract_xml_block, parse_xml, parse_partial_resolution_xml, parse_gap_elements
 from consensus.llm.client import LLMClient
@@ -285,12 +286,36 @@ class GraphDraftGenerator:
             tasks.append(task)
 
         # Run parallel extraction (max 10 concurrent)
-        expert_graphs = await asyncio.gather(*tasks)
-        
-        # Log results
-        for j, graph in enumerate(expert_graphs):
+        # Use return_exceptions=True so one expert failure doesn't kill the draft
+        raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+
+        # Filter out failed extractions and log failures
+        expert_graphs: list[ArgumentationGraph] = []
+        failed_experts: list[str] = []
+        for j, result in enumerate(raw_results):
             expert_id = getattr(responses[j], "expert_id", getattr(responses[j], "response_id", f"expert_{j+1}"))
-            logger.info("Extracted %d nodes, %d edges from expert %s", len(graph.nodes), len(graph.edges), expert_id)
+            if isinstance(result, Exception):
+                failed_experts.append(expert_id)
+                logger.error(
+                    "[draft_%d] Expert %s extraction failed: %s",
+                    draft_num, expert_id, result,
+                )
+            else:
+                expert_graphs.append(result)
+                logger.info("Extracted %d nodes, %d edges from expert %s", len(result.nodes), len(result.edges), expert_id)
+
+        if failed_experts:
+            logger.warning(
+                "[draft_%d] %d/%d expert extractions failed: %s — continuing with %d successful",
+                draft_num, len(failed_experts), len(responses),
+                failed_experts, len(expert_graphs),
+            )
+
+        # Only fail the draft if ALL extractions failed
+        if not expert_graphs:
+            raise RuntimeError(
+                f"Draft {draft_num}: all {len(responses)} expert extractions failed"
+            )
 
         # Phase 2: Merge
         logger.info("[draft_%d] Merging %d individual graphs", draft_num, len(expert_graphs))
@@ -986,7 +1011,7 @@ class GraphDenoiser:
                     node_type=node.node_type,
                     text=new_text,
                     sources=tuple(new_sources),
-                    evidence=tuple(new_evidence),
+                    evidence=deduplicate_sources(new_evidence),
                 )
 
             for edge_elem in modify_elem.findall("edge"):

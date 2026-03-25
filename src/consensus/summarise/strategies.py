@@ -164,6 +164,12 @@ def _normalise_source_ids(
         return source_id
 
     def _dedup_sources(sources: tuple[SourceReference, ...]) -> tuple[SourceReference, ...]:
+        # NOTE: Uses exact (source_id, quote) match intentionally — called after
+        # _normalise() has already resolved compound graph-node IDs to base expert
+        # IDs.  No case/whitespace normalisation needed at this stage since quotes
+        # come from a single upstream source (the LLM synthesis), not merged across
+        # multiple candidates.  See deduplicate_sources() in domain/utils.py for
+        # the normalising variant used during multi-candidate merge paths.
         seen: set[tuple[str, str]] = set()
         result: list[SourceReference] = []
         for s in sources:
@@ -274,6 +280,21 @@ def _build_verification_summary(synthesis: Synthesis) -> VerificationSummary:
         absent_count=absent,
     )
 
+def _compute_agreement_level(corroboration_count: int | None, panel_size: int | None) -> str | None:
+    """Deterministic agreement level from corroboration ratio. Returns None if inputs missing."""
+    if corroboration_count is None or panel_size is None or panel_size <= 0:
+        return None
+    ratio = corroboration_count / panel_size
+    if ratio >= 0.75:
+        return "consensus"
+    elif ratio >= 0.50:
+        return "majority"
+    elif ratio >= 0.15:
+        return "divided"
+    else:
+        return "minority"
+
+
 def _compute_minority_reports(
     synthesis: Synthesis,
     graph: ArgumentationGraph,
@@ -377,6 +398,51 @@ def _text_similarity(a: str, b: str) -> float:
     return seq_ratio
 
 
+
+def _compute_dissent_minority_reports(
+    synthesis: Synthesis,
+    responses: Sequence[ExpertResponse],
+    graph: ArgumentationGraph | None,
+) -> Synthesis:
+    """Generate minority reports for claims with agreement_level='minority'.
+
+    Unlike _compute_minority_reports() which checks for missing experts,
+    this checks for minority-position claims and extracts the dissenting
+    expert positions.
+    """
+    minority_claims = [c for c in synthesis.claims if c.agreement_level == "minority"]
+    if not minority_claims:
+        return synthesis
+
+    existing_expert_ids = {eid for mr in synthesis.minority_reports for eid in mr.expert_ids}
+    new_reports = list(synthesis.minority_reports)
+
+    for claim in minority_claims:
+        # Get expert IDs from this claim's sources
+        expert_ids = sorted({
+            s.source_id for s in claim.sources
+            if s.source_id not in ("system", "system_resolution")
+        })
+        # Skip if already covered by existing minority reports
+        if set(expert_ids) <= existing_expert_ids:
+            continue
+
+        # Build position text from claim + sources
+        position = claim.text
+        reasoning = f"Claim supported by {len(expert_ids)}/{claim.panel_size} experts ({claim.corroboration_count} corroborations). "
+        if claim.counterarguments:
+            reasoning += f"Counterarguments: {'; '.join(claim.counterarguments[:3])}"
+
+        new_reports.append(MinorityReport(
+            expert_ids=tuple(expert_ids),
+            position=position,
+            reasoning=reasoning,
+        ))
+        existing_expert_ids.update(expert_ids)
+
+    return replace(synthesis, minority_reports=tuple(new_reports))
+
+
 async def _post_process_synthesis(
     synthesis: Synthesis,
     responses: Sequence[ExpertResponse],
@@ -413,6 +479,16 @@ async def _post_process_synthesis(
     synthesis = replace(synthesis, claims=tuple(
         replace(c, panel_size=panel_size) for c in synthesis.claims
     ))
+
+    # 2b. Deterministic agreement_level from corroboration ratio
+    enriched_claims = []
+    for c in synthesis.claims:
+        level = _compute_agreement_level(c.corroboration_count, c.panel_size)
+        if level is not None:
+            enriched_claims.append(replace(c, agreement_level=level))
+        else:
+            enriched_claims.append(c)  # preserve LLM label if data missing
+    synthesis = replace(synthesis, claims=tuple(enriched_claims))
 
     # 3. Quote resolution
     logger.info("Post-processing: quote resolution via dimensional confinement")
@@ -471,6 +547,9 @@ async def _post_process_synthesis(
 
     # 7. Minority reports
     synthesis = _compute_minority_reports(synthesis, graph, responses)
+
+    # 8. Dissent-based minority reports (for minority-agreement claims)
+    synthesis = _compute_dissent_minority_reports(synthesis, responses, graph)
 
     return synthesis
 
@@ -798,6 +877,8 @@ class DiffusionStrategy:
             llm_client=self._llm_client,
             prompt_renderer=synthesis_renderer,
             code_version=context.code_version,
+            graph=graph if self._ttd_config.use_graph_draft else None,
+            use_graph_draft=self._ttd_config.use_graph_draft,
         )
         denoiser = SynthesisDenoiser(
             llm_client=self._llm_client,
@@ -1404,11 +1485,11 @@ class CommitteeStrategy:
 
         Structures output per-claim with inline text (no opaque IDs).
         Only attack edges are included — supports/refines/depends_on are noise.
-        Hard cap at 40,000 characters with progressive degradation.
+        Hard cap at 80,000 characters with progressive degradation.
 
         Returns None if graph has no claim nodes.
         """
-        _CHAR_CAP = 40_000
+        _CHAR_CAP = 80_000
 
         claims = [n for n in graph.nodes if n.node_type == "claim"]
         if not claims:
@@ -1474,32 +1555,23 @@ class CommitteeStrategy:
         if len(result) <= _CHAR_CAP:
             return result
 
-        # Pass 2: drop low-consensus claims (<5 experts), preserving high-consensus signals
+        # Pass 2: drop weak attack edges (edges are less critical than claims)
         logger.warning(
-            "Graph summary exceeds %d chars (%d); dropping low-consensus claims",
+            "Graph summary exceeds %d chars (%d); dropping weak attacks",
             _CHAR_CAP, len(result),
         )
-        reduced = [c for c in claims if len(c.sources) >= 5]
-        if not reduced:
-            reduced = claims  # keep all if nothing reaches threshold
-        result = _render_claims(reduced)
-        if len(result) <= _CHAR_CAP:
-            return result
-
-        # Pass 3: drop weak attack edges
-        logger.warning("Graph summary still over cap; dropping weak attacks")
         weak_edge_ids = {eid for eid, s in strength_map.items() if s == "weak"}
         attacks_on = {
             nid: [e for e in edges if e.edge_id not in weak_edge_ids]
             for nid, edges in attacks_on.items()
         }
-        result = _render_claims(reduced)
+        result = _render_claims(claims)
         if len(result) <= _CHAR_CAP:
             return result
 
-        # Pass 4: aggressively truncate claim text
+        # Pass 3: aggressively truncate claim text
         logger.warning("Graph summary still over cap; truncating claim text to 40 chars")
-        result = _render_claims(reduced, text_limit=40)
+        result = _render_claims(claims, text_limit=40)
         if len(result) <= _CHAR_CAP:
             return result
 

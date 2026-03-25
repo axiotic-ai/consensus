@@ -1,0 +1,18 @@
+#!/bin/bash
+# v7: ISOLATED gap cycle only — no refactoring, no other changes
+set -e
+cd /Users/samj/axiotic/consensus
+export CONSENSUS_MODEL=google/gemini-3-flash-preview
+
+FIXTURES="autonomous_weapons_q1 ai_education_q1 deep_sea_mining_q1 geoengineering_q1 antibiotic_resistance_q1"
+
+for fixture in $FIXTURES; do
+    echo "=== $fixture v7 (isolated gap cycle) ==="
+    PYTHONPATH=src .venv/bin/python scripts/test_pipeline.py \
+        --responses tests/fixtures/experts/${fixture}/all_responses.yaml \
+        --question tests/fixtures/experts/${fixture}/question.yaml \
+        --output artefacts/h2h_v7_${fixture}_committee_graph \
+        --method committee \
+        --force-restart 2>&1 | tail -3
+done
+echo "=== DONE ==="

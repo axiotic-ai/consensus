@@ -82,6 +82,30 @@ class TTDConfig:
     early_stopping: bool = False
     early_stopping_threshold: float = 0.01
     incremental_resolve: bool = True
+    use_graph_draft: bool = True
+    seed: int | None = None
+
+    @classmethod
+    def trial_config(cls, seed: int = 42) -> "TTDConfig":
+        """Factory for government-trial-optimised configuration.
+
+        Runs 5×2 (n_initial_drafts=5, n_denoise_steps=2) — closer to defaults.
+
+        Differences from defaults:
+        - n_denoise_steps: 2 (unchanged)
+        - seed: set for reproducibility (audit requirement)
+        - All other parameters kept at defaults
+
+        Note: fitness_final_only is NOT enabled here to preserve
+        per-step quality steering. Enable it manually for further
+        cost reduction (~200 calls) at the expense of denoising
+        quality feedback.
+        """
+        return cls(
+            n_initial_drafts=5,
+            n_denoise_steps=2,
+            seed=seed,
+        )
 
 
 @dataclass(frozen=True)
@@ -252,14 +276,24 @@ class TTDManager(Generic[T]):
         # Generate sampling configs upfront
         sampling_configs: list[SamplingConfig] | None = None
         if self._config.randomize_sampling:
-            sampling_configs = [
-                SamplingConfig.random(
-                    temp_range=self._config.temp_range,
-                    top_p_range=self._config.top_p_range,
-                    top_k_choices=self._config.top_k_choices,
+            import random as _random_mod
+            sampling_configs = []
+            for i in range(self._config.n_initial_drafts):
+                # Per-trajectory deterministic seed when master seed is set
+                if self._config.seed is not None:
+                    traj_rng = _random_mod.Random(self._config.seed + i)
+                else:
+                    traj_rng = None
+                sampling_configs.append(
+                    SamplingConfig.random(
+                        temp_range=self._config.temp_range,
+                        top_p_range=self._config.top_p_range,
+                        top_k_choices=self._config.top_k_choices,
+                        rng=traj_rng,
+                    )
                 )
-                for _ in range(self._config.n_initial_drafts)
-            ]
+            if self._config.seed is not None:
+                logger.info("Using master seed %d for reproducible sampling", self._config.seed)
             logger.info(
                 "Generated %d sampling configs for draft generation (temps: %s)",
                 len(sampling_configs),
@@ -485,6 +519,20 @@ class TTDManager(Generic[T]):
                     return
 
             set_llm_context(trajectory=state.trajectory_id, step=step)
+
+            # Budget check before fitness eval (6 parallel LLM calls)
+            if self._cost_tracker is not None:
+                within_budget = self._cost_tracker.check_budget(
+                    max_calls=self._config.max_llm_calls,
+                    cost_budget_usd=self._config.cost_budget_usd,
+                )
+                if not within_budget:
+                    logger.warning(
+                        "Budget exceeded before fitness eval in trajectory %s step %d; "
+                        "skipping remaining evaluations and returning current best",
+                        state.trajectory_id, step,
+                    )
+                    return
 
             fitness_feedback: str | None = None
             fitness_evaluation: FitnessEvaluation | None = None

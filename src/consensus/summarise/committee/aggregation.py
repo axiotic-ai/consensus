@@ -297,6 +297,7 @@ async def run_two_pass_aggregation(
     majority_low = max(2, int(n_experts * 0.5))
     majority_high = consensus_threshold - 1
     divided_low = max(2, int(n_experts * 0.3))
+    minority_high = divided_low - 1
     divided_high = majority_low - 1
 
     render_kwargs: dict[str, Any] = dict(

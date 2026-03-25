@@ -140,6 +140,7 @@ class SamplingConfig:
         temp_range: tuple[float, float] = (0.8, 1.6),
         top_p_range: tuple[float, float] = (0.8, 1.0),
         top_k_choices: tuple[int, ...] = (0, 20, 40, 100),
+        rng: random.Random | None = None,
     ) -> SamplingConfig:
         """Generate random sampling config for evolutionary diversity.
 
@@ -147,14 +148,17 @@ class SamplingConfig:
             temp_range: (min, max) temperature values to sample from.
             top_p_range: (min, max) top_p values to sample from.
             top_k_choices: Discrete top_k values to choose from.
+            rng: Optional seeded Random instance for reproducibility.
+                If None, uses the global random module (non-deterministic).
 
         Returns:
             SamplingConfig with randomized parameters.
         """
+        _rng = rng or random
         return cls(
-            temperature=random.uniform(*temp_range),
-            top_p=random.uniform(*top_p_range),
-            top_k=random.choice(top_k_choices),
+            temperature=_rng.uniform(*temp_range),
+            top_p=_rng.uniform(*top_p_range),
+            top_k=_rng.choice(top_k_choices),
         )
 
     @classmethod

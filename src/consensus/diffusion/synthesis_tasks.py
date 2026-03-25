@@ -27,6 +27,7 @@ from consensus.domain.models import (
     Synthesis,
     SCHEMA_VERSION,
 )
+from consensus.domain.utils import deduplicate_sources
 from consensus.io.xml_io import extract_xml_block, parse_xml, parse_gap_elements
 from consensus.llm.client import LLMClient
 from consensus.logging_utils import set_llm_context, format_llm_context
@@ -715,21 +716,10 @@ class SynthesisDenoiser:
                     if ac.text and ac.text.strip():
                         new_counterarguments.append(ac.text.strip())
 
-                # Deduplicate sources by (expert_id, normalised_quote)
-                _seen: set[tuple[str, str]] = set()
-                _deduped: list[SourceReference] = []
-                for _s in new_sources:
-                    _bid = _s.source_id.split("_c")[0] if "_c" in _s.source_id else _s.source_id
-                    _nq = (_s.quote or "").strip().lower()[:200]
-                    _dk = (_bid, _nq)
-                    if _dk not in _seen:
-                        _seen.add(_dk)
-                        _deduped.append(_s)
-
                 claims[idx] = replace(
                     claim,
                     text=new_text,
-                    sources=tuple(_deduped),
+                    sources=deduplicate_sources(new_sources),
                     counterarguments=tuple(new_counterarguments),
                 )
 
@@ -852,7 +842,7 @@ class SynthesisDenoiser:
             # Create enhanced claim
             enhanced = replace(
                 claim,
-                sources=claim.sources + tuple(additional_sources),
+                sources=deduplicate_sources(claim.sources + tuple(additional_sources)),
                 counterarguments=claim.counterarguments + tuple(additional_counter),
             )
             enhanced_claims.append(enhanced)
@@ -943,15 +933,7 @@ class SynthesisMerger:
                     # Deduplicate sources by (expert_id, normalised_quote)
                     # to prevent the same expert's identical quote from
                     # inflating counts via multiple graph-node IDs.
-                    seen_sources: set[tuple[str, str]] = set()
-                    unique_sources: list[SourceReference] = []
-                    for src in merged_sources:
-                        base_id = src.source_id.split("_c")[0] if "_c" in src.source_id else src.source_id
-                        norm_quote = (src.quote or "").strip().lower()[:200]
-                        dedup_key = (base_id, norm_quote)
-                        if dedup_key not in seen_sources:
-                            seen_sources.add(dedup_key)
-                            unique_sources.append(src)
+                    unique_sources = list(deduplicate_sources(merged_sources))
 
                     # Recalculate agreement level using panel-size-relative
                     # thresholds (matches aggregation.py approach).
