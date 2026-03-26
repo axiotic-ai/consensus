@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -177,6 +178,28 @@ def extract_xml_block(text: str, *, target_tag: str | None = None) -> str:
         match = re.search(pattern, text, re.DOTALL)
         if match:
             return match.group(0).strip()
+        # Fallback: try generic extraction (handles markdown fences, fuzzy matching)
+        # then check if the result contains the target tag
+        logger = logging.getLogger(__name__)
+        try:
+            generic_result = extract_xml_block(text)
+            # Check if generic result contains the target tag
+            tag_match = re.search(pattern, generic_result, re.DOTALL)
+            if tag_match:
+                logger.warning(
+                    "extract_xml_block: target_tag='%s' direct match failed, "
+                    "recovered via generic extraction fallback",
+                    target_tag,
+                )
+                return tag_match.group(0).strip()
+            # Generic found XML but not the target tag
+            logger.warning(
+                "extract_xml_block: target_tag='%s' not found even after "
+                "generic fallback (found XML with different root)",
+                target_tag,
+            )
+        except ValueError:
+            pass  # Generic extraction also failed
         raise ValueError(f"No <{target_tag}> block found in text")
 
     # Try finding markdown code block first
