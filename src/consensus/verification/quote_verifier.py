@@ -41,28 +41,11 @@ def _normalise(text: str) -> str:
 def _levenshtein(s: str, t: str) -> int:
     """Compute Levenshtein edit distance between two strings.
 
-    Uses O(min(m,n)) space via two-row approach.
+    Delegates to rapidfuzz C implementation for performance.
     """
-    if len(s) < len(t):
-        return _levenshtein(t, s)
-    if not t:
-        return len(s)
+    from rapidfuzz.distance import Levenshtein as _rf_lev
 
-    prev = list(range(len(t) + 1))
-    curr = [0] * (len(t) + 1)
-
-    for i, sc in enumerate(s):
-        curr[0] = i + 1
-        for j, tc in enumerate(t):
-            cost = 0 if sc == tc else 1
-            curr[j + 1] = min(
-                curr[j] + 1,       # insert
-                prev[j + 1] + 1,   # delete
-                prev[j] + cost,     # substitute
-            )
-        prev, curr = curr, prev
-
-    return prev[len(t)]
+    return _rf_lev.distance(s, t)
 
 
 def verify_quote(quote: str, source_text: str) -> VerificationResult:
