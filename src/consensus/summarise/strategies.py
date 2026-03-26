@@ -1271,13 +1271,27 @@ class CommitteeStrategy:
                     pass1_path.exists(), pass2_path.exists(),
                 )
 
+        # Scale claims cap with panel size to ensure all experts can be cited.
+        # For small panels (N<=20), the configured default (12) suffices.
+        # For large panels (N=50), each agent needs >=25 slots to avoid
+        # aggressive consolidation that silences individual expert voices.
+        effective_max_claims = max(
+            self._max_claims_per_agent,
+            (len(responses) + 1) // 2,  # ~1 claim per 2 experts minimum
+        )
+        if effective_max_claims != self._max_claims_per_agent:
+            logger.info(
+                "Scaling max_claims_per_agent: %d -> %d (panel size %d)",
+                self._max_claims_per_agent, effective_max_claims, len(responses),
+            )
+
         orchestrator = RoundOrchestrator(
             llm_client=self._llm_client,
             prompt_renderer_r1=renderer_r1,
             prompt_renderer_r2=renderer_r2,
             prompt_renderer_agg=renderer_agg,
             personas=personas,
-            max_claims_per_agent=self._max_claims_per_agent,
+            max_claims_per_agent=effective_max_claims,
             cost_tracker=cost_tracker,
             checkpoint_manager=self._checkpoint_manager,
             two_pass=self._two_pass and renderer_pass1 is not None,
