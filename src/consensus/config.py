@@ -35,15 +35,13 @@ class LLMConfig:
         """Load configuration from environment variables.
 
         Environment variables:
-            CONSENSUS_MODEL: Model identifier (required).
+            CONSENSUS_MODEL: Model identifier (default: google/gemini-3-flash-preview).
             CONSENSUS_TIMEOUT: Timeout in seconds (default: 60).
             CONSENSUS_MAX_RETRIES: Max retries (default: 3).
             CONSENSUS_MAX_TOKENS: Max response tokens (default: 4096).
             OPENROUTER_API_KEY: OpenRouter API key.
         """
-        model = os.environ.get("CONSENSUS_MODEL")
-        if not model:
-            raise ValueError("CONSENSUS_MODEL environment variable is required")
+        model = os.environ.get("CONSENSUS_MODEL", "google/gemini-2.5-flash")
 
         return cls(
             model=model,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E2E test: TTDR pipeline at N=50 with graph-based draft (B1 fix).
+"""E2E validation: TTDR pipeline at N=50 with 5×2 config (5 drafts, 2 denoise steps).
 
-Uses TTDConfig.trial_config(seed=42) which gives:
-  n_initial_drafts=3, n_denoise_steps=2, seed=42, use_graph_draft=True
+Uses TTDConfig(seed=42) which gives:
+  n_initial_drafts=5, n_denoise_steps=2, seed=42, use_graph_draft=True
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ if env_path.exists():
 
 # Set model if not already set
 if "CONSENSUS_MODEL" not in os.environ:
-    os.environ["CONSENSUS_MODEL"] = "google/gemini-2.5-flash"
+    os.environ["CONSENSUS_MODEL"] = "google/gemini-3-flash-preview"
 
 from consensus import configure_logging
 from consensus.config import EmbeddingConfig, LLMConfig, OutputConfig
@@ -67,7 +67,7 @@ def load_prose_responses(path: Path) -> list[ProseResponse]:
 
 async def main():
     fixture_dir = Path("tests/fixtures/experts/policy_governance_50exp_q1")
-    output_dir = Path("artefacts/n50_ttdr_graph_draft_e2e")
+    output_dir = Path("artefacts/n50_ttdr_5x2_v7")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Load data
@@ -81,8 +81,8 @@ async def main():
     config = LLMConfig.from_env()
     client = OpenRouterClient(config)
 
-    # TTDConfig.trial_config(seed=42) — this is the key config
-    ttd_config = TTDConfig.trial_config(seed=42)
+    # TTDConfig(seed=42) — 5x2 validation config
+    ttd_config = TTDConfig(seed=42)
     logger.info(
         "TTD config: n_initial_drafts=%d, n_denoise_steps=%d, seed=%s, use_graph_draft=%s",
         ttd_config.n_initial_drafts, ttd_config.n_denoise_steps,
@@ -109,12 +109,12 @@ async def main():
     )
 
     context = PipelineContext(
-        study_id="n50_ttdr_e2e",
+        study_id="n50_ttdr_5x2_validation",
         round_id="1",
         question_id=question["question_id"],
         question_text=question["question"],
         code_version="feat/mobius-experiment",
-        force_restart=True,
+        force_restart=False,
     )
 
     # Run

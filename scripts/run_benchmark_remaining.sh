@@ -25,7 +25,7 @@ for fixture in nuclear_fusion predictive_policing universal_basic_income; do
 done
 
 # Gemini Pro committee runs
-export CONSENSUS_MODEL=google/gemini-3-pro-preview
+export CONSENSUS_MODEL=google/gemini-3-flash-preview
 for fixture in neurotechnology_regulation deep_sea_mining predictive_policing; do
   OUT="artefacts/bench_${fixture}_committee_pro"
   if [ -f "$OUT/synthesis.yaml" ]; then

@@ -18,9 +18,13 @@ import yaml
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from consensus.config import LLMConfig
+
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 API_KEY = os.environ["OPENROUTER_API_KEY"]
-MODEL = os.environ.get("CONSENSUS_MODEL", "google/gemini-2.5-flash")
+MODEL = LLMConfig.from_env().model
 
 QUESTION = "Should governments mandate AI impact assessments for all public-sector AI deployments?"
 QUESTION_ID = "policy_ai_impact_q1"

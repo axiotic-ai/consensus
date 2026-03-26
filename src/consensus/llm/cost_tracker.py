@@ -34,6 +34,7 @@ MODEL_PRICING: dict[str, tuple[float, float]] = {
     "google/gemini-2.5-pro-preview": (0.00125, 0.01),
     "anthropic/claude-sonnet-4": (0.003, 0.015),
     "google/gemini-3-flash-preview": (0.0005, 0.003),
+    "google/gemini-3-flash-preview": (0.0, 0.0),  # TODO: update when pricing available
 }
 
 
