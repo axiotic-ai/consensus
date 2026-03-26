@@ -35,6 +35,32 @@ from consensus.summarise.prompts import PromptRenderer
 from consensus.summarise.template_utils import format_expert_responses, format_graph_for_template, format_synthesis_for_template
 
 
+def _parse_claim_sources(sources_elem, **extra_kwargs) -> list:
+    """Parse <source> elements from a <sources> XML element.
+
+    Shared helper ensuring consistent source parsing across draft generation,
+    denoising (full-regen), and patch application paths.
+
+    Args:
+        sources_elem: An XML Element containing <source> children, or None.
+        **extra_kwargs: Additional keyword arguments passed to SourceReference
+            (e.g. verification_status, match_score for patch paths).
+
+    Returns:
+        List of SourceReference instances.
+    """
+    if sources_elem is None:
+        return []
+    sources = []
+    for src in sources_elem.findall("source"):
+        sid = src.get("id", "").strip()
+        quote_elem = src.find("quote")
+        quote = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else (src.text or "").strip()
+        if sid:
+            sources.append(SourceReference(source_id=sid, quote=quote, **extra_kwargs))
+    return sources
+
+
 class SynthesisDraftGenerator:
     """Generates initial Synthesis drafts from argumentation graph.
 
@@ -140,8 +166,22 @@ class SynthesisDraftGenerator:
                 )
             llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
             if not llm_response.content or not llm_response.content.strip():
-                raise RuntimeError(
-                    f"LLM returned empty response for synthesis draft {i+1}/{n_drafts}"
+                # Retry once on empty response (observed with high temps on large prompts)
+                logger.warning(
+                    "LLM returned empty response for synthesis draft %d/%d, retrying once",
+                    i + 1, n_drafts,
+                )
+                import asyncio as _asyncio
+                await _asyncio.sleep(2)
+                llm_response = await self._llm_client.a_generate(prompt, sampling=sampling)
+                if not llm_response.content or not llm_response.content.strip():
+                    raise RuntimeError(
+                        f"LLM returned empty response for synthesis draft {i+1}/{n_drafts} "
+                        f"after retry"
+                    )
+                logger.warning(
+                    "Retry succeeded for synthesis draft %d/%d",
+                    i + 1, n_drafts,
                 )
 
             # Parse LLM output into synthesis structure
@@ -221,15 +261,7 @@ class SynthesisDraftGenerator:
                 if agreement_level not in ("consensus", "majority", "divided", "minority"):
                     agreement_level = "divided"
 
-                sources: list[SourceReference] = []
-                sources_elem = claim_elem.find("sources")
-                if sources_elem is not None:
-                    for src in sources_elem.findall("source"):
-                        sid = src.get("id", "").strip()
-                        quote_elem = src.find("quote")
-                        quote = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else (src.text or "").strip()
-                        if sid:
-                            sources.append(SourceReference(source_id=sid, quote=quote))
+                sources = _parse_claim_sources(claim_elem.find("sources"))
 
                 counterarguments: list[str] = []
                 counters_elem = claim_elem.find("counterarguments")
@@ -524,18 +556,7 @@ class SynthesisDenoiser:
                     text_elem = claim_elem.find("text")
                     text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
                     
-                    sources = []
-                    sources_elem = claim_elem.find("sources")
-                    if sources_elem is not None:
-                        for source_elem in sources_elem.findall("source"):
-                            source_id = source_elem.get("id", "")
-                            quote_elem = source_elem.find("quote")
-                            quote = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else ""
-                            if source_id and quote:
-                                sources.append(SourceReference(
-                                    source_id=source_id,
-                                    quote=quote
-                                ))
+                    sources = _parse_claim_sources(claim_elem.find("sources"))
                     
                     counterarguments = []
                     counterargs_elem = claim_elem.find("counterarguments")
@@ -626,20 +647,11 @@ class SynthesisDenoiser:
                 text_elem = claim_elem.find("text")
                 text = text_elem.text.strip() if text_elem is not None and text_elem.text else ""
 
-                sources: list[SourceReference] = []
-                sources_elem = claim_elem.find("sources")
-                if sources_elem is not None:
-                    for s in sources_elem.findall("source"):
-                        source_id = s.get("id", "")
-                        quote_elem = s.find("quote")
-                        quote_text = quote_elem.text.strip() if quote_elem is not None and quote_elem.text else (s.text or "").strip()
-                        if source_id:
-                            sources.append(SourceReference(
-                                source_id=source_id,
-                                quote=quote_text,
-                                verification_status="unverified",
-                                match_score=-1.0,
-                            ))
+                sources = _parse_claim_sources(
+                    claim_elem.find("sources"),
+                    verification_status="unverified",
+                    match_score=-1.0,
+                )
 
                 evidence: list[SourceReference] = []
                 evidence_elem = claim_elem.find("evidence")
