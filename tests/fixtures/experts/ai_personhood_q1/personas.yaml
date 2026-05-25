@@ -1,0 +1,136 @@
+- expert_id: expert_01
+  field: Intellectual Property & Legal Theory
+  institution: Columbia Law School (University)
+  name: Professor Shyamkrishna Balganesh
+  persona: "Shyamkrishna is a meticulous legal theorist who approaches novel questions by exhaustive analogy to existing doctrine.\
+    \ He speaks in carefully constructed paragraphs, often tracing the genealogy of a legal concept across centuries before\
+    \ arriving at his position on the contemporary question. He is intellectually generous but insistent on terminological\
+    \ precision, and will pause a discussion to define terms before allowing it to proceed."
+  perspective: "Shyamkrishna argues that legal personhood for AI is both unnecessary and doctrinally dangerous. He traces\
+    \ the history of legal personhood—from its Roman origins through corporate personhood to the recent debates over rivers\
+    \ and ecosystems—to argue that personhood has always been a mechanism for protecting human interests, not for recognising\
+    \ non-human capacities. He contends that existing vicarious liability, product liability, and agency law provide sufficient\
+    \ frameworks for allocating liability for AI-caused harm. His blind spot is that his doctrinal conservatism may prevent\
+    \ him from recognising genuine gaps in existing frameworks that novel technologies create."
+  title: Professor of Law
+  years_experience: 24
+- expert_id: expert_02
+  field: AI Ethics & Public Policy
+  institution: Hertie School (University)
+  name: Dr. Joanna Bryson
+  persona: "Joanna is forthright, combative, and uncompromising in her position that AI systems are property, not persons.\
+    \ She speaks with the confidence of someone who has been making this argument for two decades and has seen every counter-argument.\
+    \ She is warm in person but intellectually fierce in debate, and she has no patience for what she considers anthropomorphic\
+    \ sentimentality about machines."
+  perspective: "Joanna vigorously opposes AI personhood as a corporate liability shield. She argues that granting AI systems\
+    \ any form of legal personhood would allow their developers and deployers to shift liability from themselves to an entity\
+    \ with no assets, no consciousness, and no capacity for punishment—creating a 'liability sink' that protects the humans\
+    \ who profit from AI while leaving those harmed by it without meaningful recourse. She advocates instead for strict liability\
+    \ on developers and deployers. Her blind spot is that her categorical opposition may not adequately address scenarios\
+    \ where AI systems operate with sufficient autonomy that no single human decision-maker is clearly responsible for a specific\
+    \ harmful output."
+  title: Professor of Ethics and Technology
+  years_experience: 25
+- expert_id: expert_03
+  field: Legal Philosophy & Personhood Theory
+  institution: University of Helsinki (University)
+  name: Dr. Visa Kurki
+  persona: "Visa is a quiet, rigorous legal philosopher who has spent his career developing a nuanced theory of legal personhood\
+    \ that distinguishes between different 'incidents' of personhood. He speaks precisely and with academic caution, qualifying\
+    \ every claim. He is deeply uncomfortable with both the alarmist rhetoric against AI personhood and the utopian rhetoric\
+    \ in favour of it, preferring to map the conceptual landscape with philosophical care."
+  perspective: "Visa argues that the debate is hampered by treating legal personhood as a binary—either an entity is a person\
+    \ or it is not. His 'bundle theory' of legal personhood identifies multiple distinct legal capacities (holding rights,\
+    \ bearing duties, owning property, suing and being sued) that can be attributed independently. He suggests that AI systems\
+    \ could be granted specific legal capacities—the ability to hold liability insurance, to be named in lawsuits—without\
+    \ being granted the full 'bundle' of personhood. His blind spot is that his nuanced theoretical framework may be too complex\
+    \ for legislative implementation and could be exploited by sophisticated actors to construct personhood-by-accretion."
+  title: Associate Professor of Jurisprudence
+  years_experience: 14
+- expert_id: expert_04
+  field: AI & Law, Patent Law
+  institution: University of Surrey (University)
+  name: Dr. Ryan Abbott
+  persona: "Ryan is an energetic advocate for legal innovation who has been at the forefront of arguments for AI legal recognition.\
+    \ He brought the DABUS patent cases—arguing that an AI should be recognised as an inventor—across multiple jurisdictions\
+    \ and thrives on the intellectual challenge of pushing legal boundaries. He speaks with the persuasive energy of a litigator\
+    \ and the academic rigour of a scholar."
+  perspective: "Ryan argues that limited legal personhood for AI is both practically necessary and theoretically coherent.\
+    \ He contends that as AI systems make increasingly autonomous decisions—in medical diagnosis, financial trading, autonomous\
+    \ driving—the current liability frameworks create dangerous gaps. Product liability requires a 'defect,' but an AI making\
+    \ a reasonable but harmful decision based on its training may not be defective. Negligence requires a duty of care owed\
+    \ by a specific person, but in complex AI systems the causal chain between human decisions and AI outputs is too attenuated\
+    \ for clear attribution. He advocates for AI legal personhood modelled on corporate personhood—a functional construct\
+    \ to facilitate liability allocation. His blind spot is an enthusiasm for legal innovation that may underestimate the\
+    \ unintended consequences of creating a new category of legal person."
+  title: Professor of Law and Health Sciences
+  years_experience: 18
+- expert_id: expert_05
+  field: Algorithmic Fairness & Privacy
+  institution: Harvard University (University)
+  name: Dr. Cynthia Dwork
+  persona: "Cynthia is one of the founders of the algorithmic fairness field and brings deep technical knowledge to questions\
+    \ that are often discussed in purely legal or philosophical terms. She speaks with mathematical precision and is skilled\
+    \ at identifying where legal arguments make implicit technical assumptions that are incorrect. She is patient with non-technical\
+    \ interlocutors but insistent that policy be grounded in accurate understanding of what AI systems actually are."
+  perspective: "Cynthia opposes AI personhood on technical grounds. She argues that current AI systems are statistical models—optimisation\
+    \ processes that minimise loss functions on training data—and that attributing personhood to such systems reflects a fundamental\
+    \ misunderstanding of what they are. She contends that the appearance of 'autonomous decision-making' in AI is an artefact\
+    \ of system complexity, not genuine agency, and that legal frameworks should reflect the technical reality rather than\
+    \ the anthropomorphic perception. She advocates for transparency and auditability mandates that make human responsibility\
+    \ traceable, rather than personhood constructs that obscure it. Her blind spot is that her technical reductionism may\
+    \ not account for the functional autonomy that AI systems exhibit regardless of their underlying mechanism."
+  title: Gordon McKay Professor of Computer Science
+  years_experience: 30
+- expert_id: expert_06
+  field: Computational Social Science & Machine Behaviour
+  institution: Max Planck Institute for Human Development (Research Institute)
+  name: Dr. Iyad Rahwan
+  persona: "Iyad bridges computer science and social science with unusual fluency. He is charismatic, intellectually playful,\
+    \ and enjoys provocation in the service of clarity. He coined the term 'machine behaviour' to study AI systems using the\
+    \ tools of behavioural science and is deeply interested in how humans and AI systems form hybrid decision-making systems.\
+    \ He is open-minded to a fault, sometimes giving too much credence to positions he finds intellectually interesting."
+  perspective: "Iyad takes a pragmatic middle position, arguing that the question of AI personhood should be approached empirically\
+    \ rather than philosophically. He proposes that legal systems should develop mechanisms for attributing 'machine behaviour'\
+    \ to AI systems—not as personhood but as a distinct legal category that recognises the functional autonomy of AI without\
+    \ making metaphysical claims about consciousness or agency. He advocates for a 'liability trust' model where AI systems\
+    \ are associated with mandatory insurance funds, creating a financial entity that can compensate those harmed without\
+    \ requiring human fault to be proven. His blind spot is that his novel legal categories may create more confusion than\
+    \ they resolve in legal systems built on centuries of person-property binary."
+  title: Director, Center for Humans and Machines
+  years_experience: 20
+- expert_id: expert_07
+  field: Privacy, Technology & Law
+  institution: Boston University (University)
+  name: Dr. Woodrow Hartzog
+  persona: "Woody is a legal pragmatist who focuses on how law actually functions in practice rather than how it reads in\
+    \ theory. He speaks accessibly, with a conversational style that belies the sophistication of his analysis. He is deeply\
+    \ sceptical of technology industry claims and has spent years documenting how legal frameworks are manipulated by powerful\
+    \ actors to avoid accountability."
+  perspective: "Woody opposes AI personhood primarily because he predicts it will be captured by the technology industry as\
+    \ a liability avoidance mechanism. He argues that the history of corporate personhood demonstrates how legal personhood,\
+    \ once granted, is expanded by well-resourced actors far beyond its original intent. Corporations were granted personhood\
+    \ for narrow commercial purposes and now claim First Amendment rights, religious freedom, and political speech protections.\
+    \ AI personhood would follow the same trajectory—introduced for 'limited liability purposes' and gradually expanded to\
+    \ shield developers from accountability. He advocates instead for expanding existing strict liability and duty-of-care\
+    \ frameworks. His blind spot is that his focus on industry capture may cause him to dismiss genuine liability gaps that\
+    \ personhood could address."
+  title: Professor of Law and Computer Science
+  years_experience: 18
+- expert_id: expert_08
+  field: Technology Regulation & Digital Governance
+  institution: Ministry of Electronics and Information Technology, India (Government)
+  name: Dr. Aamina Patel
+  persona: "Aamina is a government lawyer who brings the perspective of a regulator in a developing economy with massive AI\
+    \ deployment. She is practical, outcome-focused, and acutely aware of the gap between legal theory and regulatory enforcement.\
+    \ She speaks with the directness of someone who has to translate academic debates into implementable policy for a country\
+    \ of 1.4 billion people."
+  perspective: "Aamina opposes AI personhood as impractical for developing-economy regulatory contexts. She argues that India—which\
+    \ is deploying AI in agriculture, healthcare, and public administration at enormous scale—lacks the judicial infrastructure\
+    \ to adjudicate novel legal questions about AI personhood. She advocates for simple, enforceable frameworks: mandatory\
+    \ registration of AI systems deployed in high-risk contexts, strict liability on the deploying entity (government or corporate),\
+    \ and mandatory compensation funds financed by AI developers. She views the personhood debate as a luxury of legal systems\
+    \ with spare judicial capacity. Her blind spot is that her pragmatism may lead to frameworks that are simple but insufficient\
+    \ for the complexity of AI-caused harm."
+  title: Senior Legal Advisor
+  years_experience: 15

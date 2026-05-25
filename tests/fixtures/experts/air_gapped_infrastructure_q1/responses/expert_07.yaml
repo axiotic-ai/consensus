@@ -1,0 +1,82 @@
+expert_id: expert_07
+question_id: air_gapped_infrastructure_q1
+response: 'From a legal and governance perspective, the question of mandating air-gapped
+  backup operations for critical infrastructure raises complex issues that proponents
+  of such mandates rarely address with sufficient rigour. While I understand and respect
+  the security rationale, my work at Qatar University examining the intersection of
+  cybersecurity law and international governance compels me to raise several concerns
+  that must be resolved before such mandates can be responsibly implemented.
+
+
+  The first and perhaps most fundamental issue is liability allocation. If an air-gapped
+  backup system is mandated by regulation and subsequently fails during an incident,
+  the question of legal responsibility becomes extremely complex. Does liability rest
+  with the equipment manufacturer who supplied the hardware? The system integrator
+  who designed and installed the solution? The operator who maintained it? Or the
+  regulator who mandated a specific technical approach that proved inadequate? Current
+  legal frameworks in most jurisdictions are poorly equipped to answer these questions,
+  and the absence of clear liability allocation creates both legal uncertainty and
+  perverse incentives.
+
+
+  In my comparative analysis of cybersecurity regulations across Gulf states, the
+  European Union, and North America, I have found that prescriptive technical mandates
+  consistently create more liability ambiguity than performance-based standards. When
+  a regulator mandates a specific approach and that approach fails, the argument that
+  compliance with the mandate should shield the operator from liability becomes legally
+  compelling—even if the operator implemented the mandate poorly. This "compliance
+  defence" can actually reduce the overall standard of care by giving operators a
+  legal shield behind which to shelter.
+
+
+  The second major concern relates to international infrastructure and cross-border
+  operations. Critical infrastructure increasingly crosses national boundaries or
+  involves multinational operators. Oil and gas pipelines, telecommunications networks,
+  electrical grids, and financial systems routinely span multiple jurisdictions. When
+  different nations impose divergent requirements for air-gapped backup systems—different
+  technical specifications, different testing requirements, different reporting obligations—operators
+  face potentially irreconcilable compliance obligations.
+
+
+  This is not a theoretical concern. In the Gulf region, where I advise governments
+  on cybersecurity policy, infrastructure networks connect multiple sovereign states
+  with different legal systems and regulatory approaches. A mandate in one jurisdiction
+  that conflicts with requirements in an adjacent jurisdiction creates compliance
+  impossibilities that neither technical solutions nor legal gymnastics can resolve.
+  International coordination—whether through frameworks like the Budapest Convention,
+  bilateral agreements, or new multilateral instruments—must precede or at minimum
+  accompany national mandates.
+
+
+  Third, there is the principle of proportionality, which is fundamental to administrative
+  law across most legal traditions, including the civil law systems I primarily work
+  within and the Sharia-informed frameworks relevant to my regional context. Regulatory
+  burdens must be proportionate to the risks they address. For some categories of
+  infrastructure in some contexts, comprehensive air-gapped backup requirements may
+  be clearly proportionate. For others—smaller facilities, lower-consequence systems,
+  or infrastructure in contexts where other threats predominate—the burden may be
+  disproportionate to the security benefit.
+
+
+  This argues strongly for regulatory frameworks that include variance procedures,
+  alternative compliance paths, and risk-based tiering. A blanket mandate applied
+  uniformly regardless of context would likely face legal challenges on proportionality
+  grounds in many jurisdictions—and rightly so.
+
+
+  Fourth, I wish to raise the question of regulatory harmonisation and mutual recognition.
+  If multiple jurisdictions adopt air-gapped backup mandates, the efficiency of the
+  global infrastructure system depends on these mandates being sufficiently compatible
+  that operators can achieve compliance across jurisdictions through a single set
+  of measures. This requires either international standards developed through bodies
+  like ISO or IEC, or mutual recognition agreements between regulatory authorities.
+  Neither currently exists for this specific domain.
+
+
+  My recommendation is that any air-gapped backup mandate should be developed within
+  an international coordination framework, should specify performance outcomes rather
+  than technical architectures, should include clear liability allocation, and should
+  incorporate proportionality mechanisms allowing context-specific adaptation. Unilateral
+  national mandates that ignore these governance dimensions will create legal confusion,
+  compliance burdens, and potentially counterproductive outcomes. The security objective
+  is sound; the governance architecture must match its ambition.'

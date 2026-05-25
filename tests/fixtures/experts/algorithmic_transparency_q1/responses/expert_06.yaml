@@ -1,0 +1,28 @@
+expert_id: expert_06
+question_id: algorithmic_transparency_q1
+response: "I support algorithmic transparency mandates in principle, but I want to inject technical honesty about the limits\
+  \ of what transparency can achieve for complex machine learning systems, because I believe overpromising on transparency\
+  \ leads to worse outcomes than honestly acknowledging its constraints.\n\nThe core technical challenge is this: for the\
+  \ simplest algorithmic systems—rule-based decision trees, scoring systems with explicit weights—transparency is straightforward.\
+  \ You can publish the rules, and anyone can trace how a decision was made. For these systems, full transparency is both\
+  \ feasible and valuable, and it should be mandated without qualification. But an increasing proportion of public-sector\
+  \ systems use complex ML models—gradient-boosted ensembles, neural networks, transformer-based language models—where 'the\
+  \ decision logic' is not a set of human-readable rules but millions of learned parameters whose interactions produce emergent\
+  \ behaviour that even the developers cannot fully predict or explain.\n\nFor these complex systems, 'transparency' faces\
+  \ fundamental limits. Post-hoc explanation methods—LIME, SHAP, attention maps—provide approximations of why a model made\
+  \ a specific prediction, but these approximations can be misleading. SHAP values, for example, distribute feature importance\
+  \ in ways that are mathematically principled but can diverge significantly from the actual causal process the model uses.\
+  \ An explanation that says 'your loan was denied primarily because of your zip code' may be technically correct as a feature\
+  \ attribution but misleading about the causal mechanism—the model may actually be using zip code as a proxy for a complex\
+  \ interaction of variables that defies simple explanation.\n\nWhat I advocate is mandating auditability rather than interpretability.\
+  \ The distinction matters. Interpretability asks: 'can a human understand why this decision was made?' For complex models,\
+  \ the honest answer is often 'no, not fully.' Auditability asks: 'can an external party systematically test whether this\
+  \ system behaves lawfully, accurately, and fairly?' This is achievable for any system, regardless of complexity, through\
+  \ structured testing: probing the system with test inputs, measuring outcomes across demographic groups, testing for specific\
+  \ failure modes, and comparing algorithmic decisions with human expert decisions on the same cases.\n\nThe mandate should\
+  \ require: algorithmic impact assessments before deployment, mandatory auditability (external testers must be able to probe\
+  \ the system), individual decision explanations that are honest about their limitations ('these are the factors that most\
+  \ influenced this decision, but the model's reasoning involves complex interactions that cannot be fully decomposed'), accessible\
+  \ appeal with human review, and regular performance reporting. What it should not require is the pretence that complex models\
+  \ can produce fully faithful explanations, because mandating explanations that the technology cannot deliver produces misleading\
+  \ explanations that are worse than no explanation at all."

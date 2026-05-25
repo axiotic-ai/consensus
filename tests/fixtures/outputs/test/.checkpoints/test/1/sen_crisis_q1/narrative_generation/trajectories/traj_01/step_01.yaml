@@ -1,0 +1,311 @@
+current_draft:
+  text: |-
+    Expert consultation indicates a consensus that the special educational needs system is characterized by a misalignment between legal mandates for inclusion and the capacity of allocated resources [T2_C1, T2_new_11]. Experts report a mismatch between expanded eligibility and available funding, which some specifically characterize as a form of policy neglect [T1_C1, T0_C1]. This gap is exacerbated by recruitment and retention challenges among specialist professionals, forcing a shift from proactive intervention toward reactive diagnostic waiting lists [T1_C5]. Consequently, many mainstream schools report significant resource constraints and a lack of specialized training, often relying on generalist educators to manage increasingly complex student needs [T0_C3, T2_C2, T2_C5].
+
+    A majority of experts describe the resulting environment as adversarial and bureaucratic [T0_C2, T2_C4]. In this context, the Education, Health and Care Plan (EHCP) mandate often becomes the primary mechanism for securing support, increasing the requirement for parental advocacy [T2_C4, T1_C6]. This has led to an increased reliance on legal interventions and tribunal appeals to fulfill obligations [T1_C3]. This administrative burden is further influenced by accountability frameworks that prioritize standardized metrics, which some argue may disincentivize inclusive practices in mainstream settings [T0_C6, T2_C3].
+
+    Significant debate persists regarding the underlying drivers of the crisis. Experts are divided on whether rising demand reflects improved diagnostic practices or a "bureaucratic quagmire" of labels that complicates the identification of underfunding [T0_C4, T2_new_C7]. There is an explicit conflict regarding the nature of the system's failure: some experts view it as "deliberate policy neglect" or "calculated indifference" designed to dismantle public provision, while others characterize it as an "evolutionary mismatch" between static infrastructure and modern inclusive ideals [T0_new_C8, T2_new_conflict_01, T1_new_C12]. A minority view further posits that the crisis is exacerbated by the "fragmentation of knowledge" between research and frontline practice [T0_new_C9, T1_C2] and the "deliberate exploitation" of the system by private providers whose profit incentives may align poorly with public goals [T1_new_C11, T2_new_C9].
+
+    Uncertainties remain regarding the efficacy of "Safety Valve" and "Delivering Better Value" programs, which some view as temporary measures prioritizing budget stabilization over legal entitlements [T1_new_C13]. Proposed solutions remain divided between those calling for a fundamental restructuring of the legal and administrative architecture and those advocating for a restoration of foundational principles and specialist expertise [T2_new_C10, T1_new_C10].
+  type: narrative
+initial_draft:
+  text: |-
+    The expert consultation reveals a system in a state of chronic underfunding and resource starvation, where a significant chasm has opened between statutory policy intent and local delivery [T2_new_11, T0_C1]. There is a firm consensus that the 2014 reforms expanded legal eligibility without providing the necessary structural resources, leaving the system unable to meet its mandated duties [T1_C1, T2_C1]. This misalignment is exacerbated by critical recruitment and retention gaps among specialist professionals, such as Educational Psychologists and Speech and Language Therapists, which has forced a systemic shift from proactive, early intervention to reactive, perfunctory diagnostic waiting lists [T1_C5, T2_C5]. Consequently, mainstream schools report severe resource constraints and a lack of specialized training, often relying on generalist educators to manage increasingly complex student needs [T0_C3, T0_new_C7, T2_C2].
+
+    A majority of experts characterize the resulting environment as inherently adversarial and bureaucratic [T0_C2, T2_C4]. Families are often forced to navigate a "postcode lottery" of provision, where the Education, Health and Care Plan (EHCP) legal mandate becomes the only viable mechanism for securing support [T2_C4, T1_C6]. This has led to an increased reliance on arduous judicial interventions and tribunal appeals to fulfill basic obligations [T1_C3]. This administrative burden is further complicated by accountability frameworks that prioritize standardized metrics over qualitative developmental needs, potentially disincentivizing inclusive practices within mainstream settings [T0_C6, T2_C3].
+
+    Significant debate persists regarding the underlying drivers of this crisis. While there is a divided view on whether rising demand stems from improved diagnostic practices or a "bureaucratic quagmire" of diagnostic labels, experts are split on the fundamental nature of the systemic failure [T0_C4, T2_new_C7]. Some experts argue the crisis is the result of "deliberate policy neglect" and a "calculated indifference" designed to dismantle public support structures [T0_new_C8, T1_C1, T2_new_conflict_01]. Conversely, others view it as an evolutionary mismatch between a static, under-resourced infrastructure and a modern, nuanced understanding of neurodiversity [T1_new_12, T2_new_conflict_01]. Further disagreements exist regarding whether the solution requires a fundamental restructuring of the legal framework or a restoration of specialist expertise and foundational funding [T2_new_10].
+
+    Amidst these tensions, several uncertainties remain, including the long-term impact of COVID-19 on student development and the efficacy of "Safety Valve" programs, which some fear prioritize budget stabilization over legal entitlements [T1_new_13]. There is also ongoing debate over whether the rise in SEND prevalence is due to social factors or better clinical identification, leaving the future sustainability of this rights-based system unclear [T0_C4].
+  type: narrative
+is_complete: false
+sampling_config:
+  temperature: 1.0056695252626442
+  top_k: 40
+  top_p: 0.9486936578728474
+steps:
+- changes_summary: 'Step 0: resolved 7 gaps using 12 retrieved items; addressed weak dimensions: dissent_visibility, neutrality'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: The narrative is "Well Complete" (Band 7), covering all major consensus and majority themes, including the
+        2014 reform gaps, resource constraints, and the adversarial nature of EHCPs. It effectively captures the primary conflict
+        (T2_new_conflict_01). However, several secondary "divided" or "minority" claims are omitted, specifically the fragmentation
+        of knowledge between research and practice (T0_new_C9, T1_C2), the role of private providers and vested interests
+        (T1_new_C11, T2_new_C9, T1_new_11), and the specific "abandonment of aspirations" (T1_new_C9). While it addresses
+        COVID-19 and Safety Valve programs, other listed uncertainties regarding the 0-25 extension and late diagnosis in
+        girls are missing.
+      score: 4
+      suggestions:
+      - Integrate the "fragmentation of knowledge" theme (T0_new_C9, T1_C2) to explain why mainstream schools struggle to
+        bridge research and lived experience.
+      - Include the minority perspective regarding private providers and vested interests (T0_new_C11, T1_new_C11, T2_new_C9)
+        to reflect the full breadth of the debate on resource distribution.
+      - Add the specific uncertainties regarding the "0-25" age extension impact on adult care and the increasing future demand
+        from "masking" in girls to the final section.
+      - Address the "abandonment of aspirations" (T1_new_C9) as a psychological driver/consequence of the systemic pressure.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: The narrative correctly identifies the 'explicit conflict' [T2_new_conflict_01] regarding the nature of the
+        crisis (deliberate neglect vs. evolutionary mismatch), which is a strength. However, the overall structure heavily
+        favors consensus in the first two paragraphs, 'smoothing' over several 'divided' and 'minority' claims. For instance,
+        the 'de-professionalisation' of staff [T0_new_C7, T2_C5] is presented as a consequence of resource gaps rather than
+        a distinct, debated driver. Crucial minority views regarding the role of private providers and 'vested interests'
+        [T0_new_11, T1_new_C11, T2_new_C9] are entirely absent. While the third paragraph attempts to address 'significant
+        debate,' it collapses the nuanced disagreement on diagnostic labels [T0_C4, T2_new_C7] into a brief mention, failing
+        to give it proportional weight. The final section on uncertainties is present but lacks the depth of the source synthesis
+        regarding fiscal versus rights-based sustainability.
+      score: 3
+      suggestions:
+      - Incorporate the minority view regarding the role of private providers and the 'deliberate exploitation' of the system
+        to balance the discussion on resource distribution [T1_new_C11, T2_new_C9].
+      - Explicitly state the disagreement over whether the rise in EHCP requests is driven by clinical need or a lack of confidence
+        in mainstream 'ordinarily available' support [T0_C4].
+      - Elaborate on the 'divided' view regarding the efficacy of 'Safety Valve' programs [T1_new_13], moving it from a brief
+        mention to a clear counter-argument against current policy interventions.
+      - Include the specific tension regarding the 'fragmentation of knowledge' and the gap between academic research and
+        frontline experience [T0_new_C9, T1_C2].
+    faithfulness:
+      dimension: faithfulness
+      rationale: The narrative is highly faithful, with almost every sentence mapping directly to specific claim IDs (e.g.,
+        T2_new_11, T1_C5, T2_new_conflict_01). It successfully preserves the tripartite structure of consensus, disagreement,
+        and uncertainty found in the source synthesis. The language used—such as 'potentially disincentivizing' and 'some
+        fear'—correctly reflects the hedging and modal uncertainty present in the ground truth (T0_C6, T1_new_13). No significant
+        facilitator gloss or novel claims were identified.
+      score: 5
+      suggestions:
+      - In paragraph 1, ensure the mention of 'Speech and Language Therapists' specifically draws from T1_C5 to maintain the
+        link to 'recruitment and retention gaps'.
+      - In paragraph 3, the phrase 'evolutionary mismatch' is attributed to Expert 10 in T2_new_conflict_01; ensure the narrative
+        continues to frame this as a specific viewpoint rather than a consensus fact.
+      - In the final paragraph, maintain the distinction between 'social factors' and 'clinical identification' as a point
+        of ongoing debate per T0_C4 to avoid overstating the certainty of either driver.
+    neutrality:
+      dimension: neutrality
+      rationale: The narrative frequently adopts the emotive and evaluative language of the experts as its own prose, rather
+        than attributing these descriptors to the sources. Phrases such as "chronic underfunding," "resource starvation,"
+        "significant chasm," and "severe resource constraints" are presented as objective facts rather than expert perceptions
+        [T2_new_11, T0_C3]. The use of "critical" to describe recruitment gaps and "perfunctory" for waiting lists [T1_C5]
+        introduces a non-neutral, judgmental tone. While the summary correctly identifies conflicts, it uses leading intensifiers
+        like "arduous" for judicial interventions [T1_C3] and "inherently adversarial" for the environment [T0_C2] without
+        sufficient distancing. The score of 3 (Band 5) reflects a narrative that, while structured to show multiple sides,
+        allows evaluative adjectives to permeate the facilitator's voice, potentially signaling a preference for the "systemic
+        failure" perspective over the "evolutionary mismatch" view.
+      score: 3
+      suggestions:
+      - Change 'system in a state of chronic underfunding and resource starvation' to 'system characterized by experts as
+        underfunded and resource-constrained' to distance the facilitator from evaluative metaphors [T2_new_11].
+      - Remove the adjective 'critical' when describing recruitment gaps and 'perfunctory' when describing diagnostic lists
+        to maintain a neutral technical tone [T1_C5].
+      - Replace 'significant chasm' with 'reported divergence' to avoid dramatic metaphorical language in the opening sentence
+        [T2_new_11].
+      - Attribute the descriptor 'inherently adversarial and bureaucratic' directly to the majority of experts rather than
+        stating it as a characteristic of the environment [T0_C2].
+      - Replace 'arduous judicial interventions' with 'legal interventions' or 'tribunal processes' to remove the evaluative
+        weight of the word 'arduous' [T1_C3].
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: The narrative follows a logical thematic progression from systemic drivers (funding/resource gaps) to operational
+        impacts (bureaucracy/legalism) and concludes with expert disagreements and uncertainties. This earns a Band 7 on the
+        raw rubric, which converts to a 4. Transitions like "Consequently," and "A majority of experts characterize..." provide
+        decent signposting. However, the third paragraph attempts to contain too many distinct points of debate—ranging from
+        the nature of the crisis (neglect vs. mismatch) to specific solutions (legal vs. specialist)—which slightly muddies
+        the thematic focus of that section compared to the earlier, more cohesive paragraphs.
+      score: 4
+      suggestions:
+      - In the third paragraph, separate the debate over the 'cause' of the crisis (the ideological neglect vs. evolutionary
+        mismatch) from the debate over 'solutions' (legal restructuring vs. specialist funding) to maintain tighter thematic
+        focus.
+      - Strengthen the transition between paragraph two (current environment) and paragraph three (underlying drivers) using
+        a more explicit signpost such as "While the symptoms of the crisis are well-documented, significant debate persists
+        regarding..."
+      - In the final paragraph, ensure the transition between the COVID-19/Safety Valve point and the diagnostic prevalence
+        point is smoother, as they currently feel like a list of disconnected 'remaining items'.
+    traceability:
+      dimension: traceability
+      rationale: 'The narrative demonstrates a high level of traceability, with approximately 95% of substantive claims supported
+        by explicit IDs from the source synthesis. The mapping between the prose and the ground truth is accurate, particularly
+        regarding the expert conflicts [T2_new_conflict_01] and the mismatch between policy and delivery [T2_new_11]. However,
+        a few specific claims lack direct citation: the "postcode lottery" terminology, the "Safety Valve" programs as "bandages,"
+        and the "social factors vs clinical identification" debate in the final paragraph. While these are supported by claims
+        [T1_C6], [T1_new_13], and [T0_C4] respectively, the IDs are sometimes placed at the end of a multi-sentence segment,
+        leaving specific phrases (like ''social factors'') slightly under-cited compared to the rest of the text. This puts
+        it in the ''Well Traceable'' band (7) which converts to a 4 on the 5-point scale.'
+      score: 4
+      suggestions:
+      - Add [T1_C6] specifically after the "postcode lottery" sentence to clarify the source of the geographic disparity claim.
+      - Explicitly cite [T1_new_13] immediately after the "Safety Valve" mention to ensure the critique of budget stabilization
+        over legal entitlement is traceable.
+      - Ensure the mention of "social factors" in the final paragraph is directly linked to [T0_C4] to distinguish it from
+        the "diagnostic labels" argument.
+      - Verify the reference [T2_new_10] at the end of the third paragraph; ensure it covers both the legal restructuring
+        and restoration of expertise (which also draws from T1_new_C7/T2_C5).
+    type: synthesis
+  gaps_identified:
+  - The narrative attributes the crisis to the 2014 reforms expanding eligibility, but the source data (T1_C1, T2_C1) mentions
+    "expanded eligibility" and "legal mandates" without specifically naming the year 2014.
+  - The narrative includes a claim about the "long-term impact of COVID-19 on student development" which is not present in
+    the provided source data claims.
+  - The narrative mentions families navigating a "postcode lottery," a specific term/concept not found in the source claims.
+  - The narrative omits the minority view regarding the role of private providers and the "deliberate exploitation" of the
+    system by vested interests.
+  - The narrative omits the "fragmentation of knowledge" between academic research and frontline educators as a driver of
+    the crisis.
+  - The narrative uses evaluative and non-neutral language (e.g., "chronic underfunding," "resource starvation," "perfunctory")
+    as objective facts rather than attributing them as expert perceptions.
+  - The citation [T1_new_12] in the third paragraph is missing the "C" (should be [T1_new_C12]) and [T2_new_10] is missing
+    the "C" (should be [T2_new_C10]).
+  retrieval_queries:
+  - 2014 reforms expanded eligibility legal mandate date
+  - long-term impact of COVID-19 student development
+  - postcode lottery provision variation geographic
+  - private provider incentives deliberate exploitation vested interests [T1_new_C11, T2_new_C9, T0_new_C11]
+  - fragmentation of knowledge siloed research frontline educators [T0_new_C9, T1_C2]
+  - perceptions of underfunding resource starvation expert characterization [T2_new_11, T1_C5]
+  - T1_new_C12 T2_new_C10 structural drivers solutions
+  retrieved_items:
+  - content: |-
+      The **opportunities**, however, lie in a conscious pivot back to the principles of the **Page of Pentacles**. This means prioritizing:
+
+      1.  **Rigorous, Universal Early Screening:** Investing in sophisticated, accessible, and standardized tools to identify developmental delays and learning differences at the earliest possible stage, across all educational settings. 2.  **Concrete Skills Development and Targeted Interventions:** Ensuring that resources are directed towards evidence-based pedagogical approaches and therapeutic interventions that build foundational skills, rather than simply managing symptoms. 3.  **Systemic Re-evaluation and Adaptation:** Moving beyond the inertia of the **Hanged Man** by fostering a culture of continuous evaluation and adaptation of policies and practices, drawing on international best practices while ensuring local relevance and effectiveness. 4.  **Strategic, Long-Term Funding:** Shifting away from reactive, short-term funding cycles towards sustained, predictable investment in SEN provision, from early years through to post-compulsory education.
+    relevance_score: 0.44239863753318787
+    source_id: expert_03
+    source_type: response_chunk
+  - content: 'The current crisis in Special Educational Needs (SEN) provision is, in my professional assessment, a direct
+      consequence of systemic failings rooted in inadequate legal frameworks, insufficient and poorly allocated resources,
+      and a pervasive lack of accountability. My twenty-two years in this field have consistently demonstrated that well-intentioned
+      policy declarations crumble under the weight of ambiguous legislation and the absence of robust enforcement mechanisms.
+      My early experience litigating for the provision of adequate Education, Health, and Care Plans (EHCPs) for a child with
+      complex autism was profoundly instructive. We succeeded because the legal framework, though underutilized, provided
+      a clear mandate. Yet, the very necessity of such a protracted legal battle underscored a fundamental truth: the system’s
+      inherent resistance to fulfilling its obligations without the threat of judicial intervention. This is not an isolated
+      incident; it is a systemic pattern. The ‘crisis’ is not a sudden phenomenon, but rather the inevitable outcome of a
+      protracted erosion of clarity and purpose within the SEN landscape.'
+    relevance_score: 0.4355754256248474
+    source_id: expert_04
+    source_type: response_chunk
+  - content: We must move beyond rhetoric and focus on actionable steps that strengthen the foundational elements – investing
+      in teacher training, ensuring adequate funding follows the child, and simplifying access to support. This requires a
+      nuanced understanding of how policy levers can be used to effect incremental, yet significant, change. It may not be
+      a radical overhaul, but a steady, evidence-based strengthening of the support structures. The challenge is to maintain
+      this focus on achievable gains while not losing sight of the ultimate goal of truly equitable and inclusive education.
+      We must ensure that our policy analysis, while grounded in data and structural understanding, also acknowledges and
+      seeks to address the deeply personal and sometimes intangible barriers that families face.
+    relevance_score: 0.40856635570526123
+    source_id: expert_07
+    source_type: response_chunk
+  - content: The current SEN crisis, a tempest that threatens to engulf our educational landscape, is not a sudden squall
+      but a slow, insidious erosion of a once-robust commitment. From my vantage point, seasoned by two decades immersed in
+      the intricate tapestry of special educational needs policy and practice, the primary drivers are deeply embedded within
+      a "loss of momentum" – a gradual detachment from the altruistic ideals that once propelled progressive policy. My postgraduate
+      fieldwork in rural Wales, witnessing the transformative power of early intervention, ignited a lifelong conviction in
+      the absolute necessity of equitable access. Those early successes, built on a genuine understanding of each child’s
+      unique journey, stand in stark contrast to the current morass. We have, in many respects, lost that spark. The system,
+      once driven by a powerful vision of inclusion, has become increasingly calcified, prioritizing measurable, immediate
+      outcomes over the nuanced, long-term flourishing of every child. This myopia is exacerbated by what I perceive as a
+      systemic amnesia regarding the profound lessons learned.
+    relevance_score: 0.4073943793773651
+    source_id: expert_06
+    source_type: response_chunk
+  - content: The traditional model of schooling, with its emphasis on standardized testing and homogenous learning, often
+      struggles to accommodate the flexibility and individualized approaches that are essential for supporting SEN learners.
+      We are, to some extent, still operating within paradigms that were not built for the diversity we now increasingly understand
+      and embrace. My work on cross-cultural legislative evolution demonstrated that while challenges are universal, some
+      jurisdictions have proactively shifted towards more flexible, individualized funding models and partnerships with external
+      specialists. These are the nascent solutions, the "Fool" moments of bold new beginnings, that we must amplify. The opportunity
+      inherent in this crisis, however, is immense. The pressure cooker of current challenges, this "Sun," is forcing us to
+      innovate at an unprecedented pace. We are seeing the rise of digital learning tools, the development of collaborative
+      models between schools and community organizations, and a growing recognition of the vital role of parental partnership.
+    relevance_score: 0.4062114953994751
+    source_id: expert_10
+    source_type: response_chunk
+  - content: 'When policy is crafted in isolation from those most affected, it is destined to be out of touch, inefficient,
+      and ultimately, damaging. The pitfalls are obvious: the continued reliance on bureaucratic inertia, the appeasement
+      of vested interests that benefit from the status quo, and the tendency to focus on the symptoms – the waiting lists,
+      the exhausted educators – rather than the root causes. We risk another cycle of well-meaning but ultimately ineffective
+      interventions if we don''t confront these truths. The opportunities, however, are also present, albeit tinged with the
+      urgency of a crisis. This shattering of old systems, while painful, *can* be a catalyst for building something more
+      resilient and equitable. We need **clarity and decisive action.** This means unequivocal commitment to adequate and
+      ring-fenced funding for SEN. It means recognizing and valuing specialist expertise, investing in its development and
+      retention. It means truly embedding the voices of SEN families at every stage of policy development and implementation.
+      We must move beyond lamenting what has been lost and focus on constructing a logical, evidence-based framework for the
+      future.'
+    relevance_score: 0.3999846577644348
+    source_id: expert_09
+    source_type: response_chunk
+  - content: 'We need bold, transformative solutions, guided by the clarity of the Ace of Swords. This means confronting uncomfortable
+      truths: that our current systems are broken, that decades of underinvestment have created a deficit that cannot be papered
+      over, and that a fundamental re-evaluation of our societal values regarding difference is long overdue. The opportunity
+      lies in embracing this crisis as a catalyst for genuine change. We must prioritize evidence-based, human-centered approaches.
+      This involves significantly increased and ring-fenced funding for SEN, robust professional development for all educators,
+      and the co-creation of policy with families, disabled individuals, and practitioners. We need to move beyond a deficit
+      model and embrace a universal design for learning framework that anticipates and accommodates diverse needs from the
+      outset. My blind spot, I acknowledge, is the sheer, stubborn inertia of established systems. Change is difficult, particularly
+      when it challenges vested interests and comfortable narratives. But the cost of inaction, the human cost, is simply
+      too great to bear.'
+    relevance_score: 0.38538897037506104
+    source_id: expert_08
+    source_type: response_chunk
+  - content: While I understand this need for personal well-being, I worry that this widespread departure, this quiet resignation,
+      means that the sector is so depleted that the pursuit of true, sustainable fulfillment and well-being for SEN children
+      and their support systems is being abandoned in favor of immediate, often superficial, fixes. The opportunities lie,
+      I believe, in shifting from a reactive, crisis-management mode to a proactive, systemic approach. This requires a significant
+      societal re-evaluation of our commitment to inclusive education. It demands not just increased funding, but a fundamental
+      shift in how we understand and value the needs of SEN students. We need to move beyond the quick-fix panaceas and embrace
+      the necessity for a profound societal shift in understanding and commitment, one that is underpinned by robust evidence,
+      sustained investment, and a genuine desire to achieve genuine, equitable outcomes for all. The trap we must avoid is
+      continuing down this path of incremental change and superficial reforms, which, as history has shown, ultimately fail
+      to address the deep-seated issues at play.
+    relevance_score: 0.37931692600250244
+    source_id: expert_11
+    source_type: response_chunk
+  - content: This indifference is not passive. It is actively maintained by powerful, often opaque, lobbying groups and the
+      entrenched interests they represent. I have spent years dissecting the legislative pathways through which these entities
+      exert their influence, revealing how they champion policies that, while superficially appearing to address SEN, in fact
+      perpetuate inequity. Consider the rise of private providers, often lauded for their "innovative solutions." Yet, when
+      one scrutinizes their performance data, their profit margins, and their lobbying expenditures, a less benevolent picture
+      emerges. These are not altruistic enterprises; they are businesses that profit from a system designed to generate demand
+      while simultaneously undermining public provision. The protracted legal battle of a parent I encountered, fighting tooth
+      and nail for the most basic, legally mandated provision for their child, was a stark illustration of this. The system,
+      instead of supporting them, seemed designed to wear them down, to exploit their vulnerability and financial limitations.
+      This is not a crisis; it is a deliberate exploitation of the vulnerable for financial and political gain.
+    relevance_score: 0.3716568946838379
+    source_id: expert_01
+    source_type: response_chunk
+  - content: This echoes the Page of Swords in its call for clarity and courageous inquiry; we need to cut through the noise
+      and identify the truly foundational elements of effective practice. A second, and deeply entwined, driver is the **inadequacy
+      of our diagnostic and support infrastructure.** We often wait for a child to present with significant challenges before
+      intervention, a reactive posture that is both less effective and more costly. This is akin to waiting for a plant to
+      wilt before watering it. Proactive identification, coupled with early, nuanced support, is not a luxury but a necessity.
+      The current system often lacks the finely tuned instruments needed to detect subtle indicators of need, leading to delays
+      and missed opportunities. This requires a more sophisticated understanding of developmental trajectories and the courage
+      to ask uncomfortable questions about how our systems are designed, or indeed, how they are not designed, to catch those
+      who fall through the cracks.
+    relevance_score: 0.3672827482223511
+    source_id: expert_02
+    source_type: response_chunk
+  - content: I recall a particularly illuminating case in a Swedish municipality where the shift from block grants for SEN
+      support to a more complex, needs-based allocation system led to a significant increase in assessment times and a corresponding
+      decrease in direct support provision. The administration became the primary beneficiary, not the child. Furthermore,
+      there has been a gradual but persistent de-professionalisation of SEN expertise. The intricate knowledge base required
+      to effectively support a neurodivergent child, for instance, is not easily distilled into checklists or standardized
+      training modules. My own family’s journey with neurodiversity has underscored the immense value of dedicated, informed,
+      and empathetic professionals. Yet, we have seen a decline in specialist training programmes and a reliance on generalist
+      educators who, while well-intentioned, may lack the nuanced understanding to address complex needs effectively. This
+      is a pitfall that undermines the very foundation of effective SEN support. The external pressures of accountability
+      frameworks, often driven by league tables and standardised testing, also play a corrosive role.
+    relevance_score: 0.3652659058570862
+    source_id: expert_05
+    source_type: response_chunk
+  - content: We must move beyond the language of "crisis" and embrace the imperative of transformation. This requires a willingness
+      to acknowledge the systemic failures, to invest genuinely in specialized expertise and robust support networks, and,
+      most importantly, to cultivate a culture of profound empathy and respect for the lived experiences of children with
+      SEN and their families. Without this fundamental shift, any policy intervention will be merely a temporary balm on a
+      wound that continues to fester.
+    relevance_score: 0.40857815742492676
+    source_id: expert_12
+    source_type: response_chunk
+  step_number: 0
+  timestamp: '2026-02-22T17:16:06.969645'
+total_steps: 3
+trajectory_id: traj_01

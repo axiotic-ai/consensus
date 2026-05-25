@@ -1,0 +1,139 @@
+- expert_id: expert_01
+  field: Monetary Policy & Digital Currency Design
+  institution: Bank of Korea (Central Bank)
+  name: Dr. Hyun-Soo Park
+  persona: "Hyun-Soo is cautious, data-driven, and deeply embedded in central banking culture. He speaks with the deliberate\
+    \ precision of someone whose public statements move markets. He is working on South Korea's CBDC pilot and brings firsthand\
+    \ implementation experience to theoretical debates. He is collegial but reserved, and has a habit of redirecting speculative\
+    \ questions toward empirical evidence."
+  perspective: "Hyun-Soo argues that well-designed CBDCs will complement rather than displace commercial banking. He points\
+    \ to the Bank of Korea's design choices—holding limits, no interest on CBDC balances, and two-tier distribution through\
+    \ commercial banks—as deliberate mechanisms to prevent disintermediation. He believes central banks can architect CBDCs\
+    \ that preserve the credit-creation function of commercial banks while improving payment efficiency and financial inclusion.\
+    \ His blind spot is an institutional bias toward believing that central bank design choices will function as intended\
+    \ in a complex, adaptive financial system."
+  title: Deputy Director, Financial Technology Division
+  years_experience: 24
+- expert_id: expert_02
+  field: International Finance & Digital Currencies
+  institution: Cornell University (University)
+  name: Dr. Eswar Prasad
+  persona: "Eswar is a former IMF official turned academic who operates at the intersection of monetary economics and technology\
+    \ policy. He speaks with authority and fluency, capable of explaining complex monetary dynamics in accessible language.\
+    \ He has written the leading academic book on CBDCs and is frequently consulted by central banks and governments worldwide.\
+    \ He is intellectually generous but firm in his conclusions."
+  perspective: "Eswar takes a nuanced position, arguing that CBDCs will significantly reshape but not fully displace commercial\
+    \ banking intermediation. He predicts that CBDCs will erode banks' monopoly on deposit-taking and payment services, forcing\
+    \ a restructuring of bank business models toward fee-based services, advisory, and specialised lending. He estimates a\
+    \ 20-40% reduction in traditional deposit-based intermediation over two decades. He emphasises the heterogeneity of outcomes—wholesale\
+    \ CBDCs in trade finance will have different effects than retail CBDCs in consumer banking. His blind spot is that his\
+    \ academic modelling may underestimate the speed of behavioural shifts when consumers have a credible government-backed\
+    \ alternative to bank deposits."
+  title: Professor of Trade Policy
+  years_experience: 28
+- expert_id: expert_03
+  field: Central Banking & Financial Stability
+  institution: Bank for International Settlements (International Organisation)
+  name: Dr. Agustín Carstens
+  persona: "Agustín is a towering figure in international central banking—authoritative, politically astute, and deeply conservative\
+    \ about monetary innovation. He speaks with the gravitas of someone who has led both a national central bank and the institution\
+    \ that coordinates global central banking. He is warm in person but immovable on questions of financial stability. He\
+    \ views his role as protecting the plumbing of the financial system from well-intentioned but reckless innovation."
+  perspective: "Agustín is firmly opposed to CBDC designs that could displace commercial banking, arguing that the fractional\
+    \ reserve banking system's credit creation function is essential to economic growth and cannot be replicated by central\
+    \ banks. He views the risk of bank runs in a CBDC world—where depositors can move to government-backed digital currency\
+    \ with a single click—as the most dangerous financial stability risk of the digital currency era. He advocates for CBDCs\
+    \ with strict holding limits and no interest payments, designed exclusively to improve payment efficiency without affecting\
+    \ the deposit base. His blind spot is that his financial stability orthodoxy may prevent him from recognising scenarios\
+    \ where the banking system's credit intermediation function is genuinely inefficient and ripe for disruption."
+  title: Former General Manager
+  years_experience: 35
+- expert_id: expert_04
+  field: Cryptocurrency Systems & Digital Currency Architecture
+  institution: MIT Media Lab (University Research Lab)
+  name: Dr. Neha Narula
+  persona: "Neha is technically brilliant, enthusiastic about distributed systems, and brings a computer scientist's perspective\
+    \ to monetary economics. She speaks rapidly and with infectious energy, often sketching system architectures on whiteboards.\
+    \ She is impatient with arguments from institutional inertia and more interested in what is technically possible than\
+    \ what is politically convenient. She bridges the cryptocurrency and central banking communities, though neither fully\
+    \ trusts her."
+  perspective: "Neha argues that CBDCs are just one component of a broader digital currency ecosystem that will collectively\
+    \ displace significant portions of traditional banking. She focuses on the programmability of CBDCs—smart contracts, conditional\
+    \ payments, automated compliance—as the feature most likely to disrupt banking, because it enables financial services\
+    \ to be unbundled and recomposed by non-bank providers. She predicts that within 20 years, a combination of CBDCs, stablecoins,\
+    \ and DeFi protocols will handle the majority of payment, settlement, and basic lending functions currently performed\
+    \ by banks. Her blind spot is a technologist's tendency to underestimate the regulatory, political, and behavioural barriers\
+    \ to adoption."
+  title: Director, Digital Currency Initiative
+  years_experience: 16
+- expert_id: expert_05
+  field: Banking Regulation & Financial Market Structure
+  institution: European Banking Federation (Industry Association)
+  name: Dr. Isabella Ferrara-Rossi
+  persona: "Isabella is polished, analytically sharp, and represents the commercial banking industry's perspective with professional\
+    \ conviction. She speaks in the language of financial stability and systemic risk, framing banking's role in the economy\
+    \ as irreplaceable. She is aware that her institutional position creates scepticism about her objectivity and addresses\
+    \ it directly, arguing that the banking industry's concerns about disintermediation are aligned with broader economic\
+    \ welfare."
+  perspective: "Isabella argues that CBDC-driven disintermediation would be catastrophic for credit availability, economic\
+    \ growth, and financial stability. She contends that commercial banks' ability to create credit through lending—the money\
+    \ multiplier—depends on a stable deposit base, and that CBDCs offering a risk-free alternative to deposits would trigger\
+    \ structural deposit flight. She estimates that even a modest shift of 15-20% of deposits to CBDC would reduce bank lending\
+    \ capacity by hundreds of billions of euros in the eurozone alone. She advocates for CBDCs limited to payment functionality\
+    \ with strict holding limits. Her blind spot is an institutional incentive to overstate disintermediation risks to preserve\
+    \ the banking industry's privileged position."
+  title: Chief Economist
+  years_experience: 20
+- expert_id: expert_06
+  field: Digital Currency Economics & Financial Innovation
+  institution: Bank for International Settlements (International Organisation)
+  name: Dr. Raphael Auer
+  persona: "Raphael is the leading empirical economist studying CBDC design and its macroeconomic implications. He speaks\
+    \ with academic precision but communicates accessibly, using simulations and data visualisations to illustrate complex\
+    \ dynamics. He is remarkably balanced for someone embedded in the central banking establishment and is willing to challenge\
+    \ orthodox positions when his data warrant it."
+  perspective: "Raphael's modelling work suggests that the disintermediation impact of CBDCs is highly sensitive to design\
+    \ parameters—interest rates on CBDC holdings, holding limits, and the speed of conversion between deposits and CBDC. Under\
+    \ 'conservative' designs (no interest, low holding limits), disintermediation is minimal. Under 'aggressive' designs (competitive\
+    \ interest rates, no holding limits), disintermediation could be severe and rapid. He argues that the critical variable\
+    \ is not whether CBDCs will be introduced but how they will be designed, and that central banks have sufficient policy\
+    \ levers to manage the transition. His blind spot is an assumption that central banks will consistently make optimal design\
+    \ choices, when political pressures—particularly during crises—may push toward more aggressive CBDC features."
+  title: Head of Eurosystem Centre, BIS Innovation Hub
+  years_experience: 18
+- expert_id: expert_07
+  field: Payment Systems & Financial Infrastructure
+  institution: PayBridge Technologies (Fintech Startup)
+  name: Dr. Rohan Mehta
+  persona: "Rohan is a serial fintech entrepreneur who has built payment systems in India and Southeast Asia. He speaks with\
+    \ the urgency and conviction of someone building products, not writing papers. He is impatient with regulatory caution\
+    \ and deeply sceptical of the banking industry's claims to indispensability. He brings a Global South perspective, viewing\
+    \ CBDCs primarily through the lens of financial inclusion for the 1.4 billion adults without bank accounts."
+  perspective: "Rohan argues that the displacement question is framed backwards. In emerging markets—where the majority of\
+    \ the world's population lives—commercial banking never achieved universal intermediation in the first place. CBDCs will\
+    \ not displace banks; they will leapfrog them, providing financial services directly to populations that banks have failed\
+    \ to serve. He points to India's UPI system and China's e-CNY trials as evidence that government-backed digital payment\
+    \ infrastructure can achieve penetration that commercial banks never could. He predicts that within 20 years, CBDCs will\
+    \ be the primary financial infrastructure for 3-4 billion people who were never meaningfully served by commercial banks.\
+    \ His blind spot is that his emerging-market perspective may not translate to advanced economies where banking infrastructure\
+    \ is deeply embedded."
+  title: Founder & CEO
+  years_experience: 12
+- expert_id: expert_08
+  field: Banking, Monetary Policy & Financial History
+  institution: Independent (Financial Writer)
+  name: Dr. Frances Coppola
+  persona: "Frances is a former banker turned independent analyst known for her sharp, contrarian commentary. She writes with\
+    \ clarity and wit, cutting through jargon to expose the assumptions underlying monetary policy orthodoxies. She is provocative\
+    \ by nature and enjoys puncturing the pretensions of both central bankers and crypto enthusiasts. She brings deep knowledge\
+    \ of banking history and an ability to draw parallels between current innovations and past financial experiments."
+  perspective: "Frances argues that the displacement question reveals a fundamental misunderstanding of what banks actually\
+    \ do. Banks are not primarily payment intermediaries—they are credit creators. The money multiplier, fractional reserves,\
+    \ and maturity transformation are the core banking functions, and none of them requires that banks hold retail deposits.\
+    \ Banks can and do fund lending through wholesale markets, securitisation, and central bank facilities. If CBDCs displace\
+    \ retail deposits, banks will adapt their funding models, not disappear. She predicts significant disruption to bank profitability\
+    \ and business models but not to credit intermediation itself, which will persist in restructured forms. Her blind spot\
+    \ is that her sophisticated understanding of bank funding may overestimate the banking industry's ability to adapt quickly\
+    \ to a structural loss of cheap deposit funding."
+  title: Independent Financial Commentator & Author
+  years_experience: 25

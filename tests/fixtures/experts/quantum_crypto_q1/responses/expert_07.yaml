@@ -1,0 +1,40 @@
+expert_id: expert_07
+question_id: quantum_crypto_q1
+response: "A 2030 mandate for quantum-resistant cryptography migration represents a premature regulatory commitment based\
+  \ on both overstated quantum computing threat timelines and insufficient cryptanalytic confidence in post-quantum algorithms.\
+  \ My thirty-person research team operates some of Europe's most advanced quantum computing systems, and our technical assessment\
+  \ suggests that cryptographically-relevant quantum computers—those capable of executing Shor's algorithm against 2048-bit\
+  \ RSA with sufficient error correction—remain at minimum 15-20 years away, possibly substantially longer. Current state-of-the-art\
+  \ systems have achieved approximately 1,000 physical qubits with error rates requiring 1,000:1 physical-to-logical qubit\
+  \ ratios for fault tolerance. Breaking RSA-2048 requires estimates ranging from 2-4 million logical qubits, implying 2-4\
+  \ billion physical qubits under current error correction schemes. The engineering challenges of scaling quantum systems\
+  \ by three to four orders of magnitude while maintaining coherence and reducing error rates involve fundamental physics\
+  \ problems that may not have practical solutions.\n\nMore critically, mandating rapid deployment of post-quantum cryptography\
+  \ carries substantial risks of premature commitment to insufficiently vetted algorithms. RSA has withstood nearly fifty\
+  \ years of intensive cryptanalytic scrutiny by thousands of researchers worldwide; the NIST post-quantum candidates have\
+  \ existed for less than a decade. Our institute's cryptanalysis team has identified concerning properties in several earlier\
+  \ PQC candidates that were subsequently withdrawn—Rainbow's private key recovery vulnerability discovered in 2022 and SIKE's\
+  \ catastrophic break announced later that year demonstrate that even algorithms surviving multiple evaluation rounds can\
+  \ harbor fatal flaws. CRYSTALS-Kyber and Dilithium are based on comparatively newer mathematical foundations than RSA; the\
+  \ learning-with-errors problem underlying them has received substantial but not comprehensive cryptanalytic attention. Rushing\
+  \ to deploy these algorithms globally in critical financial infrastructure creates the risk of discovering vulnerabilities\
+  \ only after widespread implementation, potentially producing worse security outcomes than the quantum threat itself.\n\n\
+  The \"harvest now, decrypt later\" threat scenario, while theoretically valid, requires nuanced risk assessment rather than\
+  \ panic-driven mandates. This threat model assumes: (1) adversaries have identified specific encrypted data worth storing\
+  \ for 10-20 years; (2) storage costs remain economically viable for vast quantities of encrypted traffic; (3) quantum computers\
+  \ will definitely achieve the required capability; (4) the harvested data retains value decades after collection; and (5)\
+  \ post-quantum cryptography implementations won't introduce exploitable vulnerabilities enabling earlier compromise. For\
+  \ most financial data, these assumptions are questionable. Transaction data loses value rapidly; trading strategies become\
+  \ obsolete; customer information changes. The long-lived data requiring genuine concern—pension records, long-term contracts,\
+  \ strategic planning documents—represents a small fraction of encrypted financial traffic and could be prioritized for early\
+  \ quantum-resistant protection without mandating comprehensive migration.\n\nI advocate strongly for a \"quantum-ready\"\
+  \ regulatory approach rather than mandated deployment timelines. Financial institutions should be required by 2030 to: (1)\
+  \ complete comprehensive cryptographic dependency inventories identifying all systems relying on quantum-vulnerable algorithms;\
+  \ (2) develop detailed migration architectures and timelines that can be activated when threat assessments justify action;\
+  \ (3) implement hybrid classical-quantum systems for the highest-sensitivity long-lived data; (4) maintain organizational\
+  \ capability to execute rapid cryptographic transitions; and (5) participate in industry-wide testing and interoperability\
+  \ validation. This quantum-readiness mandate achieves the preparatory benefits of hard deployment requirements while maintaining\
+  \ flexibility to adopt improved algorithms as cryptanalysis advances and to calibrate migration timing to actual threat\
+  \ emergence rather than speculative timelines. It avoids premature commitment to potentially flawed algorithms while ensuring\
+  \ the financial sector has eliminated the unacceptable scenario of quantum computers arriving before migration capability\
+  \ exists.\n"

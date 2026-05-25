@@ -1,0 +1,368 @@
+- areas_of_agreement:
+  - The necessity of a "One Health" approach integrating human, animal, and environmental health.
+  - The failure of current market models to provide a sustainable pipeline of new antibiotics.
+  - The critical importance of improving global surveillance data to track emerging resistant strains.
+  areas_of_disagreement:
+  - The feasibility and ethics of "no test, no antibiotic" policies in low-income countries.
+  - The relative weight of manufacturing waste versus clinical overuse as drivers of resistance.
+  - Whether to prioritize investment in new drug classes versus the preservation of existing ones.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Subscription models may be prohibitively expensive for middle-income nations without international subsidies.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Implementing "pull" incentives like the Netflix model is critical to de-link revenue from volume of sales.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Market failures in antibiotic development require government-backed subscription models to ensure a steady pipeline.
+      source_id: expert_03
+      verification_status: unverified
+    text: New economic "pull" incentives, such as subscription models, are essential to revitalize the antibiotic pipeline.
+  - agreement_level: consensus
+    claim_id: C2
+    counterarguments:
+    - Strict bans may threaten food security in regions dependent on intensive farming without transitional support.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The routine use of medically important antibiotics for growth promotion in livestock must be banned globally.
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Reducing antimicrobial consumption in the food-animal sector is a prerequisite for controlling environmental
+        resistance reservoirs.
+      source_id: expert_07
+      verification_status: unverified
+    text: Agricultural use of "critically important" antimicrobials must be phased out to preserve human efficacy.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Some experts argue that the primary driver is clinical overuse, not manufacturing runoff.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Effluent from antibiotic manufacturing plants creates 'hotspots' for resistance evolution that are currently
+        unregulated.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Focusing on manufacturing waste is secondary to the much larger volume of antibiotics excreted by humans and
+        animals.
+      source_id: expert_05
+      verification_status: unverified
+    text: Environmental monitoring of pharmaceutical manufacturing waste is a neglected but vital pillar of AMR strategy.
+  - agreement_level: divided
+    claim_id: C4
+    counterarguments:
+    - Lack of infrastructure makes diagnostic mandates impractical and potentially unethical in many global contexts.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Empirical prescribing must end; we need a 'no test, no antibiotic' policy for respiratory infections.
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Mandating diagnostics in resource-limited settings could lead to increased mortality by delaying life-saving
+        treatment.
+      source_id: expert_08
+      verification_status: unverified
+    text: Rapid point-of-care diagnostics should be mandated before prescribing any broad-spectrum antibiotics.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Geopolitical tensions and sovereignty concerns make a binding treaty unlikely in the current climate.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Voluntary targets have failed; we need a legally binding international framework similar to the Paris Agreement.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Global data sharing on resistance patterns is currently too fragmented to be effective.
+      source_id: expert_01
+      verification_status: unverified
+    text: A global treaty on AMR is necessary to coordinate cross-border surveillance and enforcement.
+  - agreement_level: consensus
+    claim_id: C6
+    counterarguments:
+    - Vaccine hesitancy and distribution "last-mile" challenges limit the impact of this strategy.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Scaling up PCV and rotavirus vaccines directly reduces the incidence of secondary bacterial infections and antibiotic
+        misuse.
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Vaccines are the most effective way to lower the selection pressure for resistant strains.
+      source_id: expert_02
+      verification_status: unverified
+    text: Vaccination programs should be prioritized as a primary tool to reduce the overall need for antibiotics.
+  code_version: test_script
+  generated_at: '2026-02-22T21:13:53.272961+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a unified recognition of Antimicrobial Resistance (AMR) as a multifaceted global
+    crisis requiring a "One Health" approach. Experts broadly agree on the necessity of decoupling pharmaceutical profits
+    from sales volume to stimulate R&D, and the critical need for enhanced global surveillance and stewardship. However, significant
+    tension exists regarding the prioritisation of interventions. While some experts advocate for immediate, heavy investment
+    in novel antibiotic pipelines, others argue that without addressing environmental contamination and agricultural overuse,
+    new drugs will quickly succumb to resistance. Furthermore, there is a clear divide concerning the feasibility of universal
+    diagnostic mandates in low-resource settings versus the urgency of maintaining access to existing medicines. The synthesis
+    suggests that while the technical pathways to mitigation are identified, the economic and geopolitical frameworks for
+    implementation remain a subject of debate.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term effectiveness of "pull" incentives in diverse economic systems.
+  - The actual contribution of environmental "resistomes" to clinical infection outcomes.
+- areas_of_agreement:
+  - The need for improved global surveillance data to track the emergence of resistant strains.
+  - The essential role of infection prevention and control (IPC), including vaccination and WASH (water, sanitation, and hygiene).
+  - The recognition that AMR is not just a health issue but a systemic threat to the global economy.
+  areas_of_disagreement:
+  - The prioritisation of "push" (grants) versus "pull" (market rewards) incentives for pharmaceutical innovation.
+  - The feasibility and timeline for implementing a global ban on non-therapeutic antibiotic use in agriculture.
+  - The degree to which intellectual property rights should be waived or modified to ensure equitable access to new drugs.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Operationalizing One Health across different regulatory jurisdictions remains a significant logistical barrier.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: AMR is a cross-sectoral challenge that cannot be solved within human medicine alone.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Integration of human, animal, and environmental surveillance is critical.
+      source_id: expert_03
+      verification_status: unverified
+    text: A global "One Health" framework is the necessary foundation for any effective AMR strategy.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - The high cost of advanced diagnostic platforms may limit their utility in resource-constrained settings.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Reducing unnecessary antibiotic use requires tools that differentiate viral from bacterial infections in minutes.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Diagnostics are the linchpin of antimicrobial stewardship.
+      source_id: expert_05
+      verification_status: unverified
+    text: Rapid point-of-care diagnostics should be prioritised to reduce empirical prescribing.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Market rewards may place an undue financial burden on national healthcare budgets without guaranteeing equitable access.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Delinking profit from volume through market entry rewards is essential for sustainable R&D.
+      source_id: expert_04
+      verification_status: unverified
+    text: Market entry rewards (pull incentives) are the most effective way to revitalise the antibiotic pipeline.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Abrupt removal of growth promoters without infrastructure for better animal husbandry could lead to increased disease
+      and food insecurity.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The use of colistin and other last-resort drugs in livestock is a direct threat to human health.
+      source_id: expert_06
+      verification_status: unverified
+    text: Global agricultural standards must mandate the immediate cessation of using medically important antibiotics as growth
+      promoters.
+  - agreement_level: minority
+    claim_id: C5
+    counterarguments:
+    - The relative contribution of manufacturing waste compared to clinical and agricultural runoff is not yet fully quantified.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Antibiotic discharge from production sites creates hotspots for the evolution of resistance genes.
+      source_id: expert_07
+      verification_status: unverified
+    text: Environmental surveillance of pharmaceutical manufacturing waste is an overlooked priority.
+  - agreement_level: majority
+    claim_id: C6
+    counterarguments:
+    - Education alone has shown limited efficacy in changing prescribing behaviors compared to restrictive stewardship policies.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Cultural shifts in how patients perceive antibiotics are as important as clinical guidelines.
+      source_id: expert_08
+      verification_status: unverified
+    text: Public awareness campaigns are necessary to reduce patient demand for antibiotics.
+  code_version: test_script
+  generated_at: '2026-02-22T21:13:52.404962+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a multifaceted consensus on the urgency of addressing antimicrobial resistance
+    (AMR), while highlighting significant divergence regarding the prioritisation of specific interventions. There is broad
+    agreement that a "One Health" approach, integrating human, animal, and environmental health, is essential for a comprehensive
+    response. Experts consistently emphasize the need for improved surveillance systems and the development of new diagnostic
+    tools to ensure the prudent use of existing antimicrobials. However, the consultation surfaces a notable divide concerning
+    the most effective economic models to stimulate R&D for new antibiotics. While some experts advocate for "pull" incentives—such
+    as market entry rewards—others express concern over the fiscal sustainability of these models for low- and middle-income
+    countries. Furthermore, there is disagreement on the extent to which agricultural antibiotic use should be restricted,
+    with some experts calling for an immediate ban on growth promoters, while others highlight the potential risks to global
+    food security. Uncertainties remain regarding the long-term impact of environmental AMR reservoirs and the optimal duration
+    of antibiotic courses for various infections.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The precise quantitative impact of environmental antibiotic concentrations on the selection of resistance in human pathogens.
+  - The long-term effectiveness of "phage therapy" as a viable alternative to traditional antibiotics in clinical practice.
+- areas_of_agreement:
+  - The need for an international, legally binding framework similar to climate agreements to coordinate AMR efforts.
+  - The critical role of improved water, sanitation, and hygiene (WASH) in reducing the baseline need for antibiotics.
+  - The consensus that current levels of surveillance are inadequate to capture the true global burden of AMR.
+  areas_of_disagreement:
+  - The relative importance of funding 'push' vs 'pull' incentives for drug development.
+  - Whether to prioritise the development of narrow-spectrum vs broad-spectrum antimicrobial agents.
+  - The ethical implications of restricting antibiotic access in regions with high infectious disease burdens to preserve
+    efficacy.
+  claims:
+  - agreement_level: consensus
+    claim_id: C1
+    counterarguments:
+    - Implementing integrated surveillance is cost-prohibitive for many developing nations
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Integrated surveillance across human and veterinary sectors is non-negotiable
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: AMR cannot be solved in clinical silos; environmental pathways are critical
+      source_id: expert_04
+      verification_status: unverified
+    text: Global AMR strategies must prioritise a "One Health" framework that integrates human, animal, and environmental
+      health data.
+  - agreement_level: majority
+    claim_id: C2
+    counterarguments:
+    - Subsidies to private industry may divert funds from essential public health infrastructure and diagnostic development
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The broken market for new antibiotics requires delinkage models to spur R&D
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Financial incentives are the only way to re-engage major pharmaceutical players
+      source_id: expert_08
+      verification_status: unverified
+    text: New economic "pull" incentives, such as market entry rewards, are necessary to revitalize the antibiotic pipeline.
+  - agreement_level: divided
+    claim_id: C3
+    counterarguments:
+    - Sudden bans could threaten food security and economic stability in emerging economies
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Agricultural misuse remains the largest avoidable driver of resistance genes
+      source_id: expert_03
+      verification_status: unverified
+    text: Immediate global bans on the use of medically important antibiotics for growth promotion in livestock are required.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Current rapid tests often lack the sensitivity required to safely rule out serious infections
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Reducing empirical prescribing through rapid testing is the most effective stewardship tool
+      source_id: expert_05
+      verification_status: unverified
+    text: Point-of-care diagnostics should be the primary investment to reduce unnecessary prescribing in primary care.
+  - agreement_level: minority
+    claim_id: C5
+    counterarguments:
+    - Focusing on manufacturing distracts from the larger volume of antibiotics excreted by humans and animals
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Effluent from production sites in unregulated regions is a major source of novel resistance markers
+      source_id: expert_07
+      verification_status: unverified
+    text: Environmental regulations targeting antibiotic manufacturing waste are essential to prevent 'hotspots' of resistance
+      evolution.
+  code_version: test_script
+  generated_at: '2026-02-22T21:13:50.617749+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a fundamental consensus on the multifaceted nature of the antimicrobial resistance
+    (AMR) threat, yet demonstrates significant divergence regarding the prioritisation of specific interventions. While there
+    is universal agreement that AMR represents a critical global health challenge requiring a "One Health" approach, experts
+    remain divided on whether the primary focus should be placed on the development of new pharmaceutical agents or the preservation
+    of existing ones through stewardship and environmental regulation. The responses highlight a tension between market-based
+    incentives for drug development and the urgent need for public health interventions in low-resource settings. Furthermore,
+    while the impact of agricultural antibiotic use is acknowledged as a major driver of resistance, the feasibility of implementing
+    global bans or restrictions remains a point of significant contention.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The actual contribution of environmental antibiotic residues to the clinical burden of resistant infections.
+  - The long-term impact of phage therapy and other non-traditional alternatives on bacterial evolution.

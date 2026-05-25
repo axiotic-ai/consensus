@@ -1,0 +1,11 @@
+timestamp: '2026-02-22T21:37:22.135347+00:00'
+method: diffusion
+question_id: urban_housing_q1
+num_responses: 8
+model: google/gemini-3-flash-preview
+graph_nodes: 79
+graph_edges: 28
+synthesis_claims: 31
+ttd_config:
+  n_initial_drafts: 3
+  n_denoise_steps: 3

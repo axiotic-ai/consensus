@@ -1,0 +1,26 @@
+expert_id: expert_05
+question_id: ai_personhood_q1
+response: "I want to ground this debate in technical reality, because many of the arguments for AI personhood rest on a misunderstanding\
+  \ of what AI systems actually are. The language of 'autonomous decisions,' 'AI judgment,' and 'machine agency' that pervades\
+  \ the legal literature is metaphorical, not literal. Current AI systems do not make decisions in any sense that supports\
+  \ attributing personhood. They compute outputs from inputs according to parameters learned during training. Understanding\
+  \ this is essential for designing appropriate legal frameworks.\n\nA large language model is a function that maps input\
+  \ tokens to probability distributions over output tokens, parameterised by billions of weights learned through gradient\
+  \ descent on training data. A computer vision system in an autonomous vehicle is a function that maps pixel arrays to object\
+  \ classifications, again parameterised by learned weights. These systems exhibit remarkable capabilities—they can diagnose\
+  \ diseases, drive cars, and generate convincing text—but the mechanism is optimisation, not cognition. There is no 'self'\
+  \ that decides; there is a mathematical function that computes.\n\nThe argument for AI personhood typically invokes scenarios\
+  \ where AI systems behave unpredictably—where the output cannot be traced to any specific human decision. This unpredictability\
+  \ is real, but it is not agency. A weather system is unpredictable; we do not grant it personhood. The unpredictability\
+  \ of AI systems arises from the complexity of the learned function, not from any form of autonomous reasoning. The appropriate\
+  \ response to unpredictability is not to create a new legal person but to require transparency (what did the system compute?),\
+  \ auditability (can we reconstruct the decision path?), and accountability (who chose to deploy a system whose outputs they\
+  \ could not predict?).\n\nThe technical solution to the liability gap is not personhood but explainability mandates. Require\
+  \ that AI systems deployed in high-risk contexts provide decision explanations sufficient for legal assessment. Require\
+  \ that developers maintain audit logs of training data, model architecture, and deployment conditions. Require that deployers\
+  \ conduct pre-deployment testing adequate to characterise the system's failure modes. These requirements make it possible\
+  \ to attribute liability to specific human actors—the developer who used biased training data, the deployer who ignored\
+  \ known failure modes, the operator who overrode safety constraints—without the fiction of machine personhood.\n\nGranting\
+  \ personhood to a statistical model is not just unnecessary—it is epistemically harmful. It reinforces the anthropomorphic\
+  \ illusion that AI systems are agents with intentions, when they are tools with outputs. Legal frameworks should clarify\
+  \ the nature of AI, not mystify it further."

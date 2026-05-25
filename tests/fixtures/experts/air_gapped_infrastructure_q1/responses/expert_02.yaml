@@ -1,0 +1,79 @@
+expert_id: expert_02
+question_id: air_gapped_infrastructure_q1
+response: 'I must confess to a deep skepticism about mandating air-gapped backup operations
+  for critical infrastructure, and I say this as someone who has spent fifteen years
+  studying the unintended consequences of well-intentioned technology regulations.
+  The proposal represents a form of regulatory overreach grounded in an outdated threat
+  model that prioritizes a specific technical control over more effective systemic
+  approaches to infrastructure resilience.
+
+
+  Let me be direct: the assumption that physical disconnection provides meaningful
+  security ignores what we know about how infrastructure actually fails. In my research
+  at University College Dublin, studying infrastructure incidents across Europe and
+  North America over the past decade, we find that the overwhelming majority of critical
+  failures result from human error, inadequate maintenance, organizational dysfunction,
+  and cascading system interactions—not from the sophisticated cyberattacks that dominate
+  newspaper headlines. We are, in essence, preparing elaborate defences against the
+  dramatic but rare threat while ignoring the mundane but pervasive ones.
+
+
+  Air-gapped mandates create what I call "compliance displacement." When organisations
+  are compelled to invest heavily in a prescribed technical control, those resources
+  are necessarily diverted from other security measures that may be more effective
+  in their specific context. I''ve documented cases where utilities spent millions
+  implementing air-gapped backup systems while their primary systems remained vulnerable
+  to basic security failures—unpatched software, default credentials, inadequate access
+  controls. The expensive air-gapped system in the locked room became a trophy of
+  compliance while the actual security posture deteriorated.
+
+
+  The political economy of this is worth examining. Mandates of this nature tend to
+  benefit a specific set of vendors and consultants who specialise in the prescribed
+  solution. They create a compliance industry that has a vested interest in maintaining
+  and expanding the requirement, regardless of its effectiveness. I''ve watched this
+  pattern repeat across multiple regulatory domains in the EU—the requirement becomes
+  self-justifying, defended by the ecosystem that has grown around it rather than
+  by evidence of its efficacy.
+
+
+  Furthermore, air-gapped systems create a false sense of security that may be more
+  dangerous than having no backup at all. The very term "air-gapped" suggests an impenetrable
+  barrier, but the reality is far more complex. These systems still require human
+  interaction for updates and maintenance, creating opportunities for insider threats
+  and social engineering. They are vulnerable to supply chain compromises—hardware
+  or firmware backdoors introduced before installation. And they tend to become rapidly
+  outdated because the cost and complexity of updating them discourages regular maintenance.
+
+
+  The Stuxnet attack on Iranian nuclear facilities demonstrated decisively that air
+  gaps are not impermeable barriers. If a nation-state adversary is sophisticated
+  enough to target critical infrastructure, they are sophisticated enough to bridge
+  an air gap. For less sophisticated threats, network-based security controls, monitoring,
+  and incident response capabilities are more effective and more cost-efficient than
+  maintaining parallel offline systems.
+
+
+  What I advocate instead is a risk-based, outcome-oriented approach to infrastructure
+  resilience regulation. Rather than prescribing specific technical architectures,
+  regulators should define resilience outcomes—recovery time objectives, service continuity
+  requirements, demonstrated response capabilities—and allow operators flexibility
+  in how they achieve those outcomes. This approach encourages innovation in security
+  practices and allows adaptation to evolving threats, rather than locking infrastructure
+  operators into a static technical solution.
+
+
+  We should also be investing far more in the human and organisational dimensions
+  of infrastructure security. Workforce training, security culture development, incident
+  response exercises, and cross-sector information sharing provide better returns
+  on investment than hardware-centric mandates. The most secure infrastructure operations
+  I''ve studied are characterised not by any particular technology but by organisational
+  cultures that prioritise security, empower frontline workers to raise concerns,
+  and invest continuously in capability development.
+
+
+  I recognise that this position makes me unpopular with those who want simple, concrete
+  solutions to complex problems. But prescribing air-gapped backups as a regulatory
+  mandate is precisely the kind of false certainty that leads to poor policy outcomes.
+  We deserve regulatory frameworks that are as sophisticated as the systems they seek
+  to protect.'

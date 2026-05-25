@@ -1,0 +1,28 @@
+expert_id: expert_08
+question_id: algorithmic_transparency_q1
+response: "I want to offer a perspective that challenges the assumption underlying this entire debate: that algorithmic transparency\
+  \ is always beneficial and that more transparency is always better. In my sixteen years deploying algorithmic systems for\
+  \ municipal governance in Shenzhen—serving a population of over 17 million people—I have observed that full algorithmic\
+  \ transparency can undermine the very policy objectives the systems are designed to achieve.\n\nConsider tax compliance.\
+  \ Shenzhen's municipal government uses algorithmic risk scoring to prioritise tax audits—identifying businesses and individuals\
+  \ most likely to be underpaying. If we publish the exact factors and weights used in the risk scoring model, sophisticated\
+  \ actors will restructure their activities to score below the audit threshold without actually becoming more compliant.\
+  \ The algorithm becomes a roadmap for evasion. We have observed this pattern empirically: when audit selection criteria\
+  \ are disclosed, compliance among sophisticated actors decreases, not increases. The transparency serves the interests of\
+  \ tax evaders, not the public.\n\nThe same dynamic applies to fraud detection, immigration screening, public safety risk\
+  \ assessment, and any domain where the subjects of algorithmic decisions have incentives to game the system. Full transparency\
+  \ creates an adversarial optimisation problem where the most sophisticated actors—typically those with the most resources—exploit\
+  \ the disclosed logic to their advantage, while less sophisticated actors—typically the most vulnerable—bear a disproportionate\
+  \ share of enforcement attention.\n\nI am not arguing against accountability. Algorithmic systems used by governments must\
+  \ produce fair, accurate, and lawful outcomes. But I argue that accountability should be measured by outcomes, not by process\
+  \ disclosure. The relevant questions are: Does the system produce accurate results? Are its errors distributed fairly across\
+  \ demographic groups? Do affected individuals have meaningful appeal mechanisms? Are outcomes improving over time? These\
+  \ questions can be answered through independent auditing and outcome monitoring without disclosing the system's internal\
+  \ logic.\n\nThe governance model I advocate includes: independent technical auditing by government-appointed experts with\
+  \ full access to system internals, operating under strict confidentiality; mandatory outcome reporting disaggregated by\
+  \ relevant demographic categories; individual appeal mechanisms with human review; and regular system reviews by qualified\
+  \ oversight bodies. This provides robust accountability without the gaming vulnerability of full public disclosure.\n\n\
+  I acknowledge that this model depends on the integrity and independence of auditors, and that in some governance contexts—including\
+  \ some aspects of my own—that independence is insufficient. Where independent oversight is weak, stronger transparency mandates\
+  \ may be warranted as a compensating mechanism. But the ideal is outcome accountability supported by independent auditing,\
+  \ not blanket process transparency that empowers sophisticated bad actors at the expense of the public interest."

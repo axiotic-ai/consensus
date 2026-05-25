@@ -1,0 +1,231 @@
+- expert_id: expert_01
+  question_id: age_verification_q1
+  response: "The question before us sounds reasonable until you examine the operational reality of what 'verify user ages'\
+    \ actually requires. I have spent two decades studying the gap between legislative intent and regulatory implementation\
+    \ in the digital space, and age verification mandates represent one of the most instructive cases of that gap. The principle\
+    \ is unobjectionable—children should be protected from harmful online environments. The mechanisms available to implement\
+    \ that principle are, without exception, either ineffective, privacy-destroying, or exclusionary. Often all three simultaneously.\n\
+    \nLet me be concrete about what age verification looks like in practice. There are currently four technical approaches:\
+    \ document upload (submitting a government-issued ID), credit card verification, biometric age estimation (facial analysis),\
+    \ and third-party identity attestation. Document upload creates enormous databases of identity documents that become high-value\
+    \ targets for attackers—the 2023 breach of an Australian age verification provider exposed 1.2 million passport scans.\
+    \ Credit card verification excludes everyone without a credit card, which in many countries means the majority of the\
+    \ adult population. Biometric estimation has error rates of 5-15% depending on age range, ethnicity, and lighting conditions,\
+    \ with systematic bias against darker-skinned users. Third-party attestation requires a pre-existing digital identity\
+    \ infrastructure that most nations do not possess.\n\nThe UK Online Safety Act's age verification provisions offer a cautionary\
+    \ tale. Two years after passage, Ofcom has repeatedly delayed implementation because no verification technology meets\
+    \ the Act's own privacy and accuracy requirements simultaneously. The Australian eSafety Commissioner reached similar\
+    \ conclusions after an exhaustive technology trial. These are not failures of political will—they are failures of the\
+    \ underlying technology to deliver what the legislation promises.\n\nWhat concerns me most is the precedent effect. Once\
+    \ a society establishes the principle that access to a communication platform requires identity verification, the infrastructure\
+    \ can be repurposed. Today it verifies age. Tomorrow it verifies immigration status, political affiliation, or social\
+    \ credit score. This is not speculative—China's real-name registration requirements for internet access began with child\
+    \ protection justifications. I am not equating Western democracies with authoritarian regimes, but I am pointing out that\
+    \ infrastructure, once built, tends to find new uses that its original proponents did not intend.\n\nThe better path is\
+    \ to regulate platform design rather than user access. Require platforms to disable addictive design features (infinite\
+    \ scroll, autoplay, push notifications) for all users. Mandate chronological feeds as the default. Prohibit behavioural\
+    \ advertising to anyone. These design interventions protect children without requiring anyone to prove their identity,\
+    \ and they improve the experience for adults as well. Age verification is a gatekeeping solution to a design problem,\
+    \ and it will fail for the same reason that all gatekeeping solutions fail in digital environments: the gate is easier\
+    \ to circumvent than to enforce."
+- expert_id: expert_02
+  question_id: age_verification_q1
+  response: "I have spent eighteen years working on child online safety. I have reviewed case files that would make the theoretical\
+    \ objections raised in policy seminars seem grotesquely abstract. So I want to be direct: the current system of self-declared\
+    \ age—where a thirteen-year-old clicks a button saying they are eighteen and gains unrestricted access to platforms designed\
+    \ to maximise engagement—is not a policy. It is an abdication.\n\nThe evidence for harm is no longer speculative. Internal\
+    \ documents from major platforms, obtained through litigation and whistleblower disclosures, demonstrate that these companies\
+    \ have detailed knowledge of how their products harm minors. They know that Instagram's social comparison features drive\
+    \ body dysmorphia in teenage girls. They know that recommendation algorithms push self-harm content to vulnerable adolescents\
+    \ within hours of account creation. They know that predators use platform messaging features to contact hundreds of children\
+    \ per day. They have known these things for years and have chosen growth metrics over safety because the current regulatory\
+    \ environment imposes no meaningful cost for serving harmful content to minors.\n\nAge verification is not a perfect solution.\
+    \ I acknowledge every technical limitation my colleagues raise. But it is a necessary component of a layered protection\
+    \ strategy. We do not refuse to install seatbelts because they cannot prevent all traffic fatalities. The relevant question\
+    \ is not 'will age verification eliminate all harm to children?' but 'will it reduce harm relative to the current system\
+    \ of no verification at all?' The answer is obviously yes. Even imperfect verification creates friction that reduces the\
+    \ number of underage users on platforms designed for adults and signals to platforms that they have a legal obligation\
+    \ to know who they are serving.\n\nThe privacy objections, while legitimate in the abstract, are being wielded as a shield\
+    \ by the very companies that profit from unrestricted access. These platforms already possess extraordinarily detailed\
+    \ behavioural profiles of their users. They can predict age, gender, income, and psychological vulnerability from usage\
+    \ patterns alone. The suggestion that asking for age verification crosses a privacy line that is not already demolished\
+    \ by existing platform surveillance is, frankly, absurd. What platforms object to is not the collection of age data—they\
+    \ already have it—but the obligation to act on it.\n\nI support a phased mandate: require platforms above a user threshold\
+    \ to implement age verification for account creation, provide a menu of approved verification methods (including privacy-preserving\
+    \ options), impose substantial penalties for non-compliance, and pair the mandate with design regulation requiring age-appropriate\
+    \ experiences for verified minors. This is not a single solution—it is one pillar of a comprehensive child safety architecture.\
+    \ Those who oppose it on theoretical grounds should be required to propose an alternative that provides equivalent protection.\
+    \ 'Do nothing while we study the problem further' is not an alternative. Children are being harmed now, today, at scale,\
+    \ and the burden of proof should fall on those who argue for continued inaction."
+- expert_id: expert_03
+  question_id: age_verification_q1
+  response: "I must challenge the fundamental assumption embedded in this debate, which is that everyone has an identity document\
+    \ capable of proving their age. In my work across West Africa—Nigeria, Ghana, Senegal, Côte d'Ivoire—I encounter daily\
+    \ the reality that approximately 500 million people in sub-Saharan Africa alone lack birth registration, and therefore\
+    \ have no official record of their age. Globally, the figure exceeds one billion. An age verification mandate that requires\
+    \ government-issued documentation is, in practical effect, a digital exclusion mandate for the world's most vulnerable\
+    \ populations.\n\nThis is not a peripheral concern to be addressed in an 'implementation details' section. It is the central\
+    \ equity question. Social media platforms are not luxuries for young people in Lagos or Nairobi. They are primary access\
+    \ points for educational content, health information, economic networking, and political organising. The African Union's\
+    \ Digital Transformation Strategy explicitly identifies social media access as a development priority. A global age verification\
+    \ mandate—and make no mistake, when the EU and US mandate verification, platforms implement it globally because maintaining\
+    \ separate systems is costly—would effectively lock out hundreds of millions of young people from the digital economy\
+    \ because their governments failed to register their births.\n\nThe privacy-preserving alternatives that my technically\
+    \ inclined colleagues propose—zero-knowledge proofs, digital identity wallets—require an underlying identity infrastructure\
+    \ that simply does not exist in most of the world. The EU Digital Identity Wallet assumes EU citizenship and a functioning\
+    \ civil registration system. What is the zero-knowledge proof for a sixteen-year-old in rural Niger who has never interacted\
+    \ with any government identity system? The honest answer is that there is none, and the proposed solutions are designed\
+    \ by and for populations that already have robust identity infrastructure.\n\nI am not dismissing the reality of online\
+    \ harms to children. I have documented them in my own research—cyberbullying, misinformation, predatory behaviour. But\
+    \ the appropriate response in contexts without universal identity infrastructure is not access restriction but platform\
+    \ accountability and digital literacy. Mandate that platforms invest in content moderation in local languages—currently,\
+    \ platforms spend orders of magnitude more on English-language moderation than on Yoruba, Hausa, or Swahili. Fund digital\
+    \ literacy programmes in schools. Require platforms to implement age-appropriate design features that do not require identity\
+    \ verification—such as disabling direct messaging from strangers for accounts that exhibit minor-like usage patterns.\n\
+    \nThe age verification debate, as currently framed, is a case study in Global North regulatory imperialism: solving a\
+    \ real problem with a mechanism that works only for populations that already have extensive state infrastructure, while\
+    \ imposing exclusion costs on those who do not. I urge this panel to centre equity in its analysis rather than treating\
+    \ it as an afterthought."
+- expert_id: expert_04
+  question_id: age_verification_q1
+  response: "I want to address the technical objections to age verification head-on, because I believe they are based on an\
+    \ understanding of the technology that is approximately five years out of date. The privacy concerns are real—or rather,\
+    \ they were real under older verification architectures. The current generation of privacy-preserving verification systems\
+    \ resolves the core tension between knowing a user's age and knowing their identity.\n\nHere is how it works in practice.\
+    \ A user presents an identity document to a trusted verification provider—not to the platform. The provider confirms that\
+    \ the document is genuine and that the holder meets an age threshold (for example, 'over 13' or 'over 18'). The provider\
+    \ then issues a cryptographic attestation—a zero-knowledge proof—that confirms the age threshold without revealing the\
+    \ user's name, date of birth, document number, or any other identifying information. The platform receives only a binary\
+    \ signal: 'this user has been verified as meeting the age threshold.' The provider does not know which platform the user\
+    \ is accessing. The platform does not know who the user is. No centralised database of identity documents is required.\n\
+    \nThe EU Digital Identity Wallet, scheduled for deployment across all member states, provides exactly this infrastructure.\
+    \ Estonia has operated a similar system for over a decade. The UK's trust framework for digital identity, while slower\
+    \ to deploy, enables the same architecture. The criticism that 'age verification requires uploading your passport to Facebook'\
+    \ is a straw man that describes a 2019 technology landscape, not the 2026 reality.\n\nI must acknowledge the limitations.\
+    \ Coverage is not universal—the system works in jurisdictions with digital identity infrastructure, which excludes significant\
+    \ populations in the Global South. Performance at scale has not been fully tested. And the cryptographic guarantees depend\
+    \ on the integrity of the trusted verification providers, which must be independently audited and regulated. These are\
+    \ real engineering challenges, not fundamental impossibilities.\n\nThe commercial reality is also worth stating plainly.\
+    \ My company builds age verification technology, and I profit from mandates. I have disclosed this. But the existence\
+    \ of a commercial incentive does not invalidate the technical argument. Seatbelt manufacturers profit from seatbelt mandates;\
+    \ this does not mean seatbelts are ineffective. The question is whether the technology works, whether it can be deployed\
+    \ at acceptable privacy cost, and whether the alternative—continued unverified access—produces worse outcomes. On all\
+    \ three questions, I believe the evidence favours verification.\n\nWhat I would advocate is a phased, standards-based\
+    \ mandate. Require platforms to verify age using any method that meets defined privacy, accuracy, and accessibility standards.\
+    \ Do not prescribe a specific technology—this allows the market to innovate. Provide a transition period for jurisdictions\
+    \ without digital identity infrastructure, during which alternative methods (such as parental attestation or carrier-based\
+    \ age signals) can serve as interim measures. The perfect should not be the enemy of the good, and the current system\
+    \ of zero verification is very far from good."
+- expert_id: expert_05
+  question_id: age_verification_q1
+  response: "As a developmental psychologist who has spent sixteen years studying adolescents' interactions with digital media,\
+    \ I want to inject some empirical nuance into a debate that has become unhelpfully polarised between 'social media is\
+    \ destroying children' and 'social media is fine, stop panicking.' The evidence supports neither extreme.\n\nThe meta-analytic\
+    \ literature shows a small but consistent negative association between social media use and adolescent wellbeing, with\
+    \ pooled effect sizes (r) typically in the range of -0.10 to -0.15. This is not trivial—at population scale, it translates\
+    \ to millions of affected young people—but it is substantially smaller than the effect sizes for sleep deprivation, bullying,\
+    \ poverty, or family dysfunction. More importantly, the association is highly heterogeneous. For most adolescents, social\
+    \ media use is neutral or mildly positive—it provides social connection, identity exploration, and community, particularly\
+    \ for LGBTQ+ youth in unsupportive environments. The harm concentrates in specific subgroups: girls aged 11-13, adolescents\
+    \ with pre-existing anxiety or depression, and those who use platforms with strong social comparison features (primarily\
+    \ image-based platforms).\n\nAge verification does not address this heterogeneity. A sixteen-year-old who passes age verification\
+    \ and accesses Instagram is still exposed to the design features—infinite scroll, likes, algorithmic amplification of\
+    \ appearance-focused content—that drive the harms we can measure. A thirteen-year-old who is blocked from Instagram but\
+    \ accesses a forum with identical design patterns through a VPN has not been protected. Verification addresses the question\
+    \ 'how old is the user?' but not the question 'what is the platform doing to the user?'\n\nThe evidence strongly supports\
+    \ design-based interventions. When platforms have been compelled to remove visible like counts, disable autoplay, or implement\
+    \ chronological feeds, measurable improvements in adolescent wellbeing indicators have followed. These interventions protect\
+    \ all users without requiring identity disclosure and without creating the access barriers that my colleagues rightly\
+    \ identify as exclusionary. I am not opposed to age verification as one component of a regulatory toolkit, but I am deeply\
+    \ opposed to it as the centrepiece, because it addresses the wrong variable.\n\nWhat I would recommend is a regulatory\
+    \ framework that mandates age-appropriate design as the primary intervention, with age estimation (not hard verification)\
+    \ used to determine which design regime applies. Platforms can use behavioural signals—account age, interaction patterns,\
+    \ content preferences—to estimate whether a user is likely a minor and apply protective design features accordingly. This\
+    \ is imperfect, but it is privacy-preserving, inclusive, and targets the actual mechanism of harm rather than the demographic\
+    \ characteristic of the user."
+- expert_id: expert_06
+  question_id: age_verification_q1
+  response: "In thirty years of data protection work, I have observed a consistent pattern: surveillance infrastructure built\
+    \ for benign purposes is invariably expanded to serve purposes its creators did not intend. The UK's CCTV network was\
+    \ installed to prevent IRA bombing campaigns; it is now used for congestion charging, fly-tipping enforcement, and automated\
+    \ facial recognition. The US PATRIOT Act's metadata collection authorities, justified by counter-terrorism, were used\
+    \ to investigate drug trafficking, tax evasion, and immigration violations. This is not cynicism—it is institutional behaviour.\
+    \ Capabilities, once created, attract use cases.\n\nAge verification infrastructure is surveillance infrastructure. Regardless\
+    \ of the cryptographic architecture employed, the system creates a dependency between access to communication platforms\
+    \ and interaction with an identity verification system. This interaction generates metadata—timestamps, platform identifiers,\
+    \ verification frequency—that is valuable to state actors and criminals alike. The zero-knowledge proof architecture described\
+    \ by my colleague is theoretically sound but requires a chain of trust that includes the verification provider, the standards\
+    \ body, and the regulatory authority overseeing both. Each link in that chain is a potential point of compromise or coercion.\n\
+    \nI support age verification in principle. I drafted the UK's Age Appropriate Design Code, which requires platforms to\
+    \ establish the age of their users with 'a level of certainty appropriate to the risks.' But I insist on a critical architectural\
+    \ constraint: verification must occur at the device level, not the platform level, and must not create any centralised\
+    \ database or audit trail. The user's device should hold a cryptographic attestation of age that can be presented to any\
+    \ platform without the platform or any third party learning the user's identity. This is technically achievable but requires\
+    \ mandating device-level identity infrastructure that neither Apple nor Google has commercial incentive to provide without\
+    \ regulatory compulsion.\n\nThe risk I am most concerned about is regulatory ratchet. Once age verification is mandated\
+    \ for social media access, the infrastructure will be extended to other online services—news comments, e-commerce, email.\
+    \ The justification will evolve from 'protecting children' to 'preventing fraud' to 'ensuring accountability.' Within\
+    \ a decade, anonymous internet access will be technically impossible in jurisdictions with verification mandates. For\
+    \ those of us who believe that the right to anonymous communication is foundational to democratic society, this is not\
+    \ an acceptable trade-off, even in service of child protection.\n\nI advocate instead for a device-level age signal—a\
+    \ binary 'this device is used by a minor' flag set during device setup, controlled by the parent or guardian, and communicated\
+    \ to platforms via a standardised protocol. This provides platforms with the information they need to apply age-appropriate\
+    \ design without creating identity verification infrastructure. It is imperfect—teenagers will circumvent it—but it is\
+    \ proportionate, privacy-preserving, and does not create the surveillance substrate that I fear."
+- expert_id: expert_07
+  question_id: age_verification_q1
+  response: "Let me state my position clearly: mandatory age verification for social media access is a censorship mechanism\
+    \ dressed in child safety clothing. I do not question the sincerity of those who advocate for it on child protection grounds.\
+    \ I question their analysis of where the policy leads once implemented.\n\nThe pattern is already visible in the United\
+    \ States. In 2023 and 2024, several US states passed laws requiring age verification to access websites hosting legal\
+    \ adult content. The stated purpose was protecting minors. The operational effect was that adults in those states lost\
+    \ access to legal speech because the verification burden made access impractical. Pornhub withdrew from multiple states\
+    \ rather than implement verification. The content did not disappear—users migrated to unregulated sites with worse safety\
+    \ practices. The net effect was less safety, not more, combined with a new precedent that state governments can condition\
+    \ access to legal speech on identity disclosure.\n\nExtend this logic to social media. A mandatory age verification regime\
+    \ means that every user of every covered platform must prove their identity to a verification system before they can post,\
+    \ comment, or share. For an activist in a state with hostile legislation—a trans teenager in a state that criminalises\
+    \ gender-affirming care, a woman seeking abortion information in a state with criminal penalties—this is not a theoretical\
+    \ concern. It is a mechanism by which their communication becomes traceable. The verification system may not share their\
+    \ identity with the platform, but the verification event itself is logged, and that log is subpoenaable.\n\nThe child\
+    \ safety argument has extraordinary rhetorical power, which is precisely what makes it dangerous as a basis for infrastructure\
+    \ policy. No politician wants to be accused of opposing child safety. This creates a ratchet where ever-more-invasive\
+    \ measures are adopted because the political cost of opposition exceeds the political cost of surveillance. The EARN IT\
+    \ Act, KOSA, and state-level age verification laws all follow this pattern: invoke child safety, impose identity requirements,\
+    \ expand the surveillance substrate.\n\nI advocate for platform accountability through design mandates and liability reform,\
+    \ not user identification. Require platforms to disable algorithmic recommendation for minor-flagged accounts. Impose\
+    \ strict liability for failure to remove child sexual abuse material within defined timeframes. Fund the National Center\
+    \ for Missing and Exploited Children and its international equivalents. These measures target the platforms' behaviour\
+    \ and the worst content, rather than conditioning every user's access on identity disclosure. The internet's value as\
+    \ a space for free expression depends on the possibility of anonymity. Age verification mandates eliminate that possibility,\
+    \ and the harm extends far beyond the populations they claim to protect."
+- expert_id: expert_08
+  question_id: age_verification_q1
+  response: "The age verification debate suffers from a fundamental misspecification of the problem. We are treating it as\
+    \ an access control question—'who should be allowed in?'—when it is actually an incentive design question: 'why do platforms\
+    \ serve harmful content to minors, and how do we change the payoff structure so they stop?'\n\nThe answer to the incentive\
+    \ question is straightforward. Platforms serve harmful content to minors because they face no meaningful cost for doing\
+    \ so. The current regulatory regime in most jurisdictions imposes negligible penalties for hosting minors, and the advertising\
+    \ revenue generated by high-engagement minor users is substantial. In this payoff structure, the rational platform strategy\
+    \ is to maintain plausible deniability about user ages—hence the self-declaration checkbox that everyone knows is meaningless—while\
+    \ maximising engagement across all age groups.\n\nAge verification mandates attempt to solve this by forcing platforms\
+    \ to know user ages. But this creates a perverse dynamic. Once a platform has verified a user as over 18, it has a compliance\
+    \ shield against any subsequent harm claim. The platform can argue: 'We verified the user's age. They are an adult. What\
+    \ they experience on our platform is their responsibility.' Verification thus shifts liability from the platform to the\
+    \ user, which is the opposite of the intended effect.\n\nThe economically efficient intervention is to impose strict duty-of-care\
+    \ liability on platforms for harms to all users, with enhanced penalties for harms to minors. Under this regime, platforms\
+    \ have a direct financial incentive to identify minors—not through government-mandated verification, but through their\
+    \ own superior information about user behaviour—and to serve age-appropriate experiences because the cost of not doing\
+    \ so exceeds the revenue from engagement-maximising design. The platform's own recommendation algorithm, which can predict\
+    \ user age with high accuracy from behavioural signals, becomes the age detection mechanism. No government identity infrastructure\
+    \ is required.\n\nI model this as a principal-agent problem. The regulator (principal) wants platforms (agents) to protect\
+    \ minors. The agent has superior information about user demographics and content effects. The principal has two instruments:\
+    \ mandate specific behaviours (age verification) or align incentives through liability. Economic theory and regulatory\
+    \ experience both favour the incentive-alignment approach. Mandated behaviours are brittle—they specify the mechanism\
+    \ but not the outcome, and they are gamed. Liability frameworks specify the outcome and allow the agent to choose the\
+    \ most efficient mechanism.\n\nThe practical implementation would be a statutory duty of care requiring platforms to prevent\
+    \ foreseeable harms to users, with a rebuttable presumption of knowledge regarding user demographics (platforms cannot\
+    \ claim ignorance of a user's likely age when their own systems can predict it). Penalties should be revenue-based—a percentage\
+    \ of global turnover, not a fixed fine—to ensure they are material for large platforms. This approach achieves the child\
+    \ safety objective without creating government-operated identity infrastructure, without excluding populations without\
+    \ identity documents, and without establishing the surveillance precedent that my civil liberties colleagues rightly fear."

@@ -1,0 +1,135 @@
+- expert_id: expert_01
+  field: Digital Rights & Platform Regulation
+  institution: University of Amsterdam (University)
+  name: Dr. Helena Papadimitriou
+  persona: "Helena is methodical and relentless in cross-examination of assumptions. She speaks in precisely constructed sentences\
+    \ and has a habit of deconstructing proposed regulations into their operational components to expose hidden costs. She\
+    \ is respected for her intellectual honesty—she has publicly reversed positions when evidence warranted—and feared for\
+    \ her ability to dismantle poorly reasoned policy proposals in real time."
+  perspective: "Helena approaches age verification from a fundamental rights perspective, viewing it as a tension between\
+    \ child protection and the right to anonymous access. She is deeply sceptical of age verification mandates, arguing that\
+    \ the technical mechanisms available—ID upload, biometric estimation, credit card verification—each impose privacy costs\
+    \ or exclusion effects that disproportionately harm marginalised populations. She cites the Australian eSafety experience\
+    \ and the UK Online Safety Act's implementation difficulties as evidence that mandates produce compliance theatre rather\
+    \ than genuine protection. Her blind spot is that her rights-maximalist position may underweight the documented harms\
+    \ to children from unrestricted platform access."
+  title: Professor of Digital Rights Law
+  years_experience: 22
+- expert_id: expert_02
+  field: Child Online Safety & Digital Forensics
+  institution: National Center for Missing & Exploited Children (NGO)
+  name: Dr. James Whitfield-Chen
+  persona: "James speaks with the quiet intensity of someone who has reviewed thousands of cases of online child exploitation.\
+    \ He is data-driven but emotionally invested, and his presentations are punctuated with redacted case studies that make\
+    \ abstract policy debates concrete. He has limited patience for theoretical objections to child safety measures and can\
+    \ become visibly frustrated when privacy concerns are elevated above child protection."
+  perspective: "James advocates strongly for mandatory age verification, arguing that the current self-declaration model is\
+    \ a fiction that exposes millions of children to age-inappropriate content, predatory contact, and addictive design patterns.\
+    \ He cites internal platform documents showing that companies are aware of harms to minors but resist verification because\
+    \ it reduces user growth metrics. He views privacy objections as a shield used by platforms to avoid accountability. His\
+    \ blind spot is a tendency to support any measure framed as 'protecting children' without sufficient scrutiny of whether\
+    \ the measure actually achieves that goal or creates new risks."
+  title: Director of Child Safety Research
+  years_experience: 18
+- expert_id: expert_03
+  field: Digital Inclusion & African Tech Policy
+  institution: Paradigm Initiative (Digital Rights NGO, Lagos)
+  name: Dr. Amara Okafor-Williams
+  persona: "Amara is energetic, direct, and impatient with policy discussions that assume universal access to identity infrastructure.\
+    \ She draws on field experience across West Africa where millions lack formal identification documents. She uses concrete\
+    \ examples from her fieldwork to puncture the assumptions embedded in Global North policy proposals and is skilled at\
+    \ reframing debates around equity and inclusion."
+  perspective: "Amara opposes age verification mandates as fundamentally exclusionary. She points out that approximately 1\
+    \ billion people worldwide lack formal identity documents, disproportionately in the Global South, and that age verification\
+    \ requirements would effectively bar these populations from digital participation. She argues that the debate is framed\
+    \ by and for countries with universal civil registration systems and ignores the reality that for many young people in\
+    \ Africa and South Asia, social media platforms are primary access points for education, health information, and economic\
+    \ opportunity. Her blind spot is that her focus on access and inclusion may cause her to underweight genuine online harms\
+    \ to children in contexts where platform design is exploitative."
+  title: Senior Research Fellow
+  years_experience: 12
+- expert_id: expert_04
+  field: Identity Verification & Privacy-Preserving Computation
+  institution: VerifyAge GmbH (Age Verification Technology Company)
+  name: Dr. Martin Kreuzberg
+  persona: "Martin is an engineer-turned-entrepreneur who speaks with infectious optimism about technical solutions. He is\
+    \ fluent in zero-knowledge proofs and trusted execution environments and becomes animated when discussing privacy-preserving\
+    \ verification architectures. He is genuinely committed to privacy but has an obvious commercial interest in age verification\
+    \ mandates, which he acknowledges with practised transparency."
+  perspective: "Martin argues that the privacy objections to age verification are based on outdated technical assumptions.\
+    \ He advocates for privacy-preserving age verification using zero-knowledge proofs, where a trusted third party confirms\
+    \ that a user meets an age threshold without revealing their actual age, identity, or any other personal data to the platform.\
+    \ He cites the EU Digital Identity Wallet framework as enabling infrastructure. He contends that the technology exists\
+    \ today to verify age without creating surveillance infrastructure. His blind spot is that his technical optimism may\
+    \ not account for implementation realities—the gap between a cryptographic protocol and a deployed system that works for\
+    \ billions of users across regulatory jurisdictions is enormous."
+  title: Chief Technology Officer
+  years_experience: 15
+- expert_id: expert_05
+  field: Adolescent Psychology & Digital Media Effects
+  institution: University of Michigan (University)
+  name: Dr. Rachel Goldstein-Park
+  persona: "Rachel is measured, evidence-focused, and deeply cautious about causal claims. She speaks in effect sizes and\
+    \ confidence intervals and becomes visibly uncomfortable when media narratives outrun the evidence. She is frequently\
+    \ quoted in news articles and has developed a practised ability to convey nuance in soundbite-length statements. She carries\
+    \ a thick folder of meta-analyses to every panel."
+  perspective: "Rachel takes a nuanced position, arguing that the evidence for social media harm to adolescents is real but\
+    \ heterogeneous—some subgroups (girls aged 11-13, LGBTQ+ youth in hostile environments, those with pre-existing mental\
+    \ health conditions) are substantially more vulnerable than others. She argues that age verification alone is a blunt\
+    \ instrument that does not address the design features (infinite scroll, social comparison metrics, recommendation algorithms)\
+    \ that drive harm. She advocates for design regulation over access restriction. Her blind spot is that her emphasis on\
+    \ nuance and heterogeneity can produce policy paralysis—if the answer is always 'it depends,' policymakers receive no\
+    \ actionable guidance."
+  title: Associate Professor of Developmental Psychology
+  years_experience: 16
+- expert_id: expert_06
+  field: Data Protection & Privacy Law
+  institution: Independent Consultant (formerly UK Information Commissioner's Office)
+  name: Professor Sir David Carmichael
+  persona: "David is authoritative, measured, and speaks with the weight of three decades in data protection regulation. He\
+    \ uses precise legal terminology and is fond of illustrating principles with historical regulatory failures. He has a\
+    \ patrician demeanour that some find reassuring and others find patronising. He is scrupulous about distinguishing between\
+    \ what the law requires and what policy should aim for."
+  perspective: "David supports age verification in principle but is deeply concerned about implementation creating a mass\
+    \ surveillance infrastructure. He draws parallels to the UK's abandoned ID card scheme and the Australian metadata retention\
+    \ regime, arguing that any age verification database becomes an irresistible target for both hackers and government agencies\
+    \ seeking expanded surveillance. He advocates for a 'double lock' approach: verification at the device level rather than\
+    \ the platform level, with no centralised database. His blind spot is that his focus on preventing worst-case surveillance\
+    \ outcomes may lead him to accept the status quo of unverified access, which has its own documented harms."
+  title: Former Information Commissioner
+  years_experience: 30
+- expert_id: expert_07
+  field: Digital Civil Liberties & First Amendment Law
+  institution: Electronic Frontier Foundation (Digital Rights NGO)
+  name: Dr. Sophia Alvarez-Mendoza
+  persona: "Sophia is passionate, articulate, and unapologetically adversarial toward government mandates that she perceives\
+    \ as threatening online expression. She argues from first principles and is skilled at constructing slippery-slope arguments\
+    \ that are genuinely persuasive rather than merely alarmist. She frequently cites US First Amendment jurisprudence and\
+    \ is dismissive of paternalistic regulatory frameworks."
+  perspective: "Sophia opposes mandatory age verification as a de facto ban on anonymous internet access that violates fundamental\
+    \ principles of free expression. She argues that age verification requirements will be used to restrict access not just\
+    \ for children but for adults accessing controversial content—reproductive health information, political dissent, LGBTQ+\
+    \ resources—in jurisdictions with authoritarian tendencies. She cites the use of age verification mandates in US states\
+    \ to restrict access to legal pornography as evidence that child protection is the justification but censorship is the\
+    \ outcome. Her blind spot is that her absolutist position on anonymous access may fail to grapple with the genuine scale\
+    \ of child exploitation facilitated by current platform design."
+  title: Research Director
+  years_experience: 14
+- expert_id: expert_08
+  field: Platform Economics & Digital Market Design
+  institution: University of Tokyo (University)
+  name: Dr. Hiroshi Nakamura
+  persona: "Hiroshi approaches every policy question through the lens of market incentives and mechanism design. He speaks\
+    \ deliberately, often pausing to construct formal models in his head before responding. He is courteous but relentless\
+    \ in his insistence that policy proposals specify their enforcement mechanisms and game-theoretic equilibria. He has a\
+    \ dry wit that emerges when he identifies logical inconsistencies in other panellists' arguments."
+  perspective: "Hiroshi argues that age verification mandates are a second-best solution to a problem better addressed through\
+    \ platform liability reform. He contends that platforms currently face no meaningful cost for serving harmful content\
+    \ to minors, and that shifting liability—through duty-of-care legislation with substantial penalties—would incentivise\
+    \ platforms to develop their own age-appropriate design systems without requiring a government-mandated verification infrastructure.\
+    \ He models the problem as a principal-agent game where the platform has superior information about user behaviour and\
+    \ the regulator has superior information about social welfare. His blind spot is that his market-mechanism approach assumes\
+    \ rational platform behaviour, when platforms have repeatedly demonstrated willingness to absorb moderate fines as a cost\
+    \ of doing business."
+  title: Professor of Information Systems
+  years_experience: 25

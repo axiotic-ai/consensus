@@ -1,0 +1,406 @@
+- areas_of_agreement:
+  - CBDCs represent a fundamental modernization of the current payment infrastructure which is often seen as slow and expensive.
+  - Wholesale CBDCs for interbank settlement carry lower systemic risk than retail CBDCs available to the general public.
+  - Cybersecurity is a paramount concern; a breach of a CBDC ledger would be a catastrophic event for national security and
+    trust.
+  areas_of_disagreement:
+  - Whether CBDCs should bear interest, which impacts their competition with commercial bank deposits.
+  - The degree of anonymity that should be afforded to users, balancing privacy rights against anti-money laundering requirements.
+  - The necessity of CBDCs in jurisdictions that already possess highly efficient, private-sector instant payment systems.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Technological barriers, such as lack of smartphone access or internet connectivity, may exclude the very populations
+      CBDCs aim to help.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs can bridge the gap for the 1.7 billion unbanked adults globally by lowering entry barriers to digital payments.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Direct access to a digital version of the sovereign currency reduces reliance on traditional banking infrastructure
+        for basic transactions.
+      source_id: expert_04
+      verification_status: unverified
+    text: CBDCs have the potential to significantly increase financial inclusion by providing unbanked populations with direct
+      access to digital central bank money.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Central banks can mitigate this through holding limits and non-interest-bearing designs that keep commercial deposits
+      attractive.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A shift of deposits from commercial banks to CBDC accounts could deplete the primary source of funding for private
+        lending.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The risk of 'digital runs' is heightened as consumers can move funds to the safety of the central bank instantaneously
+        during a crisis.
+      source_id: expert_06
+      verification_status: unverified
+    text: The implementation of a retail CBDC poses a substantial risk of bank disintermediation, potentially destabilizing
+      the traditional commercial banking model.
+  - agreement_level: consensus
+    claim_id: C3
+    counterarguments:
+    - Geopolitical friction and lack of common regulatory standards may prevent the necessary interoperability between different
+      national CBDCs.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Wholesale CBDCs can settle international transactions in seconds rather than days, eliminating layers of correspondent
+        banking fees.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Interoperable CBDC frameworks offer a path toward a more integrated and cost-effective global payment architecture.
+      source_id: expert_08
+      verification_status: unverified
+    text: CBDCs can dramatically improve the efficiency and speed of cross-border payments by reducing the number of intermediaries
+      in the correspondent banking network.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Programmability could be viewed as a tool for state control, limiting individual economic freedom by restricting how
+      money is spent.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Smart contracts integrated into CBDCs could automate tax collection and ensure that government subsidies are
+        spent on intended purposes.
+      source_id: expert_05
+      verification_status: unverified
+    text: Programmable money features within CBDCs allow for automated policy implementation and targeted social transfers.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Tiered privacy models could allow for anonymity in small transactions while maintaining AML/KYC compliance for larger
+      transfers.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The centralized nature of CBDC ledgers creates a 'panopticon' risk where the state has a complete record of citizen
+        spending habits.
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Without robust cryptographic privacy protections, CBDCs could become tools for surveillance and social engineering.
+      source_id: expert_02
+      verification_status: unverified
+    text: The adoption of CBDCs presents a significant risk to individual privacy due to the central bank's potential visibility
+      into every transaction.
+  code_version: test_script
+  generated_at: '2026-02-22T21:04:56.192827+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a complex landscape where the potential for enhanced financial inclusion and
+    payment system efficiency is weighed against significant risks to banking sector stability and individual privacy. While
+    there is a consensus that CBDCs could modernize the financial architecture, experts are deeply divided on the specific
+    design choices—such as interest-bearing accounts and tiered access—that would determine the ultimate impact on commercial
+    bank disintermediation. A primary tension exists between the opportunity to reduce transaction costs and the risk of facilitating
+    rapid digital bank runs during periods of systemic stress. Furthermore, while some experts emphasize the geopolitical
+    benefits of improved cross-border settlements, others caution that these same mechanisms could be weaponized or lead to
+    unprecedented levels of state surveillance, depending on the underlying technological governance.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact on the global status of the US dollar if other major economies adopt interoperable CBDCs first.
+  - How CBDCs will interact with decentralized finance (DeFi) protocols and whether they will coexist or compete for liquidity.
+- areas_of_agreement:
+  - Wholesale CBDCs for cross-border settlement represent a lower-risk, higher-efficiency use case than retail CBDCs.
+  - The technical architecture of a CBDC must prioritize cybersecurity to prevent systemic failures from hacking or outages.
+  - CBDCs would require a fundamental update to existing legal and regulatory frameworks at both national and international
+    levels.
+  areas_of_disagreement:
+  - Whether the benefits of a retail CBDC outweigh the risks to the existing commercial banking model.
+  - The necessity of a CBDC in jurisdictions that already possess highly efficient, 24/7 private digital payment systems.
+  - The appropriate level of anonymity for users, balancing AML/CFT requirements against the right to financial privacy.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Technological barriers, such as lack of smartphone access or internet connectivity, may persist despite the introduction
+      of a CBDC.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs can lower the barriers to entry for the unbanked by providing a low-cost, government-backed digital payment
+        instrument.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The primary opportunity lies in reaching marginalized communities currently excluded from the formal banking
+        sector.
+      source_id: expert_04
+      verification_status: unverified
+    text: CBDCs have the potential to significantly increase financial inclusion by providing unbanked populations with direct
+      access to digital central bank money.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Tiered remuneration or holding limits could effectively mitigate the risk of mass disintermediation.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Mass migration of deposits from commercial banks to CBDC accounts could impair the ability of banks to provide
+        credit to the economy.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The risk of 'digital bank runs' is heightened, as consumers can move funds to a central bank account instantaneously
+        during a crisis.
+      source_id: expert_05
+      verification_status: unverified
+    text: The introduction of a retail CBDC poses a significant risk of financial disintermediation, potentially destabilizing
+      the commercial banking sector.
+  - agreement_level: consensus
+    claim_id: C3
+    counterarguments:
+    - Geopolitical friction and lack of common legal frameworks may prevent the realization of these efficiencies.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Interoperable wholesale CBDCs could eliminate intermediate correspondent banking layers, reducing settlement
+        times from days to seconds.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The most immediate and less risky benefit is found in the wholesale sector for clearing and settlement of high-value
+        transactions.
+      source_id: expert_08
+      verification_status: unverified
+    text: Wholesale CBDCs offer a transformative opportunity to improve the speed and reduce the cost of cross-border payments
+      and settlements.
+  - agreement_level: majority
+    claim_id: C4
+    counterarguments:
+    - Privacy can be engineered into the system design through zero-knowledge proofs and tiered anonymity levels.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The traceability of CBDC transactions grants the state a granular view of private spending habits, raising profound
+        civil liberty concerns.
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Without robust cryptographic privacy protections, a CBDC could become a tool for social control and financial
+        censorship.
+      source_id: expert_07
+      verification_status: unverified
+    text: CBDCs present inherent risks to individual privacy and could lead to unprecedented levels of state surveillance
+      of financial transactions.
+  - agreement_level: minority
+    claim_id: C5
+    counterarguments:
+    - Programmability risks politicizing the central bank and undermining the fungibility of money.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Programmability allows for automated fiscal stimulus and the implementation of negative interest rates directly
+        on household balances.
+      source_id: expert_01
+      verification_status: unverified
+    text: Programmable money features in CBDCs could enhance the effectiveness of monetary policy and targeted fiscal transfers.
+  code_version: test_script
+  generated_at: '2026-02-22T21:04:55.704686+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The expert consultation reveals a complex landscape where the potential for enhanced financial inclusion and
+    payment efficiency is weighed against significant systemic risks. While there is a broad consensus that CBDCs could modernize
+    the financial plumbing of the global economy, experts are deeply divided on the implications for commercial bank stability
+    and individual privacy. Majority opinion suggests that CBDCs could streamline cross-border settlements, yet this is tempered
+    by concerns regarding "bank runs at the speed of light" during periods of financial stress. Disagreement is most pronounced
+    regarding the necessity of a retail CBDC versus improving existing private-sector rails, and the extent to which programmable
+    money might infringe upon civil liberties or central bank neutrality.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of CBDCs on the international role of the US dollar and the potential for a fragmented global payment
+    landscape.
+  - The degree to which the public will actually adopt a CBDC if private-sector alternatives remain more user-friendly or
+    offer better incentives.
+- areas_of_agreement:
+  - The technical feasibility of high-throughput CBDC systems has been proven in pilot programs.
+  - Cybersecurity is a paramount concern, as a CBDC system would be a high-value target for state and non-state actors.
+  - CBDCs would require a fundamental update to existing legal and regulatory frameworks at both national and international
+    levels.
+  areas_of_disagreement:
+  - Whether CBDCs should be interest-bearing or non-interest-bearing to balance utility against banking stability.
+  - The degree of anonymity that should be afforded to users, ranging from cash-like privacy to full traceability.
+  - The impact of CBDCs on the global status of the US dollar and other reserve currencies.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Existing private-sector instant payment systems may already provide these benefits without the need for a central bank
+      alternative.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs can streamline retail payments by providing a direct, low-cost digital alternative to physical cash
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Real-time settlement capabilities of a CBDC would eliminate many of the frictions in current clearing houses
+      source_id: expert_04
+      verification_status: unverified
+    text: CBDCs have the potential to significantly increase the efficiency of domestic payment systems by reducing transaction
+      costs and settlement times.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Tiered interest rates or holding limits could effectively mitigate the risk of deposit flight.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A shift of deposits from commercial banks to CBDC accounts could erode the traditional lending base
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: disintermediation remains the primary systemic risk to financial stability in a CBDC framework
+      source_id: expert_06
+      verification_status: unverified
+    text: The introduction of a retail CBDC poses a significant risk of disintermediating commercial banks, potentially leading
+      to higher lending costs.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Digital illiteracy and lack of smartphone penetration remain barriers that technology alone cannot solve.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs offer a public-interest pathway to include the 1.4 billion unbanked individuals globally
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The programmability of CBDCs allows for targeted social transfers to marginalized groups
+      source_id: expert_07
+      verification_status: unverified
+    text: CBDCs can improve financial inclusion by providing unbanked populations with access to digital financial services
+      via mobile technology.
+  - agreement_level: consensus
+    claim_id: C4
+    counterarguments:
+    - Privacy-enhancing technologies (PETs) could allow for anonymity in small-value transactions while maintaining oversight
+      for large ones.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The centralized nature of a CBDC ledger creates a honeypot for surveillance and data breaches
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Balancing AML/CFT requirements with user anonymity is the most difficult design challenge
+      source_id: expert_08
+      verification_status: unverified
+    text: Privacy and data protection are critical risks, as CBDCs could enable unprecedented levels of state surveillance
+      of individual transactions.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Geopolitical tensions and lack of common legal frameworks may prevent the necessary international cooperation.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Multi-CBDC platforms could bypass the inefficient correspondent banking network
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Global remittance costs could fall by over 50% through direct central bank digital linkages
+      source_id: expert_01
+      verification_status: unverified
+    text: Cross-border CBDC interoperability could drastically reduce the cost and time associated with international remittances.
+  - agreement_level: divided
+    claim_id: C6
+    counterarguments:
+    - Robust regulation of stablecoins may be a more efficient solution than creating a competing public product.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Central banks risk losing control over monetary policy if private digital assets become the dominant unit of
+        account
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs are a defensive necessity against the 'dollarization' of the digital economy by private actors
+      source_id: expert_08
+      verification_status: unverified
+    text: CBDCs are necessary for central banks to maintain monetary sovereignty in the face of rising competition from private
+      stablecoins and cryptocurrencies.
+  code_version: test_script
+  generated_at: '2026-02-22T21:04:57.200044+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The consultation reveals a complex landscape where the potential for enhanced domestic payment efficiency and
+    financial inclusion is weighed against significant systemic risks. Experts broadly agree that CBDCs could modernize financial
+    infrastructure, yet they remain deeply divided on the implications for banking sector stability and individual privacy.
+    While some see CBDCs as a necessary evolution to maintain monetary sovereignty against private stablecoins, others caution
+    that the risk of "digital bank runs" could destabilize the traditional two-tier banking system. The cross-border utility
+    of CBDCs is highlighted as a major opportunity for reducing remittance costs, though this is tempered by uncertainties
+    regarding international regulatory alignment and the potential for currency substitution in weaker economies.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of CBDCs on the velocity of money and overall inflation dynamics remains unknown.
+  - The extent to which the public will actually adopt CBDCs over existing, convenient private digital payment methods.

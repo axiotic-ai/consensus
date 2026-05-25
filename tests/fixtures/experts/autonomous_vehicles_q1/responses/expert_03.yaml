@@ -1,0 +1,39 @@
+expert_id: expert_03
+question_id: autonomous_vehicles_q1
+response: "Safety standards for autonomous vehicle deployment must be outcome-based, measurable, and technology-agnostic,\
+  \ establishing clear performance benchmarks while avoiding prescriptive technical mandates that could ossify innovation.\
+  \ After fifteen years developing safety systems for autonomous vehicles, I've seen how prescriptive regulations—mandating\
+  \ specific sensor configurations, redundancy architectures, or testing protocols—quickly become outdated and can actually\
+  \ undermine safety by preventing adoption of superior approaches. The standard I advocate is straightforward: autonomous\
+  \ vehicles must demonstrate, through extensive real-world testing and ongoing operational monitoring, a safety performance\
+  \ significantly better than human drivers across diverse conditions, measured in both crash frequency and severity. Specifically,\
+  \ I propose a threshold of 50% fewer crashes per million miles than human drivers in comparable operating environments,\
+  \ with separate performance requirements for different operational design domains.\n\nThis outcome-based approach requires\
+  \ several specific components. First, mandatory disclosure of disaggregated safety data with standardized metrics: crashes\
+  \ per million miles, crashes by severity (property damage, injury, fatality), disaggregated by road type (highway, urban,\
+  \ rural), weather conditions (clear, rain, snow, fog), and time of day. At Horizon, we've accumulated 47 million miles of\
+  \ testing data, and our analysis shows that aggregate safety statistics mask enormous variation—our system performs 80%\
+  \ better than human drivers on highways in clear conditions but only 15% better in urban environments during rain. Honest\
+  \ safety standards must capture this granularity. Second, required pre-deployment testing thresholds—I suggest at least\
+  \ 10 million miles of testing per operational design domain before commercial deployment, with defined minimum exposure\
+  \ to challenging conditions (at least 500,000 miles in rain, 100,000 miles in complex urban intersections, etc.). Third,\
+  \ ongoing safety monitoring with automatic triggers for deployment restrictions if operational safety falls below thresholds.\n\
+  \nI want to address the liability and accountability framework that must accompany these performance standards. When autonomous\
+  \ vehicles do fail—and they will, no system is perfect—there must be clear legal responsibility and financial accountability.\
+  \ I propose mandatory liability insurance at substantially higher levels than current requirements for human drivers, perhaps\
+  \ $10 million minimum coverage per vehicle, with rates tied to demonstrated safety performance. This creates market incentives\
+  \ for superior safety—manufacturers with better safety records pay lower insurance costs—while ensuring resources for compensating\
+  \ victims. Additionally, black box data recording requirements must be standardized and legally protected, similar to aircraft\
+  \ flight recorders, allowing thorough post-incident investigation while protecting sensitive IP. The current patchwork where\
+  \ some manufacturers record comprehensive data and others don't, where retention periods vary from 30 days to indefinitely,\
+  \ and where access for crash investigators is inconsistent, is completely inadequate.\n\nLet me be direct about the alternative.\
+  \ If we impose overly restrictive, prescriptive standards that exceed what's necessary for safety—mandating specific technologies,\
+  \ requiring impossibly perfect performance, or setting timelines that don't reflect development realities—we delay deployment\
+  \ of systems that are already safer than human drivers in many contexts. Human drivers kill approximately 1.3 million people\
+  \ globally each year. If autonomous vehicles could achieve even 40% better safety performance, deployment delays measured\
+  \ in years translate directly to hundreds of thousands of preventable deaths. I've modeled this extensively: assuming a\
+  \ conservative 30% safety improvement and 20% autonomous vehicle fleet penetration by 2030, a two-year regulatory delay\
+  \ would result in approximately 78,000 additional preventable deaths globally. That's not a theoretical abstraction—those\
+  \ are real people who would die because we prioritized perfect safety over vastly better safety. The appropriate standard\
+  \ balances precaution with the moral urgency of reducing the carnage from human-driven vehicles. We need high standards\
+  \ and rigorous accountability, but we also need regulatory humility about the costs of excessive caution.\n"

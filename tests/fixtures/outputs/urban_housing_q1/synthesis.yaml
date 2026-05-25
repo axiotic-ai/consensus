@@ -1,0 +1,1437 @@
+schema_version: '1.0'
+study_id: test
+round_id: '1'
+question_id: urban_housing_q1
+generated_at: '2026-02-22T21:23:24.203680+00:00'
+model: google/gemini-3-flash-preview
+prompt_version: v1
+code_version: test_script
+claims:
+- claim_id: T0_C1
+  text: Some experts propose that centralized administrative reform and the removal of local vetoes are
+    methods to address fractured sprawl caused by restrictive land-use regulations.
+  sources:
+  - source_id: expert_01
+    quote: We need a "Great Benefactor" approach—whether that benefactor is a well-funded state or a massive,
+      regulated land trust—to provide immediate relief.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: NO_EXACT_QUOTE
+    confidence: null
+    verification_status: absent
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_06
+    quote: I advocate for the creation of Centralized Development Authorities with the power to override
+      localized stagnation in favor of the regional Grand Design.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: We require a centralized, streamlined permitting system that bypasses municipal bottlenecks.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Horizontal models are preferred by some to avoid sclerotic bureaucratic pipelines (expert_07).
+- claim_id: T0_C2
+  text: '(divided): The "financialization" of housing, where homes are utilized as investment assets,
+    is cited by some as a factor that increases price volatility and influences local rent levels.'
+  sources:
+  - source_id: expert_01_e001
+    quote: the fundamental transformation of housing into an asset class.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We have allowed speculative capital to dictate the tempo of our cities, creating a volatile
+      velocity that outpaces the very people the city is meant to house.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: NO_EXACT_QUOTE
+    confidence: null
+    verification_status: absent
+    match_score: -1.0
+    matched_text: null
+  - source_id: new_expert_04_dwelling_vs_occupancy
+    quote: We have replaced the concept of 'dwelling' with 'occupancy.'
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: new_07_c002
+    quote: international capital seeks "safe harbors," it settles in the bricks and mortar of our neighborhoods,
+      effectively decoupling local wages from local property values.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_C3
+  text: '(majority): Direct public investment is advocated for by certain experts, though Public-Private
+    Partnerships (PPPs) are characterized by some as having misaligned incentives or transparency challenges.'
+  sources:
+  - source_id: expert_01_c005_a
+    quote: The state must stop being a "facilitator" and return to being a "provider."
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_02_c003
+    quote: Public-Private Partnerships (PPPs) are essentially dysfunctional marriages of convenience where
+      the public sector brings the dowry and the private sector keeps the keys.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_06
+    quote: True affordability is achieved when private interests are harmonized with public imperatives
+      through sophisticated, legally binding partnerships.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Expert 01 views collaborative models as professional malpractice when incentives are diametrically
+    opposed (expert_01).
+  - Expert 08 argues that state-led mandates must prioritize logic and hierarchy over elective participation
+    to bypass local obstructionism.
+- claim_id: T0_C5
+  text: '(minority): Proponents of logistical optimization argue for high-density satellite hubs and streamlined
+    permitting to increase supply, suggesting that structural outcomes and national security considerations
+    should take precedence over local feedback.'
+  sources:
+  - source_id: expert_08
+    quote: Instead, we must look toward the development of high-density satellite hubs—rationally planned,
+      modular urban centers connected to the core by high-speed transit.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: gap_override_mechanisms
+    quote: NO_EXACT_QUOTE
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: new_08_c010
+    quote: The ‘psychological nuance’ of a neighborhood is a secondary concern when the primary concern
+      is the physical shelter of the population.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments:
+  - Supply generation without social guardrails is viewed as futile or predatory extraction (expert_02).
+  - High-volume modular units are criticized as lacking human-centric durability (expert_04).
+- claim_id: T0_new_C6
+  text: The de-commodification of land through Community Land Trusts (CLTs) and "Adaptive Social Housing"
+    is suggested by some as a way to stabilize costs and foster relational density.
+  sources:
+  - source_id: expert_03_c010_split_b
+    quote: I am a fierce advocate for Community Land Trusts (CLTs) and permanent co-housing models.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_04
+    quote: 'stability is not born from market fluidity, but from its opposite: the deliberate slowing
+      of capital. The neighborhoods that survived gentrification did so because they removed their soil
+      from the speculative casino through collective land ownership.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Transition to "Adaptive Social Housing" funded by wealth taxes on speculative transactions.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: land_trust_decommodification
+    quote: By placing urban land into perpetual community trusts, we remove the "unearned increment"—the
+      rising value of land created by society but captured by private owners.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C7
+  text: '(divided): Some experts recommend that urban planning be professionalized through centralized
+    state authorities to override delays in local planning processes.'
+  sources:
+  - source_id: expert_06
+    quote: I advocate for the creation of Centralized Development Authorities with the power to override
+      localized stagnation in favor of the regional Grand Design.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: new_expert_06_professionalization
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes which lack professionalized oversight.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_08_c007_split_b
+    quote: we must move toward a model of State-led architectural mandates. The interventions most likely
+      to succeed are those that prioritize logic and hierarchy over elective participation.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_08_c007_split_b
+    quote: we must move toward a model of State-led architectural mandates. The interventions most likely
+      to succeed are those that prioritize logic and hierarchy over elective participation.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Expert 07 views social housing not as a static government project but as a fluid, self-managed ecosystem
+    (expert_07_c009).
+- claim_id: T0_new_C8
+  text: A "Great Pause" or development freeze is proposed by some to implement technical mechanisms like
+    land value capture and vacancy penalties.
+  sources:
+  - source_id: expert_05
+    quote: I advocate for a radical, five-year freeze on luxury residential development and a parallel
+      suspension of property tax hikes for low-to-middle income households.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: new_split_pause_2
+    quote: The intervention I propose is one of deliberate, state-mandated stasis. I call it "The Great
+      Pause."
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_02_c007
+    quote: Implementing "vacancy penalties" so punitive that the cost of holding an empty unit exceeds
+      the projected capital gains.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments:
+  - This approach is acknowledged by its proponent as detached from the immediate humanitarian emergency
+    of homelessness (expert_05).
+- claim_id: T0_new_C9
+  text: '(minority): Some perspectives suggest that traditional supply-side reforms are largely futile
+    due to the ease of subverting affordable allocations, advocating instead for ''defensive fortification''
+    through the maintenance of existing stock and punitive vacancy penalties.'
+  sources:
+  - source_id: expert_02
+    quote: We should stop trying to build our way out and start digging in.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02_c007
+    quote: The only interventions with any staying power are those focused on *defensive fortification*.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_02
+    quote: We should stop trying to build our way out and start digging in.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02_c008
+    quote: Implementing "vacancy penalties" so punitive that the cost of holding an empty unit exceeds
+      the projected capital gains.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C10
+  text: '(divided): There is a fundamental disagreement over whether housing success is defined by professionalized
+    aesthetic standards and integrated amenities to eliminate social stigma, or by ''relational density''
+    and the preservation of communal mutual aid networks.'
+  sources:
+  - source_id: expert_06_c005_aesthetics
+    quote: housing fulfillment is only successful when it achieves a state of "Social Satiety"—the Nine
+      of Cups of urban planning. It is not enough to provide "units"; we must provide dignity. High-quality
+      aesthetic standards and integrated amenities must be mandated
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_04
+    quote: We must prioritize 'relational density.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: new_03_c010
+    quote: financial security is a byproduct of social cohesion, not just a line item in a bank ledger.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_06_c005_split_b
+    quote: By mandating high-tier architectural standards for all subsidized projects, we eliminate the
+      stigma of the "project" and ensure long-term asset value.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: new_03_c010
+    quote: financial security is a byproduct of social cohesion, not just a line item in a bank ledger.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Professionalized 'Master Plans' may prioritize 3D-rendered elegance over the logistical and social
+    requirements of the actual inhabitants (expert_08_c008).
+- claim_id: T1_C1
+  text: Restrictive zoning and fragmented regulatory frameworks are identified by some experts as contributing
+    factors to development costs and sprawl, while others view them as a failure of institutional architecture.
+  sources:
+  - source_id: expert_01
+    quote: NO_EXACT_QUOTE
+    confidence: null
+    verification_status: absent
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_03
+    quote: The crisis is also fueled by what I call "the friction of the silo." On one side, we have tech-driven
+      municipal planners who see the city through a GIS lens of density and zoning; on the other, we have
+      the community councils who feel the visceral grief of displacement.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We are witnessing the fallout of what I term "Administrative Atrophy." The root cause is not
+      a lack of capital, nor even a lack of land, but rather the disintegration of the structural hierarchy
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Western urbanism has allowed land use to become a battleground for what I call ‘bottom-up incrementalism.’
+      We have ceded the power of the State to the whims of local vetoes and the stagnation of heritage
+      preservation, resulting in a fractured, low-density sprawl
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments: []
+- claim_id: T1_C2
+  text: 'The impact of upzoning is contested: some argue it increases supply, while others contend that
+    market-rate supply without social guardrails serves as a surface for predatory extraction and land-speculation.'
+  sources:
+  - source_id: expert_02
+    quote: Supply without social guardrails merely provides more surface area for predatory extraction.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: 'stability is not born from market fluidity, but from its opposite: the deliberate slowing
+      of capital.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Instead of broad upzoning—which often just triggers a land-speculation frenzy—we should implement
+      hyper-local, block-by-block adjustments
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_C3
+  text: The transformation of housing into a high-yield speculative asset class and a vehicle for global
+    capital is a primary driver of rising costs and resident displacement.
+  sources:
+  - source_id: expert_01
+    quote: We are currently living through the structural sorrow of a system that treats a human necessity
+      as a high-yield financial instrument.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: Housing has been stripped of its role as a site of social and ecological nurturing—what we
+      might once have called a "hearth"—and repurposed as a primary site of extraction.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: When a building is designed primarily to be sold as a bundle of debt or a high-yield instrument,
+      its function as a vessel for human life becomes secondary
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: We have allowed speculative capital to dictate the tempo of our cities, creating a volatile
+      velocity that outpaces the very people the city is meant to house.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: Capital becomes predatory because it lacks the guardrails of a strong regulatory framework
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: When international capital seeks "safe harbors," it settles in the bricks and mortar of our
+      neighborhoods, effectively decoupling local wages from local property values.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments: []
+- claim_id: T1_C4
+  text: Rent control measures are proposed to protect existing tenants (expert_07), but some argue they
+    may discourage new construction and maintenance (expert_02).
+  sources:
+  - source_id: expert_07
+    quote: Rent control, while a necessary palliative for immediate suffering, is akin to applying a bandage
+      to a compound fracture.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: I have stood on the front lines of rent control referendums and watched them be dismantled
+      by a three-week blitz of private-sector lobbying
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_C5
+  text: '(majority): Direct provision of social housing is proposed by several experts (01, 03, 05) as
+    an intervention to serve populations ignored by the private market, though the model varies between
+    state-led and community-managed approaches.'
+  sources:
+  - source_id: expert_05
+    quote: the slow, methodical acquisition of "stale" assets by the state or non-profit cooperatives.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: I am a fierce advocate for Community Land Trusts (CLTs) and permanent co-housing models.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This means using wealth taxes and large-scale philanthropic capital to buy land out of the
+      market permanently.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This means using wealth taxes and large-scale philanthropic capital to buy land out of the
+      market permanently.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments: []
+- claim_id: T1_C6
+  text: Streamlining approval processes is proposed to reduce costs (expert_08), though critics argue
+    that high-volume, industrial 'unit' models lack human-centric durability (expert_04).
+  sources:
+  - source_id: expert_08
+    quote: We require a centralized, streamlined permitting system that bypasses municipal bottlenecks.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: I am profoundly skeptical of the 'quick-fix' industrial models—the high-volume, modular 'units'
+      that look more like server farms for humans than homes. They lack what I call 'human-centric durability.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: I am profoundly skeptical of the 'quick-fix' industrial models—the high-volume, modular 'units'
+      that look more like server farms for humans than homes. They lack what I call 'human-centric durability.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_C7
+  text: Horizontal governance and multi-stakeholder collaborative models are criticized for leading to
+    administrative paralysis, lack of accountability, and internal infighting.
+  sources:
+  - source_id: expert_01
+    quote: The internal infighting and professional egos I witnessed in Leipzig proved that horizontal
+      governance is often a recipe for paralysis.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: I saw this in London when a promising community land trust collapsed under the weight of its
+      own internal litigation. Stakeholders don't "align"; they compete for the exits.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C8
+  text: The de-commodification of land through Community Land Trusts (CLTs) and permanent non-market ownership
+    is proposed as an intervention to stabilize costs and isolate land from speculative cycles.
+  sources:
+  - source_id: expert_01
+    quote: 'First, we must embrace the "Six of Pentacles" model: structured, top-down patronage funded
+      by the aggressive taxation of unearned land value increases.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: A CLT takes the land out of the speculative market entirely
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: By separating the ownership of the land from the structure, we can freeze the speculative value
+      of the earth itself, allowing the home to remain a sanctuary rather than a speculative chip.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: We must sever the land from the speculative market. By placing urban land into perpetual community
+      trusts, we remove the "unearned increment"
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: We must sever the land from the speculative market. By placing urban land into perpetual community
+      trusts, we remove the "unearned increment"
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: 'First, we must embrace the "Six of Pentacles" model: structured, top-down patronage funded
+      by the aggressive taxation of unearned land value increases.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Expert_01 and Expert_02 express skepticism regarding the ability of small-scale grassroots models
+    to withstand the financial and legal pressure of global hedge funds without a top-down logistical
+    backbone.
+- claim_id: T1_new_C9
+  text: '(minority): Some experts advocate for the professionalization of urban planning through centralized
+    development authorities that would override local vetoes to deliver high-density satellite hubs (expert_08,
+    expert_06).'
+  sources:
+  - source_id: expert_08
+    quote: we must look toward the development of high-density satellite hubs—rationally planned, modular
+      urban centers connected to the core by high-speed transit.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: new_expert_06_professionalization
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes which lack professionalized oversight.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: new_expert_06_professionalization
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes which lack professionalized oversight.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments: []
+- claim_id: T1_new_C10
+  text: A five-year freeze on luxury residential development is proposed to address the desynchronization
+    of time caused by speculative capital outpacing the resident population.
+  sources:
+  - source_id: expert_05
+    quote: I advocate for a radical, five-year freeze on luxury residential development
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: new_expert_05_temporal_root
+    quote: The crisis is, at its root, a failure of institutional discipline. We have allowed speculative
+      capital to dictate the tempo of our cities, creating a volatile velocity that outpaces the very
+      people the city is meant to house.
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_05
+    quote: I advocate for a radical, five-year freeze on luxury residential development
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: minority
+  counterarguments:
+  - The proposed luxury freeze is contested by experts (08, 02) who emphasize the urgency of immediate
+    construction and argue that supply-side interventions must prioritize speed over "slow-motion" logic.
+- claim_id: T1_new_C11
+  text: Public-Private Partnerships (PPPs) are viewed by some as dysfunctional arrangements where the
+    public sector bears the risk while the private sector captures the benefits.
+  sources:
+  - source_id: expert_02
+    quote: Public-Private Partnerships (PPPs) are essentially dysfunctional marriages of convenience where
+      the public sector brings the dowry and the private sector keeps the keys.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: '"Partnerships" are frequently masks for cowardice (the Three of Pentacles reversed). When
+      everyone is responsible, no one is accountable.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C12
+  text: '(majority): The housing crisis is characterized by some experts as a failure of institutional
+    architecture and administrative authority, termed ''Administrative Atrophy'' by Expert_06 or ''bureaucratic
+    drift'' in institutional records.'
+  sources:
+  - source_id: expert_06
+    quote: We are witnessing the fallout of what I term "Administrative Atrophy." The root cause is not
+      a lack of capital, nor even a lack of land, but rather the disintegration of the structural hierarchy
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: institutional_failure_root
+    quote: It is a profound failure of administrative authority, or ‘bureaucratic drift.’
+    confidence: null
+    verification_status: unverified
+    match_score: -1.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We are witnessing the fallout of what I term "Administrative Atrophy." The root cause is not
+      a lack of capital, nor even a lack of land, but rather the disintegration of the structural hierarchy
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - 'There is a sharp divide on the solution: Expert_06 and Expert_08 call for a return to state force
+    and "Emperor" models of municipal authority, whereas Expert_07 and Expert_03 argue for "social architecture"
+    that empowers community-led ecosystems.'
+- claim_id: T1_new_C13
+  text: '(divided): The tension between top-down and bottom-up models is an explicit conflict: while some
+    advocate for centralized state mandates to override local "sentimentalist" vetoes (expert_08), others
+    argue social housing must be a fluid, self-managed ecosystem of resident empowerment (expert_07, expert_03).'
+  sources:
+  - source_id: expert_08
+    quote: I have long argued that the current discourse surrounding housing is plagued by what I term
+      ‘sentimentalist noise’—a preoccupation with the anecdotal grievances of the individual at the expense
+      of the structural integrity of the collective.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: We need to empower residents to design, build, and manage their own density, bypassing the
+      sclerotic bureaucratic pipelines
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: I am a fierce advocate for Community Land Trusts (CLTs) and permanent co-housing models.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: I have long argued that the current discourse surrounding housing is plagued by what I term
+      ‘sentimentalist noise’—a preoccupation with the anecdotal grievances of the individual at the expense
+      of the structural integrity of the collective.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: We need to empower residents to design, build, and manage their own density, bypassing the
+      sclerotic bureaucratic pipelines
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_C1
+  text: '(divided): While restrictive zoning is often cited as a cause of shortages, expert_01 rejects
+    this focus as "intellectually vain," arguing instead that the crisis is a "functioning extractive
+    apparatus" where residents are obstacles to profit.'
+  sources:
+  - source_id: expert_01
+    quote: 'the same story play out: we have divorced the roof from the soul. We are currently living
+      through the structural sorrow of a system that treats a human necessity as a high-yield financial
+      instrument.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: The question of housing affordability is often presented as a dry equation of units versus
+      demand, but if we look at the lived reality of our cities, we see it is actually a crisis of social
+      equilibrium.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: 'the same story play out: we have divorced the roof from the soul. We are currently living
+      through the structural sorrow of a system that treats a human necessity as a high-yield financial
+      instrument.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: 'the same story play out: we have divorced the roof from the soul. We are currently living
+      through the structural sorrow of a system that treats a human necessity as a high-yield financial
+      instrument.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Zoning provides necessary environmental protections and ensures infrastructure capacity is not overwhelmed.
+  - Expert 01 and 03 argue the root cause is not a mathematical deficit of units but the transformation
+    of housing into an extractive asset class.
+- claim_id: T2_C2
+  text: '(divided): The financialization of housing, where homes are treated as high-yield financial instruments,
+    contributes to price growth that outpaces local wages (expert_01, expert_02, expert_05).'
+  sources:
+  - source_id: expert_02
+    quote: We are no longer building shelters; we are building high-density safety deposit boxes. When
+      a dwelling becomes a financial instrument first and a home second
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Institutional capital moves at a "mechanical" speed—a relentless, automated drive for quarterly
+      appreciation that bears no relation to the organic pace of human wage growth
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: system that treats a human necessity as a high-yield financial instrument.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: We are no longer building shelters; we are building high-density safety deposit boxes. When
+      a dwelling becomes a financial instrument first and a home second
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Institutional capital moves at a "mechanical" speed—a relentless, automated drive for quarterly
+      appreciation that bears no relation to the organic pace of human wage growth
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Institutional investment provides necessary liquidity and capital for large-scale multi-family developments.
+  - Expert_02 notes that supply produced under these conditions often results in "ghost cities" rather
+    than affordable housing.
+- claim_id: T2_C3
+  text: '(divided): "While upzoning is proposed to increase supply, critics argue it often triggers land-speculation
+    frenzies rather than lowering costs."'
+  sources:
+  - source_id: expert_04
+    quote: 'stability is not born from market fluidity, but from its opposite: the deliberate slowing
+      of capital.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: The crisis is now too acute for the slow drip of zoning adjustments.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Instead of broad upzoning—which often just triggers a land-speculation frenzy—we should implement
+      hyper-local, block-by-block adjustments
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Market-rate supply increases may not "trickle down" to the lowest income brackets without subsidies.
+  - Expert 04 argues that viewing the crisis as a mere mathematical deficit of units mistakes 'the pulse
+    for the soul.'
+- claim_id: T2_C5
+  text: '(majority): "While many experts advocate for a significant increase in public and social housing
+    investment, expert_05 dissents, arguing that massive building is secondary to a ''Great Pause'' or
+    ''Tactical Stasis'' to break speculative momentum."'
+  sources:
+  - source_id: expert_07
+    quote: The intervention with the highest probability of success is the wholesale de-commodification
+      of land through Radical Land Trust models.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The intervention I propose is one of deliberate, state-mandated stasis. I call it "The Great
+      Pause."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The intervention I propose is one of deliberate, state-mandated stasis. I call it "The Great
+      Pause."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Public housing projects have historically faced management challenges and high per-unit construction
+    costs.
+- claim_id: T2_new_C7
+  text: '(minority): "The ''Social Architecture'' of housing—defined by informal credit (tanda/sou-sou),
+    relational density, and multi-generational co-housing—is being dismantled by commodification (expert_03)."'
+  sources:
+  - source_id: expert_03
+    quote: When we prioritize "units" as isolated, tradable commodities, we prevent the invisible threads
+      of mutual aid and informal credit that historically protected the vulnerable.
+    confidence: null
+    verification_status: verified
+    match_score: 0.046511627906976744
+    matched_text: s. when we prioritize "units" as isolated, tradable commodities, we sever the invisible
+      threads of mutual aid and informal credit that historically protected the vulnerable
+  - source_id: expert_04
+    quote: We need buildings designed with 'porous' private spaces and robust collective cores—kitchens,
+      gardens, and workshops—where the Eight-year-old and the Eighty-year-old are essential to one another’s
+      daily existence.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: When we prioritize "units" as isolated, tradable commodities, we prevent the invisible threads
+      of mutual aid and informal credit that historically protected the vulnerable.
+    confidence: null
+    verification_status: verified
+    match_score: 0.046511627906976744
+    matched_text: s. when we prioritize "units" as isolated, tradable commodities, we sever the invisible
+      threads of mutual aid and informal credit that historically protected the vulnerable
+  - source_id: expert_04
+    quote: We need buildings designed with 'porous' private spaces and robust collective cores—kitchens,
+      gardens, and workshops—where the Eight-year-old and the Eighty-year-old are essential to one another’s
+      daily existence.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: When we prioritize "units" as isolated, tradable commodities, we prevent the invisible threads
+      of mutual aid and informal credit that historically protected the vulnerable.
+    confidence: null
+    verification_status: verified
+    match_score: 0.046511627906976744
+    matched_text: s. when we prioritize "units" as isolated, tradable commodities, we sever the invisible
+      threads of mutual aid and informal credit that historically protected the vulnerable
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C8
+  text: '(divided): Some experts attribute the crisis to "Administrative Atrophy," where the disintegration
+    of structural hierarchy prevents a coherent vision (expert_06). Addressing this requires Centralized
+    Development Authorities to override local vetoes (expert_08), though expert_02 warns that Public-Private
+    Partnerships are "dysfunctional marriages" where private fiduciary duty precludes affordability.'
+  sources:
+  - source_id: expert_06
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Only through rigorous, centralized planning can we achieve the jurisdictional stability required
+      for the next century.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Only through rigorous, centralized planning can we achieve the jurisdictional stability required
+      for the next century.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Only through rigorous, centralized planning can we achieve the jurisdictional stability required
+      for the next century.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: Professionalization of Urban Planning. We must move beyond the "messy" democratic delays of
+      neighborhood-level vetoes
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Only through rigorous, centralized planning can we achieve the jurisdictional stability required
+      for the next century.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: Public-Private Partnerships (PPPs) are essentially dysfunctional marriages of convenience where
+      the public sector brings the dowry and the private sector keeps the keys.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Experts 03 and 07 argue that top-down bureaucratic pipelines prioritize compliance over resilience
+    and ignore the 'social architecture' of communities.
+  - Experts 02 and 03 argue that top-down mandates often result in "the friction of the silo," where tech-driven
+    planners lose sight of community grief and organic stability.
+- claim_id: T2_new_C9
+  text: '(divided): Proposed solutions for de-commodification include Expert_07’s "Radical Land Trusts"
+    to remove soil from the market and Expert_01’s "Philanthropic Land Endowments" funded by wealth taxes
+    to break speculative fever.'
+  sources:
+  - source_id: expert_01
+    quote: We moved beyond the "public-private partnership" towards "philanthropic land endowments."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Radical Land Trust models. We must sever the land from the speculative market.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We moved beyond the "public-private partnership" towards "philanthropic land endowments."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Radical Land Trust models. We must sever the land from the speculative market.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: Radical Land Trust models. We must sever the land from the speculative market.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We moved beyond the "public-private partnership" towards "philanthropic land endowments."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C10
+  text: '(minority): "A ''Great Pause'' involving a specific five-year freeze or ''Incremental Zoning
+    Calibration'' is proposed to slow the velocity of speculative capital and allow technical management
+    of land as a utility (expert_05)."'
+  sources:
+  - source_id: expert_05
+    quote: we are looking at "Incremental Zoning Calibration." Instead of broad upzoning... we should
+      implement hyper-local, block-by-block adjustments
+    confidence: null
+    verification_status: failed
+    match_score: 0.4785714285714286
+    matched_text: null
+  - source_id: expert_05
+    quote: we are looking at "Incremental Zoning Calibration." Instead of broad upzoning... we should
+      implement hyper-local, block-by-block adjustments
+    confidence: null
+    verification_status: failed
+    match_score: 0.4785714285714286
+    matched_text: null
+  - source_id: expert_05
+    quote: we are looking at "Incremental Zoning Calibration." Instead of broad upzoning... we should
+      implement hyper-local, block-by-block adjustments
+    confidence: null
+    verification_status: failed
+    match_score: 0.4785714285714286
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C12
+  text: '(divided): There is a fundamental conflict between "Administrative Order"—the belief that the
+    state must act as a centralized architect to override local vetoes (expert_06, expert_08)—and "Community-Led
+    Ecosystems" which argue that top-down mandates are "aesthetic bandages" or "mechanical" failures that
+    ignore relational density (expert_01, expert_04, expert_07).'
+  sources:
+  - source_id: expert_06
+    quote: The primary pitfall of this approach, as my critics often note, is its perceived paternalism.
+      There is a tendency among my colleagues to fear that a top-down, structured hierarchy ignores the
+      "organic" growth of a city.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: total control over the delivery of units without the interference of local sentimentality.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: I do not believe in their ability to fight a billion-euro hedge fund with a community garden
+      and a manifesto.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: If we build ten thousand units of impersonal, glass-and-steel boxes, we have not solved the
+      crisis; we have merely warehoused the lonely. We must prioritize 'relational density.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: social housing cannot be a static government project; it must be a fluid, self-managed ecosystem.
+      We need to empower residents to design, build, and manage their own density
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: The primary pitfall of this approach, as my critics often note, is its perceived paternalism.
+      There is a tendency among my colleagues to fear that a top-down, structured hierarchy ignores the
+      "organic" growth of a city.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: total control over the delivery of units without the interference of local sentimentality.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: I do not believe in their ability to fight a billion-euro hedge fund with a community garden
+      and a manifesto.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+areas_of_agreement:
+- Existing regulatory and institutional frameworks are currently failing to manage the pace of capital
+  and the needs of residents (Experts 05, 06, 08).
+- A single-solution approach (e.g., just upzoning) is insufficient without accompanying social guardrails
+  or non-market mechanisms (Experts 01, 02, 03, 05).
+- High construction costs, including labor and materials, act as a significant headwind to new development.
+- Infrastructure investment should be coordinated with housing development for sustainable growth (expert_06,
+  expert_08).
+- Housing has been transformed into a speculative financial instrument, decoupling its value from its
+  social function (Experts 01, 02, 04, 05, 07).
+- The current housing crisis is driven by a fundamental imbalance where supply fails to meet growing urban
+  demand.
+- Regulatory barriers and local opposition to development are factors in housing density challenges (expert_01,
+  expert_08).
+- A multi-pronged approach involving both regulatory reform and direct investment is likely necessary.
+- The affordability crisis is a multi-faceted problem requiring more than a single policy lever (expert_05,
+  expert_07).
+areas_of_disagreement:
+- The priority that should be given to demand-side subsidies (like vouchers) versus supply-side incentives.
+- The impact of institutional investors on price appreciation versus their role in supply generation (expert_01,
+  expert_05).
+- The conflict between "Horizontal/Collaborative" governance, which some see as leading to paralysis (expert_01,
+  expert_06), and "Top-down/Centralized" authority, which others see as sclerotic or ignoring resilience
+  (expert_07).
+- Whether the state should act as a "facilitator" of markets or return to being a direct "provider" of
+  housing (expert_01_c008).
+- 'Top-down vs. Bottom-up: Expert 08 advocates for overriding local vetoes and "sentimentalist" noise
+  via centralized state mandates, while Expert 07 and 03 advocate for self-managed, community-led ecosystems
+  and resident empowerment.'
+- 'Governance Models: The efficacy of collaborative, multi-stakeholder models (advocated by Expert 03)
+  versus the centralized "Emperor" model of municipal state authority (Expert 06) or modular state control
+  (Expert 08).'
+- The long-term impact of rent control on the quality and quantity of housing supply.
+- The effectiveness of "filtering" (market-rate supply lowering prices) for low-income residents versus
+  the risk of triggering land-speculation frenzies (expert_02, merged_supply_critique).
+- The extent to which market-rate housing production benefits low-income households via "filtering."
+- 'Root Cause: Whether the crisis is a "market failure" of supply and demand (Expert 08) or a successful
+  "extractive apparatus" functioning exactly as intended by financialization (Expert 01, 07).'
+uncertainties:
+- The impact of future interest rate fluctuations on the feasibility of large-scale housing projects.
+- The degree to which modular construction technology can offset labor and material costs without sacrificing
+  human-centric durability.
+- The viability of "Social ROI" metrics in competing with traditional financial fiduciary duties (Expert
+  03, 05).
+- The long-term effect of remote work trends on urban housing demand and commercial-to-residential conversions.
+- The technical stability of rapid, radical redistribution movements compared to incremental technical
+  precision (expert_05).
+- The degree to which construction material inflation and labor shortages might offset deregulation benefits.
+- The long-term impact of remote work trends on urban housing demand and price disparities.
+- The long-term impact of remote work on urban housing demand and business district density.
+narrative: 'The expert consultation reveals a fundamental divide regarding the characterization of the
+  global housing crisis. While a majority of experts attribute the situation to institutional factors—termed
+  "Administrative Atrophy" or "bureaucratic drift"—representing a failure of administrative authority
+  [T1_new_C12, T2_new_C8], a significant dissenting perspective rejects this focus as "intellectually
+  vain" [T2_C1]. Instead, these experts argue the crisis is a "functioning extractive apparatus" where
+  resident needs are secondary to profit [T2_C1]. Central to this debate is the "financialization" of
+  housing, where homes are utilized as high-yield speculative assets and vehicles for global capital,
+  causing price growth and volatility that outpace local wages [T0_C2, T1_C3, T2_C2].
+
+
+  Intervention strategies reflect deep divisions over market mechanisms. Restrictive zoning and fragmented
+  regulatory frameworks are identified as contributors to sprawl and development costs, yet some view
+  them primarily as failures of institutional architecture [T0_C1, T1_C1]. The impact of upzoning is heavily
+  contested: while intended to increase supply, critics argue that without social guardrails, it triggers
+  land-speculation frenzies [T1_C2, T2_C3]. Similarly, rent control is proposed to protect existing tenants
+  [T1_C4], but others caution it may discourage new construction and the maintenance of existing stock
+  [T1_C4]. While streamlining approval processes is suggested to reduce costs, critics argue high-volume
+  industrial "unit" models lack human-centric durability [T1_C6].
+
+
+  A majority of experts advocate for direct public investment in social housing to serve populations ignored
+  by the private market [T0_C3, T1_C5, T2_C5]. However, the delivery model remains a core point of conflict
+  between "Administrative Order" and "Community-Led Ecosystems" [T2_new_C12]. Proponents of the former
+  recommend professionalizing planning through centralized state authorities to override local vetoes,
+  aiming for logistical optimization through high-density satellite hubs and streamlined permitting [T0_C1,
+  T0_C5, T0_new_C7, T1_new_C9, T1_new_C13]. Conversely, critics argue such top-down mandates ignore "relational
+  density," "social architecture," and communal mutual aid networks [T0_new_C10, T2_new_C7, T2_new_C12].
+  These experts favor the de-commodification of land through Community Land Trusts (CLTs), "Adaptive Social
+  Housing," and "Philanthropic Land Endowments" funded by wealth taxes to stabilize costs and isolate
+  land from speculative cycles [T0_new_C6, T1_new_C8, T2_new_C9].
+
+
+  Additional friction exists regarding Public-Private Partnerships (PPPs), which some characterize as
+  dysfunctional arrangements where the public bears the risk while the private sector captures the benefits
+  [T0_C3, T1_new_C11, T2_new_C8]. Horizontal or collaborative governance models are similarly criticized
+  for leading to administrative paralysis and a lack of accountability [T1_C7]. To break speculative momentum,
+  some propose a "Great Pause" or "Tactical Stasis"—specifically a five-year freeze on luxury development—to
+  implement technical mechanisms like land value capture and vacancy penalties [T0_new_C8, T1_new_C10,
+  T2_C5, T2_new_C10]. A minority view further suggests that traditional supply-side reforms are futile
+  due to the subversion of affordable allocations, advocating instead for "defensive fortification" of
+  existing stock [T0_new_C9]. Ultimately, the discourse is split on whether housing success is defined
+  by professionalized aesthetic standards or the preservation of resident-led, self-managed ecosystems
+  [T0_new_C10, T1_new_C13, T2_new_C12].'
+narrative_statements:
+- text: The expert consultation reveals a fundamental divide regarding the characterization of the global
+    housing crisis.
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: While a majority of experts attribute the situation to institutional factors—termed "Administrative
+    Atrophy" or "bureaucratic drift"—representing a failure of administrative authority [T1_new_C12, T2_new_C8],
+    a significant dissenting perspective rejects this focus as "intellectually vain" [T2_C1].
+  claim_refs:
+  - T1_new_C12
+  - T2_new_C8
+  - T2_C1
+  expert_refs:
+  - expert_06
+  - institutional_failure_root
+  - expert_08
+  - expert_02
+  - expert_01
+  - expert_03
+  sanitised: false
+- text: Instead, these experts argue the crisis is a "functioning extractive apparatus" where resident
+    needs are secondary to profit [T2_C1].
+  claim_refs:
+  - T2_C1
+  expert_refs:
+  - expert_01
+  - expert_03
+  sanitised: false
+- text: Central to this debate is the "financialization" of housing, where homes are utilized as high-yield
+    speculative assets and vehicles for global capital, causing price growth and volatility that outpace
+    local wages [T0_C2, T1_C3, T2_C2].
+  claim_refs:
+  - T0_C2
+  - T1_C3
+  - T2_C2
+  expert_refs:
+  - expert_01_e001
+  - expert_05
+  - expert_08
+  - new_expert_04_dwelling_vs_occupancy
+  - new_07_c002
+  - expert_01
+  - expert_02
+  - expert_04
+  - expert_06
+  - expert_07
+  sanitised: false
+- text: Intervention strategies reflect deep divisions over market mechanisms.
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: Restrictive zoning and fragmented regulatory frameworks are identified as contributors to sprawl
+    and development costs, yet some view them primarily as failures of institutional architecture [T0_C1,
+    T1_C1].
+  claim_refs:
+  - T0_C1
+  - T1_C1
+  expert_refs:
+  - expert_01
+  - expert_03
+  - expert_06
+  - expert_08
+  sanitised: false
+- text: 'The impact of upzoning is heavily contested: while intended to increase supply, critics argue
+    that without social guardrails, it triggers land-speculation frenzies [T1_C2, T2_C3].'
+  claim_refs:
+  - T1_C2
+  - T2_C3
+  expert_refs:
+  - expert_02
+  - expert_04
+  - expert_05
+  - expert_01
+  sanitised: false
+- text: Similarly, rent control is proposed to protect existing tenants [T1_C4], but others caution it
+    may discourage new construction and the maintenance of existing stock [T1_C4].
+  claim_refs:
+  - T1_C4
+  - T1_C4
+  expert_refs:
+  - expert_07
+  - expert_02
+  sanitised: false
+- text: While streamlining approval processes is suggested to reduce costs, critics argue high-volume
+    industrial "unit" models lack human-centric durability [T1_C6].
+  claim_refs:
+  - T1_C6
+  expert_refs:
+  - expert_08
+  - expert_04
+  sanitised: false
+- text: A majority of experts advocate for direct public investment in social housing to serve populations
+    ignored by the private market [T0_C3, T1_C5, T2_C5].
+  claim_refs:
+  - T0_C3
+  - T1_C5
+  - T2_C5
+  expert_refs:
+  - expert_01_c005_a
+  - expert_02_c003
+  - expert_06
+  - expert_05
+  - expert_03
+  - expert_01
+  - expert_07
+  sanitised: false
+- text: However, the delivery model remains a core point of conflict between "Administrative Order" and
+    "Community-Led Ecosystems" [T2_new_C12].
+  claim_refs:
+  - T2_new_C12
+  expert_refs:
+  - expert_06
+  - expert_08
+  - expert_01
+  - expert_04
+  - expert_07
+  sanitised: false
+- text: Proponents of the former recommend professionalizing planning through centralized state authorities
+    to override local vetoes, aiming for logistical optimization through high-density satellite hubs and
+    streamlined permitting [T0_C1, T0_C5, T0_new_C7, T1_new_C9, T1_new_C13].
+  claim_refs:
+  - T0_C1
+  - T0_C5
+  - T0_new_C7
+  - T1_new_C9
+  - T1_new_C13
+  expert_refs:
+  - expert_01
+  - expert_03
+  - expert_06
+  - expert_08
+  - gap_override_mechanisms
+  - new_08_c010
+  - new_expert_06_professionalization
+  - expert_08_c007_split_b
+  - expert_07
+  sanitised: false
+- text: Conversely, critics argue such top-down mandates ignore "relational density," "social architecture,"
+    and communal mutual aid networks [T0_new_C10, T2_new_C7, T2_new_C12].
+  claim_refs:
+  - T0_new_C10
+  - T2_new_C7
+  - T2_new_C12
+  expert_refs:
+  - expert_06_c005_aesthetics
+  - expert_04
+  - new_03_c010
+  - expert_06_c005_split_b
+  - expert_03
+  - expert_06
+  - expert_08
+  - expert_01
+  - expert_07
+  sanitised: false
+- text: These experts favor the de-commodification of land through Community Land Trusts (CLTs), "Adaptive
+    Social Housing," and "Philanthropic Land Endowments" funded by wealth taxes to stabilize costs and
+    isolate land from speculative cycles [T0_new_C6, T1_new_C8, T2_new_C9].
+  claim_refs:
+  - T0_new_C6
+  - T1_new_C8
+  - T2_new_C9
+  expert_refs:
+  - expert_03_c010_split_b
+  - expert_04
+  - expert_07
+  - land_trust_decommodification
+  - expert_01
+  - expert_03
+  sanitised: false
+- text: Additional friction exists regarding Public-Private Partnerships (PPPs), which some characterize
+    as dysfunctional arrangements where the public bears the risk while the private sector captures the
+    benefits [T0_C3, T1_new_C11, T2_new_C8].
+  claim_refs:
+  - T0_C3
+  - T1_new_C11
+  - T2_new_C8
+  expert_refs:
+  - expert_01_c005_a
+  - expert_02_c003
+  - expert_06
+  - expert_02
+  - expert_01
+  - expert_08
+  sanitised: false
+- text: Horizontal or collaborative governance models are similarly criticized for leading to administrative
+    paralysis and a lack of accountability [T1_C7].
+  claim_refs:
+  - T1_C7
+  expert_refs:
+  - expert_01
+  - expert_02
+  sanitised: false
+- text: To break speculative momentum, some propose a "Great Pause" or "Tactical Stasis"—specifically
+    a five-year freeze on luxury development—to implement technical mechanisms like land value capture
+    and vacancy penalties [T0_new_C8, T1_new_C10, T2_C5, T2_new_C10].
+  claim_refs:
+  - T0_new_C8
+  - T1_new_C10
+  - T2_C5
+  - T2_new_C10
+  expert_refs:
+  - expert_05
+  - new_split_pause_2
+  - expert_02_c007
+  - new_expert_05_temporal_root
+  - expert_07
+  sanitised: false
+- text: A minority view further suggests that traditional supply-side reforms are futile due to the subversion
+    of affordable allocations, advocating instead for "defensive fortification" of existing stock [T0_new_C9].
+  claim_refs:
+  - T0_new_C9
+  expert_refs:
+  - expert_02
+  - expert_02_c007
+  - expert_02_c008
+  sanitised: false
+- text: Ultimately, the discourse is split on whether housing success is defined by professionalized aesthetic
+    standards or the preservation of resident-led, self-managed ecosystems [T0_new_C10, T1_new_C13, T2_new_C12].
+  claim_refs:
+  - T0_new_C10
+  - T1_new_C13
+  - T2_new_C12
+  expert_refs:
+  - expert_06_c005_aesthetics
+  - expert_04
+  - new_03_c010
+  - expert_06_c005_split_b
+  - expert_08
+  - expert_07
+  - expert_03
+  - expert_06
+  - expert_01
+  sanitised: false

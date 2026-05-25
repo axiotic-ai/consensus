@@ -1,0 +1,1020 @@
+current_draft:
+  areas_of_agreement:
+  - The technical feasibility of high-throughput CBDC systems has been proven in pilot programs.
+  - Cybersecurity is a paramount concern, as a CBDC system would be a high-value target for state and non-state actors.
+  - CBDCs would require a fundamental update to existing legal and regulatory frameworks at both national and international
+    levels.
+  areas_of_disagreement:
+  - Whether CBDCs should be interest-bearing or non-interest-bearing to balance utility against banking stability.
+  - The degree of anonymity that should be afforded to users, ranging from cash-like privacy to full traceability.
+  - The impact of CBDCs on the global status of the US dollar and other reserve currencies.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Existing private-sector instant payment systems may already provide these benefits without the need for a central bank
+      alternative.
+    - Expert_01 contends that 'efficiency' is a 'euphemism for tyrannical immediacy' and the 'birth of monetary extremism.'
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs can streamline retail payments by providing a direct, low-cost digital alternative to physical cash
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Real-time settlement capabilities of a CBDC would eliminate many of the frictions in current clearing houses
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: In the context of a CBDC, "efficiency" is merely a euphemism for tyrannical immediacy. We are looking at the
+        birth of monetary extremism.
+      source_id: expert_01
+      verification_status: unverified
+    text: '(majority): "Assessments indicate CBDCs may reduce transaction costs and settlement times, though some frame this
+      ''efficiency'' as a risk of ''tyrannical immediacy.''"'
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Tiered interest rates or holding limits could effectively mitigate the risk of deposit flight.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A shift of deposits from commercial banks to CBDC accounts could erode the traditional lending base
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: disintermediation remains the primary systemic risk to financial stability in a CBDC framework
+      source_id: expert_06
+      verification_status: unverified
+    text: The introduction of a retail CBDC poses a significant risk of disintermediating commercial banks, potentially leading
+      to higher lending costs.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Digital illiteracy and lack of smartphone penetration remain barriers that technology alone cannot solve.
+    - Expert_01 warns that direct state-to-citizen digital links allow the state to 'flatline the economy at will,' transforming
+      inclusion into 'digital serfdom.'
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs offer a public-interest pathway to include the 1.4 billion unbanked individuals globally
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The programmability of CBDCs allows for targeted social transfers to marginalized groups
+      source_id: expert_07
+      verification_status: unverified
+    text: '(majority): "Proponents suggest CBDCs can improve financial inclusion for the ''economically exiled,'' while critics
+      warn they may facilitate ''digital serfdom'' through state-controlled access."'
+  - agreement_level: consensus
+    claim_id: C4
+    counterarguments:
+    - Privacy-enhancing technologies (PETs) could allow for anonymity in small-value transactions while maintaining oversight
+      for large ones.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The centralized nature of a CBDC ledger creates a honeypot for surveillance and data breaches
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Balancing AML/CFT requirements with user anonymity is the most difficult design challenge
+      source_id: expert_08
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: If a central bank can program "expiration dates" on stimulus funds to force velocity... they are not just managing
+        a currency; they are engineering a society without a safety valve.
+      source_id: expert_05
+      verification_status: unverified
+    text: '(consensus): "Privacy and data protection are primary risks, with specific concerns that ''programmable money''
+      could enable a ''digital panopticon'' for social engineering."'
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Geopolitical tensions and lack of common legal frameworks may prevent the necessary international cooperation.
+    - Expert_04 and Expert_08 argue that interoperable bridges function as conduits for structural contagion and 'Trojan horses'
+      for liquidity drains during geopolitical standoffs.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Multi-CBDC platforms could bypass the inefficient correspondent banking network
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Global remittance costs could fall by over 50% through direct central bank digital linkages
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We risk building "interoperable" bridges that function as Trojan horses for liquidity drains during a geopolitical
+        standoff.
+      source_id: expert_04
+      verification_status: unverified
+    text: '(divided): "While interoperability could reduce remittance costs, it is also viewed as a ''Trojan horse'' for financial
+      contagion and foreign tactical exploitation."'
+  - agreement_level: divided
+    claim_id: C6
+    counterarguments:
+    - Robust regulation of stablecoins may be a more efficient solution than creating a competing public product.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Central banks risk losing control over monetary policy if private digital assets become the dominant unit of
+        account
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs are a defensive necessity against the 'dollarization' of the digital economy by private actors
+      source_id: expert_08
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: This is our Seven of Wands moment... a CBDC is not merely a tool for efficiency; it is a defensive perimeter
+        for monetary sovereignty.
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: the preservation of intergenerational institutional wealth and the reclamation of monetary sovereignty from the
+        encroaching digital fiefdoms of Silicon Valley.
+      source_id: expert_08
+      verification_status: unverified
+    text: '(divided): "Some viewpoints suggest CBDCs provide a ''defensive perimeter'' for central banks to maintain sovereignty
+      against private stablecoins and ''digital fiefdoms.''"'
+  - agreement_level: divided
+    claim_id: new_C7
+    counterarguments: []
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Bypassing the 'messy, vital, intermediating buffer' allows for state control.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDC offers the opportunity for the 'systematic decapitation' of predatory intermediaries.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs could enable 'Narrow Banking,' forcing banks to compete for capital rather than living off seigniorage.
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Warns that unmanaged disintermediation could cause a collapse dwarfing previous debt crises.
+      source_id: expert_06
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: By bypassing the commercial banking layer—that messy, vital, intermediating buffer—the State gains the ability
+        to pulse-check and flatline the economy at will.
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The primary opportunity of a CBDC is the systematic decapitation of the predatory commercial banking middleman.
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: If we allow for the sudden, unmanaged disintermediation of traditional banks, we risk a collapse that would dwarf
+        the debt crises I witnessed early in my career.
+      source_id: expert_06
+      verification_status: unverified
+    text: '(divided): "The role of commercial banks in a CBDC ecosystem is fundamentally contested, viewed either as a ''vital
+      buffer'' for economic stability or a ''predatory middleman'' requiring ''decapitation'' through Narrow Banking."'
+  - agreement_level: divided
+    claim_id: new_C8
+    counterarguments: []
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Central planners as a 'King' serving the 'Empress' (the people) to mitigate surveillance risks.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Programmable money as social engineering without a 'safety valve.'
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The risk of a 'Programmable Panopticon' leading to 'digital incarceration.'
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: I believe that a "King" who understands his duty to the "Empress"—the people and the planet—can mitigate the
+        risks of state surveillance.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We risk a future where a "non-conforming" citizen finds their digital wallet frozen because... they donated to
+        the wrong political movement. This is the "digital incarceration" I fear.
+      source_id: expert_07
+      verification_status: unverified
+    text: '(divided): "The ideological archetype of the Central Bank varies from a ''King'' providing stewardship to an architect
+      of ''digital incarceration'' through programmable social engineering."'
+  code_version: test_script
+  generated_at: '2026-02-22T21:05:19.552727+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The consultation reveals a complex landscape where the potential for enhanced domestic payment efficiency and
+    financial inclusion is weighed against significant systemic risks. Experts broadly agree that CBDCs could modernize financial
+    infrastructure, yet they remain deeply divided on the implications for banking sector stability and individual privacy.
+    While some see CBDCs as a necessary evolution to maintain monetary sovereignty against private stablecoins, others caution
+    that the risk of "digital bank runs" could destabilize the traditional two-tier banking system. The cross-border utility
+    of CBDCs is highlighted as a major opportunity for reducing remittance costs, though this is tempered by uncertainties
+    regarding international regulatory alignment and the potential for currency substitution in weaker economies.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of CBDCs on the velocity of money and overall inflation dynamics remains unknown.
+  - The extent to which the public will actually adopt CBDCs over existing, convenient private digital payment methods.
+initial_draft:
+  areas_of_agreement:
+  - The technical feasibility of high-throughput CBDC systems has been proven in pilot programs.
+  - Cybersecurity is a paramount concern, as a CBDC system would be a high-value target for state and non-state actors.
+  - CBDCs would require a fundamental update to existing legal and regulatory frameworks at both national and international
+    levels.
+  areas_of_disagreement:
+  - Whether CBDCs should be interest-bearing or non-interest-bearing to balance utility against banking stability.
+  - The degree of anonymity that should be afforded to users, ranging from cash-like privacy to full traceability.
+  - The impact of CBDCs on the global status of the US dollar and other reserve currencies.
+  claims:
+  - agreement_level: majority
+    claim_id: C1
+    counterarguments:
+    - Existing private-sector instant payment systems may already provide these benefits without the need for a central bank
+      alternative.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs can streamline retail payments by providing a direct, low-cost digital alternative to physical cash
+      source_id: expert_01
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Real-time settlement capabilities of a CBDC would eliminate many of the frictions in current clearing houses
+      source_id: expert_04
+      verification_status: unverified
+    text: CBDCs have the potential to significantly increase the efficiency of domestic payment systems by reducing transaction
+      costs and settlement times.
+  - agreement_level: divided
+    claim_id: C2
+    counterarguments:
+    - Tiered interest rates or holding limits could effectively mitigate the risk of deposit flight.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A shift of deposits from commercial banks to CBDC accounts could erode the traditional lending base
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: disintermediation remains the primary systemic risk to financial stability in a CBDC framework
+      source_id: expert_06
+      verification_status: unverified
+    text: The introduction of a retail CBDC poses a significant risk of disintermediating commercial banks, potentially leading
+      to higher lending costs.
+  - agreement_level: majority
+    claim_id: C3
+    counterarguments:
+    - Digital illiteracy and lack of smartphone penetration remain barriers that technology alone cannot solve.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs offer a public-interest pathway to include the 1.4 billion unbanked individuals globally
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The programmability of CBDCs allows for targeted social transfers to marginalized groups
+      source_id: expert_07
+      verification_status: unverified
+    text: CBDCs can improve financial inclusion by providing unbanked populations with access to digital financial services
+      via mobile technology.
+  - agreement_level: consensus
+    claim_id: C4
+    counterarguments:
+    - Privacy-enhancing technologies (PETs) could allow for anonymity in small-value transactions while maintaining oversight
+      for large ones.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The centralized nature of a CBDC ledger creates a honeypot for surveillance and data breaches
+      source_id: expert_05
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Balancing AML/CFT requirements with user anonymity is the most difficult design challenge
+      source_id: expert_08
+      verification_status: unverified
+    text: Privacy and data protection are critical risks, as CBDCs could enable unprecedented levels of state surveillance
+      of individual transactions.
+  - agreement_level: majority
+    claim_id: C5
+    counterarguments:
+    - Geopolitical tensions and lack of common legal frameworks may prevent the necessary international cooperation.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Multi-CBDC platforms could bypass the inefficient correspondent banking network
+      source_id: expert_04
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Global remittance costs could fall by over 50% through direct central bank digital linkages
+      source_id: expert_01
+      verification_status: unverified
+    text: Cross-border CBDC interoperability could drastically reduce the cost and time associated with international remittances.
+  - agreement_level: divided
+    claim_id: C6
+    counterarguments:
+    - Robust regulation of stablecoins may be a more efficient solution than creating a competing public product.
+    sources:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Central banks risk losing control over monetary policy if private digital assets become the dominant unit of
+        account
+      source_id: expert_02
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: CBDCs are a defensive necessity against the 'dollarization' of the digital economy by private actors
+      source_id: expert_08
+      verification_status: unverified
+    text: CBDCs are necessary for central banks to maintain monetary sovereignty in the face of rising competition from private
+      stablecoins and cryptocurrencies.
+  code_version: test_script
+  generated_at: '2026-02-22T21:04:57.200044+00:00'
+  model: google/gemini-3-flash-preview
+  narrative: The consultation reveals a complex landscape where the potential for enhanced domestic payment efficiency and
+    financial inclusion is weighed against significant systemic risks. Experts broadly agree that CBDCs could modernize financial
+    infrastructure, yet they remain deeply divided on the implications for banking sector stability and individual privacy.
+    While some see CBDCs as a necessary evolution to maintain monetary sovereignty against private stablecoins, others caution
+    that the risk of "digital bank runs" could destabilize the traditional two-tier banking system. The cross-border utility
+    of CBDCs is highlighted as a major opportunity for reducing remittance costs, though this is tempered by uncertainties
+    regarding international regulatory alignment and the potential for currency substitution in weaker economies.
+  narrative_statements: []
+  prompt_version: v1
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: synthesis
+  uncertainties:
+  - The long-term impact of CBDCs on the velocity of money and overall inflation dynamics remains unknown.
+  - The extent to which the public will actually adopt CBDCs over existing, convenient private digital payment methods.
+is_complete: false
+sampling_config:
+  temperature: 0.8984991528037449
+  top_k: 40
+  top_p: 0.9188007885288585
+steps:
+- changes_summary: 'Step 0: resolved 5 gaps using 91 retrieved items; addressed weak dimensions: dissent_visibility, faithfulness,
+    neutrality'
+  fitness_evaluation:
+    completeness:
+      dimension: completeness
+      rationale: 'The synthesis covers the major themes of efficiency (C1), financial stability (C2), inclusion (C3), and
+        surveillance/sovereignty (C4, C6) remarkably well. All 8 experts are represented in the citations. However, it misses
+        a significant "Risk" category emphasized by experts 04 and 08: the technical complexity and systemic contagion potential
+        of interoperability. While C5 mentions cross-border benefits, it ignores the risks of "Trojan horse" vulnerabilities
+        (expert_04) and "structural contagion" (expert_08) inherent in linking digital ledgers. Additionally, the specific
+        "Opportunity" for direct monetary policy transmission (e.g., programmable grants or bypassing slow pipes), emphasized
+        by experts 02, 03, and 05, is only partially captured by the general ''efficiency'' claim (C1).'
+      score: 4
+      suggestions:
+      - Add a new claim regarding the risk of 'systemic contagion' and 'complexity tax' mentioned by expert_04 and expert_08,
+        specifically how interoperability creates new attack vectors and failure modes.
+      - Expand C1 or add a new claim to capture the specific opportunity of 'direct, unmediated monetary policy' and 'programmable
+        grants' cited by experts 02, 03, and 05 as an alternative to traditional commercial bank transmission.
+      - Incorporate the risk of 'digital runs' and the need for capped holdings during the 'Great Migration' period, as specifically
+        highlighted by expert_06.
+    dissent_visibility:
+      dimension: dissent_visibility
+      rationale: The synthesis identifies several consensus areas but fails to capture the intense, fundamental dissent present
+        in the expert responses. Expert_01 and Expert_07 characterize CBDCs as "monetary extremism" and "digital incarceration,"
+        views that are entirely omitted or neutered into the sanitized "Privacy and data protection are critical risks" [C4].
+        The radical minority view from Expert_02 and Expert_06—that CBDCs should be used to "decapitate" commercial banks
+        as an act of social justice—is missing; instead, [C2] presents bank disintermediation only as a "risk" to lending
+        costs. The "Explicit Conflicts" section is completely empty despite direct contradictions between experts on whether
+        commercial banks are "vital buffers" (Expert_01) or "predatory middlemen" (Expert_02). The synthesis suggests a professional
+        policy disagreement while the sources reveal a deep ideological chasm regarding the nature of the state and the social
+        contract.
+      score: 2
+      suggestions:
+      - Populate 'Explicit Conflicts' by contrasting Expert_01's view of banks as 'vital buffers' with Expert_02's view of
+        them as 'predatory gatekeepers' regarding C2.
+      - Incorporate the minority view from Expert_01 and Expert_07 that the 'risk' in C4 is not just data protection but 'monetary
+        extremism' and the potential for a 'digital panopticon' used for social engineering.
+      - Add a new 'Divided' claim regarding the role of the state, contrasting the 'King of Pentacles' (wise steward) archetype
+        in Expert_03 with the 'Empress Reversed' (sterile tyrant) archetype in Expert_01.
+      - Include the specific technical dissent from Expert_04 regarding 'interoperability' being a 'Trojan horse' for contagion,
+        rather than just an efficiency gain [C5].
+    faithfulness:
+      dimension: faithfulness
+      rationale: The synthesis covers the general themes of the expert responses but introduces significant shifts in framing
+        and drops critical qualifications, resulting in a Band 5 (Moderately Faithful) rating on the 9-point scale. C1 attributes
+        the efficiency argument to expert_01, whereas expert_01 explicitly calls the term "nauseating" and a "euphemism for
+        tyrannical immediacy," presenting it as a threat rather than a positive potential. C3 cites expert_03 and expert_07;
+        however, expert_07 frames inclusion as "democratization of liquidity" and cautions that it could be "digital serfdom"
+        (expert_01), while the synthesis uses more neutralized corporate phrasing ("access to digital financial services via
+        mobile technology"). C4 and C6 correctly identify core themes (surveillance and sovereignty) but strip away the specific
+        archetypal and historical framing (e.g., "The Cathedral," "Seven of Wands") used by the experts, which changes the
+        nuanced tone of the original responses.
+      score: 3
+      suggestions:
+      - 'C1: Revise attribution for expert_01; they argue ''efficiency'' is a risk of ''monetary extremism,'' not a positive
+        potential. This is a significant distortion of their stance.'
+      - 'C3: Add expert_01''s qualification that digital wallets can be a tool for ''digital serfdom'' to balance the ''financial
+        inclusion'' claim, as they explicitly refute the majority view on this point.'
+      - 'C4: Incorporate the specific risk mentioned by expert_05 and expert_07 regarding ''programmable'' money being used
+        to restrict transactions based on social parameters or carbon footprints.'
+      - 'C6: Ensure the distinction between ''defensive perimeter for sovereignty'' (expert_04) and ''reclaiming wealth from
+        Silicon Valley'' (expert_08) is maintained rather than generalized.'
+    neutrality:
+      dimension: neutrality
+      rationale: The synthesis fails to maintain a neutral facilitator posture due to the frequent use of evaluative adjectives
+        and implicit advocacy. Claims C1, C2, and C4 use 'significantly', 'significant', and 'critical' respectively, which
+        are explicitly flagged as non-neutral in the rubric. Claim C6 ('CBDCs are necessary') constitutes a direct policy
+        recommendation and an expert endorsement rather than a neutral observation of an expert's opinion. The phrases 'Cybersecurity
+        is a paramount concern' and 'required a fundamental update' in the supplementary points further shift the tone from
+        a neutral report of discourse to an authoritative adjudication of facts. The synthesis lacks the attribution phrases
+        (e.g., 'Expert A stated') required for a passive facilitator voice.
+      score: 3
+      suggestions:
+      - 'Rewrite C1 to remove ''significantly'' and ''potential'' to focus on the technical effect: ''Assessments indicate
+        CBDCs may reduce transaction costs and settlement times.'''
+      - 'Reword C2 to remove ''significant risk'' and ''potentially'': ''Some experts identify a risk of commercial bank disintermediation
+        and increased lending costs.'''
+      - 'Modify C4 to remove ''critical'' and ''unprecedented'': ''Privacy risks were noted regarding the extent of state
+        access to transaction data.'''
+      - 'Revise C6 to remove ''necessary'' and ''monetary sovereignty'': ''Some viewpoints suggest CBDCs provide a mechanism
+        for central banks to respond to competition from private digital assets.'''
+      - Rephrase 'Cybersecurity is a paramount concern' to 'Cybersecurity was identified as a primary area of risk by multiple
+        contributors.'
+    structural_clarity:
+      dimension: structural_clarity
+      rationale: The synthesis successfully categorizes claims into logical tiers (Commonly-Raised, Divergent, Uncertainties).
+        However, the "Explicit Conflicts" section is currently empty despite direct thematic clashes in the source texts regarding
+        the role of commercial banks and the nature of "efficiency." Specifically, the tension between the "tyrannical efficiency"
+        described by Expert 01 and the "equitable umbilical cord" described by Expert 02 is a primary structural conflict
+        that is currently filed under separate headers or omitted from the conflict zone.
+      score: 4
+      suggestions:
+      - Populate the "Explicit Conflicts" section by moving the claim regarding "banking stability vs. utility" to highlight
+        the fundamental disagreement between Expert 01 (total disintermediation as systemic risk) and Expert 02/07 (disintermediation
+        as decapitating predatory middlemen).
+      - Create a thematic sub-group within "Commonly-Raised Claims" for "Governance and Legal Frameworks" to cluster the claims
+        regarding cybersecurity and regulatory updates, which are currently presented as a flat list.
+      - Move the claim regarding "US dollar global status" from "Divergent" to "Commonly-Raised" or "Uncertainties," as multiple
+        experts (04, 07, 08) agree it is a strategic battlefield, though they differ on the outcome.
+    traceability:
+      dimension: traceability
+      rationale: The synthesis demonstrates an exceptionally high level of traceability. Each of the six core claims [C1-C6]
+        includes explicit source_id citations that map directly to the provided expert responses. Furthermore, the evidence
+        section for every claim provides verbatim or near-verbatim quotes from the source material, each clearly labeled with
+        the specific expert ID. This creates a transparent and airtight audit trail, allowing for immediate verification of
+        the synthesis against the primary source data. The structural text (majority/divided/consensus labels) is clearly
+        distinguished from the expert claims, and no substantive assertions are made without direct attribution.
+      score: 5
+      suggestions:
+      - Ensure that for [C5], the quote from expert_01 is cited with its location within the source text, as it appears in
+        the final paragraph of their response.
+      - Maintain this citation density in future iterations to ensure that the 'majority' or 'consensus' qualifiers can be
+        quantitatively verified by counting the linked IDs.
+    type: synthesis
+  gaps_identified:
+  - The synthesis lacks the "Explicit Conflicts" section required to capture the fundamental ideological clash between experts
+    who view commercial banks as "vital buffers" versus "predatory middlemen."
+  - The "Privacy and data protection" claim (C4) is sanitized; it misses radical minority views regarding "monetary extremism,"
+    "digital panopticon," "social engineering," and "programmable money" as tools for "digital serfdom."
+  - Claim C1 incorrectly attributes a positive view of "efficiency" to expert_01, who actually frames it as a "tyrannical"
+    risk. The synthesis needs the specific negative framing used by expert_01.
+  - The synthesis omits specific archetypal and historical framing (e.g., "The Cathedral," "Seven of Wands," "King of Pentacles")
+    that provides nuance to the experts' ideological positions on state power.
+  - Claim C5 lacks the technical dissent from expert_04, who views interoperability not as an efficiency gain but as a "Trojan
+    horse" for financial contagion.
+  retrieval_queries:
+  - Compare expert_01 and expert_02 regarding the role of commercial banks, specifically looking for terms like "vital buffers,"
+    "predatory middlemen," "gatekeepers," or "decapitate."
+  - Find expert statements from expert_01, expert_05, and expert_07 concerning "programmable money," "social engineering,"
+    "carbon footprints," "monetary extremism," or "digital incarceration."
+  - Search expert_01 for the term "nauseating" or "euphemism for tyrannical immediacy" in relation to payment efficiency and
+    domestic settlement.
+  - Retrieve archetypal references and metaphors used by experts, specifically "King of Pentacles," "Empress Reversed," "The
+    Cathedral," and "Seven of Wands" to refine the "Divided" claims on state role.
+  - Find expert_04's specific critique of "cross-border interoperability" and the use of the term "Trojan horse" or "contagion."
+  retrieved_items:
+  - content: private banks that routinely refuse to lend to the unbanked because the margins aren't "efficient."
+    relevance_score: 0.3331615924835205
+    source_id: expert_02_e003
+    source_type: graph_evidence_quote
+  - content: I advocate for a... heavily shielded commercial banking sector.
+    relevance_score: 0.3299335539340973
+    source_id: new_exp06_c006_a:evidence_0
+    source_type: graph_evidence
+  - content: By bypassing the commercial banking layer—that messy, vital, intermediating buffer—the State gains the ability
+      to pulse-check and flatline the economy at will.
+    relevance_score: 0.3270489573478699
+    source_id: new_01_c003_a:evidence_0
+    source_type: graph_evidence
+  - content: By bypassing the commercial banking layer—that messy, vital, intermediating buffer—the State gains the ability
+      to pulse-check and flatline the economy at will.
+    relevance_score: 0.32700231671333313
+    source_id: expert_01_c003:evidence_0
+    source_type: graph_evidence
+  - content: The primary opportunity of a CBDC is the systematic decapitation of the predatory commercial banking middleman.
+    relevance_score: 0.32401546835899353
+    source_id: expert_01_c003:evidence_1
+    source_type: graph_evidence
+  - content: The primary opportunity of a CBDC is the systematic decapitation of the predatory commercial banking middleman.
+    relevance_score: 0.323917418718338
+    source_id: expert_02_c001:evidence_0
+    source_type: graph_evidence
+  - content: The primary opportunity of a CBDC is the systematic decapitation of the predatory commercial banking middleman.
+    relevance_score: 0.3236474096775055
+    source_id: expert_07_c004:evidence_1
+    source_type: graph_evidence
+  - content: The sudden, unmanaged disintermediation of traditional banks poses a risk of systemic collapse.
+    relevance_score: 0.3141738474369049
+    source_id: expert_06_c004
+    source_type: graph_claim
+  - content: I advocate for a two-tiered system where CBDCs coexist with a heavily shielded commercial banking sector.
+    relevance_score: 0.31388938426971436
+    source_id: expert_06_c006:evidence_0
+    source_type: graph_evidence
+  - content: If we allow for the sudden, unmanaged disintermediation of traditional banks, we risk a collapse that would dwarf
+      the debt crises I witnessed early in my career.
+    relevance_score: 0.31375014781951904
+    source_id: expert_06_c004:evidence_0
+    source_type: graph_evidence
+  - content: If we allow for the sudden, unmanaged disintermediation of traditional banks, we risk a collapse that would dwarf
+      the debt crises I witnessed early in my career.
+    relevance_score: 0.31375014781951904
+    source_id: expert_06_c004:evidence_1
+    source_type: graph_evidence
+  - content: The primary opportunity of a CBDC is the systematic removal of predatory commercial banking intermediaries.
+    relevance_score: 0.3086543083190918
+    source_id: expert_02_c001
+    source_type: graph_claim
+  - content: Commercial banks serve as essential repositories of local economic knowledge.
+    relevance_score: 0.3054618239402771
+    source_id: new_c005_a
+    source_type: graph_claim
+  - content: A two-tiered system where CBDCs coexist with a shielded commercial banking sector is necessary.
+    relevance_score: 0.3045307993888855
+    source_id: expert_06_c006
+    source_type: graph_claim
+  - content: CBDCs could break that hostage situation by allowing for "Narrow Banking," where the central bank holds the deposits
+      and the commercial banks are forced to actually compete for capital
+    relevance_score: 0.3026461601257324
+    source_id: expert_07_c004:evidence_0
+    source_type: graph_evidence
+  - content: Commercial banks preserve historical credit relationships that CBDCs cannot easily replicate.
+    relevance_score: 0.3025813102722168
+    source_id: new_c005_b
+    source_type: graph_claim
+  - content: CBDCs could break that hostage situation by allowing for "Narrow Banking," where the central bank holds the deposits
+      and the commercial banks are forced to actually compete for capital
+    relevance_score: 0.30252790451049805
+    source_id: expert_07_c005:evidence_0
+    source_type: graph_evidence
+  - content: CBDCs enable "Narrow Banking" which forces commercial banks to compete for capital.
+    relevance_score: 0.3014950156211853
+    source_id: expert_07_c005
+    source_type: graph_claim
+  - content: CBDCs could enable "Narrow Banking" where commercial banks must compete for capital.
+    relevance_score: 0.3003787398338318
+    source_id: expert_07_c004
+    source_type: graph_claim
+  - content: Bypassing or removing the commercial banking layer allows for direct state control over the monetary relationship
+      with citizens.
+    relevance_score: 0.3000914454460144
+    source_id: expert_01_c003
+    source_type: graph_claim
+  - content: For twenty-four years, I have watched the "unbanked" not as a statistical abstract, but as pastoralists in the
+      Rift Valley and shopkeepers in the Levant who are systematically suffocated by a banking elite that finds their existence
+      "unprofitable."
+    relevance_score: 0.295267790555954
+    source_id: expert_07_e001:evidence_0
+    source_type: graph_evidence
+  - content: or restrict transactions based on social parameters, they are not just managing a currency; they are engineering
+      a society without a safety valve.
+    relevance_score: 0.2890840172767639
+    source_id: expert_05_c003b:evidence_0
+    source_type: graph_evidence
+  - content: restrict transactions based on social parameters, they are not just managing a currency; they are engineering
+      a society
+    relevance_score: 0.2884851098060608
+    source_id: new_exp05_c003b:evidence_0
+    source_type: graph_evidence
+  - content: '"I recall with clarity a sovereign debt restructuring I negotiated a decade ago, which was nearly derailed by
+      a fintech intermediary whose algorithms were as opaque as their ethics were thin."'
+    relevance_score: 0.2775978446006775
+    source_id: expert_08_e001
+    source_type: graph_evidence_quote
+  - content: automate the extraction of debt payments from the meager accounts of the precarious.
+    relevance_score: 0.2739327549934387
+    source_id: new_02_c007_a:evidence_0
+    source_type: graph_evidence
+  - content: and the reclamation of monetary sovereignty from the encroaching digital fiefdoms of Silicon Valley.
+    relevance_score: 0.2716051936149597
+    source_id: expert_08_c001b:evidence_0
+    source_type: graph_evidence
+  - content: We risk a future where a "non-conforming" citizen finds their digital wallet frozen because... they donated to
+      the wrong political movement. This is the "digital incarceration" I fear.
+    relevance_score: 0.2700289487838745
+    source_id: new_c008a_split_2:evidence_0
+    source_type: graph_evidence
+  - content: In 2008, I watched the G7 elite freeze like deer in headlights while the "too big to fail" institutions held
+      the global economy hostage. CBDCs could break that hostage situation by allowing for "Narrow Banking," where the central
+      bank holds the deposits and the commercial banks are forced to actually compete for capital rather than living off the
+      seigniorage of the state. But—and this is the **Nine of Swords** that keeps me pacing these floors—this same direct
+      link creates a vulnerability of biblical proportions. The risk is the "Programmable Panopticon." If we do not bake privacy
+      into the very protocol layer of these currencies, we are handing the state a scalpel with which to perform a lobotomy
+      on civil society. If a CBDC is programmable, it is controllable. We risk a future where a "non-conforming" citizen finds
+      their digital wallet frozen because their carbon footprint exceeded a quota, or because they donated to the wrong political
+      movement. This is the "digital incarceration" I fear. We are building a system that could either be the ultimate tool
+      of liberation or the final, inescapable wall of a global panopticon.
+    relevance_score: 0.2682594060897827
+    source_id: expert_07
+    source_type: response_chunk
+  - content: '"In 2008, I sat in rooms where the air was thick with the psychological paralysis of men who realized their
+      ledgers were fiction."'
+    relevance_score: 0.2662322521209717
+    source_id: expert_04_e001
+    source_type: graph_evidence_quote
+  - content: CBDCs allow central banks to freeze the financial activity of dissenters.
+    relevance_score: 0.26609086990356445
+    source_id: new_02_c007_b
+    source_type: graph_claim
+  - content: privacy-preserving by design, and decoupled from the social engineering whims of the bureaucratic class.
+    relevance_score: 0.2617686688899994
+    source_id: new_07_c008_b:evidence_0
+    source_type: graph_evidence
+  - content: If the answer is the same group of men in grey suits who managed the last three debt crises, then we aren't innovating.
+      We are just perfecting the cage. We don't need a more efficient financial system; we need a more just one. Until we
+      address the inverted justice of our current regulatory frameworks, I remain profoundly skeptical that a digital dollar
+      or euro will do anything other than provide a more polished veneer for systemic exclusion.
+    relevance_score: 0.2616519629955292
+    source_id: expert_02
+    source_type: response_chunk
+  - content: the reclamation of monetary sovereignty from the encroaching digital fiefdoms of Silicon Valley.
+    relevance_score: 0.2606843113899231
+    source_id: expert_04_c005:evidence_1
+    source_type: graph_evidence
+  - content: If a CBDC is programmable, it is controllable. We risk a future where a "non-conforming" citizen finds their
+      digital wallet frozen because their carbon footprint exceeded a quota, or because they donated to the wrong political
+      movement.
+    relevance_score: 0.2605932354927063
+    source_id: expert_07_c007:evidence_0
+    source_type: graph_evidence
+  - content: If a CBDC is programmable, it is controllable. We risk a future where a "non-conforming" citizen finds their
+      digital wallet frozen because their carbon footprint exceeded a quota, or because they donated to the wrong political
+      movement.
+    relevance_score: 0.2603602409362793
+    source_id: expert_07_c006:evidence_0
+    source_type: graph_evidence
+  - content: The expert questions if the protocol will fail those without modern technology or subject them to surveillance.
+    relevance_score: 0.2600100040435791
+    source_id: expert_06_u001
+    source_type: graph_uncertainty
+  - content: 'In my view, the most significant risk is that we design a system that is technically perfect but morally hollow.
+      We must ask: Does this digital dollar or euro empower the person at the periphery, or does it merely tighten the grip
+      of the center? If the answer is the latter, then no amount of settlement speed will save us from the eventual reckoning.
+      We are not just moving bits of data; we are managing the collective faith of billions. We should tread very, very carefully.'
+    relevance_score: 0.2596113681793213
+    source_id: expert_05
+    source_type: response_chunk
+  - content: |-
+      If we do not build deep institutional resilience and clear legal frameworks, a technological glitch could act as a blight, freezing the entire harvest and shattering the most precious commodity we have: public trust. **The Blind Spot: The Benevolence of the Architect**
+      I am often accused of being overly optimistic regarding the benevolence of central planners. Perhaps this is true. My career has been spent within the halls of the "Green Basel," and I have seen what happens when disciplined, principled leadership manages a crisis. I believe that a "King" who understands his duty to the "Empress"—the people and the planet—can mitigate the risks of state surveillance through robust, privacy-enhancing technologies and clear constitutional mandates. We must move beyond the spreadsheets and the cold data of the 20th century. The global financial system is an ecosystem, and the CBDC is our chance to re-engineer the nutrients. We are not just moving digits; we are designing the architecture of future abundance. Let us ensure the seed we plant is one of stability, transparency, and generative power. The harvest of the next century depends on the rigor of our design today.
+    relevance_score: 0.2593476176261902
+    source_id: expert_03
+    source_type: response_chunk
+  - content: By automating monetary policy—through programmable money... we risk removing the "human friction" that allows
+      for dissent and adjustment.
+    relevance_score: 0.2592497169971466
+    source_id: new_exp05_c002_a:evidence_0
+    source_type: graph_evidence
+  - content: By automating monetary policy—through programmable money... we risk removing the "human friction" that allows
+      for dissent and adjustment.
+    relevance_score: 0.2591305077075958
+    source_id: new_c002_a:evidence_0
+    source_type: graph_evidence
+  - content: The expert carries a 1923 German Mark as a reminder of the fragility of trust in currency.
+    relevance_score: 0.2574536204338074
+    source_id: expert_06_e002
+    source_type: graph_evidence_quote
+  - content: If a CBDC allows a central bank to see every transaction, it allows them to freeze the lifeblood of dissent or
+      to automate the extraction of debt payments from the meager accounts of the precarious.
+    relevance_score: 0.2561817169189453
+    source_id: expert_02_c006:evidence_0
+    source_type: graph_evidence
+  - content: By embedding a "Digital Bill of Rights" into the very code of the currency—ensuring algorithmic neutrality and
+      protecting user dignity
+    relevance_score: 0.2552984356880188
+    source_id: expert_04_c007:evidence_1
+    source_type: graph_evidence
+  - content: '"Experience with late 90s debt settlements where litigation destroyed national infrastructure."'
+    relevance_score: 0.2867833077907562
+    source_id: expert_05_e002
+    source_type: graph_evidence_quote
+  - content: In the context of a CBDC, efficiency is a euphemism for tyrannical immediacy.
+    relevance_score: 0.2788049280643463
+    source_id: expert_01_c002
+    source_type: graph_claim
+  - content: Programming "expiration dates" on funds to force velocity is a form of social engineering without a safety valve.
+    relevance_score: 0.2780025005340576
+    source_id: expert_05_c003a
+    source_type: graph_claim
+  - content: the necessary withdrawal into a state-guaranteed asset—is instantaneous and total.
+    relevance_score: 0.2737678289413452
+    source_id: expert_04_c002:evidence_1
+    source_type: graph_evidence
+  - content: In the context of a CBDC, "efficiency" is merely a euphemism for tyrannical immediacy. We are looking at the
+      birth of monetary extremism.
+    relevance_score: 0.27267396450042725
+    source_id: expert_01_c002:evidence_0
+    source_type: graph_evidence
+  - content: Programming expiration dates on funds to force velocity constitutes social engineering without a safety valve.
+    relevance_score: 0.2722925543785095
+    source_id: new_exp05_c003a
+    source_type: graph_claim
+  - content: It allows for the aggressive enforcement of monetary policy that could bankrupt entire sectors overnight based
+      on the prevailing political winds.
+    relevance_score: 0.2716551423072815
+    source_id: new_01_c009_b:evidence_0
+    source_type: graph_evidence
+  - content: It allows for the aggressive enforcement of monetary policy that could bankrupt entire sectors overnight based
+      on the prevailing political winds.
+    relevance_score: 0.27153101563453674
+    source_id: expert_01_c008b:evidence_0
+    source_type: graph_evidence
+  - content: If a central bank can program "expiration dates" on stimulus funds to force velocity... they are not just managing
+      a currency; they are engineering a society without a safety valve.
+    relevance_score: 0.2675500512123108
+    source_id: new_exp05_c003a:evidence_0
+    source_type: graph_evidence
+  - content: the State gains the ability to pulse-check and flatline the economy at will.
+    relevance_score: 0.2665778398513794
+    source_id: new_01_c003_b:evidence_0
+    source_type: graph_evidence
+  - content: '"where liquidity is directed to small-holder farmers with the same frictionless ease I witnessed in Kenya’s
+      mobile money ecosystem."'
+    relevance_score: 0.26285481452941895
+    source_id: expert_03_e002
+    source_type: graph_evidence_quote
+  - content: tiered interest rates to prevent "digital runs" on the traditional system.
+    relevance_score: 0.2612091302871704
+    source_id: new_exp06_c007b:evidence_0
+    source_type: graph_evidence
+  - content: tiered interest rates to prevent "digital runs" on the traditional system.
+    relevance_score: 0.26084619760513306
+    source_id: new_06_c007_b:evidence_0
+    source_type: graph_evidence
+  - content: CBDCs enable the dissolution of settlement lag, or the "T+2 Hallucination."
+    relevance_score: 0.2601747512817383
+    source_id: expert_04_c001
+    source_type: graph_claim
+  - content: I am haunted by the specter of the "Pyrrhic Victory," a lesson I learned during the protracted debt settlements
+      of the late 90s. We often spent years in litigation, bleeding both the state and the creditors dry, only to reach a
+      settlement that left the nation’s infrastructure in ruins.
+    relevance_score: 0.2598540186882019
+    source_id: expert_05_e002:evidence_0
+    source_type: graph_evidence
+  - content: 'In my twenty-four years observing the structural integrity—and the frequent, catastrophic collapses—of monetary
+      architectures, I have learned that a currency is only as robust as the foundation upon which its sovereignty rests.
+      When we discuss Central Bank Digital Currencies (CBDCs), we are not merely debating a shift in ledger technology; we
+      are discussing the redesign of the state’s primary skeletal support. However, I find the current discourse surrounding
+      CBDCs to be saturated with a certain puerile enthusiasm—a "Page-like" fascination with the novelty of the medium that
+      ignores the gravity of the institutional legacy it is meant to uphold. The primary opportunity of a CBDC, if executed
+      with the requisite stoicism, lies in the "Ten of Pentacles" imperative: the preservation of intergenerational institutional
+      wealth and the reclamation of monetary sovereignty from the encroaching digital fiefdoms of Silicon Valley. For too
+      long, our financial systems have been subjected to the whims of predatory intermediaries—interlopers who prioritize
+      "disruption" over durability.'
+    relevance_score: 0.24594174325466156
+    source_id: expert_08
+    source_type: response_chunk
+  - content: The state cannot monopolize the evolution of money through architectural dominance alone because decentralized
+      movements create architectural erosion.
+    relevance_score: 0.2424253672361374
+    source_id: expert_08_c005
+    source_type: graph_claim
+  - content: When we discuss Central Bank Digital Currencies (CBDCs), we are not merely debating a shift in ledger technology;
+      we are discussing the redesign of the state’s primary skeletal support.
+    relevance_score: 0.24031662940979004
+    source_id: expert_08_c002:evidence_0
+    source_type: graph_evidence
+  - content: 'The primary opportunity—the only one that justifies the sleeplessness—is the Five of Pentacles (reversed): the
+      radical reclamation of the economically exiled.'
+    relevance_score: 0.23843374848365784
+    source_id: expert_07_c001:evidence_0
+    source_type: graph_evidence
+  - content: The greatest blind spot in the current central banking consensus, however, is the assumption that the state can
+      monopolize the evolution of money through sheer architectural dominance.
+    relevance_score: 0.23785343766212463
+    source_id: expert_08_c005:evidence_0
+    source_type: graph_evidence
+  - content: The greatest blind spot in the current central banking consensus, however, is the assumption that the state can
+      monopolize the evolution of money through sheer architectural dominance.
+    relevance_score: 0.23763759434223175
+    source_id: expert_08_c008:evidence_0
+    source_type: graph_evidence
+  - content: Technological failures or "mechanical failure" of the state could shatter public trust.
+    relevance_score: 0.2370055466890335
+    source_id: expert_03_c006
+    source_type: graph_claim
+  - content: The state cannot assume it will monopolize the evolution of money through architectural dominance alone.
+    relevance_score: 0.23700138926506042
+    source_id: expert_08_c008
+    source_type: graph_claim
+  - content: A direct State-citizen connection allows the State to control or "flatline" the economy at will.
+    relevance_score: 0.23588940501213074
+    source_id: new_01_c003_b
+    source_type: graph_claim
+  - content: I believe that a "King" who understands his duty to the "Empress"—the people and the planet—can mitigate the
+      risks of state surveillance through robust, privacy-enhancing technologies and clear constitutional mandates.
+    relevance_score: 0.2348831295967102
+    source_id: expert_03_c007:evidence_0
+    source_type: graph_evidence
+  - content: I believe that a "King" who understands his duty to the "Empress"—the people and the planet—can mitigate the
+      risks of state surveillance through robust, privacy-enhancing technologies and clear constitutional mandates.
+    relevance_score: 0.2348194569349289
+    source_id: expert_03_c006:evidence_0
+    source_type: graph_evidence
+  - content: and decoupled from the social engineering whims of the bureaucratic class.
+    relevance_score: 0.2322310507297516
+    source_id: expert_07_c009c:evidence_0
+    source_type: graph_evidence
+  - content: 'The primary opportunity of a CBDC, if executed with the requisite stoicism, lies in the "Ten of Pentacles" imperative:
+      the preservation of intergenerational institutional wealth and the reclamation of monetary sovereignty from the encroaching
+      digital fiefdoms of Silicon Valley.'
+    relevance_score: 0.22725509107112885
+    source_id: expert_08_c001:evidence_0
+    source_type: graph_evidence
+  - content: It grants the state the ability to provide a "dormant" liquidity backstop. In 2008, I sat in rooms where the
+      air was thick with the psychological paralysis of men who realized their ledgers were fiction. A CBDC, properly architected
+      as a defensive sanctuary, ensures that in moments of extreme volatility, the "Four of Swords" moment—the necessary withdrawal
+      into a state-guaranteed asset—is instantaneous and total. It provides a bedrock of certainty when private credit markets
+      inevitably freeze. Furthermore, we must view the CBDC as a necessary fortification against the encroachment of private
+      stablecoins and foreign digital hegemons. This is our Seven of Wands moment; we are standing on high ground, fending
+      off a multitude of challengers who seek to privatize the seigniorage that belongs to the sovereign. A CBDC is not merely
+      a tool for efficiency; it is a defensive perimeter for monetary sovereignty. Without it, we cede the digital commons
+      to entities whose loyalties are to shareholders, not the stability of the state. However, the risks are equally profound,
+      and they are not the ones typically cited by the "user experience" enthusiasts.
+    relevance_score: 0.22540707886219025
+    source_id: expert_04
+    source_type: response_chunk
+  - content: If we are too afraid of the "Death" of the old system, we may give birth to a hybrid that is neither efficient
+      nor truly equitable—a bureaucratic chimera that preserves the power of the few while offering only the illusion of access
+      to the many.
+    relevance_score: 0.22461974620819092
+    source_id: expert_06_cc001:evidence_1
+    source_type: graph_evidence
+  - content: Without it, we cede the digital commons to entities whose loyalties are to shareholders, not the stability of
+      the state.
+    relevance_score: 0.22397643327713013
+    source_id: expert_04_c005:evidence_0
+    source_type: graph_evidence
+  - content: Early in my career, I watched a national currency collapse in real-time. It wasn't just a failure of liquidity;
+      it was a total evaporation of the belief that the people in charge were accountable to the governed.
+    relevance_score: 0.22246137261390686
+    source_id: expert_05_e001:evidence_0
+    source_type: graph_evidence
+  - content: Early in my career, I watched a national currency collapse in real-time. It wasn't just a failure of liquidity;
+      it was a total evaporation of the belief that the people in charge were accountable to the governed.
+    relevance_score: 0.22232860326766968
+    source_id: expert_05_e001
+    source_type: graph_evidence_quote
+  - content: International interoperability standards may serve as vulnerabilities or "Trojan horses" for foreign exploitation.
+    relevance_score: 0.36249178647994995
+    source_id: expert_04_c006
+    source_type: graph_claim
+  - content: We risk building "interoperable" bridges that function as Trojan horses for liquidity drains during a geopolitical
+      standoff.
+    relevance_score: 0.32439708709716797
+    source_id: expert_04_c007:evidence_0
+    source_type: graph_evidence
+  - content: We risk building "interoperable" bridges that function as Trojan horses for liquidity drains during a geopolitical
+      standoff.
+    relevance_score: 0.3237971365451813
+    source_id: expert_04_c006:evidence_0
+    source_type: graph_evidence
+  - content: We must be wary of "collaborative standards" that are, in reality, tactical ruses by foreign powers to bypass
+      our domestic safeguards.
+    relevance_score: 0.31144118309020996
+    source_id: new_04_c008_b:evidence_0
+    source_type: graph_evidence
+  - content: I find the obsession with "interoperability" between the Global North and South to be a Trojan horse. My colleagues
+      spend years arguing over ISO 20022 standards and ledger scalability—the "plumbing," as they call it. To be blunt, I
+      find these technical drudgeries exhausting and often beside the point.
+    relevance_score: 0.30731305480003357
+    source_id: expert_02_c007:evidence_0
+    source_type: graph_evidence
+  - content: International interoperability standards may introduce security vulnerabilities.
+    relevance_score: 0.3054450452327728
+    source_id: new_04_c008_a
+    source_type: graph_claim
+  - content: International interoperability standards introduce tactical risks from foreign powers.
+    relevance_score: 0.30303460359573364
+    source_id: new_04_c008_b
+    source_type: graph_claim
+  - content: '"My experience with the collapse of regional trade agreements in the early 2000s taught me that shared trust
+      cannot be coded into an API; it must be built through decades of policy alignment."'
+    relevance_score: 0.30086612701416016
+    source_id: expert_08_e002
+    source_type: graph_evidence_quote
+  - content: International interoperability standards may introduce security vulnerabilities and tactical risks.
+    relevance_score: 0.29897648096084595
+    source_id: expert_04_c007
+    source_type: graph_claim
+  - content: Global CBDC interoperability creates a conduit for structural contagion, allowing peripheral crises to migrate
+      to reserve currencies rapidly.
+    relevance_score: 0.28345412015914917
+    source_id: expert_08_c004
+    source_type: graph_claim
+  - content: one with so many "interoperable" backdoors that the walls provide only the illusion of safety.
+    relevance_score: 0.2829979360103607
+    source_id: new_04_c008_a:evidence_0
+    source_type: graph_evidence
+  - content: one with so many "interoperable" backdoors that the walls provide only the illusion of safety.
+    relevance_score: 0.2829979360103607
+    source_id: new_04_c011:evidence_0
+    source_type: graph_evidence
+  - content: Lack of interoperability between CBDCs risks creating "Digital Islands" that reinforce existing currency hegemonies.
+    relevance_score: 0.2757302522659302
+    source_id: expert_07_c007
+    source_type: graph_claim
+  - content: Lack of interoperability between CBDC ledgers poses a risk of creating "Digital Islands" that reinforce existing
+      currency hegemonies.
+    relevance_score: 0.27315542101860046
+    source_id: expert_07_c008
+    source_type: graph_claim
+  - content: The most significant risk is not "technical glitching" or "cybersecurity"—the preoccupations of my institutionalist
+      peers—but rather the digitization of existing injustice.
+    relevance_score: 0.2718045115470886
+    source_id: new_exp02_c003_a:evidence_0
+    source_type: graph_evidence
+  step_number: 0
+  timestamp: '2026-02-22T21:05:19.552757'
+total_steps: 3
+trajectory_id: traj_03

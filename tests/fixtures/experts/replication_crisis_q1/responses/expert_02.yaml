@@ -1,0 +1,28 @@
+expert_id: expert_02
+question_id: replication_crisis_q1
+response: "The replication crisis is primarily a methodological problem. I reach this conclusion not from theory but from\
+  \ data—specifically, from a decade of forensic analysis of the published literature using tools that reveal the statistical\
+  \ fingerprints of questionable research practices.\n\nP-curve analysis, which I developed with my colleagues, examines the\
+  \ distribution of statistically significant p-values in a set of studies. Under genuine effects, p-values should be right-skewed—concentrated\
+  \ near zero, with fewer values just below .05. Under p-hacking (selective reporting of analyses that happen to reach significance),\
+  \ p-values cluster just below .05 in ways that are diagnostic. When we applied p-curve to broad swathes of the social psychology\
+  \ literature, we found that many research areas showed the telltale clustering that indicates p-hacking. The effect is not\
+  \ subtle—in some subfields, the published evidence base contains more noise than signal.\n\nThis is a methodological problem\
+  \ because the specific practices that produce false positives—running multiple analyses and reporting only significant ones,\
+  \ adding or removing covariates until p < .05, testing multiple dependent variables and reporting only those that 'work,'\
+  \ collecting data until significance is reached and then stopping—are methodological choices. They are not inevitable consequences\
+  \ of the incentive structure. Researchers in other fields face similar publication pressures and do not p-hack at the same\
+  \ rates, because their methodological norms are stronger. Pre-registration, which fixes the analysis plan before data collection,\
+  \ eliminates the most common forms of p-hacking mechanically—not by changing incentives but by removing the degrees of freedom\
+  \ that make p-hacking possible.\n\nThe incentive-structure argument—that researchers p-hack because the system rewards significant\
+  \ results—is partially correct but insufficient. It explains why researchers might be motivated to p-hack but not why they\
+  \ are able to do so. The ability is a function of methodological standards. In clinical medicine, pre-registration in trial\
+  \ registries has been mandatory since 2005, and outcome switching—reporting different outcomes than those pre-registered—is\
+  \ detectable and sanctionable. In psychology, until recently, there was no norm of pre-registration, no expectation of fixed\
+  \ analysis plans, and no mechanism for detecting outcome switching. The problem was not just that the incentives were bad—it\
+  \ was that the methodological infrastructure to prevent exploitation of bad incentives did not exist.\n\nMy prescription\
+  \ is methodological: mandatory pre-registration for confirmatory research, standardised analysis plans, required justification\
+  \ of sample sizes, and routine p-curve analysis of published literatures to identify areas with questionable evidential\
+  \ value. These tools work regardless of the incentive structure because they constrain the behaviours that produce false\
+  \ positives, just as randomisation and blinding constrain bias in clinical trials regardless of the pharmaceutical industry's\
+  \ incentives to find positive results."

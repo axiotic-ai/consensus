@@ -1,0 +1,233 @@
+- expert_id: expert_01
+  question_id: autonomous_weapons_q1
+  response: "The regulatory framework for autonomous weapon systems must be built on existing international humanitarian law,\
+    \ not erected de novo. I have spent thirty years interpreting and applying IHL, and I am firmly convinced that the legal\
+    \ architecture established by the 1949 Geneva Conventions and their Additional Protocols, supplemented by customary international\
+    \ law, provides the foundational principles necessary to govern any weapon system, including autonomous ones. What is\
+    \ needed is not new law but authoritative interpretation and specific implementation protocols.\n\nThe three cardinal\
+    \ principles of IHL—distinction, proportionality, and precaution—apply to autonomous weapons as they apply to all weapons.\
+    \ Article 35(2) of Additional Protocol I prohibits weapons that cause superfluous injury or unnecessary suffering. Article\
+    \ 36 requires states to review new weapons for compliance with IHL before deployment. These obligations are weapon-agnostic;\
+    \ they apply whether the trigger is pulled by a finger, a computer, or a combination of both. The argument that autonomous\
+    \ weapons require entirely new legal frameworks implicitly concedes that existing IHL is inadequate, which is both legally\
+    \ incorrect and strategically dangerous because it undermines the universality of the laws of war.\n\nWhat I advocate\
+    \ is a binding protocol under the Convention on Certain Conventional Weapons that operationalises the principle of human\
+    \ control in specific, technically informed ways. This protocol should establish a graduated human control requirement\
+    \ calibrated to three variables: target type (persons vs. materiel), operational context (active combat vs. border surveillance\
+    \ vs. urban environment), and system predictability (deterministic rule-based systems vs. learned autonomous behaviour).\
+    \ For offensive systems targeting persons in complex environments, the protocol should require specific human authorisation\
+    \ for each engagement. For defensive systems targeting incoming munitions in time-critical scenarios, lower levels of\
+    \ human oversight are both operationally necessary and legally permissible.\n\nThe proposal for a pre-emptive ban, while\
+    \ morally appealing, is legally premature and strategically counterproductive. It is legally premature because we cannot\
+    \ prohibit a category of weapons whose boundaries we cannot define—the spectrum from a proximity-fused mine to a fully\
+    \ autonomous targeting system is continuous, and any definition sufficiently precise to be legally operative would either\
+    \ be too narrow to address the real concerns or too broad to achieve consensus. It is strategically counterproductive\
+    \ because the states whose participation is essential—the United States, Russia, China, India, Israel—have explicitly\
+    \ stated they will not accept a binding prohibition, meaning a ban treaty would lack the very signatories whose weapons\
+    \ programmes it seeks to constrain.\n\nThe path forward is a CCW protocol establishing mandatory human control standards,\
+    \ reinforced by national weapons review obligations under Article 36, and supported by a confidence-building regime of\
+    \ transparency and information exchange. This is slower and less dramatic than a ban, but it has the cardinal virtue of\
+    \ being achievable and binding on the states that matter."
+- expert_id: expert_02
+  question_id: autonomous_weapons_q1
+  response: "Fully autonomous weapons—systems that select and engage human targets without meaningful human control—should\
+    \ be prohibited under international law through a legally binding treaty. This is not a radical proposition. It is the\
+    \ application of a well-established precedent in humanitarian disarmament to a weapon system that poses unique and unacceptable\
+    \ risks to civilian populations and to the fundamental principle that the decision to take a human life must remain a\
+    \ human decision.\n\nThe precedent is clear. The international community has pre-emptively banned blinding laser weapons\
+    \ (Protocol IV to the CCW, 1995) before their widespread deployment, precisely because certain weapon characteristics\
+    \ are inherently incompatible with the laws of war regardless of how they are used. Fully autonomous targeting of humans\
+    \ crosses a similar moral and legal threshold. The principles of distinction and proportionality require contextual judgment—assessing\
+    \ whether a person is a combatant, whether the anticipated military advantage of a strike outweighs the expected civilian\
+    \ harm—that is irreducibly human. It requires understanding context, intention, and the fog of war in ways that no current\
+    \ or foreseeable AI system can replicate.\n\nI am told by military technologists that autonomous systems will be more\
+    \ precise than human operators, less prone to emotional error, and better at minimising civilian casualties. I have heard\
+    \ this argument for every new weapon technology in the history of warfare—precision-guided munitions, drones, cluster\
+    \ munitions—and in every case the technology was used in ways that produced large-scale civilian harm because the humans\
+    \ deploying it prioritised military objectives over civilian protection. The fantasy of the surgical autonomous weapon\
+    \ distracts from the reality of how weapons are actually used in armed conflict: under pressure, with imperfect intelligence,\
+    \ against enemies who deliberately blend with civilian populations.\n\nThe Campaign to Stop Killer Robots, which I have\
+    \ been proud to support, now includes over 250 NGOs, the UN Secretary-General, the ICRC, and dozens of states calling\
+    \ for a prohibition. The argument that a treaty is pointless without major military powers is defeatist and historically\
+    \ illiterate. The Cluster Munitions Convention was opposed by the United States, Russia, and China and has nonetheless\
+    \ changed state behaviour by establishing a powerful norm. States that have not signed the treaty have nonetheless modified\
+    \ their weapons programmes in response to the stigma it created.\n\nThe regulatory framework I advocate is a two-tier\
+    \ approach: a prohibition on autonomous weapons that target humans without meaningful human control, and positive obligations\
+    \ requiring specific human control measures for all other autonomous systems. 'Meaningful human control' should be defined\
+    \ in the treaty as requiring that a human operator has sufficient information about the target, the context, and the expected\
+    \ effects to make an informed judgment about the lawfulness of each specific attack, and has the ability and time to intervene\
+    \ before the attack is executed. Anything less is not control—it is rubber-stamping."
+- expert_id: expert_03
+  question_id: autonomous_weapons_q1
+  response: "The regulatory framework for autonomous weapons must be grounded in operational reality, not legal abstraction\
+    \ or moral absolutism. I say this as someone who has experienced combat, advised the Department of Defense on AI policy,\
+    \ and spent two decades studying how militaries actually make targeting decisions. The gap between how lawyers and advocates\
+    \ discuss autonomous weapons and how military operators actually use autonomous systems is vast, and policy built on the\
+    \ wrong understanding will fail.\n\nLet me start with what is actually happening in military AI today. Current autonomous\
+    \ capabilities exist on a spectrum. At one end are fully human-controlled systems where AI assists with sensor fusion\
+    \ and target identification but a human makes every engagement decision. At the other end are defensive systems—missile\
+    \ interceptors, torpedo countermeasures—that operate at machine speed because the threat timeline makes human intervention\
+    \ physically impossible. In between are a range of systems with varying levels of human oversight, from 'human on the\
+    \ loop' (monitoring with override capability) to 'human in the loop' (approving each engagement). The binary framing of\
+    \ 'autonomous vs. human-controlled' that dominates the policy debate does not map onto this spectrum.\n\nI advocate for\
+    \ a risk-based regulatory framework with three tiers. Tier one: offensive systems targeting persons in unstructured environments\
+    \ require 'human in the loop' with specific authorisation for each engagement, adequate time for assessment, and the ability\
+    \ to abort. Tier two: offensive systems targeting materiel, and defensive systems in complex environments, require 'human\
+    \ on the loop' with meaningful monitoring and override capability. Tier three: defensive systems responding to fast-moving\
+    \ threats (incoming missiles, torpedoes) in well-defined scenarios are permitted to operate autonomously within pre-defined\
+    \ engagement parameters set by a human commander.\n\nEach tier should require specific technical safeguards: engagement\
+    \ boundaries (geographic, temporal, target-type restrictions beyond which the system cannot operate), automatic disengagement\
+    \ protocols, full engagement logging for post-hoc review, and mandatory 'ethical governor' software that applies IHL constraints\
+    \ as computational rules. These technical requirements should be codified in a CCW protocol with a verification mechanism—states\
+    \ should submit their autonomous systems to an international review process analogous to the existing Article 36 weapons\
+    \ review but with greater transparency.\n\nThe ban advocates and I agree on the principle that human control over the\
+    \ use of lethal force is essential. Where we disagree is on the implementation. A categorical ban is a blunt instrument\
+    \ that would prohibit defensive systems that save lives while being unenforceable against states that refuse to sign.\
+    \ A calibrated framework preserves the principle of human control while allowing for the operational reality that some\
+    \ defensive applications of autonomy improve protection of both combatants and civilians."
+- expert_id: expert_04
+  question_id: autonomous_weapons_q1
+  response: "I want to challenge a premise that pervades this entire debate: the idea that 'autonomy' is a measurable property\
+    \ of a weapon system that can be regulated through technical standards. Having spent thirty-five years studying human-machine\
+    \ interaction, I can tell you that autonomy is not a dial that can be set to a specific level. It is an emergent property\
+    \ of a complex sociotechnical system that includes the weapon, the operator, the command structure, the rules of engagement,\
+    \ the intelligence analysts, the software engineers, and the institutional culture in which they all operate.\n\nWhen\
+    \ we speak of 'meaningful human control,' we must ask: what kind of control is meaningful, and meaningful to whom? A drone\
+    \ operator who reviews a targeting recommendation and clicks 'approve' within seconds may technically be 'in the loop'\
+    \ while exercising no meaningful judgment. A commander who sets engagement parameters for an autonomous system and then\
+    \ monitors its operation may exercise more meaningful control than the drone operator, even though the system operates\
+    \ without per-target human authorisation. The formal presence of a human in the decision chain is neither necessary nor\
+    \ sufficient for meaningful control—what matters is the quality of information available to the human, the time for deliberation,\
+    \ the institutional incentives to exercise restraint, and the accountability for errors.\n\nThe regulatory framework I\
+    \ advocate focuses on accountability rather than autonomy. For every use of lethal force, there must be an identifiable\
+    \ human being who bears legal responsibility for that specific use of force. This person must have had: access to the\
+    \ information necessary to assess the legality of the strike, the authority and ability to prevent the strike, and sufficient\
+    \ time to exercise judgment. If these conditions cannot be met—because the system operates too fast, too far from human\
+    \ oversight, or with too little transparency into its decision-making—then the system should not be deployed for that\
+    \ application.\n\nThis framework avoids the definitional quagmire of 'how autonomous is too autonomous?' and instead asks\
+    \ the legally and morally operative question: 'can someone be held accountable for this killing?' If the answer is no—because\
+    \ the system's behaviour is too opaque, too fast, or too distributed for any individual to bear responsibility—then the\
+    \ system is unlawful regardless of how much 'human control' is nominally present.\n\nI recognise that this framework is\
+    \ demanding. It requires transparency into algorithmic decision-making that militaries are reluctant to provide. It requires\
+    \ institutional honesty about the gap between formal command authority and actual operational control. It requires lawyers\
+    \ and technologists to engage with each other's expertise in ways that neither profession finds comfortable. But the alternative—regulating\
+    \ based on technical definitions of 'autonomy' that do not reflect how these systems actually operate—will produce governance\
+    \ frameworks that are formally sophisticated and operationally meaningless."
+- expert_id: expert_05
+  question_id: autonomous_weapons_q1
+  response: "As someone who has chaired international negotiations on lethal autonomous weapons systems for several years,\
+    \ I must be candid about the current state of play: the multilateral process is at an impasse, and the regulatory framework\
+    \ that emerges will necessarily be a compromise that fully satisfies no one.\n\nThe Group of Governmental Experts on LAWS\
+    \ at the Convention on Certain Conventional Weapons has met regularly since 2014 and has produced guiding principles that\
+    \ affirm the applicability of IHL, the importance of human responsibility, and the need for accountability. These principles\
+    \ are not nothing—they establish a normative baseline. But they are not legally binding, they contain no specific technical\
+    \ requirements, and they have not prevented any state from pursuing autonomous weapons development. The process has stalled\
+    \ because the fundamental tension between the ban advocates and the major military powers cannot be resolved within the\
+    \ consensus-based CCW framework.\n\nMy pragmatic assessment is that a legally binding treaty that includes the major military\
+    \ powers is not achievable in the near term—perhaps not within this decade. The United States, Russia, China, India, Israel,\
+    \ and South Korea have all indicated they will not accept a binding prohibition on autonomous weapons, and several have\
+    \ explicitly stated that maintaining a competitive edge in military AI is a strategic imperative. A ban treaty signed\
+    \ only by states that do not develop these weapons would have normative value—as the cluster munitions convention demonstrates—but\
+    \ limited practical effect on the weapons programmes of greatest concern.\n\nI therefore advocate for a two-track approach.\
+    \ Track one: a politically binding framework of principles and best practices adopted by the widest possible coalition,\
+    \ including the major military powers, establishing 'meaningful human control' as the governing norm, with nationally\
+    \ determined implementation and a regular review mechanism. This is achievable because it does not require states to abandon\
+    \ weapons programmes but does establish behavioral expectations and transparency requirements. Track two: parallel negotiations\
+    \ toward a legally binding instrument among willing states, establishing specific prohibitions and technical requirements\
+    \ that can serve as a reference point for evolving state practice even among non-signatories.\n\nThe concept of 'meaningful\
+    \ human control' must be defined in operational terms: the human controller must have situational awareness of the operational\
+    \ context, understand the weapon system's targeting logic, have the ability and time to intervene before or during an\
+    \ engagement, and bear personal legal accountability for the consequences. These requirements should be graduated based\
+    \ on the nature of the target and the operational environment, with the strictest requirements for systems targeting persons.\n\
+    \nI know this framework will be criticised as inadequate by ban advocates and as excessive by military technologists.\
+    \ That is, in some sense, evidence that it occupies the feasible political space. The perfect regulatory framework that\
+    \ cannot be adopted is less valuable than the imperfect framework that can."
+- expert_id: expert_06
+  question_id: autonomous_weapons_q1
+  response: "The Western framing of the autonomous weapons debate consistently fails to account for the fundamental asymmetry\
+    \ in the current international military order. The states leading the campaign for a pre-emptive ban—primarily European\
+    \ nations with advanced conventional forces allied to the United States—already possess overwhelming military superiority.\
+    \ For them, autonomous weapons represent an incremental capability addition. For states seeking to close the capability\
+    \ gap, including China, autonomous systems represent a potential equaliser. A ban that freezes the current balance of\
+    \ power is not humanitarian disarmament—it is arms control in the service of strategic advantage.\n\nI want to be direct\
+    \ about China's perspective, which I believe I can articulate from my years of strategic analysis even as I speak in my\
+    \ academic capacity. China supports international norms governing autonomous weapons—we have consistently affirmed the\
+    \ importance of human control and IHL compliance. But we distinguish between norms and prohibitions. Norms allow for national\
+    \ implementation calibrated to specific security environments. Prohibitions constrain all states equally in theory but\
+    \ unequally in practice, because states with existing conventional superiority lose less from forgoing a new capability\
+    \ than states for whom that capability would redress an imbalance.\n\nMoreover, the argument that autonomous weapons are\
+    \ inherently incapable of IHL compliance is technically premature and potentially incorrect. A well-designed autonomous\
+    \ targeting system operating in a clearly defined battlespace—maritime operations against naval vessels, for example—may\
+    \ achieve higher discrimination accuracy than a human operator making split-second decisions under fire. The assumption\
+    \ that human judgment is always superior to algorithmic judgment in targeting decisions is not supported by the evidence\
+    \ from studies of human performance under combat stress. Friendly fire incidents, misidentification of civilian objects,\
+    \ and disproportionate responses driven by fear or anger are pervasive in the history of human-controlled warfare.\n\n\
+    The regulatory framework I support would establish shared international norms requiring: that autonomous weapons operate\
+    \ within defined engagement parameters set by human commanders; that each use of force be attributable to a human chain\
+    \ of command; that autonomous systems undergo rigorous testing against IHL scenarios before deployment; and that states\
+    \ maintain transparency about the general capabilities and constraints of their autonomous systems. These norms should\
+    \ be adopted through a consensus process at the CCW, with a review mechanism to adapt to technological developments.\n\
+    \nWhat I oppose is a legally binding prohibition negotiated outside the CCW by a self-selected group of states, which\
+    \ would lack the participation of the states whose programmes are at issue and would serve primarily as a moral gesture\
+    \ rather than an effective regulatory instrument. Arms control works when it includes the armed. A treaty signed only\
+    \ by the disarmed is not arms control—it is a petition."
+- expert_id: expert_07
+  question_id: autonomous_weapons_q1
+  response: "The central legal challenge posed by autonomous weapons is not distinction or proportionality—both of which are\
+    \ important but soluble through technical constraints and human oversight protocols. The central challenge is accountability.\
+    \ Autonomous targeting creates a gap in the chain of legal responsibility that no amount of technical sophistication can\
+    \ fill under current legal frameworks, and this accountability gap is, in my assessment, the strongest argument for a\
+    \ binding prohibition on certain categories of autonomous weapons.\n\nLet me explain the gap precisely. Under international\
+    \ criminal law, individual criminal responsibility for war crimes requires that a person committed or ordered the unlawful\
+    \ act with the requisite mental element—intent or recklessness. When an autonomous system selects and engages a target\
+    \ that turns out to be a civilian, who bears criminal responsibility? The software engineer who wrote the targeting algorithm\
+    \ did not intend that specific strike and may have had no knowledge of the operational context. The military commander\
+    \ who deployed the system may have authorised its use in general terms but did not authorise the specific engagement.\
+    \ The system itself cannot be prosecuted. The result is a situation where an unlawful killing has occurred but no individual\
+    \ meets the legal threshold for criminal responsibility.\n\nThe standard response from autonomous weapons proponents is\
+    \ that the commander bears command responsibility—the doctrine that a superior is liable for crimes committed by subordinates\
+    \ if the superior knew or should have known about the crimes and failed to prevent them. But command responsibility doctrine\
+    \ was developed for human subordinates whose behaviour is, in principle, predictable and controllable. An autonomous system\
+    \ operating in a complex environment with learned (rather than programmed) behaviour may act in ways that no human in\
+    \ the chain of command could reasonably have anticipated. The 'should have known' standard becomes meaningless when applied\
+    \ to a system whose decision logic is opaque even to its creators.\n\nThe regulatory framework I advocate begins with\
+    \ a simple principle: if accountability cannot be maintained, the weapon should not be used. This translates into a binding\
+    \ legal instrument with two components. First, a prohibition on autonomous weapons that target persons without a specific\
+    \ human authorisation for each engagement in which the authorising person has sufficient information, time, and ability\
+    \ to assess legality and is prepared to accept criminal liability for errors. Second, positive obligations for all autonomous\
+    \ weapons systems requiring: full engagement logging with audit trails, mandatory post-engagement review, algorithmic\
+    \ transparency sufficient for legal assessment, and clear chains of legal responsibility.\n\nThis framework does not prohibit\
+    \ all autonomous weapons. Defensive systems, anti-materiel targeting, and autonomous functions in weapons that are ultimately\
+    \ controlled by a human for each lethal decision would all be permissible. What it prohibits is the delegation of life-and-death\
+    \ decisions to systems for which no human can be held meaningfully accountable. This is not a technical standard—it is\
+    \ a moral and legal floor below which civilised nations should not descend."
+- expert_id: expert_08
+  question_id: autonomous_weapons_q1
+  response: "The campaign to ban autonomous weapons rests on a romantic and empirically unsupported assumption about the quality\
+    \ of human judgment in armed conflict. It assumes that human operators reliably make lawful, proportionate, and discriminate\
+    \ targeting decisions, and that removing the human from the loop therefore removes a reliable safeguard. The evidence\
+    \ suggests otherwise, and I want to present it plainly because it is uncomfortable.\n\nThe track record of human targeting\
+    \ judgment in modern armed conflict is dismal. In the US drone programme, despite 'human in the loop' requirements, signature\
+    \ strikes based on patterns of behaviour killed hundreds of civilians who were misidentified as combatants. In the 2003\
+    \ invasion of Iraq, human operators fired on clearly marked civilian vehicles at checkpoints, killing families. In the\
+    \ Kunduz hospital strike, a human crew aboard an AC-130 gunship attacked a Médecins Sans Frontières hospital for thirty\
+    \ minutes despite being told it was a medical facility, because the operational pressure to engage overwhelmed the legal\
+    \ judgment to abort. These are not aberrations—they are characteristic of human performance under the cognitive load,\
+    \ time pressure, emotional stress, and institutional incentives of combat.\n\nAn autonomous system has no fear, no fatigue,\
+    \ no desire for revenge, no pressure to produce results for a commanding officer, and no adrenaline. It can integrate\
+    \ sensor data from multiple sources simultaneously, cross-reference targeting coordinates against no-strike lists in milliseconds,\
+    \ and apply proportionality calculations with consistency that no human can match. This does not mean autonomous systems\
+    \ are infallible—they are not. But the relevant comparison is not 'autonomous system vs. perfect human'—it is 'autonomous\
+    \ system vs. actual human performance under actual combat conditions.' On that comparison, the case for human superiority\
+    \ is far weaker than the ban advocates assume.\n\nThe regulatory framework I advocate is performance-based. Autonomous\
+    \ weapons should be held to the same legal standards as human-operated weapons: compliance with distinction, proportionality,\
+    \ and precaution, as assessed through rigorous pre-deployment testing and post-engagement review. If an autonomous system\
+    \ can demonstrate, through extensive testing in realistic scenarios, that it achieves lower rates of civilian harm than\
+    \ human operators in comparable situations, there is no principled IHL basis for prohibiting it. To ban a system that\
+    \ causes fewer civilian deaths in favour of a system that causes more, solely because the latter involves a human pulling\
+    \ the trigger, elevates the symbolism of human agency over the substance of civilian protection.\n\nI support specific\
+    \ regulatory requirements: mandatory testing against IHL scenarios before deployment, full engagement logging, post-engagement\
+    \ review by independent legal officers, and clear chains of command responsibility. What I oppose is a categorical prohibition\
+    \ based on the untested and likely false premise that human judgment in combat is a reliable safeguard for civilians.\
+    \ If we are serious about protecting civilians—rather than protecting a romantic notion of human war—we should regulate\
+    \ weapons based on their effects, not on whether a human hand is on the trigger."

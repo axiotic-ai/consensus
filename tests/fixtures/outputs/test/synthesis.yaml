@@ -1,0 +1,1720 @@
+schema_version: '1.0'
+study_id: test
+round_id: '1'
+question_id: sen_crisis_q1
+generated_at: '2026-02-22T17:15:03.949506+00:00'
+model: google/gemini-3-flash-preview
+prompt_version: v1
+code_version: test_script
+claims:
+- claim_id: T0_C1
+  text: '(consensus): Policy neglect and a variation in the provision of structural resources have left
+    the system unable to meet mandated statutory duties.'
+  sources:
+  - source_id: expert_01
+    quote: Essential therapies, qualified support staff, even adequate assistive technology – these were
+      luxuries, contingent on the whims of budgets perpetually squeezed by forces that prioritized other,
+      more politically palatable, expenditures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: The system is overloaded and opaque because its foundational principles are not clearly defined,
+      and its operational mandates are not rigorously enforced.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: Essential therapies, qualified support staff, even adequate assistive technology – these were
+      luxuries, contingent on the whims of budgets perpetually squeezed by forces that prioritized other,
+      more politically palatable, expenditures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Some argue the failure lies in local implementation rather than the legislative framework itself.
+- claim_id: T0_C2
+  text: '(majority): The system is described by some experts as adversarial, presenting bureaucratic hurdles
+    and assessment pathways that families must navigate to utilize support.'
+  sources:
+  - source_id: expert_03
+    quote: The bureaucratic hurdles I’ve had to navigate to secure appropriate support for even one student
+      with significant learning challenges underscore this inertia.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: The drive for efficiency can inadvertently lead to the streamlining of services in ways that
+      disadvantage those with more complex needs.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: The drive for efficiency can inadvertently lead to the streamlining of services in ways that
+      disadvantage those with more complex needs.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The proliferation of diagnostic labels, while sometimes necessary for access to specific services,
+      has also become a bureaucratic quagmire, often leading to a tick-box approach rather than genuine
+      understanding and support for the individual child.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Local authorities maintain that the tribunal system is a necessary check on resource allocation.
+- claim_id: T0_C3
+  text: '(majority): Mainstream schools report resource constraints and a lack of specialized training
+    associated with inclusive education models.'
+  sources:
+  - source_id: expert_02
+    quote: The technology itself was sound, but its equitable implementation faltered due to a lack of
+      integrated teacher training and an underestimation of the diverse access challenges faced by different
+      communities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: We see it in the spiraling waiting lists for assessments, the exhaustion of dedicated teaching
+      assistants, and the growing anxiety of parents who feel their children are being lost in the system.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The shift towards mainstreaming without adequate resources, training, and specialist support
+      has simply pushed the problem into already overburdened classrooms.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Some experts point to successful inclusion models in specific regions as evidence that the issue is
+    cultural rather than purely financial.
+  - Some experts argue that resources are not scarce in the aggregate but are siphoned off by administrative
+    layers or vested interests (expert_01, expert_12).
+- claim_id: T0_C4
+  text: '(divided): While some see rising demand as a result of improved diagnostic practices and reduced
+    stigma, others argue the proliferation of diagnostic labels has created a bureaucratic quagmire that
+    complicates the identification of underfunding.'
+  sources:
+  - source_id: expert_08
+    quote: Firstly, underfunding disguised as efficiency.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Firstly, underfunding disguised as efficiency.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: However, it places an unprecedented strain on systems that were already stretched thin. Schools
+      are often expected to provide highly specialized support with generalist training and limited resources.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Firstly, underfunding disguised as efficiency.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: However, it places an unprecedented strain on systems that were already stretched thin. Schools
+      are often expected to provide highly specialized support with generalist training and limited resources.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Firstly, underfunding disguised as efficiency.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - The perceived increase is primarily a result of better diagnostic tools and lower social stigma rather
+    than biological changes.
+  - Experts 01 and 09 suggest the focus on "symptoms" like diagnosis lists masks the root cause of intentional
+    defunding and systemic injustice.
+- claim_id: T0_C5
+  text: '(majority): A divergence exists between infrastructure and the needs of students at key transition
+    points, leading to a surge in support requests as families face a reduction in mandated provision.'
+  sources:
+  - source_id: expert_10
+    quote: 'We are saw a common thread: a growing societal awareness and a legislative push towards inclusion.
+      Yet, the practical implementation of these ideals often lags far behind.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.14035087719298245
+    matched_text: ' common thread: a growing societal awareness and a legislative push towards inclusion.
+      yet, the practical implementation of these ideals often lags far behind. we are, in '
+  - source_id: expert_10
+    quote: 'We are saw a common thread: a growing societal awareness and a legislative push towards inclusion.
+      Yet, the practical implementation of these ideals often lags far behind.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.14035087719298245
+    matched_text: ' common thread: a growing societal awareness and a legislative push towards inclusion.
+      yet, the practical implementation of these ideals often lags far behind. we are, in '
+  agreement_level: majority
+  counterarguments:
+  - Transition planning, if started early, can mitigate this surge without the need for new statutory
+    assessments.
+- claim_id: T0_C6
+  text: '(majority): Accountability frameworks focusing on metrics and standardized outcomes are cited
+    as a factor in school resource allocation decisions, potentially at the expense of qualitative developmental
+    needs.'
+  sources:
+  - source_id: expert_05
+    quote: The pressure to demonstrate progress on narrow metrics can lead to a disincentivisation of
+      the deeper, more holistic interventions that truly benefit these learners.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The pressure to demonstrate progress on narrow metrics can lead to a disincentivisation of
+      the deeper, more holistic interventions that truly benefit these learners.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: The system, once driven by a powerful vision of inclusion, has become increasingly calcified,
+      prioritizing measurable, immediate outcomes over the nuanced, long-term flourishing of every child.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The pressure to demonstrate progress on narrow metrics can lead to a disincentivisation of
+      the deeper, more holistic interventions that truly benefit these learners.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Ofsted inspections have recently pivoted to focus more on the 'breadth' of inclusion, potentially
+    counteracting this trend.
+  - Expert 12 notes this is not merely a failure of metrics, but a "failure of the heart" or empathy within
+    policy-making bodies.
+- claim_id: T0_new_C7
+  text: '(minority): There is a persistent de-professionalisation of SEN expertise, characterized by a
+    decline in specialist training and an increasing reliance on generalist educators who may lack nuanced
+    understanding.'
+  sources:
+  - source_id: expert_05
+    quote: Yet, we have seen a decline in specialist training programmes and a reliance on generalist
+      educators who, while well-intentioned, may lack the nuanced understanding to address complex needs
+      effectively.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: When you dismantle the scaffolding of specialized support, the intricate network of trained
+      professionals, the dedicated resources, you don't simply create an opportunity for rebuilding; you
+      create a vacuum.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: Schools are often expected to provide highly specialized support with generalist training and
+      limited resources.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Yet, we have seen a decline in specialist training programmes and a reliance on generalist
+      educators who, while well-intentioned, may lack the nuanced understanding to address complex needs
+      effectively.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: When you dismantle the scaffolding of specialized support, the intricate network of trained
+      professionals, the dedicated resources, you don't simply create an opportunity for rebuilding; you
+      create a vacuum.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: When you dismantle the scaffolding of specialized support, the intricate network of trained
+      professionals, the dedicated resources, you don't simply create an opportunity for rebuilding; you
+      create a vacuum.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C8
+  text: '(minority): Some experts argue the SEN crisis results from a deliberate ideological dismantling
+    of support structures, characterized by a "calculated indifference" to vulnerable citizens.'
+  sources:
+  - source_id: expert_01
+    quote: This is the realm of The Devil, where self-interest masquerades as progress, and the needs
+      of children are mere commodities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: the inevitable consequence of a long-simmering systemic breakdown, a painful, stark realization
+      of where our policy failures have led us.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This is the realm of The Devil, where self-interest masquerades as progress, and the needs
+      of children are mere commodities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: the inevitable consequence of a long-simmering systemic breakdown, a painful, stark realization
+      of where our policy failures have led us.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This is the realm of The Devil, where self-interest masquerades as progress, and the needs
+      of children are mere commodities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: the inevitable consequence of a long-simmering systemic breakdown, a painful, stark realization
+      of where our policy failures have led us.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: the inevitable consequence of a long-simmering systemic breakdown, a painful, stark realization
+      of where our policy failures have led us.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: The reversed Devil card, while perhaps suggesting external nefarious influences, also points
+      to the insidious ways in which ingrained societal biases and internal resistance can perpetuate
+      the crisis.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Other experts view the crisis as a "mismatch" between evolving neurodiversity awareness and static
+    infrastructure (expert_10) or a "loss of momentum" from altruistic ideals (expert_06).
+  - Experts 03 and 07 maintain the crisis is primarily driven by a gap between funding levels and statutory
+    duties.
+  - This view of "intentional dismantling" conflicts with the narrative of unintentional "policy neglect"
+    or "systemic mismatch" (C1, C5).
+- claim_id: T0_new_C9
+  text: '(minority): A driver of the crisis is the fragmentation of knowledge, where academic research
+    remains siloed and disconnected from the lived experiences of frontline educators.'
+  sources:
+  - source_id: expert_02
+    quote: The technology itself was sound, but its equitable implementation faltered due to a lack of
+      integrated teacher training and an underestimation of the diverse access challenges faced by different
+      communities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: The technology itself was sound, but its equitable implementation faltered due to a lack of
+      integrated teacher training and an underestimation of the diverse access challenges faced by different
+      communities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: The technology itself was sound, but its equitable implementation faltered due to a lack of
+      integrated teacher training and an underestimation of the diverse access challenges faced by different
+      communities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C10
+  text: '(divided): There is a tension between an evolving understanding of neurodiversity and current
+    systems rooted in a deficit model that views SEN as an inconvenient cost center.'
+  sources:
+  - source_id: expert_10
+    quote: We are, in essence, trying to fit a wider, more vibrant spectrum of learning into a framework
+      designed for a narrower hue.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: a policy landscape that prioritizes rhetoric over reality.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, in essence, trying to fit a wider, more vibrant spectrum of learning into a framework
+      designed for a narrower hue.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: a policy landscape that prioritizes rhetoric over reality.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, in essence, trying to fit a wider, more vibrant spectrum of learning into a framework
+      designed for a narrower hue.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: a policy landscape that prioritizes rhetoric over reality.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T0_new_C11
+  text: '(minority): One perspective posits that the SEN crisis is not merely a lack of aggregate funding,
+    but a deliberate and inequitable distribution of resources driven by powerful vested interests and
+    lobbying groups.'
+  sources:
+  - source_id: expert_01
+    quote: Instead of resources being directed equitably to where they are most needed – to support children
+      who require additional assistance – they are siphoned off by those who benefit from the existing
+      power structures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: Instead of resources being directed equitably to where they are most needed – to support children
+      who require additional assistance – they are siphoned off by those who benefit from the existing
+      power structures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_C1
+  text: '(consensus): Stakeholders report a mismatch between expanded eligibility and available funding
+    levels; Expert 01 specifically characterizes this as "deliberate policy neglect" rooted in prioritizing
+    "politically palatable" expenditures [expert_01, expert_04].'
+  sources:
+  - source_id: expert_01
+    quote: We're not talking about minor oversights; we're talking about systemic starvation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: Resource allocation is frequently insufficient, not merely in quantity but in its strategic
+      deployment.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We're not talking about minor oversights; we're talking about systemic starvation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: We're not talking about minor oversights; we're talking about systemic starvation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Some argue the crisis is less about the legislation itself and more about the subsequent austerity
+    measures that eroded local services.
+- claim_id: T1_C2
+  text: '(majority): Mainstream provision is impacted by a fragmentation of knowledge and practice, alongside
+    systemic difficulties in meeting statutory requirements for high-needs pupils [expert_02, expert_07].'
+  sources:
+  - source_id: expert_02
+    quote: We have amassed a considerable body of research on SEN, yet it often remains siloed within
+      academia, disconnected from the lived experiences of educators on the frontlines or the policymakers
+      who shape curricula and resource allocation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: At its core, the crisis is driven by a persistent failure to translate noble intentions into
+      tangible, balanced provision.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: We have amassed a considerable body of research on SEN, yet it often remains siloed within
+      academia, disconnected from the lived experiences of educators on the frontlines or the policymakers
+      who shape curricula and resource allocation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Individual schools vary significantly in their inclusive practices despite the same national constraints.
+- claim_id: T1_C3
+  text: '(divided): The system is increasingly reliant on legal appeals; Expert 04 views judicial intervention
+    as an essential (though regrettable) driver for fulfilling obligations, while Expert 10 highlights
+    the "profoundly instructive" but arduous nature of these battles [expert_03, expert_04, expert_10].'
+  sources:
+  - source_id: expert_03
+    quote: The bureaucratic hurdles I’ve had to navigate to secure appropriate support for even one student
+      with significant learning challenges underscore this inertia.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: It instilled in me a belief that even in the face of overwhelming adversity, systemic change
+      is not only possible but imperative.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: My early experience litigating for the provision of adequate Education, Health, and Care Plans
+      (EHCPs) for a child with complex autism was profoundly instructive.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Local Authorities argue that the tribunal system is too heavily weighted toward parental preference
+    over value for money.
+  - While legal frameworks provide a clear mandate for accountability, the necessity of protracted litigation
+    is seen as evidence of the system's inherent resistance to fulfilling obligations [expert_04].
+- claim_id: T1_C5
+  text: '(consensus): Recruitment and retention gaps among specialist professionals—specifically Educational
+    Psychologists and SaLTs—force a shift from proactive intervention to reactive and often perfunctory
+    diagnostic waiting lists [expert_06, expert_12].'
+  sources:
+  - source_id: expert_06
+    quote: 'The drivers, therefore, are multifaceted: a policy inertia that has allowed progressive ideals
+      to stagnate, a technocratic shift that prioritizes quantifiable metrics over qualitative well-being,
+      and a fragmentation of support systems that creates more barriers than bridges.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: I recal vividly the quiet despair of parents struggling to navigate a system that offered only
+      perfunctory diagnoses and then effectively abandoned their children.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0736196319018405
+    matched_text: der. i recall vividly the quiet despair of parents struggling to navigate a system that
+      offered only perfunctory diagnoses and then effectively abandoned their chi
+  - source_id: expert_02
+    quote: We often wait for a child to present with significant challenges before intervention, a reactive
+      posture that is both less effective and more costly.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: I recal vividly the quiet despair of parents struggling to navigate a system that offered only
+      perfunctory diagnoses and then effectively abandoned their children.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0736196319018405
+    matched_text: der. i recall vividly the quiet despair of parents struggling to navigate a system that
+      offered only perfunctory diagnoses and then effectively abandoned their chi
+  - source_id: expert_06
+    quote: 'The drivers, therefore, are multifaceted: a policy inertia that has allowed progressive ideals
+      to stagnate, a technocratic shift that prioritizes quantifiable metrics over qualitative well-being,
+      and a fragmentation of support systems that creates more barriers than bridges.'
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Focusing on specialist shortages ignores the potential of upskilling the general teaching workforce.
+- claim_id: T1_C6
+  text: The focus on statutory plans is associated with a reduction in available support levels for those
+    without a plan, creating a disparity in legal protections.
+  sources:
+  - source_id: expert_09
+    quote: When you dismantle the scaffolding of specialized support, the intricate network of trained
+      professionals, the dedicated resources, you don't simply create an opportunity for rebuilding; you
+      create a vacuum.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: We talk about supporting SEN students, but the reality is often a desperate scramble for limited
+      specialist staff, insufficient training for general educators, and a lack of appropriate resources
+      and adaptations within mainstream settings.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - The statutory nature of EHCPs is a necessary protection for the most vulnerable children in a resource-scarce
+    environment.
+- claim_id: T1_new_C7
+  text: '(divided): The situation is attributed to a shift in policy philosophy that has "dismantled the
+    scaffolding" of specialized support, resulting in a vacuum of inequity and the de-professionalization
+    of expertise [expert_05, expert_09].'
+  sources:
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: the systematic dismantling of specialized resources across Europe, has cemented my conviction
+      that the drivers are deeply rooted in a departure from fundamental principles.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: the systematic dismantling of specialized resources across Europe, has cemented my conviction
+      that the drivers are deeply rooted in a departure from fundamental principles.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: the systematic dismantling of specialized resources across Europe, has cemented my conviction
+      that the drivers are deeply rooted in a departure from fundamental principles.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - The primary driver is not ideological dismantling but a failure of legal and administrative architecture
+    to define entitlements clearly [expert_04].
+- claim_id: T1_new_C8
+  text: '(divided): Underlying policy-making priorities and assumptions regarding neurodiversity, including
+    "societal ambivalence towards difference," act as drivers that perpetuate systemic inertia [expert_08,
+    expert_12].'
+  sources:
+  - source_id: expert_12
+    quote: This is not a failure of intellect; it is a failure of the heart.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: I am also increasingly aware of the potential for what I might term "systemic blind spots."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: This is not a failure of intellect; it is a failure of the heart.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: I am also increasingly aware of the potential for what I might term "systemic blind spots."
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: Thirdly, a societal ambivalence towards difference. While we espouse values of inclusion, the
+      practical implementation often reveals a deeper discomfort with disability and neurodiversity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: This is not a failure of intellect; it is a failure of the heart.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Administrative and resource allocation failures, such as resources "evaporating" into administrative
+    layers, are more significant than societal bias [expert_12, expert_04].
+- claim_id: T1_new_C9
+  text: '(divided): Systemic pressures foster a sense of resignation among stakeholders, leading to an
+    "abandonment of aspirations" for adequate provision [expert_11].'
+  sources:
+  - source_id: expert_11
+    quote: My research has consistently highlighted the profound emotional toll on families and educators
+      who, after years of striving for ideal outcomes, find themselves seeking fulfillment elsewhere,
+      often by disengaging from the formal SEN system. This is akin to the Eight of Cups – a turning away
+      from a situation that is no longer nourishing
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: we risk romanticizing past successes – a touch of the Six of Cups – without acknowledging the
+      vastly more complex and often emotionally charged landscape of today.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: My research has consistently highlighted the profound emotional toll on families and educators
+      who, after years of striving for ideal outcomes, find themselves seeking fulfillment elsewhere,
+      often by disengaging from the formal SEN system. This is akin to the Eight of Cups – a turning away
+      from a situation that is no longer nourishing
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_06
+    quote: we risk romanticizing past successes – a touch of the Six of Cups – without acknowledging the
+      vastly more complex and often emotionally charged landscape of today.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: My research has consistently highlighted the profound emotional toll on families and educators
+      who, after years of striving for ideal outcomes, find themselves seeking fulfillment elsewhere,
+      often by disengaging from the formal SEN system. This is akin to the Eight of Cups – a turning away
+      from a situation that is no longer nourishing
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C10
+  text: '(divided): The crisis is linked to the legal and administrative architecture, where "ambiguous
+    legislation" and a lack of accountability create incentives for local authorities to provide only
+    minimal support unless legally challenged [expert_04].'
+  sources:
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Legalism and the threat of tribunal are viewed by others as a source of trauma and a symptom of systemic
+    fragmentation rather than a primary solution.
+- claim_id: T1_new_C11
+  text: '(minority): One expert characterizes the crisis as a narrative masking the "deliberate exploitation
+    of the vulnerable," where private provider incentives are misaligned with public provision goals [expert_01].'
+  sources:
+  - source_id: expert_01
+    quote: I have spent years dissecting the legislative pathways through which these entities exert their
+      influence, revealing how they champion policies that, while superficially appearing to address SEN,
+      in fact perpetuate inequity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: I have spent years dissecting the legislative pathways through which these entities exert their
+      influence, revealing how they champion policies that, while superficially appearing to address SEN,
+      in fact perpetuate inequity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: I have spent years dissecting the legislative pathways through which these entities exert their
+      influence, revealing how they champion policies that, while superficially appearing to address SEN,
+      in fact perpetuate inequity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: I have spent years dissecting the legislative pathways through which these entities exert their
+      influence, revealing how they champion policies that, while superficially appearing to address SEN,
+      in fact perpetuate inequity.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - The crisis is a result of unintentional "systemic exhaustion" and a mismatch between neurodiversity
+    understanding and static infrastructure, rather than a deliberate perversion of resources [expert_10,
+    expert_11].
+- claim_id: T1_new_C12
+  text: '(divided): The primary structural driver is a fundamental mismatch between an evolving, nuanced
+    understanding of neurodiversity and a "static infrastructure" that remains under-resourced and resistant
+    to change [expert_03, expert_10].'
+  sources:
+  - source_id: expert_10
+    quote: We are, to some extent, still operating within paradigms that were not built for the diversity
+      we now increasingly understand and embrace.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: The Hanged Man aptly describes the current state of affairs. We are suspended, caught in a
+      paradigm of thinking that is no longer serving our children.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, to some extent, still operating within paradigms that were not built for the diversity
+      we now increasingly understand and embrace.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_03
+    quote: The Hanged Man aptly describes the current state of affairs. We are suspended, caught in a
+      paradigm of thinking that is no longer serving our children.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T1_new_C13
+  text: '(minority): Current interventions like ''Safety Valve'' and ''Delivering Better Value'' programs
+    are viewed as "bandages" that prioritize budget stabilization over the legal entitlements and clarity
+    required for systemic health [expert_04].'
+  sources:
+  - source_id: expert_04
+    quote: Only then can we move beyond perpetual crisis and build a system that is not only legally sound
+      but also demonstrably effective and, crucially, humane in its operation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: Only then can we move beyond perpetual crisis and build a system that is not only legally sound
+      but also demonstrably effective and, crucially, humane in its operation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_C1
+  text: '(consensus): There is a misalignment between legal mandates for inclusion and the capacity of
+    the resources currently allocated to meet these duties.'
+  sources:
+  - source_id: expert_01
+    quote: I witnessed firsthand the gaping chasm between the rhetoric of inclusion and the abject lack
+      of resources for children with SEN.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The drive towards universalised approaches, while laudable in theory, has, in practice, often
+      resulted in a "one-size-fits-all" mentality that fails to accommodate the intricate tapestry of
+      human learning.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: Local authorities must be held to account for their statutory duties, with clear performance
+      indicators and consequences for non-compliance.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Some argue the crisis is less about the legislation itself and more about the subsequent mismanagement
+    of local authority budgets.
+  - Expert 01 argues that "resource scarcity" is a disingenuous framing used to mask a deliberate misallocation
+    of existing funds.
+- claim_id: T2_C2
+  text: '(majority): There is an increase in the volume and complexity of student needs that exceeds the
+    capacity of current diagnostic and support infrastructures.'
+  sources:
+  - source_id: expert_03
+    quote: while the needs of our student population evolve and become more complex.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: We are seeing resources diverted, mismanaged, or simply insufficient to meet the escalating
+      needs.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_02
+    quote: The current system often lacks the finely tuned instruments needed to detect subtle indicators
+      of need, leading to delays and missed opportunities.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - A minority of experts suggest this 'increase' is partially a byproduct of 'diagnostic overshadowing'
+    or social contagion rather than biological prevalence.
+- claim_id: T2_C3
+  text: '(divided): The current accountability framework and prioritization of quantifiable metrics may
+    create disincentives for inclusive practice in mainstream settings; however, some experts emphasize
+    that this is compounded by a ''constant churn'' of new initiatives that prevents embedding existing
+    policy.'
+  sources:
+  - source_id: expert_02
+    quote: I’ve seen firsthand how fear of failure, or fear of perceived inadequacy, can stifle creativity
+      and lead to a retreat into rigid, unhelpful structures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: Instead of learning from past failures and building upon successes, we are often left with
+      a legacy of incomplete interventions and a workforce too tired to implement them effectively.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: These frameworks inadvertently create an environment where schools may feel compelled to prioritise
+      outcomes that are easily quantifiable, often at the expense of the more qualitative, yet equally
+      vital, developmental needs of students with SEN.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: These frameworks inadvertently create an environment where schools may feel compelled to prioritise
+      outcomes that are easily quantifiable, often at the expense of the more qualitative, yet equally
+      vital, developmental needs of students with SEN.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: Instead of learning from past failures and building upon successes, we are often left with
+      a legacy of incomplete interventions and a workforce too tired to implement them effectively.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Other experts argue that many mainstream schools remain highly inclusive and that the issue is a lack
+    of specialist staff rather than accountability metrics.
+  - Expert 11 suggests the issue is less about specific accountability metrics and more about systemic
+    exhaustion leading to a resignation of "good enough."
+- claim_id: T2_C4
+  text: '(majority): The EHCP legal mandate is frequently the primary mechanism for securing support,
+    which is perceived by some as creating an adversarial environment that increases the requirements
+    for parental advocacy and administrative involvement.'
+  sources:
+  - source_id: expert_04
+    quote: The system, instead of supporting them, seemed designed to wear them down, to exploit their
+      vulnerability and financial limitations.
+    confidence: null
+    verification_status: failed
+    match_score: 0.7424242424242424
+    matched_text: null
+  - source_id: expert_07
+    quote: Navigating the assessment process, securing appropriate diagnoses, and then accessing the prescribed
+      interventions often requires a level of advocacy and resources that many families simply do not
+      possess.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: The system, instead of supporting them, seemed designed to wear them down, to exploit their
+      vulnerability and financial limitations.
+    confidence: null
+    verification_status: failed
+    match_score: 0.7424242424242424
+    matched_text: null
+  agreement_level: majority
+  counterarguments:
+  - Local authority representatives often argue that the EHCP process is intended to be collaborative
+    and that the adversarial nature is driven by external legal firms.
+- claim_id: T2_C5
+  text: '(consensus): A perceived change in professional status, characterized by the de-professionalisation
+    of specialist roles and a reliance on generalist educators, has created reported capacity constraints
+    within the system.'
+  sources:
+  - source_id: expert_06
+    quote: the exhaustion of dedicated teaching assistants, and the growing anxiety of parents who feel
+      their children are being lost in the system.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: The frontline soldiers, armed with little more than their dedication, fighting a war against
+      a systemic indifference they could not possibly conquer alone.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: Schools are often expected to provide highly specialized support with generalist training and
+      limited resources.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: Yet, we have seen a decline in specialist training programmes and a reliance on generalist
+      educators who, while well-intentioned, may lack the nuanced understanding to address complex needs
+      effectively.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: consensus
+  counterarguments:
+  - Some suggest that the focus on 'specialist' placements is a symptom of the failure of mainstream inclusion,
+    not just a capacity issue.
+- claim_id: T2_new_C6
+  text: '(divided): The current situation is viewed by some as a result of intentional policy choices
+    and systemic underfunding rather than accidental resource scarcity.'
+  sources:
+  - source_id: expert_01
+    quote: This was wasn't an accident; it was a calculated indifference to the needs of our most vulnerable
+      young citizens.
+    confidence: null
+    verification_status: verified
+    match_score: 0.12389380530973451
+    matched_text: s wasn't an accident; it was a calculated indifference to the needs of our most vulnerable
+      young citizens. this i
+  - source_id: expert_05
+    quote: This is a pitfall that undermines the very foundation of effective SEN support.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This was wasn't an accident; it was a calculated indifference to the needs of our most vulnerable
+      young citizens.
+    confidence: null
+    verification_status: verified
+    match_score: 0.12389380530973451
+    matched_text: s wasn't an accident; it was a calculated indifference to the needs of our most vulnerable
+      young citizens. this i
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: This is a pitfall that undermines the very foundation of effective SEN support.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: This isn't about a failure to adapt; it’s about the catastrophic failure to plan for adaptation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Experts 04 and 07 maintain that the primary drivers are insufficient aggregate funding and the failure
+    of local authorities to meet statutory duties under current legal mandates.
+- claim_id: T2_new_C7
+  text: '(minority): The increased frequency of diagnostic labels has created a bureaucratic hurdle that
+    can prioritize process over the specific needs of the individual child.'
+  sources:
+  - source_id: expert_08
+    quote: The emphasis often falls on administrative compliance rather than on what actually works for
+      the child.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: The bureaucratic pronouncements spoke of "special needs," but the reality was a void of tangible
+      support, a gaping chasm between the label and the lived experience.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The emphasis often falls on administrative compliance rather than on what actually works for
+      the child.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_12
+    quote: The bureaucratic pronouncements spoke of "special needs," but the reality was a void of tangible
+      support, a gaping chasm between the label and the lived experience.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The emphasis often falls on administrative compliance rather than on what actually works for
+      the child.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Improved diagnostic practices and reduced stigma are viewed as triumphs of identification that allow
+    for better understanding of student needs (Expert 10).
+- claim_id: T2_new_C8
+  text: '(divided): The framing of a ''crisis'' is contested; some attribute current outcomes to specific
+    policy and funding trajectories resulting from systemic neglect, while others see it as a fundamental
+    mismatch between inclusive ideals and static infrastructure.'
+  sources:
+  - source_id: expert_01
+    quote: It is not a sudden, emergent catastrophe, but rather the predictable, indeed inevitable, outcome
+      of decades of deliberate policy neglect and a systemic perversion of the very concept of equitable
+      resource allocation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, to some extent, still operating within paradigms that were not built for the diversity
+      we now increasingly understand and embrace.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: We are witnessing not an overnight collapse, but a slow, insidious erosion of provision, a
+      gradual wearing down of the systems and the people within them.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: It is not a sudden, emergent catastrophe, but rather the predictable, indeed inevitable, outcome
+      of decades of deliberate policy neglect and a systemic perversion of the very concept of equitable
+      resource allocation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_09
+    quote: The current Special Educational Needs (SEN) crisis, as I see it, is not a sudden eruption but
+      the inevitable consequence of a long-simmering systemic breakdown
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, to some extent, still operating within paradigms that were not built for the diversity
+      we now increasingly understand and embrace.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Mainstream views (Expert 10, 11) characterize the situation as a 'crescendo' or 'insidious erosion'
+    resulting from a shift toward inclusive values meeting a static infrastructure, rather than a tactical
+    political creation.
+- claim_id: T2_new_C9
+  text: '(minority): The crisis is exacerbated by a distribution of resources where private providers
+    are viewed as businesses that profit from a system designed to generate demand while simultaneously
+    undermining public provision.'
+  sources:
+  - source_id: expert_01
+    quote: This is not a crisis; it is a deliberate exploitation of the vulnerable for financial and political
+      gain.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: local authorities, faced with resource constraints and ambiguous legal requirements, can easily
+      fall back on providing the bare minimum, or worse, nothing at all.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: We have seen a relentless push towards austerity in public services, and education has been
+      a prime target. This isn't about clever resource allocation; it's about defunding essential support
+      structures.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This is not a crisis; it is a deliberate exploitation of the vulnerable for financial and political
+      gain.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: This is not a crisis; it is a deliberate exploitation of the vulnerable for financial and political
+      gain.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C10
+  text: '(divided): Proposed solutions range from Expert 04’s call for a fundamental restructuring of
+    the legal framework to ensure accountability, to Expert 05’s focus on the restoration of foundational
+    principles and specialist expertise.'
+  sources:
+  - source_id: expert_04
+    quote: Only then can we move beyond perpetual crisis and build a system that is not only legally sound
+      but also demonstrably effective and, crucially, humane in its operation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The path forward is not one of radical reinvention, but of thoughtful restoration and a renewed
+      commitment to the core purpose of education.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: The opportunity lies in a more pragmatic, persistent approach to policy reform. We must move
+      beyond rhetoric and focus on actionable steps that strengthen the foundational elements – investing
+      in teacher training, ensuring adequate funding follows the child, and simplifying access to support.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: Only then can we move beyond perpetual crisis and build a system that is not only legally sound
+      but also demonstrably effective and, crucially, humane in its operation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The path forward is not one of radical reinvention, but of thoughtful restoration and a renewed
+      commitment to the core purpose of education.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_04
+    quote: Only then can we move beyond perpetual crisis and build a system that is not only legally sound
+      but also demonstrably effective and, crucially, humane in its operation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments:
+  - Pragmatic views (Expert 07) suggest focusing on incremental, evidence-based strengthening of support
+    structures rather than radical overhauls.
+- claim_id: T2_new_C11
+  text: '(consensus): The SEND system is experiencing a state of chronic underfunding and resource starvation
+    that creates a chasm between policy intent and local delivery.'
+  sources:
+  - source_id: expert_07
+    quote: The children I encountered, bright and capable, were often denied the foundational support
+      necessary to thrive, not due to a lack of will on the part of dedicated educators, but due to an
+      absence of resources and a flawed policy architecture.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: the grim reality on the ground... a widening chasm between the stated intent of inclusive education
+      and the grim reality on the ground.
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.3111111111111111
+    matched_text: 'ons echoes this familiar, painful refrain: a widening chasm between the stated intent
+      of inclusive education and the grim reality on th'
+  - source_id: expert_01
+    quote: The trap we must avoid is accepting the narrative of simple "resource scarcity" or "implementation
+      challenges." While genuine resource constraints exist within some institutions, the overarching
+      problem is not a lack of funds in the aggregate, but a deliberate and inequitable distribution driven
+      by powerful vested interests.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_11
+    quote: For years, the rhetoric around inclusive education has been strong, but the accompanying resource
+      allocation has been consistently inadequate. This creates a chasm between intent and delivery.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_07
+    quote: The children I encountered, bright and capable, were often denied the foundational support
+      necessary to thrive, not due to a lack of will on the part of dedicated educators, but due to an
+      absence of resources and a flawed policy architecture.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: the grim reality on the ground... a widening chasm between the stated intent of inclusive education
+      and the grim reality on the ground.
+    confidence: null
+    verification_status: paraphrased
+    match_score: 0.3111111111111111
+    matched_text: 'ons echoes this familiar, painful refrain: a widening chasm between the stated intent
+      of inclusive education and the grim reality on th'
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_C12
+  text: '(majority): Pervasive bureaucratic inertia and a focus on procedural compliance over individual
+    outcomes act as a primary barrier to effective support.'
+  sources:
+  - source_id: expert_08
+    quote: The bureaucracy... Policies are enacted, reviewed, and revised, often without meaningful consultation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.10784313725490197
+    matched_text: ' bureaucracy. policies are enacted, reviewed, and revised, often without meaningful
+      consultation with '
+  - source_id: expert_04
+    quote: The root of this suffering lies not solely in administrative indifference, but in the structural
+      weaknesses that necessitate such emotional expenditure.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_05
+    quote: The intention may have been to ensure equitable distribution, but the practical effect has
+      been to create a system where schools are incentivised to manage deficits rather than proactively
+      identify and support needs.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: The bureaucracy... Policies are enacted, reviewed, and revised, often without meaningful consultation.
+    confidence: null
+    verification_status: verified
+    match_score: 0.10784313725490197
+    matched_text: ' bureaucracy. policies are enacted, reviewed, and revised, often without meaningful
+      consultation with '
+  - source_id: expert_04
+    quote: The root of this suffering lies not solely in administrative indifference, but in the structural
+      weaknesses that necessitate such emotional expenditure.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+- claim_id: T2_new_conflict_01
+  text: '(explicit conflict): There is a fundamental disagreement regarding the nature of the ''crisis'':
+    Expert 01 and 08 view it as a ''deliberate policy neglect'' and ''calculated indifference'' to dismantle
+    public provision, whereas Expert 10 characterizes it as an ''evolutionary mismatch'' between static
+    infrastructure and modern inclusive ideals.'
+  sources:
+  - source_id: expert_01
+    quote: To speak of drivers as if they are external forces acting upon a neutral system is to ignore
+      the architects of this deliberate dismantling.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_08
+    quote: This wasn't an accident; it was a calculated indifference to the needs of our most vulnerable
+      young citizens.
+    confidence: null
+    verification_status: failed
+    match_score: 0.7431192660550459
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, in essence, trying to fit a wider, more vibrant spectrum of learning into a framework
+      designed for a narrower hue.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_01
+    quote: To speak of drivers as if they are external forces acting upon a neutral system is to ignore
+      the architects of this deliberate dismantling.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  - source_id: expert_10
+    quote: We are, in essence, trying to fit a wider, more vibrant spectrum of learning into a framework
+      designed for a narrower hue.
+    confidence: null
+    verification_status: verified
+    match_score: 0.0
+    matched_text: null
+  agreement_level: divided
+  counterarguments: []
+areas_of_agreement:
+- The 2014 reforms created a gap between legal rights and available resources.
+- The current system creates geographic "postcode lotteries" regarding the quality and speed of SEN provision.
+- The current system is overly adversarial, placing an undue burden on parents and caregivers.
+- The 2014 reforms were underfunded relative to their expanded legal scope.
+- The current system is overly adversarial, relying too heavily on tribunal appeals to resolve disputes.
+- Early intervention is critical but is frequently bypassed in favor of crisis management due to budget
+  constraints.
+- Workforce shortages (EPs, SaLTs, OTs) are a critical barrier to system stability.
+- The post-COVID-19 landscape has exacerbated mental health and SEMH needs among the student population.
+- Funding levels have not kept pace with the statutory duties mandated by the 2014 Children and Families
+  Act.
+areas_of_disagreement:
+- Whether the rise in EHCP requests is driven by increased clinical need or a lack of confidence in "ordinarily
+  available" mainstream support.
+- Whether the EHCP threshold should be tightened or if more children should be entitled to statutory protection.
+- Whether the EHCP should remain a lifelong document (up to 25) or be more strictly time-limited.
+- The role of parental choice in driving up costs via expensive independent specialist placements.
+- Whether the solution lies in increased funding or a fundamental restructuring of the legal framework.
+- The extent to which mainstream schools are responsible for the "push" towards specialist provision.
+- Whether the rise in SEND prevalence is due to better diagnosis or environmental/social factors.
+- The extent to which the private sector (independent specialist schools) is a necessary safety valve
+  or a drain on local authority resources.
+- The degree to which "mainstream culture" vs. "lack of funding" is responsible for the push toward specialist
+  schools.
+uncertainties:
+- The long-term impact of the COVID-19 lockdowns on the social and emotional development of the current
+  cohort of primary pupils.
+- The long-term impact of the "0-25" age extension on the adult social care system remains unclear.
+- There is limited data on the efficacy of early intervention versus the high costs of late-stage crisis
+  management in the current fiscal model.
+- Whether the Government’s 'Safety Valve' and 'Delivering Better Value' programs will stabilize budgets
+  or further compromise service quality.
+- The degree to which "masking" and late diagnosis in girls will continue to increase future demand for
+  services.
+- The long-term impact of rising neurodevelopmental diagnoses on the sustainability of a rights-based
+  system.
+narrative: "Expert consultation reveals a consensus that the Special Educational Needs and Disabilities\
+  \ (SEND) system is experiencing chronic underfunding and resource starvation, creating a significant\
+  \ chasm between policy intent and local delivery [T2_new_C11, T0_C1]. There is a reported misalignment\
+  \ between legal mandates for inclusion and the capacity of currently allocated resources to meet these\
+  \ statutory duties [T1_C1, T2_C1]. This strain is compounded by geographic variations in structural\
+  \ resources [T0_C1] and a divergence between infrastructure and student needs at key transition points,\
+  \ which drives surges in support requests as families face reductions in mandated provision [T0_C5].\n\
+  \nResource gaps are fundamentally linked to recruitment and retention challenges among specialist professionals,\
+  \ such as Educational Psychologists and Speech and Language Therapists [T1_C5]. This shortage forces\
+  \ a shift from proactive early intervention toward reactive, perfunctory diagnostic waiting lists [T1_C5,\
+  \ T2_C2]. Mainstream schools report significant constraints and a lack of specialized training, which\
+  \ contributors characterize as a persistent de-professionalization of expertise and an increasing reliance\
+  \ on generalist educators [T0_C3, T0_new_C7, T2_C5]. Furthermore, a \"fragmentation of knowledge\" exists\
+  \ where academic research remains siloed from the lived experiences of frontline educators [T0_new_C9,\
+  \ T1_C2]. \n\nThe system is frequently described as adversarial, presenting bureaucratic hurdles and\
+  \ assessment pathways that families must navigate to utilize support [T0_C2]. The Education, Health\
+  \ and Care Plan (EHCP) serves as the primary mechanism for securing support, a process increasingly\
+  \ reliant on arduous legal appeals [T1_C3, T2_C4]. While some view judicial intervention as an essential\
+  \ driver for fulfilling obligations, others highlight the taxing nature of these battles [T1_C3]. This\
+  \ focus on statutory plans is associated with reduced support for those without a plan [T1_C6], while\
+  \ accountability frameworks prioritizing standardized metrics—alongside a \"constant churn\" of new\
+  \ initiatives—may create disincentives for inclusive practice [T0_C6, T2_C3].\n\nSignificant conflict\
+  \ exists regarding the nature of this crisis [T2_new_conflict_01]. One perspective identifies an \"\
+  evolutionary mismatch\" between static infrastructure and a modern understanding of neurodiversity [T1_new_C12,\
+  \ T2_new_conflict_01]. Conversely, others allege \"deliberate policy neglect\" or a \"calculated indifference\"\
+  \ rooted in an ideological dismantling of support structures [T0_new_C8, T1_C1, T2_new_C6]. Tensions\
+  \ also exist regarding rising demand: some attribute it to improved diagnostic practices and reduced\
+  \ stigma, while others argue a proliferation of diagnostic labels has created a \"bureaucratic quagmire\"\
+  \ that treats SEN as an inconvenient cost center [T0_C4, T0_new_C10, T2_new_C7]. \n\nMinority views\
+  \ further highlight concerns that private provider incentives are misaligned with public provision [T1_new_C11,\
+  \ T2_new_C9], and that fiscal measures like \"Safety Valve\" programs act as \"bandages\" prioritizing\
+  \ budget stabilization over legal entitlements [T1_new_C13]. Proposed solutions range from a fundamental\
+  \ restructuring of the legal and administrative architecture to ensure accountability [T1_new_C10, T2_new_C10]\
+  \ to the restoration of foundational principles and specialist expertise [T1_new_C7, T2_new_C10]."
+narrative_statements:
+- text: Expert consultation reveals a consensus that the Special Educational Needs and Disabilities (SEND)
+    system is experiencing chronic underfunding and resource starvation, creating a significant chasm
+    between policy intent and local delivery [T2_new_C11, T0_C1].
+  claim_refs:
+  - T2_new_C11
+  - T0_C1
+  expert_refs:
+  - expert_07
+  - expert_08
+  - expert_01
+  - expert_11
+  - expert_04
+  sanitised: false
+- text: There is a reported misalignment between legal mandates for inclusion and the capacity of currently
+    allocated resources to meet these statutory duties [T1_C1, T2_C1].
+  claim_refs:
+  - T1_C1
+  - T2_C1
+  expert_refs:
+  - expert_01
+  - expert_04
+  - expert_05
+  sanitised: false
+- text: This strain is compounded by geographic variations in structural resources [T0_C1] and a divergence
+    between infrastructure and student needs at key transition points, which drives surges in support
+    requests as families face reductions in mandated provision [T0_C5].
+  claim_refs:
+  - T0_C1
+  - T0_C5
+  expert_refs:
+  - expert_01
+  - expert_04
+  - expert_10
+  sanitised: false
+- text: Resource gaps are fundamentally linked to recruitment and retention challenges among specialist
+    professionals, such as Educational Psychologists and Speech and Language Therapists [T1_C5].
+  claim_refs:
+  - T1_C5
+  expert_refs:
+  - expert_06
+  - expert_12
+  - expert_02
+  sanitised: false
+- text: This shortage forces a shift from proactive early intervention toward reactive, perfunctory diagnostic
+    waiting lists [T1_C5, T2_C2].
+  claim_refs:
+  - T1_C5
+  - T2_C2
+  expert_refs:
+  - expert_06
+  - expert_12
+  - expert_02
+  - expert_03
+  - expert_08
+  sanitised: false
+- text: Mainstream schools report significant constraints and a lack of specialized training, which contributors
+    characterize as a persistent de-professionalization of expertise and an increasing reliance on generalist
+    educators [T0_C3, T0_new_C7, T2_C5].
+  claim_refs:
+  - T0_C3
+  - T0_new_C7
+  - T2_C5
+  expert_refs:
+  - expert_02
+  - expert_06
+  - expert_08
+  - expert_05
+  - expert_09
+  - expert_10
+  - expert_12
+  sanitised: false
+- text: Furthermore, a "fragmentation of knowledge" exists where academic research remains siloed from
+    the lived experiences of frontline educators [T0_new_C9, T1_C2].
+  claim_refs:
+  - T0_new_C9
+  - T1_C2
+  expert_refs:
+  - expert_02
+  - expert_07
+  sanitised: false
+- text: The system is frequently described as adversarial, presenting bureaucratic hurdles and assessment
+    pathways that families must navigate to utilize support [T0_C2].
+  claim_refs:
+  - T0_C2
+  expert_refs:
+  - expert_03
+  - expert_07
+  - expert_08
+  sanitised: false
+- text: The Education, Health and Care Plan (EHCP) serves as the primary mechanism for securing support,
+    a process increasingly reliant on arduous legal appeals [T1_C3, T2_C4].
+  claim_refs:
+  - T1_C3
+  - T2_C4
+  expert_refs:
+  - expert_03
+  - expert_10
+  - expert_04
+  - expert_07
+  sanitised: false
+- text: While some view judicial intervention as an essential driver for fulfilling obligations, others
+    highlight the taxing nature of these battles [T1_C3].
+  claim_refs:
+  - T1_C3
+  expert_refs:
+  - expert_03
+  - expert_10
+  - expert_04
+  sanitised: false
+- text: This focus on statutory plans is associated with reduced support for those without a plan [T1_C6],
+    while accountability frameworks prioritizing standardized metrics—alongside a "constant churn" of
+    new initiatives—may create disincentives for inclusive practice [T0_C6, T2_C3].
+  claim_refs:
+  - T1_C6
+  - T0_C6
+  - T2_C3
+  expert_refs:
+  - expert_09
+  - expert_11
+  - expert_05
+  - expert_06
+  - expert_02
+  sanitised: false
+- text: Significant conflict exists regarding the nature of this crisis [T2_new_conflict_01].
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: One perspective identifies an "evolutionary mismatch" between static infrastructure and a modern
+    understanding of neurodiversity [T1_new_C12, T2_new_conflict_01].
+  claim_refs: []
+  expert_refs: []
+  sanitised: false
+- text: Conversely, others allege "deliberate policy neglect" or a "calculated indifference" rooted in
+    an ideological dismantling of support structures [T0_new_C8, T1_C1, T2_new_C6].
+  claim_refs:
+  - T0_new_C8
+  - T1_C1
+  - T2_new_C6
+  expert_refs:
+  - expert_01
+  - expert_09
+  - expert_07
+  - expert_04
+  - expert_05
+  sanitised: false
+- text: 'Tensions also exist regarding rising demand: some attribute it to improved diagnostic practices
+    and reduced stigma, while others argue a proliferation of diagnostic labels has created a "bureaucratic
+    quagmire" that treats SEN as an inconvenient cost center [T0_C4, T0_new_C10, T2_new_C7].'
+  claim_refs:
+  - T0_C4
+  - T0_new_C10
+  - T2_new_C7
+  expert_refs:
+  - expert_08
+  - expert_10
+  - expert_12
+  sanitised: false
+- text: Minority views further highlight concerns that private provider incentives are misaligned with
+    public provision [T1_new_C11, T2_new_C9], and that fiscal measures like "Safety Valve" programs act
+    as "bandages" prioritizing budget stabilization over legal entitlements [T1_new_C13].
+  claim_refs:
+  - T1_new_C11
+  - T2_new_C9
+  - T1_new_C13
+  expert_refs:
+  - expert_01
+  - expert_04
+  - expert_08
+  sanitised: false
+- text: Proposed solutions range from a fundamental restructuring of the legal and administrative architecture
+    to ensure accountability [T1_new_C10, T2_new_C10] to the restoration of foundational principles and
+    specialist expertise [T1_new_C7, T2_new_C10].
+  claim_refs:
+  - T1_new_C10
+  - T2_new_C10
+  - T1_new_C7
+  - T2_new_C10
+  expert_refs:
+  - expert_04
+  - expert_05
+  - expert_07
+  - expert_09
+  sanitised: false

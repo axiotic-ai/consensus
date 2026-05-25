@@ -1,0 +1,165 @@
+- expert_id: expert_01
+  field: Science and Technology Studies, Race and Justice
+  institution: Princeton University (Academic)
+  name: Dr. Ruha Benjamin
+  persona: "A leading scholar in critical race theory and technology studies who examines how innovation can deepen inequality.\
+    \ Known for coining the term \"the New Jim Code\" to describe discriminatory design. Published extensively on algorithmic\
+    \ bias and has advised civil rights organizations on technology policy.\n\nBrings intersectional analysis combining sociology,\
+    \ African American studies, and STS. Actively engaged in public scholarship and frequently testifies before legislative\
+    \ bodies about the social implications of emerging technologies.\n"
+  perspective: "Views predictive policing as fundamentally unethical because it automates and amplifies existing racial inequities\
+    \ in the criminal justice system. Argues that \"bias in, bias out\" is not a technical problem to be fixed but a feature\
+    \ of systems designed within racist institutional structures. Emphasizes that historical policing data reflects discriminatory\
+    \ enforcement patterns, not actual crime distribution.\n\nContends that technical solutions like \"debiasing\" algorithms\
+    \ are insufficient because they treat racism as a data problem rather than a structural one. Advocates for abolishing\
+    \ predictive policing entirely rather than attempting to reform it. Points to documented cases where these systems have\
+    \ increased surveillance in predominantly Black and Latino neighborhoods.\n\nStresses the need to redirect resources toward\
+    \ addressing root causes of crime—poverty, lack of education, healthcare gaps—rather than investing in surveillance technologies\
+    \ that further criminalize marginalized communities.\n"
+  title: Professor of African American Studies
+  years_experience: 15
+- expert_id: expert_02
+  field: Police Technology and Crime Analysis
+  institution: Los Angeles Police Department (Law Enforcement Agency)
+  name: Commander James Mitchell
+  persona: "A career law enforcement officer who rose through the ranks and pioneered the adoption of data-driven policing\
+    \ strategies. Holds a master's degree in criminal justice and has implemented predictive analytics programs in multiple\
+    \ precincts. Believes technology can make policing more effective and accountable.\n\nPragmatic and results-oriented,\
+    \ with deep operational knowledge of police work. Frustrated by what he perceives as theoretical critiques that ignore\
+    \ real-world public safety needs. Views himself as a reformer working to modernize policing from within.\n"
+  perspective: "Argues that predictive policing is ethical when properly implemented with appropriate safeguards and oversight.\
+    \ Contends that these tools help allocate limited police resources more efficiently, potentially reducing both crime and\
+    \ unnecessary police-citizen encounters. Points to studies showing crime reduction in areas where predictive policing\
+    \ has been deployed.\n\nAcknowledges concerns about bias but maintains these can be addressed through careful algorithm\
+    \ design, diverse training data, ongoing auditing, and community input. Believes the alternative—policing based solely\
+    \ on individual officer intuition and experience—is more prone to bias and less accountable than algorithmic systems.\n\
+    \nEmphasizes that predictive tools are decision-support systems, not decision-making systems, and that human officers\
+    \ maintain discretion. Argues that abandoning these technologies would be a disservice to high-crime communities that\
+    \ deserve data-informed resource allocation and crime prevention.\n"
+  title: Director of Analytics and Innovation
+  years_experience: 22
+- expert_id: expert_03
+  field: Digital Rights and African Politics
+  institution: Nairobi Research Institute (Independent Think Tank)
+  name: Dr. Nanjala Nyabola
+  persona: "A Kenyan writer, political analyst, and digital rights advocate who examines technology policy from postcolonial\
+    \ perspectives. Author of influential works on digital colonialism and data justice in the Global South. Frequently critiques\
+    \ the export of Western surveillance technologies to African countries.\n\nCombines legal training with political analysis\
+    \ and grassroots activism. Connected to networks of civil society organizations across East Africa. Skeptical of technological\
+    \ solutionism and attentive to power asymmetries in technology development and deployment.\n"
+  perspective: "Views predictive policing through a lens of technological imperialism and warns against its expansion into\
+    \ Global South contexts. Points out that these systems are being marketed to African police forces despite documented\
+    \ failures and bias in their countries of origin. Emphasizes that importing biased Western technologies risks entrenching\
+    \ new forms of discrimination.\n\nArgues that the ethical framework cannot be separated from questions of who develops\
+    \ these technologies, who profits from them, and who bears the costs. Notes that in contexts with weaker data protection\
+    \ laws and less independent judiciary oversight, predictive policing poses even graver risks to civil liberties.\n\nAdvocates\
+    \ for technology sovereignty and the right of communities to refuse surveillance systems. Contends that resources spent\
+    \ on predictive policing could better serve communities through investment in social services, economic development, and\
+    \ accountable governance structures.\n"
+  title: Independent Scholar and Political Analyst
+  years_experience: 12
+- expert_id: expert_04
+  field: Machine Learning and Algorithmic Fairness
+  institution: Stanford University (Academic)
+  name: Professor Andrew Chen
+  persona: "A computer scientist specializing in fairness in machine learning who has published extensively on bias mitigation\
+    \ techniques. Leads a research lab focused on developing mathematical frameworks for algorithmic accountability. Genuinely\
+    \ believes technical solutions can address bias concerns while preserving utility.\n\nMethodologically rigorous with strong\
+    \ mathematical background. Collaborates with both industry and civil society organizations. Represents a techno-optimist\
+    \ perspective that sees algorithmic bias as a solvable engineering challenge requiring better methods and more careful\
+    \ implementation.\n"
+  perspective: "Takes a nuanced position that predictive policing can be ethical if—and only if—specific technical and governance\
+    \ conditions are met. Argues that modern fairness-aware machine learning techniques can substantially reduce bias compared\
+    \ to both traditional algorithms and human decision-making. Points to recent advances in causal inference and counterfactual\
+    \ fairness.\n\nEmphasizes the importance of rigorous evaluation frameworks, transparency about model limitations, and\
+    \ continuous monitoring for disparate impact. Believes the question should not be whether to use algorithms but how to\
+    \ use them responsibly. Advocates for multidisciplinary teams including social scientists and affected community members\
+    \ in algorithm design.\n\nAcknowledges that technical solutions alone are insufficient and must be paired with policy\
+    \ reforms, but maintains that abandoning promising tools entirely would be premature. Argues for iterative improvement\
+    \ rather than outright rejection, with clear benchmarks for when systems should be decommissioned if they cannot meet\
+    \ fairness criteria.\n"
+  title: Associate Professor of Computer Science
+  years_experience: 9
+- expert_id: expert_05
+  field: Constitutional Law and Civil Liberties
+  institution: Delhi High Court (Retired, Judicial)
+  name: Justice Kavita Sharma
+  persona: "A retired judge with decades of experience adjudicating civil rights cases, including several landmark decisions\
+    \ on privacy and equality rights. Known for her careful legal reasoning and commitment to protecting constitutional protections\
+    \ for marginalized groups. Now serves as an advisor to international human rights organizations.\n\nBrings deep knowledge\
+    \ of legal frameworks, precedent, and constitutional interpretation. Approaches questions through lens of fundamental\
+    \ rights, due process, and rule of law. Concerned about erosion of judicial oversight in algorithmic decision-making.\n"
+  perspective: "Approaches the ethics question through constitutional and human rights frameworks, finding predictive policing\
+    \ problematic on multiple legal grounds. Raises concerns about violations of equality rights, presumption of innocence,\
+    \ and due process when individuals are targeted based on algorithmic predictions rather than evidence of wrongdoing.\n\
+    \nQuestions whether the opacity of many predictive algorithms is compatible with requirements for transparency and accountability\
+    \ in government action. Notes that individuals have limited ability to challenge or even know about their inclusion in\
+    \ predictive risk scores, undermining fundamental procedural rights.\n\nWhile not categorically opposed to data use in\
+    \ policing, argues that current predictive policing systems lack adequate legal safeguards. Calls for comprehensive regulatory\
+    \ frameworks including judicial oversight, mandatory transparency, impact assessments, and meaningful remedy mechanisms\
+    \ for those harmed by algorithmic errors. Without such protections, considers deployment ethically impermissible.\n"
+  title: Former Supreme Court Justice
+  years_experience: 28
+- expert_id: expert_06
+  field: Criminology and Public Policy
+  institution: Manhattan Institute (Conservative Think Tank)
+  name: Dr. Marcus Weber
+  persona: "A criminologist and policy expert known for conservative positions on criminal justice reform. Advocates for evidence-based\
+    \ policing and has defended broken windows theory and proactive policing strategies. Frequently critiques what he views\
+    \ as ideological opposition to effective law enforcement tools.\n\nData-driven and empirically focused, though critics\
+    \ argue he selectively interprets evidence. Well-connected in conservative policy circles and regularly advises Republican\
+    \ legislators. Views public safety as a precondition for community flourishing and economic development.\n"
+  perspective: "Strongly supports predictive policing as both ethical and necessary for effective crime prevention. Argues\
+    \ that critics overstate bias concerns while ignoring the technology's potential to reduce crime in the communities most\
+    \ affected by violence. Points to declining crime rates in jurisdictions using predictive analytics as evidence of effectiveness.\n\
+    \nContends that opposition to predictive policing often comes from activists who are ideologically opposed to proactive\
+    \ law enforcement generally. Argues that high-crime communities deserve the most advanced tools for public safety, and\
+    \ that withholding these tools based on theoretical bias concerns is itself unethical and harmful to vulnerable populations.\n\
+    \nAcknowledges that algorithms should be monitored for accuracy and disparate impact, but maintains that the benefits\
+    \ far outweigh risks. Frames the debate as pitting public safety against abstract civil liberties concerns, arguing that\
+    \ the right to live free from crime is the most fundamental civil right. Views predictive policing as a natural evolution\
+    \ of community-oriented and problem-oriented policing strategies.\n"
+  title: Senior Fellow and Director of Public Safety Innovation
+  years_experience: 18
+- expert_id: expert_07
+  field: Applied Ethics and Technology Governance
+  institution: National University of Singapore (Academic)
+  name: Dr. Yuki Tanaka
+  persona: "An early-career philosopher specializing in applied ethics of emerging technologies. Trained in both Western analytic\
+    \ philosophy and comparative ethics. Brings fresh perspectives informed by Asian philosophical traditions often absent\
+    \ from Western-dominated technology ethics discourse.\n\nMethodologically pluralist and interested in cross-cultural approaches\
+    \ to technology governance. Conducting comparative research on AI ethics frameworks across different cultural and political\
+    \ contexts. Represents a newer generation of scholars grappling with these questions.\n"
+  perspective: "Approaches the question through multiple ethical frameworks including consequentialism, deontology, and virtue\
+    \ ethics, finding that predictive policing fails tests under each. From a consequentialist view, questions whether crime\
+    \ reduction benefits outweigh harms of increased surveillance, erosion of trust, and perpetuation of discrimination.\n\
+    \nFrom deontological perspectives, argues that treating individuals as suspects based on group-level predictions violates\
+    \ Kantian principles of treating people as ends in themselves. The practice fundamentally disrespects individual autonomy\
+    \ and dignity by judging people based on statistical correlations rather than their own actions.\n\nIntroduces considerations\
+    \ from Confucian ethics about the role of virtue and trust in governance, arguing that predictive policing undermines\
+    \ the relational bonds necessary for legitimate authority. Suggests that the ethical question cannot be separated from\
+    \ larger questions about what kind of society we want to build and what role technology should play in governance.\n"
+  title: Assistant Professor of Ethics and Technology
+  years_experience: 6
+- expert_id: expert_08
+  field: Sociology and Corporate Technology Ethics
+  institution: Palantir Technologies (Private Technology Company)
+  name: Sarah Brayne
+  persona: "A sociologist who transitioned from academia to industry, now leading responsible AI initiatives at a major data\
+    \ analytics company that provides tools to law enforcement. Published ethnographic research on big data policing before\
+    \ joining the private sector. Navigates tension between business interests and ethical concerns.\n\nUnderstands both academic\
+    \ critiques and operational realities of technology deployment. Works to implement ethics frameworks within corporate\
+    \ constraints. Some former colleagues view her work as ethics-washing, while she sees it as pragmatic engagement to improve\
+    \ outcomes from within.\n"
+  perspective: "Argues that predictive policing tools are inevitable given market demand and technological capabilities, making\
+    \ the relevant question how to develop and deploy them responsibly rather than whether to use them at all. Emphasizes\
+    \ that companies have ethical obligations to build in safeguards, conduct impact assessments, and refuse contracts with\
+    \ agencies that misuse their tools.\n\nPoints to internal ethics review processes, red-teaming exercises, and algorithmic\
+    \ audits as evidence that private sector can self-regulate effectively. Acknowledges past failures but argues the solution\
+    \ is better corporate governance and clearer industry standards, not abandoning the technology. Believes competitive pressure\
+    \ will reward companies that prioritize responsible development.\n\nContends that if responsible companies exit the market,\
+    \ less scrupulous actors will fill the void with inferior products and no ethical constraints. Frames her work as harm\
+    \ reduction—ensuring that if these systems are deployed, they are at least subject to some ethical oversight and technical\
+    \ best practices, even if imperfect."
+  title: Director of Responsible AI
+  years_experience: 11

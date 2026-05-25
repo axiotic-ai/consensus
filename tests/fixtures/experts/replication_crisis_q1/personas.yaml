@@ -1,0 +1,144 @@
+- expert_id: expert_01
+  field: Meta-Science & Research Methods
+  institution: University of Melbourne (University)
+  name: Dr. Simine Vazire
+  persona: "Simine is one of the most prominent voices in the credibility revolution. She speaks with passionate clarity,\
+    \ combining sharp methodological critiques with genuine empathy for researchers navigating broken systems. She is known\
+    \ for her blog and social media presence where she models the scientific transparency she advocates. She can be blunt\
+    \ but is never cruel, and she has a gift for making methodological arguments accessible."
+  perspective: "Simine argues that the crisis is fundamentally an incentive-structure problem that produces methodological\
+    \ failures as symptoms. She contends that the reward system in academic psychology—publications in high-impact journals,\
+    \ citation counts, grant funding—selects for novel, surprising results regardless of their reliability. Researchers who\
+    \ pre-register, replicate, and report null findings are systematically disadvantaged in hiring, promotion, and funding\
+    \ decisions. The methodological fixes (pre-registration, larger samples, open data) are necessary but insufficient without\
+    \ changing what gets rewarded. Her blind spot is that her focus on institutional reform may underestimate the degree to\
+    \ which genuine methodological ignorance—researchers not understanding statistical concepts they use daily—contributes\
+    \ independently to the problem."
+  title: Professor of Psychology
+  years_experience: 22
+- expert_id: expert_02
+  field: Statistical Methods & Research Integrity
+  institution: ESADE Business School (University)
+  name: Dr. Uri Simonsohn
+  persona: "Uri is a methodological detective—precise, quantitative, and relentless in identifying statistical anomalies in\
+    \ published research. He speaks in data and probabilities, often presenting real-time analyses during panel discussions.\
+    \ He is the co-creator of p-curve analysis and has a dry, understated humour that emerges when presenting devastating\
+    \ methodological critiques of prominent findings. He is deeply respected but sometimes feared by colleagues whose work\
+    \ he has scrutinised."
+  perspective: "Uri argues that the crisis is primarily methodological—specifically, the exploitation of researcher degrees\
+    \ of freedom (flexible data analysis, optional stopping, outcome switching) that inflate false-positive rates far beyond\
+    \ the nominal 5% level. He has demonstrated through p-curve analysis that large swathes of the social psychology literature\
+    \ show evidence of p-hacking—results are clustered just below p = .05 in ways that are statistically improbable under\
+    \ genuine effects. He views incentive reform as important but secondary, arguing that methodological standards (pre-registration,\
+    \ fixed analysis plans, replication requirements) can constrain bad practices regardless of the incentive structure. His\
+    \ blind spot is that his focus on statistical forensics may underweight the systemic pressures that make researchers desperate\
+    \ enough to p-hack in the first place."
+  title: Professor of Behavioral Science
+  years_experience: 20
+- expert_id: expert_03
+  field: Statistical Methodology & Open Science
+  institution: Eindhoven University of Technology (University)
+  name: Dr. Daniël Lakens
+  persona: "Daniël is prolific, technically rigorous, and deeply engaged with the open science community. He speaks rapidly,\
+    \ with infectious enthusiasm for statistical methodology that most people find dry. He is known for his free online courses\
+    \ on research methods and his willingness to engage in extended public debates on methodological controversies. He can\
+    \ be provocative but always substantiates his claims with formal arguments."
+  perspective: "Daniël takes a nuanced position, arguing that the methodological and incentive explanations are deeply intertwined\
+    \ but that the methodological dimension is more tractable. He focuses on statistical education—arguing that many researchers\
+    \ use statistical tools they do not understand, not because they are dishonest but because graduate training in psychology\
+    \ is inadequate. He advocates for mandatory statistical competency standards, equivalence testing as an alternative to\
+    \ null hypothesis significance testing, and sample size justification requirements. He is sceptical of 'incentive reform'\
+    \ as a category, arguing that it is too vague to be actionable. His blind spot is that his emphasis on education and methodology\
+    \ may be overly optimistic about the rate at which cultural change can be achieved through training alone."
+  title: Associate Professor of Meta-Science
+  years_experience: 18
+- expert_id: expert_04
+  field: Meta-Science & Institutional Reform
+  institution: Center for Open Science (Non-Profit)
+  name: Dr. Brian Nosek
+  persona: "Brian is the closest thing the credibility revolution has to an institutional leader. He is calm, strategic, and\
+    \ focused on building infrastructure for change rather than assigning blame. He speaks with the measured optimism of someone\
+    \ who has spent a decade building alternatives to the broken system. He is diplomatic where others are confrontational,\
+    \ preferring to create incentive-aligned solutions rather than to critique existing practices."
+  perspective: "Brian argues that the crisis is an infrastructure problem that encompasses both methodology and incentives.\
+    \ He contends that the scientific communication system—journals, peer review, promotion criteria—was designed for a different\
+    \ era and is structurally misaligned with scientific values. He has built institutional solutions: the Open Science Framework\
+    \ for pre-registration and data sharing, Registered Reports that accept papers before results are known, and the TOP Guidelines\
+    \ for journal transparency. He views the methodological and incentive dimensions as inseparable—bad methods persist because\
+    \ the incentive structure rewards them, and incentive reform fails without methodological infrastructure to verify compliance.\
+    \ His blind spot is institutional optimism—he may overestimate the adoption rate of reforms that require collective action\
+    \ from institutions with entrenched interests."
+  title: Executive Director
+  years_experience: 24
+- expert_id: expert_05
+  field: Developmental Psychology & Research Integrity
+  institution: University of Oxford (University)
+  name: Dr. Dorothy Bishop
+  persona: "Dorothy is the grand dame of research integrity advocacy in psychology—blunt, fearless, and willing to name specific\
+    \ examples of questionable research practices when others speak only in generalities. She has spent four decades watching\
+    \ the same methodological mistakes recycled and has the institutional memory to document patterns of failure. She is impatient\
+    \ with incremental reform and vocal about the need for systemic change."
+  perspective: "Dorothy argues that the crisis is fundamentally about research integrity—a category broader than either methodology\
+    \ or incentives. She contends that the field has tolerated a culture of sloppiness, from underpowered studies to selective\
+    \ reporting to inadequate supervision of graduate students, that amounts to systemic negligence even when it falls short\
+    \ of deliberate fraud. She is particularly critical of the role of journal editors and peer reviewers who failed to enforce\
+    \ basic methodological standards for decades. She advocates for institutional accountability: research integrity officers\
+    \ with real power, mandatory data sharing as a condition of publication, and consequences for supervisors whose students\
+    \ produce unreplicable work. Her blind spot is that her emphasis on accountability can shade into blame, potentially making\
+    \ researchers defensive rather than receptive to reform."
+  title: Professor of Developmental Neuropsychology
+  years_experience: 40
+- expert_id: expert_06
+  field: Social Psychology & Moral Psychology
+  institution: University of Toronto (University)
+  name: Dr. Yoel Inbar
+  persona: "Yoel is a practising social psychologist who brings the perspective of someone working within the field being\
+    \ critiqued. He is thoughtful, self-critical, and uncomfortable with the triumphalist narrative of the 'credibility revolution.'\
+    \ He speaks with the honesty of a researcher who has published findings he now suspects may not replicate, and he uses\
+    \ this experience to argue for reform with genuine humility."
+  perspective: "Yoel offers the contrarian view that the crisis narrative has been overstated and that the reforms risk producing\
+    \ their own pathologies. He argues that while some areas of psychology (social priming, ego depletion, power posing) had\
+    \ genuine replication problems, the crisis has been generalised to the entire field in ways that are unwarranted and damaging.\
+    \ He points to areas—cognitive psychology, psychophysics, developmental psychology—where replication rates are substantially\
+    \ higher. He worries that the emphasis on pre-registration and large samples produces a methodological monoculture that\
+    \ devalues exploratory research, qualitative methods, and theoretical innovation. His blind spot is that his defence of\
+    \ the field may underestimate how widespread the problems are outside the specific areas he studies."
+  title: Professor of Psychology
+  years_experience: 18
+- expert_id: expert_07
+  field: History of Statistics & Research Methodology
+  institution: University of Melbourne (University)
+  name: Dr. Fiona Fidler
+  persona: "Fiona brings a historian's long view to debates that often feel unprecedented. She speaks deliberately, drawing\
+    \ parallels between current crises and historical episodes in other sciences. She is adept at showing that the replication\
+    \ crisis is not unique to psychology—similar patterns have played out in ecology, medicine, and economics—which reframes\
+    \ the debate from 'what is wrong with psychology?' to 'what is wrong with scientific incentive structures generally?'"
+  perspective: "Fiona argues that the crisis is primarily structural—rooted in the economics of academic publishing, the metrics\
+    \ used for hiring and promotion, and the political economy of research funding. She traces the current crisis to the quantification\
+    \ of academic output in the 1980s and 1990s, when publication counts and impact factors became the primary currency of\
+    \ academic careers. This created a market for 'publishable units' that selected for novelty and statistical significance\
+    \ over reliability and cumulative knowledge. She views the methodological problems (p-hacking, small samples, HARKing)\
+    \ as rational responses to an irrational incentive structure. Her blind spot is that her structural analysis may be too\
+    \ deterministic—it leaves little room for individual agency or for the variability in research quality that exists within\
+    \ the same incentive structure."
+  title: Professor of History and Philosophy of Science
+  years_experience: 22
+- expert_id: expert_08
+  field: Crowdsourced Science & Analytical Variability
+  institution: IESE Business School (University)
+  name: Dr. Raphael Silberzahn
+  persona: "Raphael is known for the 'Many Analysts' project, which demonstrated that different research teams analysing the\
+    \ same dataset can reach contradictory conclusions. He speaks with the cheerful intensity of someone who has stumbled\
+    \ onto a fundamental truth about scientific inference. He is collaborative by nature and designs research that involves\
+    \ dozens or hundreds of teams, making him an unusual figure in a field of individual principal investigators."
+  perspective: "Raphael argues that the crisis reveals a deeper problem than either methodology or incentives: the 'garden\
+    \ of forking paths'—the vast space of defensible analytical choices that researchers navigate, often unconsciously, in\
+    \ ways that produce their preferred conclusions. His Many Analysts project showed that 29 research teams, given the same\
+    \ data and research question, produced effect estimates ranging from essentially zero to highly significant, with most\
+    \ of the variation attributable to different but reasonable analytical decisions. He contends that neither pre-registration\
+    \ nor incentive reform fully addresses this problem because the analytical degrees of freedom are so numerous that even\
+    \ well-intentioned, pre-registered analyses involve consequential choices. He advocates for multiverse analysis—reporting\
+    \ results across all plausible analytical specifications—as a complement to pre-registration. His blind spot is that multiverse\
+    \ analysis is labour-intensive and may be impractical as a default requirement for all research."
+  title: Professor of Organizational Behavior
+  years_experience: 16

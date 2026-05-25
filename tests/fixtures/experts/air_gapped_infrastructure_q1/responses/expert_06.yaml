@@ -1,0 +1,86 @@
+expert_id: expert_06
+question_id: air_gapped_infrastructure_q1
+response: 'I''ve spent twenty-five years protecting water infrastructure systems,
+  and I''ve implemented air-gapped backup systems myself. I know exactly what they
+  can do and what they can''t. So let me cut through the noise on this one.
+
+
+  Air-gapped backups are necessary for specific, well-defined high-consequence scenarios.
+  They are catastrophically inadequate as a comprehensive resilience strategy. And
+  mandating them without addressing the deeper systemic problems in infrastructure
+  security is, frankly, a cop-out by policymakers who want to appear to have done
+  something without tackling the hard problems.
+
+
+  Let me start with why they matter. In my career at American Water Works, I''ve been
+  through incidents where having an air-gapped backup of our core SCADA configurations
+  and control logic was the difference between a multi-day recovery and a multi-week
+  recovery. When ransomware locks out your primary systems and you need to rebuild
+  from scratch, having a known-good configuration that was never accessible to the
+  attacker is invaluable. For that specific scenario—and it is increasingly common—air-gapped
+  backups earn their keep.
+
+
+  But here''s what the mandate advocates don''t tell you: water systems require continuous
+  monitoring and real-time adjustment. Water chemistry changes constantly. Demand
+  patterns shift. Treatment processes must be actively managed. An air-gapped backup
+  of yesterday''s control configuration, activated today, gives you a starting point—but
+  it''s not a turnkey recovery. You still need operators who understand the system
+  well enough to work with potentially outdated parameters while they bring things
+  back to current state. The backup is necessary but nowhere near sufficient.
+
+
+  And for many of the failure modes we actually encounter—cascading equipment failures,
+  sensor malfunctions, chemical feed problems, operator errors—an air-gapped backup
+  is completely irrelevant. It doesn''t help you when a pump fails at 3 AM and your
+  overnight operator makes a bad decision. It doesn''t help when your chlorine feed
+  system malfunctions and you''re dealing with a potential public health emergency.
+  The scenarios where air-gapped backups are the answer represent a small fraction
+  of our actual risk landscape.
+
+
+  What bothers me most about the air-gap mandate conversation is that it lets policymakers
+  avoid confronting the real problems. The water sector in the United States is chronically
+  underfunded. We have thousands of water utilities operating with decades-old SCADA
+  systems that lack basic security features. We have a workforce shortage that means
+  critical positions go unfilled for months. We have fragmented governance where thousands
+  of independent utilities, many serving small communities, lack the resources and
+  expertise for basic cybersecurity, let alone sophisticated air-gapped backup systems.
+
+
+  Mandating air-gapped backups in this context is like requiring a household to install
+  a fire-resistant safe while their electrical wiring is frayed and their smoke detectors
+  have dead batteries. It addresses one specific risk while ignoring the systemic
+  vulnerabilities that are far more likely to cause harm.
+
+
+  If Congress is serious about infrastructure security—and I''ve testified before
+  them enough times to have my doubts—they need to address funding, workforce, and
+  governance before or at least alongside any technical mandates. Increase federal
+  funding for water utility cybersecurity. Create regional support programs for small
+  utilities that can''t maintain in-house security expertise. Establish mandatory
+  minimum security baselines that address the fundamentals before layering on advanced
+  requirements.
+
+
+  Now, if we are going to mandate air-gapped backups, the details matter enormously,
+  and most of the proposals I''ve seen are dangerously vague. What exactly must be
+  air-gapped? Are we talking about control system configurations, operational data,
+  entire backup control capabilities? How current must the backups be—updated weekly,
+  monthly, quarterly? What are the testing requirements? Who certifies compliance?
+  What happens when you discover during a required test that your backup doesn''t
+  actually work?
+
+
+  These aren''t academic questions. I''ve seen air-gapped backup mandates that resulted
+  in organisations purchasing hardware, putting it in a room, and calling it compliant
+  without ever demonstrating that it could actually be used to recover operations.
+  If the regulation doesn''t specify operational readiness requirements with teeth,
+  it will produce exactly this kind of security theater.
+
+
+  My bottom line: I support requiring air-gapped backup capabilities for the highest-consequence
+  infrastructure systems, provided the mandate includes rigorous operational readiness
+  requirements and is paired with serious investment in the systemic issues that actually
+  drive most infrastructure failures. Without that pairing, it''s a band-aid on a
+  broken system, and an expensive one at that.'

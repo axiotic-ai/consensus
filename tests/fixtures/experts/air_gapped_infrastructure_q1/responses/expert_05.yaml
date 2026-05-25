@@ -1,0 +1,81 @@
+expert_id: expert_05
+question_id: air_gapped_infrastructure_q1
+response: 'The debate around mandating air-gapped backup operations for critical infrastructure
+  presents what I see as a false dichotomy, and I want to challenge the binary framing
+  from an evidence-based perspective. Having spent nearly a decade researching industrial
+  control system security and developing lightweight security solutions for resource-constrained
+  environments, I believe we need to move beyond the simplistic question of "air-gap
+  or not" toward a more nuanced understanding of what isolation actually means in
+  modern infrastructure systems.
+
+
+  My research at IIT Bombay has focused extensively on the gap between theoretical
+  security models and operational reality in industrial control systems. What we find
+  consistently is that purely air-gapped systems tend to fail in practice, not because
+  the concept is flawed, but because operational pressures inevitably erode the isolation.
+  Maintenance requirements, software updates, configuration changes, and operational
+  data needs create constant pressure to bridge the gap. In our field studies of industrial
+  facilities across India, we documented that over 70% of systems designated as "air-gapped"
+  had been connected to networked systems at some point in the preceding twelve months,
+  often through ad hoc methods that bypassed whatever security controls existed.
+
+
+  This finding should give us pause before mandating air-gapped backups as a regulatory
+  requirement. If the mandated solution is one that operators routinely circumvent
+  due to operational necessity, we have not improved security—we have created a compliance
+  fiction that may actually worsen our security posture by diverting attention and
+  resources from more effective measures.
+
+
+  Modern technology offers hybrid approaches that provide the isolation benefits of
+  air-gapping without its operational rigidity. Unidirectional security gateways—hardware
+  devices that physically enforce one-way data flow—allow monitoring data to flow
+  out of critical systems while physically preventing any inbound communication. Hardware-enforced
+  network segmentation using dedicated silicon can create isolation boundaries that
+  are verifiable and resistant to software compromise. Cryptographically verified
+  state transfers can ensure that backup systems receive authenticated updates without
+  requiring bidirectional network connectivity.
+
+
+  These technologies represent a more sophisticated understanding of what "isolation"
+  means in practice. The goal is not to prevent all information flow—which is operationally
+  untenable—but to ensure that critical control systems cannot be remotely commanded
+  or modified through any network path. This is achievable with modern technology
+  in ways that maintain operational utility while providing strong security guarantees.
+
+
+  Rather than mandating a specific technical architecture—which will inevitably lag
+  behind both threats and defensive capabilities—I advocate for performance-based
+  regulation that specifies security outcomes and resilience metrics. Regulations
+  should require that critical infrastructure operators demonstrate, through regular
+  testing, the ability to maintain essential operations and recover from specified
+  failure scenarios within defined time windows. How they achieve that capability
+  should be left to the operator, subject to independent verification.
+
+
+  This approach has several advantages. It encourages innovation in security solutions
+  rather than locking operators into a static architecture. It allows adaptation to
+  different operational contexts—the appropriate solution for a nuclear power plant
+  differs significantly from that for a regional water utility. And it creates incentives
+  for ongoing improvement rather than one-time compliance.
+
+
+  I also want to address the pace of change. The threat landscape is evolving far
+  faster than regulatory processes. Requirements designed for current threats may
+  be obsolete before implementation is complete, particularly in jurisdictions where
+  rulemaking takes three to five years. Performance-based standards with regular updates
+  informed by current threat intelligence provide a more agile regulatory framework
+  that can keep pace with evolving risks.
+
+
+  Finally, we must invest more in the research and development of next-generation
+  isolation technologies. The air-gap concept dates to an era when physical separation
+  was the only reliable isolation mechanism. We now have the cryptographic tools,
+  hardware security capabilities, and formal verification methods to create isolation
+  guarantees that are mathematically provable and operationally practical. Mandating
+  yesterday''s solution discourages investment in tomorrow''s capabilities.
+
+
+  The path forward is not to mandate air gaps, but to mandate resilience—and to allow
+  the considerable ingenuity of the security research and engineering communities
+  to develop the best solutions for achieving it.'

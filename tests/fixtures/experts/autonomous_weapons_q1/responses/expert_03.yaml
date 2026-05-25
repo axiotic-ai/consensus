@@ -1,0 +1,28 @@
+expert_id: expert_03
+question_id: autonomous_weapons_q1
+response: "The regulatory framework for autonomous weapons must be grounded in operational reality, not legal abstraction\
+  \ or moral absolutism. I say this as someone who has experienced combat, advised the Department of Defense on AI policy,\
+  \ and spent two decades studying how militaries actually make targeting decisions. The gap between how lawyers and advocates\
+  \ discuss autonomous weapons and how military operators actually use autonomous systems is vast, and policy built on the\
+  \ wrong understanding will fail.\n\nLet me start with what is actually happening in military AI today. Current autonomous\
+  \ capabilities exist on a spectrum. At one end are fully human-controlled systems where AI assists with sensor fusion and\
+  \ target identification but a human makes every engagement decision. At the other end are defensive systems—missile interceptors,\
+  \ torpedo countermeasures—that operate at machine speed because the threat timeline makes human intervention physically\
+  \ impossible. In between are a range of systems with varying levels of human oversight, from 'human on the loop' (monitoring\
+  \ with override capability) to 'human in the loop' (approving each engagement). The binary framing of 'autonomous vs. human-controlled'\
+  \ that dominates the policy debate does not map onto this spectrum.\n\nI advocate for a risk-based regulatory framework\
+  \ with three tiers. Tier one: offensive systems targeting persons in unstructured environments require 'human in the loop'\
+  \ with specific authorisation for each engagement, adequate time for assessment, and the ability to abort. Tier two: offensive\
+  \ systems targeting materiel, and defensive systems in complex environments, require 'human on the loop' with meaningful\
+  \ monitoring and override capability. Tier three: defensive systems responding to fast-moving threats (incoming missiles,\
+  \ torpedoes) in well-defined scenarios are permitted to operate autonomously within pre-defined engagement parameters set\
+  \ by a human commander.\n\nEach tier should require specific technical safeguards: engagement boundaries (geographic, temporal,\
+  \ target-type restrictions beyond which the system cannot operate), automatic disengagement protocols, full engagement logging\
+  \ for post-hoc review, and mandatory 'ethical governor' software that applies IHL constraints as computational rules. These\
+  \ technical requirements should be codified in a CCW protocol with a verification mechanism—states should submit their autonomous\
+  \ systems to an international review process analogous to the existing Article 36 weapons review but with greater transparency.\n\
+  \nThe ban advocates and I agree on the principle that human control over the use of lethal force is essential. Where we\
+  \ disagree is on the implementation. A categorical ban is a blunt instrument that would prohibit defensive systems that\
+  \ save lives while being unenforceable against states that refuse to sign. A calibrated framework preserves the principle\
+  \ of human control while allowing for the operational reality that some defensive applications of autonomy improve protection\
+  \ of both combatants and civilians."

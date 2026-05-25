@@ -1,0 +1,208 @@
+- expert_id: expert_01
+  question_id: cbdc_displacement_q1
+  response: "The answer to whether CBDCs will displace commercial banking intermediation depends almost entirely on how they\
+    \ are designed, and as someone who is actively designing one, I can tell you that the central banking community is acutely\
+    \ aware of the disintermediation risk and is engineering against it.\n\nThe Bank of Korea's CBDC pilot, which I have been\
+    \ involved in since its inception, incorporates three design features specifically intended to prevent deposit displacement.\
+    \ First, a holding limit of approximately 5 million won (roughly $4,000) per individual account, which makes CBDC useful\
+    \ for daily transactions but impractical as a store of value. Second, zero interest on CBDC balances, ensuring that bank\
+    \ deposits remain more attractive for savings. Third, a two-tier distribution model where commercial banks serve as intermediaries\
+    \ for CBDC distribution, preserving their customer relationships and transaction data access. These are not afterthoughts—they\
+    \ are the foundational architecture.\n\nSimilar design choices are being made across the 130+ central banks actively exploring\
+    \ CBDCs. The European Central Bank's digital euro proposal, the Bank of England's design paper, and the People's Bank\
+    \ of China's e-CNY all incorporate holding limits and two-tier distribution. The global central banking consensus is clear:\
+    \ CBDC should improve payment efficiency without undermining the credit intermediation function of commercial banks.\n\
+    \nThat said, I am not naive about the pressures that could erode these design constraints over time. During a financial\
+    \ crisis, political pressure to raise holding limits or add interest to CBDC balances could be intense—citizens would\
+    \ demand the right to move their savings to the safety of central bank money, and governments might find it politically\
+    \ impossible to enforce holding limits while banks fail. This is the scenario that keeps me awake at night: not the steady-state\
+    \ displacement, but the crisis-state stampede.\n\nMy assessment is that within 20 years, CBDCs will handle a substantial\
+    \ portion of retail payments—perhaps 30-50% of transaction volume in countries that adopt them—but will not significantly\
+    \ displace the deposit base that funds commercial bank lending. The payments function of banking will be disrupted; the\
+    \ credit creation function will be preserved. This is the outcome that central banks are designing for, and I believe\
+    \ they have the policy tools to achieve it—provided they maintain the discipline to use them."
+- expert_id: expert_02
+  question_id: cbdc_displacement_q1
+  response: "The question of whether CBDCs will displace commercial banking intermediation within 20 years requires disaggregating\
+    \ 'banking intermediation' into its component functions, because the impact will be highly uneven across them.\n\nPayment\
+    \ intermediation will be substantially displaced. CBDCs offer faster settlement, lower transaction costs, and programmability\
+    \ that legacy bank payment systems cannot match. The SWIFT network, correspondent banking, and the ACH system are 20th-century\
+    \ infrastructure operating on 21st-century timelines. A well-designed CBDC with interoperability protocols could reduce\
+    \ cross-border payment costs by 80% and settlement times from days to seconds. Within 20 years, I expect CBDCs to handle\
+    \ the majority of domestic retail payments in countries that adopt them, and a significant share of cross-border trade\
+    \ settlement through interoperability arrangements like the BIS's mBridge project.\n\nDeposit intermediation will be partially\
+    \ displaced, but the extent depends critically on design choices and competitive dynamics. If CBDCs offer no interest\
+    \ and impose low holding limits, the impact on deposits will be modest—perhaps 10-15% of retail deposits migrating to\
+    \ CBDC for transactional convenience. But the competitive pressure is asymmetric: banks will need to offer higher deposit\
+    \ rates to retain funds, compressing their net interest margins and reducing profitability. This margin compression will\
+    \ be the primary channel through which CBDCs affect banking, even if the absolute deposit displacement is limited.\n\n\
+    Credit intermediation will be reshaped but not displaced. Banks will remain the primary credit creators, but their funding\
+    \ models will shift from cheap retail deposits toward more expensive wholesale funding, central bank facilities, and securitisation.\
+    \ This will increase the cost of credit at the margin—a point the banking industry emphasises—but the effect should be\
+    \ modest if central banks provide compensating liquidity facilities. More significantly, CBDC infrastructure will enable\
+    \ non-bank lenders, fintech platforms, and decentralised finance protocols to compete more effectively in lending markets\
+    \ by providing them with direct access to the payment infrastructure that banks currently monopolise.\n\nMy overall assessment:\
+    \ within 20 years, commercial banks will lose their payment monopoly, face margin compression on deposits, and encounter\
+    \ new competition in lending—but they will not be displaced as the primary institutions of credit creation. The banking\
+    \ industry will look substantially different, with lower profitability, more specialised business models, and a smaller\
+    \ share of total financial intermediation. But reports of banking's death will prove, as usual, greatly exaggerated."
+- expert_id: expert_03
+  question_id: cbdc_displacement_q1
+  response: "I want to be very direct: the displacement of commercial banking intermediation by CBDCs would be one of the\
+    \ most destabilising events in the history of modern finance, and it is the responsibility of central banks to ensure\
+    \ it does not happen. The fact that we are even discussing this as a possibility reflects a dangerous naivety about the\
+    \ role of commercial banks in the monetary system.\n\nCommercial banks do not merely intermediate between savers and borrowers.\
+    \ They create money. When a bank makes a loan, it creates a deposit simultaneously—this is the fundamental mechanism of\
+    \ money creation in modern economies, and it is the engine of economic growth. The ability to create money through lending\
+    \ depends on banks maintaining a stable funding base, of which retail deposits are the cheapest and most reliable component.\
+    \ If CBDCs offer depositors a risk-free alternative to bank deposits—as they would, since CBDC is central bank money—the\
+    \ rational depositor would move their funds to CBDC, draining the deposit base that supports credit creation.\n\nThe design\
+    \ safeguards that my colleagues describe—holding limits, zero interest—are theoretically sound but practically fragile.\
+    \ Holding limits can be circumvented through multiple accounts, family member accounts, or frequent transfers between\
+    \ CBDC and bank deposits. Zero interest on CBDC makes it less attractive as savings in normal times, but in a crisis—precisely\
+    \ when bank deposits are most needed—CBDC becomes overwhelmingly attractive because it eliminates counterparty risk. The\
+    \ 'digital bank run' scenario is not hypothetical: it is the logical consequence of offering the public a frictionless\
+    \ exit from the commercial banking system into the safety of central bank money.\n\nI have spent my career arguing that\
+    \ the first responsibility of central banks is financial stability. CBDCs, if poorly designed or poorly managed, represent\
+    \ the single greatest threat to financial stability in a generation. They combine the convenience of digital money with\
+    \ the safety of sovereign backing, creating an asset that is categorically superior to bank deposits for risk-averse savers.\
+    \ The only thing preventing a mass migration from deposits to CBDC is artificial constraints—holding limits, zero interest,\
+    \ friction in conversion. If those constraints are relaxed, even temporarily, the consequences for credit availability\
+    \ and economic growth could be severe.\n\nMy recommendation is that CBDCs should be designed exclusively as payment instruments\
+    \ with strict holding limits, distributed through commercial banks, and explicitly excluded from serving as a store of\
+    \ value. Central banks should resist political pressure to expand CBDC functionality, particularly during crises when\
+    \ the temptation to offer a 'safe haven' will be strongest. The 20-year question is not whether CBDCs can displace banking—technically,\
+    \ they can—but whether central banks will have the institutional discipline to prevent it."
+- expert_id: expert_04
+  question_id: cbdc_displacement_q1
+  response: "The question frames this as 'CBDCs vs. banks,' but the real transformation is broader than that. CBDCs are one\
+    \ component of a fundamental restructuring of financial infrastructure in which programmable money, smart contracts, and\
+    \ decentralised protocols collectively unbundle the services that banks currently provide as a monolithic package.\n\n\
+    Let me explain what programmability changes. Current bank deposits are inert—they sit in an account and earn interest.\
+    \ A programmable CBDC can be conditional: funds released on delivery of goods, tax payments automatically withheld at\
+    \ point of sale, social welfare payments restricted to approved merchants, insurance payouts triggered by verified events.\
+    \ This programmability enables services that are currently impossible or prohibitively expensive through the banking system.\
+    \ When money itself can execute logic, the intermediary that previously provided that logic—the bank—becomes partially\
+    \ redundant.\n\nWithin 20 years, I expect the following unbundling to occur. Payment services will move to CBDC and stablecoin\
+    \ rails, with banks losing their transaction processing monopoly. Basic lending—consumer credit, small business loans—will\
+    \ be increasingly automated through smart contract protocols that match lenders and borrowers directly, collateralised\
+    \ by tokenised assets and underwritten by algorithmic risk assessment. Deposit-taking will fragment between CBDC holdings\
+    \ (for safety), stablecoin yields (for returns), and bank deposits (for those who prefer traditional relationships). Settlement\
+    \ and clearing—currently the hidden backbone of banking—will move to distributed ledger infrastructure that settles in\
+    \ real-time without the multi-day delays and counterparty risks of current systems.\n\nThe commercial banking industry\
+    \ will not disappear, but it will be dramatically smaller and more specialised. Banks will retain competitive advantages\
+    \ in relationship-based lending (complex corporate finance, real estate, project finance), wealth management, and regulatory\
+    \ arbitrage. But the commodity financial services that generate the bulk of current bank revenue—payments, basic deposits,\
+    \ consumer credit—will migrate to programmable infrastructure that is faster, cheaper, and more transparent.\n\nThe critical\
+    \ enabler is interoperability. If CBDCs, stablecoins, and DeFi protocols can seamlessly exchange value with each other\
+    \ and with legacy bank systems, the unbundling will be rapid. If they remain siloed, banks will retain their position\
+    \ as the default integration layer. The technical standards being developed by the BIS, the Financial Stability Board,\
+    \ and national regulators will determine the pace more than any single CBDC design choice."
+- expert_id: expert_05
+  question_id: cbdc_displacement_q1
+  response: "I represent the European commercial banking industry, and I want to state our concern clearly: a poorly designed\
+    \ CBDC poses an existential threat to the business model that has supported credit intermediation in Europe for centuries.\
+    \ This is not industry protectionism—it is a warning about the macroeconomic consequences of undermining the institution\
+    \ that creates 90% of the money in circulation.\n\nThe digital euro, as currently proposed by the ECB, includes design\
+    \ features intended to limit disintermediation: a holding limit of €3,000 per individual, no interest on holdings, and\
+    \ distribution through commercial banks. We appreciate these safeguards. But we are deeply concerned about their durability.\
+    \ Holding limits are political choices that can be changed by political actors. The pressure to raise limits will be enormous\
+    \ during the next financial crisis, when citizens will demand the right to hold their savings in the safety of central\
+    \ bank money rather than in the deposits of banks they no longer trust. Once raised, limits are politically impossible\
+    \ to lower.\n\nOur modelling suggests that even under the current proposed design, the digital euro would drain approximately\
+    \ €739 billion in deposits from eurozone banks if every eligible adult adopted it at the €3,000 limit. This would represent\
+    \ roughly 8% of total eurozone deposits—manageable in isolation, but significant given that bank net interest margins\
+    \ are already compressed by years of low interest rates. More concerning is the dynamic effect: if CBDCs reduce deposit\
+    \ funding, banks must replace it with more expensive wholesale funding, which increases the cost of credit, which reduces\
+    \ lending, which slows economic growth. The ECB's own analysis acknowledges this transmission mechanism but characterises\
+    \ it as 'modest.' We believe this underestimates the compounding effects over two decades.\n\nThe scenario that concerns\
+    \ us most is not steady-state displacement but structural transformation. If CBDCs become the default payment infrastructure,\
+    \ banks lose the transaction data that currently informs their lending decisions and customer relationship management.\
+    \ If CBDC programmability enables non-bank financial services, banks face competition in lending from entities that do\
+    \ not bear the regulatory costs of capital requirements, liquidity buffers, and deposit insurance. The competitive playing\
+    \ field tilts against banks not because banks are inefficient but because CBDCs socialise the infrastructure costs that\
+    \ banks currently bear privately.\n\nOur position is not that CBDCs should not exist. It is that they should be designed\
+    \ with explicit safeguards, enshrined in legislation rather than policy guidelines, that prevent disintermediation. Holding\
+    \ limits should be statutory, not discretionary. Banks should be guaranteed a role in CBDC distribution. And any expansion\
+    \ of CBDC functionality beyond basic payments should require a full macroeconomic impact assessment with banking industry\
+    \ consultation."
+- expert_id: expert_06
+  question_id: cbdc_displacement_q1
+  response: "My research at the BIS Innovation Hub has focused on modelling the macroeconomic effects of CBDC design choices,\
+    \ and the central finding is that the displacement question has no single answer—it has a design-dependent answer that\
+    \ varies across a wide parameter space.\n\nWe have modelled CBDC introduction across 15 scenarios varying three key parameters:\
+    \ interest rate on CBDC holdings (0% to policy rate), holding limits (€1,000 to unlimited), and conversion friction (instant\
+    \ to T+1 settlement between CBDC and deposits). The results span an enormous range. Under the most conservative design\
+    \ (0% interest, €1,000 limit, T+1 conversion), deposit displacement is negligible—less than 2% of total deposits migrate.\
+    \ Under the most aggressive design (policy rate interest, no limit, instant conversion), displacement reaches 40-60% of\
+    \ retail deposits within five years of launch, triggering a credit contraction that our models estimate would reduce GDP\
+    \ growth by 0.5-1.5 percentage points annually during the transition.\n\nThe critical insight is non-linearity. There\
+    \ are threshold effects where small changes in design parameters produce large changes in displacement outcomes. The most\
+    \ sensitive parameter is the interest rate on CBDC holdings. At 0%, CBDC functions purely as a payment instrument and\
+    \ displacement is minimal. At even 50 basis points below the policy rate, CBDC becomes an attractive savings vehicle for\
+    \ risk-averse depositors, and displacement accelerates sharply. The holding limit is the second most sensitive parameter,\
+    \ but its effect is partially offset by the ease of circumvention—our behavioural models suggest that determined depositors\
+    \ can effectively bypass holding limits of up to €5,000 through household allocation strategies.\n\nThe crisis scenario\
+    \ is where the design parameters matter most. In our stress tests simulating a banking crisis comparable to 2008, CBDC\
+    \ designs without interest but with limits above €3,000 experienced deposit outflows 3-5 times faster than the same scenario\
+    \ without CBDC. The reason is straightforward: CBDC provides a frictionless flight-to-safety channel that did not exist\
+    \ in 2008. In 2008, frightened depositors queued outside Northern Rock because moving money was slow and difficult. In\
+    \ a CBDC world, the same depositors can move their funds to central bank money with a smartphone tap.\n\nMy assessment\
+    \ is that central banks have sufficient design tools to prevent steady-state displacement, but the crisis-state dynamics\
+    \ are genuinely dangerous and underappreciated. Within 20 years, the most significant effect of CBDCs on banking will\
+    \ not be the steady displacement of deposits but the structural increase in bank run risk—the knowledge that depositors\
+    \ can exit instantaneously will require banks to hold more liquidity, raise deposit rates, and maintain thinner margins,\
+    \ which will gradually erode their competitive position even if actual deposit flight remains limited."
+- expert_id: expert_07
+  question_id: cbdc_displacement_q1
+  response: "The displacement question is framed from the perspective of the 1.5 billion people who have robust commercial\
+    \ banking relationships. I want to reframe it from the perspective of the 1.4 billion adults who are unbanked and the\
+    \ 2+ billion who are underbanked. For these populations, CBDCs will not displace commercial banking because commercial\
+    \ banking never arrived.\n\nI have built payment systems in India, Indonesia, and Nigeria. In these markets, the commercial\
+    \ banking system has had decades to achieve financial inclusion and has systematically failed. Banks do not open branches\
+    \ in rural areas because the unit economics do not work. They impose minimum balance requirements that exclude the poor.\
+    \ They charge fees that consume a significant fraction of low-income users' balances. The result is that billions of people\
+    \ conduct their financial lives in cash, with all the insecurity, inefficiency, and exclusion that implies.\n\nCBDCs—and\
+    \ the broader digital payment infrastructure they enable—represent the most significant financial inclusion opportunity\
+    \ in history. India's UPI system, while not technically a CBDC, demonstrates what government-backed digital payment infrastructure\
+    \ can achieve: 10 billion transactions per month, near-universal merchant acceptance, and usage penetration reaching populations\
+    \ that commercial banks never served. China's e-CNY is being deployed in rural areas where bank branches are sparse. Nigeria's\
+    \ eNaira, despite a troubled launch, is reaching populations outside the formal banking system.\n\nWithin 20 years, I\
+    \ predict that CBDCs will be the primary financial infrastructure for 3-4 billion people in emerging markets. This is\
+    \ not displacement of commercial banking—it is replacement of cash and informal financial systems. The question for these\
+    \ markets is not 'will CBDCs harm banks?' but 'will CBDCs succeed where banks failed?' The evidence from India and China\
+    \ suggests they will.\n\nFor advanced economies, the displacement dynamics are different. Banks are deeply embedded, well-regulated,\
+    \ and politically powerful. CBDCs in Europe and North America will be designed to complement banking, as my central banking\
+    \ colleagues describe. But even here, the competitive pressure will be real: if a government-backed digital currency handles\
+    \ payments faster and cheaper than bank transfers, the payment processing revenue that banks currently enjoy will erode.\
+    \ This is not a crisis—it is competition, and it should be welcomed.\n\nThe banking industry's framing of CBDC displacement\
+    \ as a threat to financial stability is, in my view, an incumbency protection argument dressed in systemic risk clothing.\
+    \ Banks that cannot compete with a basic government payment system on efficiency and cost should adapt their business\
+    \ models, not lobby for regulatory protection."
+- expert_id: expert_08
+  question_id: cbdc_displacement_q1
+  response: "The panic about CBDC-driven disintermediation reveals a widespread misunderstanding of what banks actually do\
+    \ and how they fund themselves. Let me provide some corrective context from twenty-five years of studying banking history\
+    \ and monetary mechanics.\n\nThe standard narrative goes like this: banks take deposits, lend them out, and the difference\
+    \ between deposit interest and lending interest is their profit. If CBDCs drain deposits, banks cannot lend, and credit\
+    \ creation collapses. This narrative is approximately 60 years out of date. Modern banks do not primarily fund lending\
+    \ through retail deposits. In most advanced economies, retail deposits account for 30-50% of bank funding, with the remainder\
+    \ coming from wholesale markets, interbank lending, central bank facilities, and securitisation. Banks that lost retail\
+    \ deposits would shift their funding mix—as they have done repeatedly throughout banking history—not cease lending.\n\n\
+    Consider the historical parallels. In the 1970s, US banks lost a significant share of deposits to money market mutual\
+    \ funds, which offered higher returns with similar liquidity. The banking industry predicted catastrophe. What actually\
+    \ happened was that banks adapted: they offered higher deposit rates, developed new products (CDs, NOW accounts), accessed\
+    \ wholesale funding markets, and lobbied for regulatory relief (which they got, with the repeal of Regulation Q). Credit\
+    \ intermediation continued uninterrupted. The current CBDC anxiety is a replay of this episode with a digital twist.\n\
+    \nThat said, I do not dismiss the concerns entirely. The speed of digital conversion is qualitatively different from the\
+    \ gradual migration to money market funds. A digital bank run—where millions of depositors convert to CBDC simultaneously—could\
+    \ create acute liquidity stress that wholesale funding markets cannot absorb on the same timescale. This is a genuine\
+    \ risk that requires genuine safeguards: holding limits during crisis periods, conversion delays, and central bank standing\
+    \ facilities to provide emergency liquidity to banks experiencing CBDC-related outflows.\n\nMy prediction for the 20-year\
+    \ horizon: CBDCs will capture most retail payment flows, reducing bank transaction processing revenue significantly. They\
+    \ will drain 10-20% of retail deposits in advanced economies, compressing bank margins and forcing business model adaptation.\
+    \ They will not displace credit intermediation, because credit creation is a fundamentally different function from payment\
+    \ processing and deposit-taking, and banks have no credible competitor in relationship-based lending, credit assessment,\
+    \ and maturity transformation. The banking industry will be smaller, less profitable, and more specialised—but it will\
+    \ exist, and it will continue to create the majority of the money supply through lending. History teaches us that banking\
+    \ adapts. It always has."

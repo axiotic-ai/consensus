@@ -1,0 +1,79 @@
+expert_id: expert_04
+question_id: air_gapped_infrastructure_q1
+response: 'Let me be blunt: the question of whether critical infrastructure should
+  maintain air-gapped backup operations is not a matter of policy preference—it is
+  a matter of national survival. The answer is an unequivocal yes, and the fact that
+  we are still debating this reflects a dangerous complacency that our adversaries
+  are actively exploiting.
+
+
+  During my years as a Navy cryptologist and subsequent work in defense contracting,
+  I witnessed the steady escalation of state-sponsored cyber operations targeting
+  American infrastructure. What was once theoretical has become operational reality.
+  The Colonial Pipeline attack disrupted fuel supplies across the Eastern Seaboard.
+  Russian actors have been discovered pre-positioning malware in our power grid control
+  systems. Chinese-linked groups have penetrated telecommunications infrastructure.
+  These are not hypothetical scenarios from a tabletop exercise—they are documented
+  intrusions into the systems that keep our society functioning.
+
+
+  The strategic logic of air-gapped backups is straightforward: they provide the last
+  line of defence when all network-connected systems have been compromised. In a worst-case
+  scenario—a coordinated attack on multiple infrastructure sectors, potentially coinciding
+  with a kinetic military conflict—air-gapped systems provide the ability to restore
+  essential services without relying on any network that may be under adversary control.
+  This is not about preventing everyday disruptions; it is about ensuring national
+  resilience against catastrophic, deliberate attack.
+
+
+  The private sector has had ample opportunity to implement these protections voluntarily,
+  and it has largely failed to do so. This is not because infrastructure operators
+  are irresponsible—it is because market incentives are misaligned. The costs of air-gapped
+  backups are immediate and visible on quarterly balance sheets. The risks they mitigate
+  are probabilistic and difficult to quantify. In a competitive market, companies
+  that invest heavily in resilience are at a cost disadvantage relative to those that
+  don''t—until the day disaster strikes. This is a textbook case of a security externality
+  that requires government intervention.
+
+
+  I find the arguments about cost particularly exasperating. What is the cost of a
+  prolonged disruption to the electrical grid serving a major metropolitan area? According
+  to our analyses at the Heritage Foundation, a two-week grid outage affecting the
+  Eastern Interconnection could cause economic damages exceeding $700 billion and
+  potentially result in thousands of deaths from disrupted medical care, heating or
+  cooling failures, and cascading infrastructure collapses. Against that backdrop,
+  the investment required for air-gapped backup capabilities is trivial.
+
+
+  Critics argue that air-gapped systems are imperfect—that they can be bridged by
+  sophisticated adversaries, that they require human processes that introduce their
+  own vulnerabilities. This is true but irrelevant. No single security measure is
+  perfect. Air-gapped backups dramatically raise the cost and complexity of a successful
+  attack by eliminating the possibility of a purely remote compromise of backup systems.
+  They force an adversary to achieve physical access, which is a fundamentally different
+  and more difficult operational challenge than network penetration.
+
+
+  My specific recommendations are as follows. First, mandatory air-gapped backup requirements
+  should apply to all Tier 1 critical infrastructure as defined by CISA, with strict
+  timelines for compliance—no more than 36 months from enactment. Second, backup systems
+  must be capable of restoring essential services within defined recovery time objectives,
+  tested through mandatory quarterly exercises with results reported to regulators.
+  Third, non-compliance penalties must be severe enough to change behaviour—not the
+  slap-on-the-wrist fines that characterise much of our current regulatory framework,
+  but penalties proportionate to the national security risk created by non-compliance.
+
+
+  Fourth, and I want to emphasise this, the requirements must include operational
+  discipline standards, not just hardware. An air-gapped system that hasn''t been
+  updated or tested is a waste of resources. The regulation must mandate current configurations,
+  trained operators, and demonstrated recovery capability.
+
+
+  Some of my colleagues who generally favour limited government regulation have questioned
+  my support for what amounts to a significant federal mandate. I understand their
+  concern, but national security is precisely the domain where government has not
+  just the authority but the obligation to act. We do not leave nuclear deterrence
+  to market forces, and we should not leave critical infrastructure resilience to
+  them either. The threats we face are strategic, state-sponsored, and escalating.
+  Our response must be equally serious.'

@@ -1,0 +1,3221 @@
+current_draft:
+  code_version: test_script
+  edges:
+  - edge_id: e006
+    edge_type: attacks
+    evidence: []
+    from_node: expert_03_c004
+    sources:
+    - expert_03
+    to_node: expert_07_c005_a
+  - edge_id: new_e_dissent_tax_safety
+    edge_type: attacks
+    evidence: []
+    from_node: expert_05_c004
+    sources: []
+    to_node: new_safety_fundamental
+  - edge_id: new_e_dissent_tax_stasis
+    edge_type: attacks
+    evidence: []
+    from_node: expert_05_c004
+    sources: []
+    to_node: new_temporal_governance
+  - edge_id: new_e_dissent_monoculture
+    edge_type: attacks
+    evidence: []
+    from_node: expert_08_c004
+    sources: []
+    to_node: new_global_registry_unified
+  - edge_id: new_e_dissent_stasis_exp_sov
+    edge_type: attacks
+    evidence: []
+    from_node: new_temporal_governance
+    sources: []
+    to_node: expert_05_c003
+  - edge_id: new_e_liability_vs_capture
+    edge_type: refines
+    evidence: []
+    from_node: new_strict_liability_std
+    sources: []
+    to_node: expert_03_c004
+  generated_at: '2026-02-22T21:39:56.605660+00:00'
+  model: google/gemini-3-flash-preview
+  nodes:
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: These audits should not be annual stamps of approval but persistent, adversarial probes
+      source_id: expert_03
+      verification_status: unverified
+    node_id: expert_03_c008_a
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI audits should be persistent, adversarial probes rather than annual stamps of approval.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: conducted by independent, community-led collectives, funded by a levy on compute power but governed by civil
+        society.
+      source_id: expert_03
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: A democratic society doesn't protect itself through a single, massive shield held by a king. It protects itself
+        through a million small, disciplined acts of oversight at the edges.
+      source_id: expert_03
+      verification_status: unverified
+    node_id: expert_03_c008_b
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI audits should be conducted by independent, community-led collectives governed by civil society.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: funded by a levy on compute power but governed by civil society.
+      source_id: expert_03
+      verification_status: unverified
+    node_id: expert_03_c008_c
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI audits should be funded by a levy on compute power.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: First, we must implement a regime of Strict Licensing and Compute Thresholds.
+      source_id: expert_07
+      verification_status: unverified
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Much like the nuclear non-proliferation frameworks of the last century, access to the hardware necessary to train
+        frontier models must be monitored.
+      source_id: expert_07
+      verification_status: unverified
+    node_id: expert_07_c005_a
+    node_type: claim
+    sources:
+    - expert_07
+    text: Governments must implement a regime of strict licensing and monitoring of hardware for organizations developing
+      models above specific compute thresholds.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We need hard, technical "kill-switches" baked into the hardware of compute clusters.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: expert_01_c010
+    node_type: claim
+    sources:
+    - expert_01
+    text: Governance should include hard, technical kill-switches baked into hardware.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: These are fragile structures, easily captured by the very firms they seek to regulate.
+      source_id: expert_03
+      verification_status: unverified
+    node_id: expert_03_c004
+    node_type: claim
+    sources:
+    - expert_03
+    text: High-level licensing regimes for AI are susceptible to regulatory capture.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Instead, we must pivot toward a model of Experimental Sovereignty.
+      source_id: expert_05
+      verification_status: unverified
+    node_id: expert_05_c003
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance should pivot toward a model of Experimental Sovereignty.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Current governance frameworks from the Global North often resemble a digital fortress—safety standards so rigid
+        they act as a "gatekeeper’s tax," preventing the Page of Wands energy of our youth from leapfrogging old failures.
+      source_id: expert_05
+      verification_status: unverified
+    node_id: expert_05_c004
+    node_type: claim
+    sources:
+    - expert_05
+    text: Rigid safety standards from the Global North act as a gatekeeper’s tax that prevents innovation in developing regions.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Harmonization is merely a euphemism for a monoculture, and in biology, as in computational macroeconomics, monocultures
+        are catastrophically fragile.
+      source_id: expert_08
+      verification_status: unverified
+    node_id: expert_08_c004
+    node_type: claim
+    sources:
+    - expert_08
+    text: Harmonized global accords create fragile monocultures that benefit incumbents.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Safety, conversely, is the fundamental prerequisite for a stable civilization.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_safety_fundamental
+    node_type: claim
+    sources:
+    - expert_01
+    - expert_06
+    text: Safety is the fundamental prerequisite for stable civilization and progress.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: I propose that developers of frontier models be held to a standard of "strict liability" for systemic harms.
+      source_id: expert_06
+      verification_status: unverified
+    node_id: new_strict_liability_std
+    node_type: claim
+    sources:
+    - expert_06
+    text: Developers of frontier models should be held to a standard of strict liability for systemic harms.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Liability Shifting: Move the burden of proof from the harmed citizen to the developer.'
+      source_id: expert_03
+      verification_status: unverified
+    node_id: new_burden_shift
+    node_type: claim
+    sources:
+    - expert_03
+    - expert_06
+    text: The burden of proof for systemic harms should shift from the citizen to the developer.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Because we did not pause to consider the social architecture, we created a legacy of data mismanagement
+      source_id: expert_02
+      verification_status: unverified
+    node_id: new_expert_02_c002_a1
+    node_type: claim
+    sources:
+    - expert_02
+    text: Rapidly deploying technology without considering social architecture leads to data mismanagement.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: we created a legacy of data mismanagement that haunted vulnerable populations for years.
+      source_id: expert_02
+      verification_status: unverified
+    node_id: new_expert_02_c002_a2
+    node_type: claim
+    sources:
+    - expert_02
+    text: Rapidly deploying technology without considering social architecture harms vulnerable populations.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: If a technology moves faster than our ability to legislate it, it is, by definition, anti-democratic.
+      source_id: expert_02
+      verification_status: unverified
+    node_id: new_expert_02_c002_a3
+    node_type: claim
+    sources:
+    - expert_02
+    text: Governance must prioritize social architecture in deployment to prevent anti-democratic outcomes.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We should mandate "cultural buffers" in frontier models—mechanisms that require human-in-the-loop verification
+        for sensitive heritage data.
+      source_id: expert_05
+      verification_status: unverified
+    node_id: new_expert_05_c009_b1
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance should mandate "cultural buffers" for sensitive heritage data.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: mechanisms that require human-in-the-loop verification for sensitive heritage data. This slows down the "move
+        fast and break things" ethos, ensuring that the "human scale" is never lost to the "compute scale."
+      source_id: expert_05
+      verification_status: unverified
+    node_id: new_expert_05_c009_b2
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance should mandate human-in-the-loop verification for sensitive heritage data to preserve human scale.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: '"open-source" in the context of frontier AI is simply a euphemism for the leakage of national wealth'
+      source_id: expert_07
+      verification_status: unverified
+    node_id: new_expert_07_c010_a
+    node_type: claim
+    sources:
+    - expert_07
+    text: Open-sourcing frontier AI weights leads to the leakage of national wealth.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: '"open-source" in the context of frontier AI is simply a euphemism for... the surrender of our strategic "moat."'
+      source_id: expert_07
+      verification_status: unverified
+    node_id: new_expert_07_c010_b
+    node_type: claim
+    sources:
+    - expert_07
+    text: Open-sourcing frontier AI weights results in the surrender of strategic moats.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We must move toward the radically public disclosure of model weights
+      source_id: expert_08
+      verification_status: unverified
+    node_id: new_expert_08_c007_a
+    node_type: claim
+    sources:
+    - expert_08
+    text: There must be a mandate for the radically public disclosure of model weights for frontier systems.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We must move toward the radically public disclosure of... training data for frontier systems.
+      source_id: expert_08
+      verification_status: unverified
+    node_id: new_expert_08_c007_b
+    node_type: claim
+    sources:
+    - expert_08
+    text: There must be a mandate for the radically public disclosure of training data for frontier systems.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The concept of "balancing" innovation and safety is a false equivalence.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_false_equiv_a
+    node_type: claim
+    sources:
+    - expert_01
+    text: The concept of "balancing" innovation and safety is a false equivalence.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: The concept of "balancing" innovation and safety is a false equivalence and a dangerous delusion.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_false_equiv_b
+    node_type: claim
+    sources:
+    - expert_01
+    text: The concept of "balancing" innovation and safety is a dangerous delusion.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We must prioritize the right of the citizen to exist in a world that moves at the speed of human thought, not
+        at the speed of an unconstrained GPU cluster.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_cog_sov_unified
+    node_type: claim
+    sources:
+    - expert_01
+    - expert_02
+    text: AI governance must protect cognitive sovereignty as the right to exist at the speed of human thought rather than
+      delegating agency to algorithmic black boxes.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Instead, democratic societies should mandate a "stasis-first" model.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_temporal_governance
+    node_type: claim
+    sources:
+    - expert_01
+    - expert_02
+    - expert_04
+    - expert_06
+    text: Democratic societies should mandate "stasis-first" or "cooling-off" periods for frontier AI to allow for social
+      impact assessment and legal adaptation.
+  - evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: We need a global registry of high-risk deployments that functions with the cold, clinical efficiency of a nuclear
+        non-proliferation treaty.
+      source_id: expert_01
+      verification_status: unverified
+    node_id: new_global_registry_unified
+    node_type: claim
+    sources:
+    - expert_01
+    - expert_04
+    text: A global transparency regime should be established via registries for both high-compute training runs and high-risk
+      deployments.
+  prompt_version: v1/single
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: graph
+initial_draft:
+  code_version: test_script
+  edges:
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: It is a false equivalence manufactured by the very "charismatic visionaries" whose ego-driven recklessness I
+        witnessed firsthand during my time in the Valley.
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_e001
+    sources:
+    - expert_01
+    to_node: expert_01_c001
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: My tenure in the Benedictine tradition taught me that wisdom is not a byproduct of throughput, but of silence—a
+        commodity that frontier AI is designed to cannibalize. Therefore, my proposal for the governance of frontier models
+        is rooted in the concept of the Mandatory Regulatory Period of Rest (MRPR).
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_e002
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: This period serves three clinical functions. First, it allows for "meaningful human boredom."
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_c005
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x004
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Second, it permits the judicial system—a deliberate and necessarily slow apparatus—to catch up.
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_c006
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Third, it drains the "hype premium" from the market
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_c007
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x006
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must move beyond the toothless "ethics boards" that served as my professional disillusionment. Instead, democratic
+        societies should mandate a "stasis-first" model.
+      source_id: expert_01
+      verification_status: verified
+    from_node: expert_01_e003
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x007
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.47586206896551725
+      matched_text: null
+      quote: For every six months of active development on a frontier model... there must be a mandatory eighteen-month period
+        of "societal integration rest."
+      source_id: expert_01
+      verification_status: failed
+    from_node: expert_01_c004
+    sources:
+    - expert_01
+    to_node: expert_01_c003
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: I have seen the wreckage of this mentality before. In the early 2000s, I watched as biometric systems were forced
+        into regional health infrastructures under the guise of "efficiency."
+      source_id: expert_02
+      verification_status: verified
+    from_node: expert_02_e001
+    sources:
+    - expert_02
+    to_node: expert_02_c002
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: I have seen the wreckage of this mentality before.
+      source_id: expert_02
+      verification_status: verified
+    from_node: expert_02_c002
+    sources:
+    - expert_02
+    to_node: expert_02_c001
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.4114285714285714
+      matched_text: null
+      quote: Is it "innovative" to release a frontier model that erases the linguistic nuances of the Global South... I lost
+        my position at a major firm for pointing out this very erasure.
+      source_id: expert_02
+      verification_status: failed
+    from_node: expert_02_e002
+    sources:
+    - expert_02
+    to_node: expert_02_c004
+  - edge_id: x004
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.44
+      matched_text: null
+      quote: During this time, third-party audits by multidisciplinary bodies... should assess the model’s impact
+      source_id: expert_02
+      verification_status: failed
+    from_node: expert_02_c006
+    sources:
+    - expert_02
+    to_node: expert_01_c003
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.4093567251461988
+      matched_text: null
+      quote: In Gaborone, we spent a decade building "slow-tech" data commons... Democratic oversight should mandate that
+        frontier models be trained on data that respects these commons
+      source_id: expert_02
+      verification_status: failed
+    from_node: expert_02_e003
+    sources:
+    - expert_02
+    to_node: expert_02_c007
+  - edge_id: x006
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The pitfall of my perspective, as my colleagues often remind me, is that while we pause to reflect, the "reckless"
+        actors may seize the horizon.
+      source_id: expert_02
+      verification_status: verified
+    from_node: expert_02_cc001
+    sources:
+    - expert_02
+    to_node: expert_02_c003
+  - edge_id: x007
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: However, I argue that a future built on a fractured foundation will inevitably collapse.
+      source_id: expert_02
+      verification_status: verified
+    from_node: expert_02_c010
+    sources:
+    - expert_02
+    to_node: expert_02_cc001
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: When that national ID system went offline, people didn’t just lose a digital credential; they lost access to
+        food, medicine, and their legal existence. The state’s rigid, top-down mandate (the hallmark of a failed Emperor)
+        created a single point of failure
+      source_id: expert_03
+      verification_status: verified
+    from_node: expert_03_e001
+    sources:
+    - expert_03
+    to_node: expert_03_c003
+  - edge_id: x002
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.5027624309392266
+      matched_text: null
+      quote: Instead, we must move toward a model of Distributed Resilience... First, we must shift the focus from "Global
+        Governance Bodies"... to Labor-Led Constraints and Continuous Auditing.
+      source_id: expert_03
+      verification_status: failed
+    from_node: expert_03_c006
+    sources:
+    - expert_03
+    to_node: expert_03_c005
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.3313953488372093
+      matched_text: ople most capable of identifying the "beast’s" erratic behavior are not the ceos in davos, but the data
+        workers, the rlhf (reinforcement learning from human feedback) contr
+      quote: The people most capable of identifying the "beast’s" erratic behavior are not the CEOs in Davos, but the data
+        workers... We need a legal "Right to Disobey" for AI engineers
+      source_id: expert_03
+      verification_status: paraphrased
+    from_node: expert_03_c007
+    sources:
+    - expert_03
+    to_node: expert_03_c006
+  - edge_id: x004
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.2826086956521739
+      matched_text: overned by civil society. second, we must address the "data strike" reality. frontier ai is built on the
+        backs of non-consenting digital laborers. true democratic governance requires a
+      quote: Second, we must address the "Data Strike" reality. Frontier AI is built on the backs of non-consenting digital
+        laborers. True democratic governance requires... Data Sovereignty Trusts.
+      source_id: expert_03
+      verification_status: paraphrased
+    from_node: expert_03_c009
+    sources:
+    - expert_03
+    to_node: expert_03_c005
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.3786008230452675
+      matched_text: ommunities to collectively withhold or license their data based on the ai system’s proven social utility.
+        if a frontier model cannot demonstrate a net benefit to a specific demographic, that demographic should have the institutional
+        power to "
+      quote: These trusts would allow communities to collectively withhold or license their data... If a frontier model cannot
+        demonstrate a net benefit to a specific demographic, that demographic should have the institutional power to "de-train"
+        the model
+      source_id: expert_03
+      verification_status: paraphrased
+    from_node: expert_03_c010
+    sources:
+    - expert_03
+    to_node: expert_03_c009
+  - edge_id: x006
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.49171270718232046
+      matched_text: null
+      quote: 'We should prioritize "soft power" constraints: 1. Liability Shifting... the power to pause, pivot, or dismantle
+        a system resides with those most likely to be crushed by its failure.'
+      source_id: expert_03
+      verification_status: failed
+    from_node: expert_03_c011
+    sources:
+    - expert_03
+    to_node: expert_03_c014
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We are currently trapped in the logic of the Five of Swords; we are so preoccupied with "winning" the AI race
+        against geopolitical rivals or corporate competitors that we are willing to leave the social fabric in tatters behind
+        us.
+      source_id: expert_04
+      verification_status: verified
+    from_node: expert_04_c003
+    sources:
+    - expert_04
+    to_node: expert_04_c002
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.29896907216494845
+      matched_text: tly "broken," but because the speed of its imposition denied the community their right to offer informed,
+        collective consent. governance should mandate "cooling-off periods" for models exceeding
+      quote: In Peru, when we halted the biometric pilot... the speed of its imposition denied the community their right to
+        offer informed, collective consent. Governance should mandate "cooling-off periods"
+      source_id: expert_04
+      verification_status: paraphrased
+    from_node: expert_04_e001
+    sources:
+    - expert_04
+    to_node: expert_01_c003
+  - edge_id: x003
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: These periods would not be for technical red-teaming alone, but for deep-tissue social impact assessments
+      source_id: expert_04
+      verification_status: verified
+    from_node: expert_04_c005
+    sources:
+    - expert_04
+    to_node: expert_01_c003
+  - edge_id: x004
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: However, I have seen what happens when we prioritize speed over the "Who is not at this table?" question. We
+        end up with solutions that work for the few while poisoning the well for the many.
+      source_id: expert_04
+      verification_status: verified
+    from_node: expert_04_c009
+    sources:
+    - expert_04
+    to_node: expert_04_cc001
+  - edge_id: x005
+    edge_type: depends_on
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: And trust cannot be automated; it must be woven, slowly and painfully, through shared governance and the recognition
+        of digital sovereignty.
+      source_id: expert_04
+      verification_status: verified
+    from_node: expert_04_c002
+    sources:
+    - expert_04
+    to_node: expert_04_c009
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: From my time witnessing the collapse of community networks due to internal discord—that painful Ten of Cups reversed—I
+        have learned that the "global good" is often a polite fiction
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_e001
+    sources:
+    - expert_05
+    to_node: expert_05_c002
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We cannot achieve a singular, harmonious safety standard because the world is not a singular, harmonious place.
+        Instead, we must pivot toward a model of Experimental Sovereignty.
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_c002
+    sources:
+    - expert_05
+    to_node: expert_05_c001
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'During my early years archiving the oral histories of Gikuyu elders, I saw how easily early NLP tools flattened
+        the melodic nuance of a proverb into a sterile data point. This is the danger of the Six of Cups: if we do not govern
+        for the preservation of cultural legacy, AI will act as a Great Eraser'
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_e002
+    sources:
+    - expert_05
+    to_node: expert_05_c007
+  - edge_id: x004
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'To balance this, I propose three specific pillars for governance: First, Intergenerational Impact Assessments.'
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_c008
+    sources:
+    - expert_05
+    to_node: expert_05_c003
+  - edge_id: x005
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Second, Friction by Design.
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_c009
+    sources:
+    - expert_05
+    to_node: expert_05_c003
+  - edge_id: x006
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Third, Decentralized Red-Teaming.
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_c010
+    sources:
+    - expert_05
+    to_node: expert_05_c003
+  - edge_id: x007
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We cannot worry about a hypothetical robot takeover while the digital tools of today are actively leaching the
+        "soul" out of our stories.
+      source_id: expert_05
+      verification_status: verified
+    from_node: expert_05_c011
+    sources:
+    - expert_05
+    to_node: expert_05_c005
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Safety is not a brake; it is the track upon which the train must run. Without it, there is no progress
+      source_id: expert_06
+      verification_status: verified
+    from_node: expert_06_c002
+    sources:
+    - expert_06
+    to_node: expert_01_c001
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.42105263157894735
+      matched_text: null
+      quote: I witnessed the catastrophic "black box" effect. ... We cannot allow frontier models to operate behind a veil
+        of proprietary secrecy.
+      source_id: expert_06
+      verification_status: failed
+    from_node: expert_06_e001
+    sources:
+    - expert_06
+    to_node: expert_06_c004
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If a model’s internal logic cannot be rendered legible to a human oversight board, it is, by definition, an ungovernable
+        risk
+      source_id: expert_06
+      verification_status: verified
+    from_node: expert_06_c005
+    sources:
+    - expert_06
+    to_node: expert_06_c004
+  - edge_id: x004
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must look to the 18th-century maritime laws regarding privateers. When a non-state actor launches a vessel
+        into the global commons, they are responsible for its cargo and its conduct.
+      source_id: expert_06
+      verification_status: verified
+    from_node: expert_06_e002
+    sources:
+    - expert_06
+    to_node: expert_06_c006
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.4014084507042254
+      matched_text: null
+      quote: I propose that developers of frontier models be held to a standard of "strict liability" ... the burden of proof
+        should not rest on the victim
+      source_id: expert_06
+      verification_status: failed
+    from_node: expert_03_c011
+    sources:
+    - expert_06
+    to_node: expert_06_c006
+  - edge_id: x006
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'To them, I say: a market built on the shifting sands of unaccountable algorithms is not an economy; it is a
+        casino.'
+      source_id: expert_06
+      verification_status: verified
+    from_node: expert_06_c010
+    sources:
+    - expert_06
+    to_node: expert_06_cc001
+  - edge_id: x007
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.35877862595419846
+      matched_text: ' tech" movement within our legal institutions—one that prioritizes the restoration of equity over the
+        velocity of deployment. the p'
+      quote: True governance requires a "Slow Tech" movement ... one that prioritizes the restoration of equity over the velocity
+        of deployment.
+      source_id: expert_06
+      verification_status: paraphrased
+    from_node: expert_06_c009
+    sources:
+    - expert_06
+    to_node: expert_06_c008
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: mirrors the aggressive, often reckless privatization of state assets I observed in Warsaw during the 1990s.
+      source_id: expert_07
+      verification_status: verified
+    from_node: expert_07_e001
+    sources:
+    - expert_07
+    to_node: expert_07_c002
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.41379310344827586
+      matched_text: null
+      quote: We must treat the weights and architectures of these systems not as mere software, but as critical national infrastructure...
+        First, we must implement a regime of Strict Licensing and Compute Thresholds.
+      source_id: expert_07
+      verification_status: failed
+    from_node: expert_07_c003
+    sources:
+    - expert_07
+    to_node: expert_07_c005
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.3574660633484163
+      matched_text: socio-economic foundation. drawing from my experience managing recovery funds in 2008, i am acutely aware
+        that economic precarity is the primary solvent of democratic stability. the "five of pentacles" (reversed) warns us
+      quote: Drawing from my experience managing recovery funds in 2008, I am acutely aware that economic precarity is the
+        primary solvent of democratic stability. ... Therefore, AI governance must include "Human-in-the-loop" mandates
+      source_id: expert_07
+      verification_status: paraphrased
+    from_node: expert_07_e002
+    sources:
+    - expert_07
+    to_node: expert_07_c007
+  - edge_id: x004
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The primary pitfall of this approach, as my critics often point out (tapping my pen, I acknowledge the validity
+        of the concern), is the risk of extreme protectionism.
+      source_id: expert_07
+      verification_status: verified
+    from_node: expert_07_cc001
+    sources:
+    - expert_07
+    to_node: expert_07_c001
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To allow these assets to be "open-sourced" under the guise of democratic access is a catastrophic category error.
+        In my view, "open-source" in the context of frontier AI is simply a euphemism for the leakage of national wealth
+      source_id: expert_07
+      verification_status: verified
+    from_node: expert_07_c004
+    sources:
+    - expert_07
+    to_node: expert_07_c003
+  - edge_id: x001
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'In my twenty-two years spanning the collapse of the tech monoliths of the early 2000s to the high-frequency
+        trading bloodbaths of the last decade, I have learned one immutable truth: stability is a mask for rot.'
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_e001
+    sources:
+    - expert_08
+    to_node: expert_08_c002
+  - edge_id: x002
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Harmonization is merely a euphemism for a monoculture, and in biology, as in computational macroeconomics, monocultures
+        are catastrophically fragile.
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_c004
+    sources:
+    - expert_08
+    to_node: expert_08_c003
+  - edge_id: x003
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: It is through this friction, this "Five of Wands" struggle of competing ideas, that the most resilient safety
+        protocols will be forged.
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_c005
+    sources:
+    - expert_08
+    to_node: expert_08_c003
+  - edge_id: x004
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The "black box" defense used by current AI labs is a relic of the same opaque logic I fought in the high-frequency
+        trading litigations of the 2010s.
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_e002
+    sources:
+    - expert_08
+    to_node: expert_08_c008
+  - edge_id: x005
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Total transparency—releasing the weights—allows for a global, decentralized audit.
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_c009
+    sources:
+    - expert_08
+    to_node: expert_08_c007
+  - edge_id: x006
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'To them, I say: who guards the button? Centralization is a single point of failure.'
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_c010
+    sources:
+    - expert_08
+    to_node: expert_08_cc001
+  - edge_id: x007
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'This leads me to the only intervention that truly matters: the mandate for The Sun.'
+      source_id: expert_08
+      verification_status: verified
+    from_node: expert_08_c007
+    sources:
+    - expert_08
+    to_node: expert_08_c003
+  - edge_id: res_a5e0a5
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Both experts argue that safety is the foundational requirement for progress/civilization rather than a secondary
+        concern.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_01_c002
+    sources:
+    - system_resolution
+    to_node: expert_06_c002
+  - edge_id: res_01c346
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Both experts advocate for the use of cooling-off periods to conduct multidisciplinary social impact assessments.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_02_c006
+    sources:
+    - system_resolution
+    to_node: expert_04_c005
+  - edge_id: res_b08b1d
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 03's proposal for Data Sovereignty Trusts provides a mechanism for Expert 02's goal of community-led data
+        commons.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_03_c009
+    sources:
+    - system_resolution
+    to_node: expert_02_c007
+  - edge_id: res_560c36
+    edge_type: refines
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Claim c004 provides the specific technical parameters (18 months rest / 6 months dev) for the general MRPR model
+        proposed in c003.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_01_c004
+    sources:
+    - system_resolution
+    to_node: expert_01_c003
+  - edge_id: res_670e2e
+    edge_type: supports
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: 'Claim c002 provides the underlying reason why universal alignment (c001) should be abandoned: it masks the erasure
+        of local values.'
+      source_id: system
+      verification_status: unverified
+    from_node: expert_05_c002
+    sources:
+    - system_resolution
+    to_node: expert_05_c001
+  - edge_id: res_840dbe
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 07 argues that open-sourcing (disclosing weights) is a loss of national wealth, while Expert 08 mandates
+        "radically public disclosure" of weights.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_07_c004
+    sources:
+    - system_resolution
+    to_node: expert_08_c007
+  - edge_id: res_580f23
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 05 argues that rigid global standards (like the registry/treaty proposed by Expert 01) act as a gatekeeper's
+        tax that harms developing regions.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_05_c004
+    sources:
+    - system_resolution
+    to_node: expert_01_c011
+  - edge_id: res_70fbbe
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 08 argues that global accords (like Expert 01's nuclear-style treaty) create fragile monocultures that
+        benefit incumbents.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_08_c004
+    sources:
+    - system_resolution
+    to_node: expert_01_c011
+  - edge_id: res_75191f
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 06 explicitly rejects the "sandbox" approach to regulation, which Expert 07 proposes for high-compute
+        models.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_06_c011
+    sources:
+    - system_resolution
+    to_node: expert_07_c006
+  - edge_id: res_23005f
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 03 warns that high-level licensing regimes (proposed by Expert 07) are susceptible to regulatory capture.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_03_c004
+    sources:
+    - system_resolution
+    to_node: expert_07_c005
+  - edge_id: res_69d9e5
+    edge_type: attacks
+    evidence:
+    - confidence: null
+      match_score: -1.0
+      matched_text: null
+      quote: Expert 05 argues that governing based on speculative risks (which would include the "kill-switches" in c010)
+        strips self-determination from those who need AI tools.
+      source_id: system
+      verification_status: unverified
+    from_node: expert_05_c005
+    sources:
+    - system_resolution
+    to_node: expert_01_c010
+  generated_at: '2026-02-22T21:38:10.292885+00:00'
+  model: google/gemini-3-flash-preview
+  nodes:
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To speak of balance implies a seesaw where both ends possess equal moral weight. It is a false equivalence manufactured
+        by the very "charismatic visionaries" whose ego-driven recklessness I witnessed firsthand during my time in the Valley.
+      source_id: expert_01
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must begin by discarding the false dichotomy embedded in the question itself. The framing of "innovation versus
+        safety" is a relic of the very "Great Man" Silicon Valley narratives I have spent my career dismantling.
+      source_id: expert_03
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: I have come to see that the "balance" between innovation and safety is a false binary.
+      source_id: expert_04
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To balance innovation with safety, democratic societies must first reject the false dichotomy that these two
+        concepts are in opposition.
+      source_id: expert_06
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To seek a "balance" between innovation and safety is to succumb to the first and most dangerous delusion of the
+        regulatory class. It implies a seesaw—a static, linear trade-off where one must necessarily sacrifice a kilo of progress
+        for a liter of security.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_01_c001
+    node_type: claim
+    sources:
+    - expert_08
+    - expert_04
+    - expert_01
+    - expert_03
+    - expert_06
+    text: The concept of "balancing" innovation and safety is a false equivalence.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Safety, conversely, is the fundamental prerequisite for a stable civilization. One does not "balance" the integrity
+        of a hull with the speed of the engine; if the former fails, the latter is merely a catalyst for a more efficient
+        drowning.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c002
+    node_type: claim
+    sources:
+    - expert_01
+    text: Safety is the fundamental prerequisite for a stable civilization, rather than a secondary factor to be balanced
+      against innovation.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Therefore, my proposal for the governance of frontier models is rooted in the concept of the Mandatory Regulatory
+        Period of Rest (MRPR).
+      source_id: expert_01
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Instead, democratic societies should mandate a "stasis-first" model.
+      source_id: expert_01
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need a mandatory window between the training of a model and its commercial deployment.
+      source_id: expert_02
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Governance should mandate "cooling-off periods" for models exceeding certain computational thresholds.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_01_c003
+    node_type: claim
+    sources:
+    - expert_01
+    - expert_02
+    - expert_04
+    text: Democratic societies should mandate a "stasis-first" model for frontier AI development called the Mandatory Regulatory
+      Period of Rest (MRPR).
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: For every six months of active development on a frontier model—defined by compute thresholds or novel emergent
+        capabilities—there must be a mandatory eighteen-month period of "societal integration rest."
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c004
+    node_type: claim
+    sources:
+    - expert_01
+    text: The MRPR should require an eighteen-month freeze for every six months of active development on frontier models.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: First, it allows for "meaningful human boredom." We have reached a state of hyper-stimulation where the public’s
+        ability to psychologically adapt to algorithmic shifts is entirely broken. We need time to be bored with a technology
+        before we can judge it.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c005
+    node_type: claim
+    sources:
+    - expert_01
+    text: A mandatory rest period allows the public time to psychologically adapt to and judge new technology.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Second, it permits the judicial system—a deliberate and necessarily slow apparatus—to catch up. You cannot apply
+        the principles of Digital Constitutionalism to a moving target.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c006
+    node_type: claim
+    sources:
+    - expert_01
+    text: A mandatory rest period is necessary for the judicial system to apply legal principles to AI.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Third, it drains the "hype premium" from the market, forcing venture capital to confront the reality of the tool
+        rather than the fantasy of the pitch.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c007
+    node_type: claim
+    sources:
+    - expert_01
+    text: A mandatory rest period forces venture capital to focus on the actual utility of tools rather than hype.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Nations, driven by a panicked and frankly puerile economic competitiveness, believe that to pause is to perish.
+        This is a fallacy.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c008
+    node_type: claim
+    sources:
+    - expert_01
+    text: The belief that pausing AI development leads to national peril is a fallacy.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We see this in the frantic race to integrate Large Language Models into judicial sentencing or administrative
+        bureaucracy. It is a form of institutional self-mutilation.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c009
+    node_type: claim
+    sources:
+    - expert_01
+    text: Integrating LLMs into judicial and administrative systems is a form of institutional self-mutilation.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need hard, technical "kill-switches" baked into the hardware of compute clusters.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c010
+    node_type: claim
+    sources:
+    - expert_01
+    text: Governance should include hard, technical kill-switches baked into hardware.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need a global registry of high-risk deployments that functions with the cold, clinical efficiency of a nuclear
+        non-proliferation treaty.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c011
+    node_type: claim
+    sources:
+    - expert_01
+    text: A global registry for high-risk AI deployments should be established, modeled after nuclear non-proliferation treaties.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If a developer cannot prove—mathematically, not rhetorically—that their system respects the cognitive sovereignty
+        of the user, that system should be denied the electricity it requires to breathe.
+      source_id: expert_01
+      verification_status: verified
+    node_id: expert_01_c012
+    node_type: claim
+    sources:
+    - expert_01
+    text: Systems that cannot mathematically prove they respect cognitive sovereignty should be denied power.
+  - evidence: []
+    node_id: expert_01_e001
+    node_type: evidence_quote
+    sources:
+    - expert_01
+    text: the very "charismatic visionaries" whose ego-driven recklessness I witnessed firsthand during my time in the Valley.
+  - evidence: []
+    node_id: expert_01_e002
+    node_type: evidence_quote
+    sources:
+    - expert_01
+    text: My tenure in the Benedictine tradition taught me that wisdom is not a byproduct of throughput, but of silence
+  - evidence: []
+    node_id: expert_01_e003
+    node_type: evidence_quote
+    sources:
+    - expert_01
+    text: the toothless "ethics boards" that served as my professional disillusionment.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The question of how democratic societies should govern frontier AI is currently framed as a race. This is our
+        first and most dangerous delusion.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c001
+    node_type: claim
+    sources:
+    - expert_02
+    text: The current framing of frontier AI governance as a race is a dangerous delusion.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Because we did not pause to consider the social architecture, we created a legacy of data mismanagement that
+        haunted vulnerable populations for years.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c002
+    node_type: claim
+    sources:
+    - expert_02
+    text: Rapidly deploying technology without considering social architecture leads to long-term data mismanagement and harm
+      to vulnerable populations.
+  - evidence: []
+    node_id: expert_02_e001
+    node_type: evidence_quote
+    sources:
+    - expert_02
+    text: In the early 2000s, I watched as biometric systems were forced into regional health infrastructures under the guise
+      of "efficiency."
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Democratic governance must reject the Knight of Swords—the figure of reckless, uncoordinated speed. Instead,
+        we must embrace a philosophy of Radical Moderation.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c003
+    node_type: claim
+    sources:
+    - expert_02
+    text: Democratic governance of AI must prioritize a philosophy of Radical Moderation over uncoordinated speed.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To me, true innovation is not the raw power of the model, but the robustness of its integration into the human
+        fabric.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c004
+    node_type: claim
+    sources:
+    - expert_02
+    text: True innovation should be defined by the robustness of a model's integration into human fabric rather than raw power.
+  - evidence: []
+    node_id: expert_02_e002
+    node_type: evidence_quote
+    sources:
+    - expert_02
+    text: Is it "innovative" to release a frontier model that erases the linguistic nuances of the Global South because its
+      safety filters were tuned only to the sensibilities of a suburban Californian? I lost my position at a major firm for
+      pointing out this very erasure.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: third-party audits by multidisciplinary bodies—including sociologists and anthropologists, not just computer
+        scientists—should assess the model’s impact on social cohesion and linguistic diversity.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c006
+    node_type: claim
+    sources:
+    - expert_02
+    text: AI audits during cooling-off periods must be multidisciplinary, involving sociologists and anthropologists.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Democratic oversight should mandate that frontier models be trained on data that respects these commons, moving
+        away from the "move fast and break things" approach to intellectual property and toward a model of mutual stewardship.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c007
+    node_type: claim
+    sources:
+    - expert_02
+    text: Democratic oversight should mandate a transition from extractive data models to community-led data commons.
+  - evidence: []
+    node_id: expert_02_e003
+    node_type: evidence_quote
+    sources:
+    - expert_02
+    text: In Gaborone, we spent a decade building "slow-tech" data commons. These are community-led repositories where the
+      people who generate the data also govern its use.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Governance frameworks should require "impact licensing," where developers must demonstrate not just that their
+        model won't "go rogue," but that it won't erode the local labor markets or the cognitive sovereignty of the citizens.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c008
+    node_type: claim
+    sources:
+    - expert_02
+    text: Governance frameworks should require impact licensing to ensure models do not erode labor markets or cognitive sovereignty.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If a technology moves faster than our ability to legislate it, it is, by definition, anti-democratic.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c009
+    node_type: claim
+    sources:
+    - expert_02
+    text: If a technology moves faster than the ability to legislate it, it is inherently anti-democratic.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: There is a risk that by insisting on Temperance, we cede the future to those who have no regard for it.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_cc001
+    node_type: counterclaim
+    sources:
+    - expert_02
+    text: Insisting on temperance and pauses may allow reckless actors to seize the technological horizon.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: However, I argue that a future built on a fractured foundation will inevitably collapse.
+      source_id: expert_02
+      verification_status: verified
+    node_id: expert_02_c010
+    node_type: claim
+    sources:
+    - expert_02
+    text: A future built on reckless speed and fractured foundations will inevitably collapse.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: In reality, what we call "innovation" in frontier AI is often merely the aggressive scaling of unvetted datasets
+        and the centralization of compute power—a brute-force exercise in capital, not a metaphysical leap in human progress.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c002
+    node_type: claim
+    sources:
+    - expert_03
+    text: Frontier AI innovation is primarily a result of capital-intensive scaling rather than conceptual breakthroughs.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: centralized systems built on "innovation" without granular, ground-level consent do not just fail; they shatter
+        the social contract.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c003
+    node_type: claim
+    sources:
+    - expert_03
+    text: Centralized systems implemented without granular consent can cause systemic social collapse.
+  - evidence: []
+    node_id: expert_03_e001
+    node_type: evidence_quote
+    sources:
+    - expert_03
+    text: The collapse of a national biometric ID system led to the loss of access to essential services.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Democratic societies will not find safety in grand legislative frameworks or "security theater" like the current
+        obsession with high-level licensing regimes. These are fragile structures, easily captured by the very firms they
+        seek to regulate.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c004
+    node_type: claim
+    sources:
+    - expert_03
+    text: High-level licensing regimes for AI are susceptible to regulatory capture.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Instead, we must move toward a model of Distributed Resilience, or what I call "Taming through Strength."
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c005
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI governance should shift toward a model of Distributed Resilience.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: First, we must shift the focus from "Global Governance Bodies"—which inevitably become venues for lobbyist-driven
+        consensus—to Labor-Led Constraints and Continuous Auditing.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c006
+    node_type: claim
+    sources:
+    - expert_03
+    text: Governance should prioritize labor-led constraints and continuous auditing over global bodies.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need a legal "Right to Disobey" for AI engineers and data curators, coupled with a mandatory, decentralized
+        audit ecosystem.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c007
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI engineers and data workers should have a legal right to disobey.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: These audits should not be annual stamps of approval but persistent, adversarial probes conducted by independent,
+        community-led collectives, funded by a levy on compute power but governed by civil society.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c008
+    node_type: claim
+    sources:
+    - expert_03
+    text: AI audits should be adversarial, community-led, and funded by a compute levy.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: These trusts would allow communities to collectively withhold or license their data based on the AI system’s
+        proven social utility.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c009
+    node_type: claim
+    sources:
+    - expert_03
+    text: Communities should have the power to collectively withhold or license data through Data Sovereignty Trusts.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If a frontier model cannot demonstrate a net benefit to a specific demographic, that demographic should have
+        the institutional power to "de-train" the model on their cultural and intellectual property.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c010
+    node_type: claim
+    sources:
+    - expert_03
+    text: Demographics should have the institutional power to de-train models on their property if no benefit is demonstrated.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'Liability Shifting: Move the burden of proof from the harmed citizen to the developer. If a frontier system
+        causes systemic bias or physical harm, the corporate veil should be thin, and the "black box" excuse should be legally
+        inadmissible.'
+      source_id: expert_03
+      verification_status: verified
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: the burden of proof should not rest on the victim to explain the code. It should rest on the developer to prove
+        they exercised digital proportionality in the model’s deployment.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_03_c011
+    node_type: claim
+    sources:
+    - expert_03
+    - expert_06
+    text: The burden of proof for AI harm should be shifted from the citizen to the developer.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'Compute Thresholds as Utility: Treat large-scale compute clusters like public utilities. Access should be contingent
+        on radical transparency regarding training energy, data provenance, and the internal "red-teaming" results'
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c012
+    node_type: claim
+    sources:
+    - expert_03
+    text: Large-scale compute clusters should be treated and regulated as public utilities.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'Localist Interoperability: Break the "Emperor’s" grip by mandating that frontier models be interoperable with
+        small-scale, locally-governed AI.'
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c013
+    node_type: claim
+    sources:
+    - expert_03
+    text: Interoperability between frontier models and local AI should be mandated to prevent monopolies.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: the power to pause, pivot, or dismantle a system resides with those most likely to be crushed by its failure.
+      source_id: expert_03
+      verification_status: verified
+    node_id: expert_03_c014
+    node_type: claim
+    sources:
+    - expert_03
+    text: The power to pause or dismantle AI systems must reside with those most vulnerable to their failure.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To govern what you call "frontier" systems, democratic societies must first commit to a policy of de-escalation
+        governance.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c002
+    node_type: claim
+    sources:
+    - expert_04
+    text: Democratic societies must adopt a policy of de-escalation governance for frontier AI systems.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: A victory achieved by out-pacing the capacity of our judicial, educational, and social systems to adapt is a
+        pyrrhic one.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c003
+    node_type: claim
+    sources:
+    - expert_04
+    text: Out-pacing the adaptive capacity of social, judicial, and educational systems results in a pyrrhic victory.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: These periods would not be for technical red-teaming alone, but for deep-tissue social impact assessments conducted
+        by those most likely to be marginalized by the system’s deployment.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c005
+    node_type: claim
+    sources:
+    - expert_04
+    text: Cooling-off periods should be used for deep-tissue social impact assessments by marginalized groups.
+  - evidence: []
+    node_id: expert_04_e001
+    node_type: evidence_quote
+    sources:
+    - expert_04
+    text: In Peru, when we halted the biometric pilot, it wasn't because the technology was inherently "broken," but because
+      the speed of its imposition denied the community their right to offer informed, collective consent.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: I advocate for a global, decentralized registry of all high-compute training runs.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c006
+    node_type: claim
+    sources:
+    - expert_04
+    text: There should be a global, decentralized registry of all high-compute training runs.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Private labs should be required to share architectural safety insights in real-time, treating AI safety not as
+        a competitive advantage, but as a public utility
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c007
+    node_type: claim
+    sources:
+    - expert_04
+    text: Private labs must share architectural safety insights in real-time as a public utility.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Governance should incentivize "reconciliation algorithms"—systems specifically designed to bridge polarized divides
+        and repair the epistemic fragmentation caused by the last generation of engagement-based AI.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c008
+    node_type: claim
+    sources:
+    - expert_04
+    text: Governance should incentivize reconciliation algorithms designed to repair social cohesion and epistemic fragmentation.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: There are those who argue that such heavy collaborative oversight will stifle the breakthroughs needed to solve
+        our climate or medical crises.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_cc001
+    node_type: counterclaim
+    sources:
+    - expert_04
+    text: Heavy collaborative oversight may stifle breakthroughs needed for climate or medical crises.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: it is my own shadow, my fear that by slowing down, we might miss the window to save ourselves.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_u001
+    node_type: uncertainty
+    sources:
+    - expert_04
+    text: Slowing down governance might cause society to miss the window for solving existential threats.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Safety is not a set of technical guardrails or a piece of code that prevents a model from saying a "bad word."
+        Safety is the presence of trust.
+      source_id: expert_04
+      verification_status: verified
+    node_id: expert_04_c009
+    node_type: claim
+    sources:
+    - expert_04
+    text: Safety is defined by the presence of trust rather than technical guardrails.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: To govern these systems, democratic societies must abandon the pursuit of a "universal alignment."
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c001
+    node_type: claim
+    sources:
+    - expert_05
+    text: Democratic societies must abandon the pursuit of a universal alignment in AI governance.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: the "global good" is often a polite fiction used to mask the erasure of local values.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c002
+    node_type: claim
+    sources:
+    - expert_05
+    text: The concept of a global good in AI safety is often used to mask the erasure of local values.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Instead, we must pivot toward a model of Experimental Sovereignty.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c003
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance should pivot toward a model of Experimental Sovereignty.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Current governance frameworks from the Global North often resemble a digital fortress—safety standards so rigid
+        they act as a "gatekeeper’s tax," preventing the Page of Wands energy of our youth from leapfrogging old failures.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c004
+    node_type: claim
+    sources:
+    - expert_05
+    text: Rigid safety standards from the Global North act as a gatekeeper’s tax that prevents innovation in developing regions.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If we over-regulate the "frontier" based on speculative, extinction-level risks, we inadvertently strip the tools
+        of self-determination away from those who need them most.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c005
+    node_type: claim
+    sources:
+    - expert_05
+    text: Regulating frontier AI based on speculative extinction-level risks strips self-determination from those who need
+      the tools most.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must allow for "sandbox zones" where local communities can tinker, iterate, and adapt AI to their own linguistic
+        and cultural specificities without being forced to adhere to Western neoliberal ethics as the default "safety" setting.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c006
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance must include sandbox zones for local communities to adapt AI to their own cultural specificities.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: if we do not govern for the preservation of cultural legacy, AI will act as a Great Eraser, replacing the idiosyncratic
+        wisdom of our ancestors with a sanitized, algorithmic monoculture.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c007
+    node_type: claim
+    sources:
+    - expert_05
+    text: AI governance must protect Digital Patrimony to prevent the erasure of cultural legacy.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Any frontier model deployed within a democratic society must be audited for its "cultural drift"—the degree to
+        which it alters or obscures the transmission of traditional knowledge.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c008
+    node_type: claim
+    sources:
+    - expert_05
+    text: Frontier models should undergo Intergenerational Impact Assessments to audit for cultural drift.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We should mandate "cultural buffers" in frontier models—mechanisms that require human-in-the-loop verification
+        for sensitive heritage data.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c009
+    node_type: claim
+    sources:
+    - expert_05
+    text: Governance should mandate Friction by Design through cultural buffers and human-in-the-loop verification.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need "grassroots adversarial testing" where local poets, elders, and community leaders are paid to break models—to
+        find where the AI insults their dignity or misrepresents their laws.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c010
+    node_type: claim
+    sources:
+    - expert_05
+    text: Safety testing should be decentralized through grassroots adversarial testing by local community leaders.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: for many of our people, the "extinction" of our languages and the death of our communal harmony is the existential
+        threat.
+      source_id: expert_05
+      verification_status: verified
+    node_id: expert_05_c011
+    node_type: claim
+    sources:
+    - expert_05
+    text: The loss of language and communal harmony is an existential threat equivalent to or greater than hypothetical robot
+      takeovers.
+  - evidence: []
+    node_id: expert_05_e001
+    node_type: evidence_quote
+    sources:
+    - expert_05
+    text: From my time witnessing the collapse of community networks due to internal discord—that painful Ten of Cups reversed—I
+      have learned that the "global good" is often a polite fiction
+  - evidence: []
+    node_id: expert_05_e002
+    node_type: evidence_quote
+    sources:
+    - expert_05
+    text: During my early years archiving the oral histories of Gikuyu elders, I saw how easily early NLP tools flattened
+      the melodic nuance of a proverb into a sterile data point.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Safety is not a brake; it is the track upon which the train must run. Without it, there is no progress, only
+        a series of high-speed collisions.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c002
+    node_type: claim
+    sources:
+    - expert_06
+    text: Safety is the necessary foundation for progress rather than a hindrance to it.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must treat these systems not as mere consumer software, but as "provisional agents" of social change.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c003
+    node_type: claim
+    sources:
+    - expert_06
+    text: Frontier AI models should be treated as provisional agents of social change rather than mere consumer software.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Before a model is granted market access, it must undergo a process of "computational discovery." This is not
+        merely a code audit; it is a forensic interrogation of the weights and biases to ensure they align with the 1948 Universal
+        Declaration of Human Rights.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c004
+    node_type: claim
+    sources:
+    - expert_06
+    text: Frontier models must undergo a forensic interrogation of weights and biases to ensure alignment with human rights
+      before market access.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: If a model’s internal logic cannot be rendered legible to a human oversight board, it is, by definition, an ungovernable
+        risk and must be withheld from the public sphere.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c005
+    node_type: claim
+    sources:
+    - expert_06
+    text: AI models whose internal logic is not legible to human oversight boards must be withheld from the public.
+  - evidence: []
+    node_id: expert_06_e001
+    node_type: evidence_quote
+    sources:
+    - expert_06
+    text: A witness was denied protection because an algorithm flagged their speech patterns as "unreliable"—a conclusion
+      drawn from a dataset that failed to account for the linguistic nuances of trauma.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: I propose that developers of frontier models be held to a standard of "strict liability" for systemic harms.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c006
+    node_type: claim
+    sources:
+    - expert_06
+    text: Developers of frontier models should be held to a standard of strict liability for systemic harms.
+  - evidence: []
+    node_id: expert_06_e002
+    node_type: evidence_quote
+    sources:
+    - expert_06
+    text: When a non-state actor launches a vessel into the global commons, they are responsible for its cargo and its conduct.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Many current governance proposals focus on "existential risk" (the AI uprising) while ignoring the "essential
+        risk" (the erosion of labor rights, the depletion of the global south’s resources for compute power, and the degradation
+        of our collective epistemic foundation).
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c008
+    node_type: claim
+    sources:
+    - expert_06
+    text: Governance should prioritize "essential risks" like labor rights and resource depletion over speculative "existential
+      risks."
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: True governance requires a "Slow Tech" movement within our legal institutions—one that prioritizes the restoration
+        of equity over the velocity of deployment.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c009
+    node_type: claim
+    sources:
+    - expert_06
+    text: Legal institutions should adopt a "Slow Tech" movement that prioritizes equity over deployment speed.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: They argue that strict regulation will stifle the market.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_cc001
+    node_type: counterclaim
+    sources:
+    - expert_06
+    text: Strict regulation of frontier AI will stifle the tech economy and market.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The immediate material needs of the global tech economy are best served by stability, and stability is the daughter
+        of justice.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c010
+    node_type: claim
+    sources:
+    - expert_06
+    text: The stability required for a healthy tech economy is derived from justice and accountability, not deregulation.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must move away from the "sandbox" approach to regulation, which implies that these systems are toys. They
+        are not. They are the new architecture of our social contract.
+      source_id: expert_06
+      verification_status: verified
+    node_id: expert_06_c011
+    node_type: claim
+    sources:
+    - expert_06
+    text: The "sandbox" approach to regulation is inappropriate because AI systems are fundamental to the social contract.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: The question of balancing innovation with safety in frontier AI is, in my estimation, fundamentally an architectural
+        challenge. One does not design a skyscraper without first ensuring the integrity of the bedrock and the exclusivity
+        of the access points.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c001
+    node_type: claim
+    sources:
+    - expert_07
+    text: Governing frontier AI is fundamentally an architectural challenge regarding infrastructure integrity and access
+      control.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We are currently witnessing a period of "digital enclosure" that mirrors the aggressive, often reckless privatization
+        of state assets I observed in Warsaw during the 1990s.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c002
+    node_type: claim
+    sources:
+    - expert_07
+    text: The current privatization of AI assets mirrors the reckless privatization of state assets in 1990s Poland.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must treat the weights and architectures of these systems not as mere software, but as critical national infrastructure—the
+        digital equivalent of a power grid or a central bank.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c003
+    node_type: claim
+    sources:
+    - expert_07
+    text: Frontier AI weights and architectures should be treated as critical national infrastructure.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: In my view, "open-source" in the context of frontier AI is simply a euphemism for the leakage of national wealth
+        and the surrender of our strategic "moat."
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c004
+    node_type: claim
+    sources:
+    - expert_07
+    text: Open-sourcing frontier AI leads to the loss of national wealth and strategic advantage.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: First, we must implement a regime of Strict Licensing and Compute Thresholds. Much like the nuclear non-proliferation
+        frameworks of the last century, access to the hardware necessary to train frontier models must be monitored.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c005
+    node_type: claim
+    sources:
+    - expert_07
+    text: Governments should implement strict licensing and monitor hardware access for models above specific compute thresholds.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Organizations seeking to develop models above a certain FLOP threshold should operate within a "regulatory sandbox"—a
+        controlled environment where safety audits are not an afterthought, but a prerequisite for deployment.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c006
+    node_type: claim
+    sources:
+    - expert_07
+    text: High-compute model development should occur within regulatory sandboxes requiring safety audits before deployment.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Therefore, AI governance must include "Human-in-the-loop" mandates for critical sectors like healthcare, law,
+        and civil administration. We cannot permit the "black box" to replace the middle-class professional.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c007
+    node_type: claim
+    sources:
+    - expert_07
+    text: AI governance must include "Human-in-the-loop" mandates for critical sectors to prevent the displacement of middle-class
+      professionals.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Regulation should incentivize AI as an augmentative tool, not a replacement strategy.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c008
+    node_type: claim
+    sources:
+    - expert_07
+    text: Regulation should incentivize AI as an augmentative tool rather than a replacement for human work.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Third, we must enforce Digital Sovereignty through Data Localization. We cannot allow our citizens' data—the
+        fuel for these frontier systems—to be extracted and refined in foreign jurisdictions where we have no legal recourse.
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_c009
+    node_type: claim
+    sources:
+    - expert_07
+    text: Democratic societies must enforce data localization to ensure digital sovereignty.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: 'The primary pitfall of this approach, as my critics often point out (tapping my pen, I acknowledge the validity
+        of the concern), is the risk of extreme protectionism. There is a delicate tension here: by obsessing over "keeping
+        the gates closed" to ensure stability, we may indeed stifle the cross-border collaboration required to solve global
+        alignment challenges.'
+      source_id: expert_07
+      verification_status: verified
+    node_id: expert_07_cc001
+    node_type: counterclaim
+    sources:
+    - expert_07
+    text: Strict protectionist governance risks stifling international collaboration on global AI alignment.
+  - evidence: []
+    node_id: expert_07_e001
+    node_type: evidence_quote
+    sources:
+    - expert_07
+    text: aggressive, often reckless privatization of state assets I observed in Warsaw during the 1990s
+  - evidence: []
+    node_id: expert_07_e002
+    node_type: evidence_quote
+    sources:
+    - expert_07
+    text: Drawing from my experience managing recovery funds in 2008, I am acutely aware that economic precarity is the primary
+      solvent of democratic stability.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: stability is a mask for rot.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c002
+    node_type: claim
+    sources:
+    - expert_08
+    text: Stability in regulatory frameworks often masks underlying systemic rot.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Democratic societies should not be aiming for a "settled" regulatory framework. Instead, we must embrace what
+        I call generative friction.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c003
+    node_type: claim
+    sources:
+    - expert_08
+    text: Democratic societies should aim for generative friction rather than a settled regulatory framework.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Harmonization is merely a euphemism for a monoculture, and in biology, as in computational macroeconomics, monocultures
+        are catastrophically fragile.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c004
+    node_type: claim
+    sources:
+    - expert_08
+    text: Harmonized global accords create fragile monocultures that benefit incumbents.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We need jurisdictional competition where different democratic states experiment with divergent oversight mechanisms—some
+        focusing on liability insurance mandates, others on compute-threshold monitoring, others on recursive auditing.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c005
+    node_type: claim
+    sources:
+    - expert_08
+    text: Jurisdictional competition between different democratic states will forge more resilient safety protocols.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Innovation is not the opposite of safety; innovation is the process of making systems safer through iterative
+        failure and public scrutiny.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c006
+    node_type: claim
+    sources:
+    - expert_08
+    text: Innovation is the process of improving safety through iterative failure and public scrutiny.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: We must move toward the radically public disclosure of model weights and training data for frontier systems.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c007
+    node_type: claim
+    sources:
+    - expert_08
+    text: There must be a mandate for the radically public disclosure of model weights and training data.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: By allowing frontier AI to remain proprietary and closed, we are outsourcing our civilizational safety to a few
+        boardrooms in Silicon Valley and London.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c008
+    node_type: claim
+    sources:
+    - expert_08
+    text: Proprietary "black box" models create systemic instability similar to historical financial crashes.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: This "productive struggle" of millions of eyes is infinitely more robust than a dozen hand-picked regulators
+        signing NDAs to enter a secure facility.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c009
+    node_type: claim
+    sources:
+    - expert_08
+    text: Decentralized audits by a global community are more robust than centralized regulation.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: Centralization is a single point of failure. If a catastrophic risk exists, I would much rather have ten thousand
+        independent researchers looking for the vulnerability than five bureaucrats who are susceptible to regulatory capture.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_c010
+    node_type: claim
+    sources:
+    - expert_08
+    text: Centralization of AI control represents a single point of failure and is susceptible to regulatory capture.
+  - evidence:
+    - confidence: null
+      match_score: 0.0
+      matched_text: null
+      quote: My colleagues often point to the "frontier risks"—the catastrophic bioweapon synthesis or the autonomous recursive
+        improvement—and argue that we cannot afford a "trial and error" approach. They want a "Big Red Button" controlled
+        by a central authority.
+      source_id: expert_08
+      verification_status: verified
+    node_id: expert_08_cc001
+    node_type: counterclaim
+    sources:
+    - expert_08
+    text: Frontier risks such as bioweapon synthesis require a centralized "Big Red Button" approach rather than trial and
+      error.
+  - evidence: []
+    node_id: expert_08_e001
+    node_type: evidence_quote
+    sources:
+    - expert_08
+    text: 'In my twenty-two years spanning the collapse of the tech monoliths of the early 2000s to the high-frequency trading
+      bloodbaths of the last decade, I have learned one immutable truth: stability is a mask for rot.'
+  - evidence: []
+    node_id: expert_08_e002
+    node_type: evidence_quote
+    sources:
+    - expert_08
+    text: The "black box" defense used by current AI labs is a relic of the same opaque logic I fought in the high-frequency
+      trading litigations of the 2010s. ... The result? Flash crashes and systemic instability that no one understood until
+      the damage was irreversible.
+  prompt_version: v1/single
+  question_id: ''
+  round_id: ''
+  schema_version: '1.0'
+  study_id: ''
+  type: graph
+is_complete: true
+sampling_config:
+  temperature: 0.5384181131206103
+  top_k: 40
+  top_p: 0.9484713781186139
+steps:
+- changes_summary: 'Step 0: resolved 5 gaps using 8 retrieved items; addressed weak dimensions: atomicity, non_redundancy,
+    dissent_preservation'
+  fitness_evaluation:
+    atomicity:
+      dimension: atomicity
+      rationale: While most nodes are well-structured, approximately 15-20% of the graph contains compound propositions, causal
+        bundling, or policy packages. For example, expert_02_c002 bundles a cause (rapid deployment) with two distinct effects
+        (data mismanagement AND harm to populations). expert_03_c008 bundles three distinct policy requirements (adversarial,
+        community-led, AND funded by compute levy), preventing an expert from supporting community-led audits while opposing
+        a compute levy. Similarly, expert_05_c009 and expert_07_c005 combine different regulatory tools into single mandates.
+      score: 3
+      suggestions:
+      - 'Split expert_02_c002 into two claims: "Rapid deployment without social architecture leads to long-term data mismanagement"
+        and "Rapid deployment without social architecture causes harm to vulnerable populations."'
+      - 'Decompose expert_03_c008 into three independent claims: one for adversarial nature, one for community-led status,
+        and one for the compute levy funding mechanism.'
+      - 'Split expert_05_c009 into: "Governance should mandate cultural buffers" and "Governance should mandate human-in-the-loop
+        verification."'
+      - Split expert_07_c005 to separate the "licensing" requirement from the "hardware monitoring" requirement.
+      - Decompose expert_01_c002 to separate the definition of safety as a "prerequisite" from the rejection of the "balance"
+        framework.
+    coverage:
+      dimension: coverage
+      rationale: 'The graph achieves a ''Thorough'' level (Band 7, converted to 4) of coverage. It captures the primary thesis
+        and multiple supporting claims from all eight experts (expert_01 through expert_08). Proportionality is generally
+        good, with each expert having between 5 and 12 nodes. However, some nuanced qualifications are missing: expert_04''s
+        specific uncertainty regarding the ''window for solving existential threats'' [expert_04_u001] is the only uncertainty
+        captured, while other experts'' nuanced hedging or specific technical prerequisites (e.g., the mathematical proofs
+        mentioned by expert_01 in c012) are under-represented compared to their broader policy claims. Expert_03''s specific
+        architectural suggestions regarding compute clusters as utilities [expert_03_c012] are present, but the specific ''labor-led''
+        nuances of their proposal are thin.'
+      score: 4
+      suggestions:
+      - Expand coverage of expert_04’s specific concerns regarding the 'adaptive capacity' of educational systems, which is
+        mentioned in expert_04_c003 but needs more supporting evidence nodes from the source text.
+      - Add more nodes reflecting the 'uncertainties' or 'risks' mentioned by expert_08 regarding jurisdictional competition,
+        as currently only the positive 'resilience' aspect [expert_08_c005] is highlighted.
+      - Incorporate more specific evidence from expert_03 regarding the 'systemic social collapse' mentioned in expert_03_c003
+        to provide better grounding for that claim.
+    dissent_preservation:
+      dimension: dissent_preservation
+      rationale: The graph represents a wide range of diverse views, but it lacks critical 'attack' edges between fundamentally
+        incompatible governance models, leading to a fragmented rather than a truly contested representation. Specifically,
+        the "Mandatory Regulatory Period of Rest" (expert_01_c003) is presented alongside "Experimental Sovereignty" (expert_05_c003)
+        and "Distributed Resilience" (expert_03_c005) without explicit edges capturing the tension between centralized moratoriums
+        and decentralized, local experimentation. Furthermore, while some cross-expert disagreements are captured (e.g., res_840dbe,
+        res_580f23), many direct contradictions—such as expert_07_c004's opposition to open-sourcing versus expert_08_c007's
+        mandate for public weight disclosure—remain under-connected.
+      score: 3
+      suggestions:
+      - Add an attack edge from expert_05_c004 (safety standards as gatekeeping) to expert_01_c003 (MRPR) to represent the
+        Global South's objection to Northern-led development freezes.
+      - Add an attack edge between expert_07_c004 (open-sourcing as loss of wealth) and expert_08_c007 (mandate for public
+        disclosure of weights) to capture the clash over intellectual property vs. transparency.
+      - Add an attack edge from expert_08_c004 (global accords as fragile monocultures) to expert_01_c011 (global registry
+        modeled on nuclear treaties) to highlight the dissent regarding centralized global governance.
+      - Add an attack edge from expert_03_c004 (licensing as regulatory capture) to expert_07_c005 (strict licensing) to represent
+        the disagreement on the efficacy of state-led certification.
+    groundedness:
+      dimension: groundedness
+      rationale: The graph exhibits a very high degree of groundedness. Every claim node is supported by verbatim or near-verbatim
+        evidence from the source experts. The mappings between claims like [expert_01_c003] and its multiple sources (expert_01,
+        02, 04) are semantically precise, correctly identifying the shared concept of "mandatory rest" or "cooling-off periods"
+        across different terminologies. Evidence quotes are sufficiently long to provide context (e.g., [expert_01_c001],
+        [expert_08_e002]). There are no detected hallucinations or significant interpretive leaps; even complex claims like
+        [expert_03_c011] are accurately supported by two distinct experts (03 and 06) using different but synonymous legal
+        phrasing ("liability shifting" and "burden of proof").
+      score: 5
+      suggestions:
+      - 'Node [expert_02_e002]: This evidence quote is currently linked to claim [expert_02_c004] but contains significant
+        additional claims about linguistic erasure in the Global South. Consider extracting a separate claim specifically
+        regarding ''linguistic and regional representation'' to capture this data point more atomically.'
+      - 'Node [expert_01_e001] through [expert_01_e003]: These evidence_quote nodes are present in the graph but are not explicitly
+        mapped as ''Evidence'' for specific ''claim'' nodes in the provided text. Ensure all e-nodes are linked to the c-nodes
+        they support to maintain the structural integrity of the fitness assessment.'
+    non_redundancy:
+      dimension: non_redundancy
+      rationale: The graph shows moderate redundancy (roughly 80-85% distinctness). Several experts propose identical or near-identical
+        mechanisms using different terminology. Specifically, the "Mandatory Regulatory Period of Rest" (expert_01_c003),
+        "cooling-off periods" (expert_02_c006, expert_04_c005), and "Slow Tech" (expert_06_c009) all describe the same policy
+        intervention. Furthermore, claims regarding safety as a prerequisite for innovation (expert_01_c002 and expert_06_c002)
+        and strict liability for developers (expert_03_c011 and expert_06_c006) represent semantic duplicates that inflate
+        the node count without adding unique informational value.
+      score: 3
+      suggestions:
+      - Merge [expert_01_c001], [expert_01_c002], and [expert_06_c002] into a single claim asserting safety as a prerequisite
+        to innovation rather than a trade-off.
+      - Consolidate [expert_01_c003], [expert_02_c006], [expert_04_c005], and [expert_06_c009] into one high-level node regarding
+        mandatory pauses/cooling-off periods for social impact assessment.
+      - Merge [expert_03_c011] and [expert_06_c006] as they both define the same legal standard of strict liability/burden
+        of proof on developers.
+      - Merge [expert_01_c011] and [expert_04_c006] regarding the creation of a global registry for high-risk/high-compute
+        training runs.
+      - Consolidate [expert_01_c012] and [expert_02_c008] concerning the protection of "cognitive sovereignty" through licensing
+        or denial of power.
+    relation_coherence:
+      dimension: relation_coherence
+      rationale: 'The graph demonstrates high Relation Coherence (Band 7/8), with 95%+ of edges backed by specific textual
+        evidence. Most relationships accurately utilize ''supports'', ''refines'', and ''attacks''. However, a few edges are
+        repeated or slightly misaligned: edge [x007] and [res_560c36] are identical (expert_01_c004 refines expert_01_c003),
+        and [x002] for Expert 04 actually links expert_04_e001 to expert_01_c003, which is a cross-expert support that is
+        valid but should be labeled as a system-level resolution or clearly demarcated. The edge [x005] for Expert 04 (expert_04_c002
+        depends_on expert_04_c009) is a sophisticated and accurate use of the ''depends_on'' type based on the text provided.'
+      score: 4
+      suggestions:
+      - Remove the redundant edge between [expert_01_c004] and [expert_01_c003]; it appears as both [x007] and [res_560c36].
+      - Add an 'attacks' edge between [expert_08_c007] (public disclosure of weights) and [expert_07_c003] (weights as critical
+        national infrastructure/non-disclosable) to strengthen the architectural debate.
+      - Check edge [x001] for Expert 02 (e001 supports c002); while semantically valid, the justification quote explicitly
+        links the evidence to the danger of 'efficiency' and 'mismanagement', making it a strong support for c002, but the
+        secondary link [x002] (c002 supports c001) is a slightly weaker inference that could use a more direct quote.
+      - Relabel [x002] under Expert 04 as a cross-expert support [res_...] since it connects Expert 04's evidence to Expert
+        01's claim.
+    type: graph
+  gaps_identified:
+  - The fitness evaluation identifies a need to split "policy packages" into atomic claims. Specifically, expert_03_c008 combines
+    adversarial nature, community leadership, and compute levy funding. I need to find the specific justifications for each
+    to ensure the split nodes remain grounded.
+  - The graph lacks explicit "attack" edges between centralized moratoriums (MRPR) and decentralized models like "Experimental
+    Sovereignty." I need to find specific criticisms from experts 03, 05, or 08 regarding the negative impacts of mandatory
+    development freezes or "stasis-first" models.
+  - The fitness evaluation notes a conflict between expert_07 (national security/moats) and expert_08 (radical transparency).
+    I need to find more detailed arguments from expert_07 regarding why open-sourcing is a "surrender of strategic moats"
+    to strengthen the attack edge against public disclosure.
+  - Several experts mention "cognitive sovereignty" (expert_01, expert_02, expert_03), but the graph doesn't fully define
+    what this entails or how it is specifically violated. I need to retrieve more granular descriptions of "cognitive sovereignty"
+    to ensure these nodes are atomic and well-defined.
+  - The fitness evaluation highlights a redundancy between "MRPR," "cooling-off periods," and "Slow Tech." I need to check
+    if there are nuanced differences in the *duration* or *trigger* for these pauses to determine if they should be merged
+    or if they represent distinct sub-claims.
+  retrieval_queries:
+  - expert_03 reasoning for adversarial audits, community-led collectives, and levies on compute power
+  - criticisms of pausing AI development or mandatory rest periods from expert_03, expert_05, or expert_08
+  - expert_07 arguments against open-sourcing AI weights and the risks of digital leakage
+  - definition of cognitive sovereignty and examples of how AI systems violate it from expert_01, expert_02, and expert_03
+  - specific triggers and durations for AI pauses or cooling-off periods mentioned by experts 01, 02, 04, and 06
+  retrieved_items:
+  - content: |-
+      The state’s rigid, top-down mandate (the hallmark of a failed Emperor) created a single point of failure that tech monopolies were only too happy to manage for a fee. Democratic societies will not find safety in grand legislative frameworks or "security theater" like the current obsession with high-level licensing regimes. These are fragile structures, easily captured by the very firms they seek to regulate. Instead, we must move toward a model of **Distributed Resilience**, or what I call "Taming through Strength."
+
+      First, we must shift the focus from "Global Governance Bodies"—which inevitably become venues for lobbyist-driven consensus—to **Labor-Led Constraints and Continuous Auditing**. The people most capable of identifying the "beast’s" erratic behavior are not the CEOs in Davos, but the data workers, the RLHF (Reinforcement Learning from Human Feedback) contractors, and the localized implementation teams. We need a legal "Right to Disobey" for AI engineers and data curators, coupled with a mandatory, decentralized audit ecosystem.
+    relevance_score: 0.6438555121421814
+    source_id: expert_03
+    source_type: response_chunk
+  - content: When we delegate the "right to be left alone" to an algorithmic black box, we are not innovating; we are surrendering.
+      Furthermore, we must address the "Queen’s shadow" in our governance—the tendency for oversight to become a theater of
+      pedantry. We do not need more 600-page white papers that offer "guidelines." We need hard, technical "kill-switches"
+      baked into the hardware of compute clusters. We need a global registry of high-risk deployments that functions with
+      the cold, clinical efficiency of a nuclear non-proliferation treaty. If a developer cannot prove—mathematically, not
+      rhetorically—that their system respects the cognitive sovereignty of the user, that system should be denied the electricity
+      it requires to breathe. The opportunity here is not to "lead the AI race," but to lead the race toward civilizational
+      maturity. A truly sovereign democratic society is one that has the courage to say "not yet." We must prioritize the
+      right of the citizen to exist in a world that moves at the speed of human thought, not at the speed of an unconstrained
+      GPU cluster. If that makes me a pedant in the eyes of the "disruptors," then I accept the title with the same cold satisfaction
+      I found in the monastery’s silence.
+    relevance_score: 0.6422938108444214
+    source_id: expert_01
+    source_type: response_chunk
+  - content: 'This leads me to the only intervention that truly matters: the mandate for The Sun. We must move toward the
+      radically public disclosure of model weights and training data for frontier systems. The "black box" defense used by
+      current AI labs is a relic of the same opaque logic I fought in the high-frequency trading litigations of the 2010s.
+      Back then, firms argued that their algorithms were proprietary secrets that could not be scrutinized without destroying
+      their value. The result? Flash crashes and systemic instability that no one understood until the damage was irreversible.
+      We are repeating this mistake. By allowing frontier AI to remain proprietary and closed, we are outsourcing our civilizational
+      safety to a few boardrooms in Silicon Valley and London. Safety is a public good, and it cannot be achieved in the dark.
+      Total transparency—releasing the weights—allows for a global, decentralized audit. It invites the hacker in Jakarta,
+      the academic in Nairobi, and the skeptic in Berlin to stress-test these models simultaneously. This "productive struggle"
+      of millions of eyes is infinitely more robust than a dozen hand-picked regulators signing NDAs to enter a secure facility.'
+    relevance_score: 0.6349461674690247
+    source_id: expert_08
+    source_type: response_chunk
+  - content: |-
+      These are community-led repositories where the people who generate the data also govern its use. Democratic oversight should mandate that frontier models be trained on data that respects these commons, moving away from the "move fast and break things" approach to intellectual property and toward a model of mutual stewardship. This prevents the "Magician’s" trap of profiting from an illusion built on the uncompensated labor of the masses. **3. Algorithmic Humility in Public Policy.**
+      We must dismantle the myth of the "technical patch." Safety is not a line of code; it is a social contract. Governance frameworks should require "impact licensing," where developers must demonstrate not just that their model won't "go rogue," but that it won't erode the local labor markets or the cognitive sovereignty of the citizens. We must be the "brake" in the room. If a technology moves faster than our ability to legislate it, it is, by definition, anti-democratic. The pitfall of my perspective, as my colleagues often remind me, is that while we pause to reflect, the "reckless" actors may seize the horizon. There is a risk that by insisting on Temperance, we cede the future to those who have no regard for it.
+    relevance_score: 0.6034891605377197
+    source_id: expert_02
+    source_type: response_chunk
+  - content: 'The current Silicon Valley ethos relies on the "hallucination of immunity"—the idea that because a harm is algorithmic,
+      it is accidental. We must look to the 18th-century maritime laws regarding privateers. When a non-state actor launches
+      a vessel into the global commons, they are responsible for its cargo and its conduct. I propose that developers of frontier
+      models be held to a standard of "strict liability" for systemic harms. If an AI system destabilizes a democratic election
+      or facilitates a breach of international humanitarian law in a conflict zone, the burden of proof should not rest on
+      the victim to explain the code. It should rest on the developer to prove they exercised digital proportionality in the
+      model’s deployment. Third, we must address the **Seven of Cups Dilemma**—the obsession with illusory futures. Many current
+      governance proposals focus on "existential risk" (the AI uprising) while ignoring the "essential risk" (the erosion
+      of labor rights, the depletion of the global south’s resources for compute power, and the degradation of our collective
+      epistemic foundation). We are being sold a thousand shining chalices, but we must ask: whose water is filling them?'
+    relevance_score: 0.6025175452232361
+    source_id: expert_06
+    source_type: response_chunk
+  - content: |-
+      To allow these assets to be "open-sourced" under the guise of democratic access is a catastrophic category error. In my view, "open-source" in the context of frontier AI is simply a euphemism for the leakage of national wealth and the surrender of our strategic "moat."
+
+      My proposal for governance centers on three pillars:
+
+      First, we must implement a regime of **Strict Licensing and Compute Thresholds**. Much like the nuclear non-proliferation frameworks of the last century, access to the hardware necessary to train frontier models must be monitored. Organizations seeking to develop models above a certain FLOP threshold should operate within a "regulatory sandbox"—a controlled environment where safety audits are not an afterthought, but a prerequisite for deployment. This is not about stifling the "Page of Wands"—the agile, spirited domestic startup—but rather providing them with a secure, sovereign enclosure where they can build without being swallowed by foreign tech giants or compromised by industrial espionage. Second, we must address the **Socio-Economic Foundation**.
+    relevance_score: 0.5740938782691956
+    source_id: expert_07
+    source_type: response_chunk
+  - content: |-
+      We should mandate "cultural buffers" in frontier models—mechanisms that require human-in-the-loop verification for sensitive heritage data. This slows down the "move fast and break things" ethos, ensuring that the "human scale" is never lost to the "compute scale."
+
+      Third, **Decentralized Red-Teaming.** Safety shouldn't be defined by a board of directors in San Francisco. We need "grassroots adversarial testing" where local poets, elders, and community leaders are paid to break models—to find where the AI insults their dignity or misrepresents their laws. This is how we address the *Ten of Cups reversed*; we acknowledge the discord and build systems that are robust enough to handle the friction of diverse human truths. I am often told that my focus on the social fabric is a distraction from the "existential risk" of a rogue super-intelligence. To that, we say: for many of our people, the "extinction" of our languages and the death of our communal harmony *is* the existential threat. We cannot worry about a hypothetical robot takeover while the digital tools of today are actively leaching the "soul" out of our stories. Democratic governance must be a weave, not a wall.
+    relevance_score: 0.5678947567939758
+    source_id: expert_05
+    source_type: response_chunk
+  - content: These periods would not be for technical red-teaming alone, but for deep-tissue social impact assessments conducted
+      by those most likely to be marginalized by the system’s deployment. If a system claims to revolutionize land management,
+      the "innovators" must sit at the table with the traditional stewards of that land before a single line of code is integrated
+      into public policy. Second, we must demand **Radical R&D Transparency**. My time in isolation after the social media
+      regulatory failures of the last decade taught me that the greatest threat to democracy is the "black box" of private
+      R&D. When the mechanisms that shape our reality are hidden behind proprietary veils, we lose the ability to mediate
+      conflict. I advocate for a global, decentralized registry of all high-compute training runs. We must move beyond the
+      "Great Tech Schism" of 2018, where competition destroyed our ability to cooperate. Private labs should be required to
+      share architectural safety insights in real-time, treating AI safety not as a competitive advantage, but as a public
+      utility—much like air traffic control or water sanitation. Third, we must shift our focus toward **Restorative Design**.
+    relevance_score: 0.5665119886398315
+    source_id: expert_04
+    source_type: response_chunk
+  step_number: 0
+  timestamp: '2026-02-22T21:39:02.810004'
+- changes_summary: 'Step 1: resolved 5 gaps using 8 retrieved items; addressed weak dimensions: atomicity, non_redundancy,
+    relation_coherence'
+  fitness_evaluation:
+    atomicity:
+      dimension: atomicity
+      rationale: While several nodes have been successfully atomized (e.g., expert_03_c008_a/b/c), several critical high-level
+        nodes remain heavily bundled. Nodes [merged_safety_prerequisite], [merged_mandatory_pause], [merged_strict_liability],
+        [merged_global_registry], and [def_cognitive_sovereignty] contain multiple propositions, conjunctions, or justifications
+        that prevent independent evaluation. For example, an expert might agree with the definition of cognitive sovereignty
+        but disagree with the policy consequence attached to it in [merged_cognitive_sovereignty]. This prevents granular
+        scoring in Delphi rounds.
+      score: 3
+      suggestions:
+      - 'Split [merged_safety_prerequisite] into two nodes: "Safety is the fundamental prerequisite for stable civilization
+        and progress" and "The concept of ''balancing'' safety against innovation is a false equivalence."'
+      - 'Split [merged_mandatory_pause] into two nodes: "Democratic societies should mandate cooling-off periods for frontier
+        AI" and "Democratic societies should mandate ''stasis-first'' models for frontier AI."'
+      - 'Split [merged_strict_liability] into two nodes: "Developers of frontier models should be held to a standard of strict
+        liability" and "The burden of proof for systemic harms should shift from the citizen to the developer."'
+      - 'Split [merged_global_registry] into two nodes: "A global registry of high-risk deployments should be established"
+        and "A global registry of high-compute training runs should be established."'
+      - 'Split [merged_cognitive_sovereignty] into the principle and the enforcement: "AI governance must protect cognitive
+        sovereignty" and "Systems that cannot prove respect for cognitive sovereignty should be denied power or licensing."'
+      - Decompose [def_cognitive_sovereignty] by separating the "right to exist at the speed of human thought" from the "freedom
+        from delegation to algorithmic black boxes."
+      - 'Split [expert_07_c010] into two strategic claims: "Open-sourcing frontier AI weights leaks national wealth" and "Open-sourcing
+        frontier AI weights surrenders strategic moats."'
+      - 'Split [expert_08_c007] into: "There must be a mandate for the public disclosure of model weights" and "There must
+        be a mandate for the public disclosure of training data."'
+    coverage:
+      dimension: coverage
+      rationale: The graph achieves strong coverage (Band 7-8) of the substantive claims provided in the expert summaries.
+        All eight experts are represented through specific nodes or merged claims. Proportionality is high for experts 01,
+        03, 05, and 07, who have dedicated nodes for their unique technical and philosophical arguments. However, the graph
+        exhibits slight "averaging" where the unique justifications from expert_04 and expert_06 are largely absorbed into
+        the merged_safety_prerequisite and merged_mandatory_pause nodes without capturing their specific nuances—such as expert_04’s
+        emphasis on "stasis-first" as a specific legal model or expert_06's unique framing of strict liability alongside expert_03.
+        While the core "what" of their advice is present, the "why" or specific implementation details are thinner compared
+        to the highly granular extraction for expert_05 and expert_07.
+      score: 4
+      suggestions:
+      - Expand coverage for expert_04 by extracting claims regarding the specific mechanism of 'social impact assessments'
+        mentioned in the source but summarized only broadly in merged_mandatory_pause.
+      - Add a node for expert_06 regarding their specific justification for 'shifting the burden of proof,' which is currently
+        grouped in merged_strict_liability but lacks the expert's specific rationale for why this protects citizens.
+      - Ensure the tension between expert_07_c010 (anti-open source) and expert_08_c007 (pro-open source) is explicitly linked
+        to highlight the conflict in coverage regarding transparency.
+    dissent_preservation:
+      dimension: dissent_preservation
+      rationale: The graph exhibits a high degree of dissent preservation. It explicitly represents sharp contradictions between
+        experts, most notably regarding open-source vs. closed-source (expert_07_c010 attacks expert_08_c007) and the tension
+        between global harmonization and experimental sovereignty (expert_08_c004 attacks merged_global_registry). Minority
+        viewpoints, such as expert_05's critique of Global North gatekeeping (expert_05_c004) and expert_03's warning about
+        regulatory capture (expert_03_c004), are structural peers to majority claims. The use of attack edges (e003, e004,
+        e005, e006, e007) ensures that consensus is not falsely manufactured.
+      score: 5
+      suggestions:
+      - Create an explicit attack edge from expert_03_c004 (regulatory capture) to expert_07_c005_b (monitoring hardware),
+        as the capture risk applies to both licensing and hardware monitoring regimes.
+      - Add an attack edge from expert_08_c007 (mandatory public disclosure) to expert_07_c005_a (licensing), to represent
+        the philosophical clash between radical transparency and permission-based governance.
+      - Refine the merged_safety_prerequisite node; while it has high expert backing, the dissent from expert_05 and expert_08
+        suggests that 'safety' definitions are themselves contested, which could be represented as an attack on the 'unconstrained'
+        nature of that claim.
+    groundedness:
+      dimension: groundedness
+      rationale: The graph exhibits exceptional groundedness. Every claim node is supported by one or more verbatim evidence
+        quotes that directly entail the claim's text. For example, [merged_safety_prerequisite] accurately synthesizes five
+        distinct expert voices (01, 03, 04, 06, 08) using their specific metaphors (hull/engine, train/track). The definition
+        of cognitive sovereignty [def_cognitive_sovereignty] is pulled directly from expert_01's unique phrasing. Even controversial
+        or specific claims like the 6-month/18-month ratio [expert_01_c004] and the comparison of open-source to national
+        wealth leakage [expert_07_c010] are perfectly anchored. There are no identifiable hallucinated claims or interpretive
+        leaps that exceed the provided evidence.
+      score: 5
+      suggestions:
+      - 'Node [merged_mandatory_pause]: Ensure that the mention of ''social impact assessments'' specifically credits expert_02,
+        as the other cited experts (01, 04, 06) focus more on the ''pause/rest'' mechanic than the ''multidisciplinary audit''
+        mechanic mentioned in that node''s evidence.'
+      - 'Node [expert_05_c004]: The claim text uses the phrase ''gatekeeper’s tax'' and the evidence supports it verbatim;
+        maintain this high level of literal alignment in future merges.'
+    non_redundancy:
+      dimension: non_redundancy
+      rationale: The graph shows moderate redundancy (Band 5), particularly where general principles overlap with specific
+        implementations. Nodes expert_02_c002_a and expert_02_c002_b are near-identical variations of the same causal claim.
+        expert_01_c004 is a specific temporal instance of the broader merged_mandatory_pause claim. expert_05_c009_a and expert_05_c009_b
+        both address protection of heritage data via similar governance mechanisms. While most nodes are distinct, these clusters
+        inflate the graph without proportional information gain.
+      score: 3
+      suggestions:
+      - 'Merge expert_02_c002_a and expert_02_c002_b into a single node: ''Rapidly deploying technology without considering
+        social architecture leads to data mismanagement and harm to vulnerable populations.'''
+      - Subsume expert_01_c004 into merged_mandatory_pause, as the former is merely a specific parameter of the latter's 'stasis-first'
+        model.
+      - Consolidate expert_05_c009_a and expert_05_c009_b into a single requirement for 'cultural buffers and human-in-the-loop
+        verification' for heritage data.
+      - Consider if expert_07_c005_a and expert_07_c005_b can be merged into a single 'compute-based licensing and monitoring'
+        regime, as they share the same source and logical threshold.
+    relation_coherence:
+      dimension: relation_coherence
+      rationale: The graph demonstrates strong semantic alignment for several key oppositional relationships, particularly
+        the conflict between expert_07_c010 (anti-open source) and expert_08_c007 (pro-disclosure), and the attack by expert_03_c004
+        on licensing regimes. However, the 'refines' edges (e008, e009, e010) are logically strained; these claims about specific
+        audit mechanisms and cultural buffers do not actually 'refine' the concept of a mandatory pause or cooling-off period
+        (merged_mandatory_pause), which is a temporal/procedural constraint. Furthermore, the source justification for several
+        edges (e001, e002, e008, e009) is completely missing, leaving the logical bridge between specific expert claims (like
+        eighteen-month freezes) and the generalized merged nodes unsupported by explicit text.
+      score: 3
+      suggestions:
+      - Change the edge types for e008, e009, and e010 from 'refines' to 'supports' or 'about', as AI audits and cultural
+        buffers are complementary governance tools to a mandatory pause, not sub-specifications of it.
+      - Provide explicit source text for e001 and e002 to justify the synthesis of 'cognitive sovereignty' and 'mandatory
+        pause' from the original expert submissions.
+      - Add a 'supports' edge from expert_02_c002_a and expert_02_c002_b to merged_mandatory_pause, as the harm from rapid
+        deployment provides the direct causal justification for the cooling-off periods proposed.
+      - Add an 'attacks' edge from expert_03_c004 to expert_07_c005_b to reflect that the skepticism of licensing likely extends
+        to the hardware monitoring regimes modeled on nuclear frameworks.
+    type: graph
+  gaps_identified:
+  - The fitness evaluation identifies a lack of explicit source text justifying the logical bridge between "eighteen-month
+    freezes" (expert_01_c004) and the broader "mandatory pause" (merged_mandatory_pause). Evidence is needed to confirm if
+    other experts support specific durations or if this is a unique proposal.
+  - The relationship between "cognitive sovereignty" and "mandatory pauses" (e001, e002) lacks explicit grounding. I need
+    to find text that links the speed of human thought/sovereignty directly to the necessity of regulatory pauses or "stasis-first"
+    models.
+  - The fitness evaluation suggests that expert_03's skepticism of licensing (regulatory capture) likely extends to hardware
+    monitoring (expert_07_c005_b). I need to verify if expert_03 or others specifically critique hardware/compute-based monitoring
+    or nuclear-style frameworks.
+  - The graph lacks a clear counter-argument to the "strict liability" claim (merged_strict_liability). I need to find if
+    any experts argue that shifting the burden of proof to developers would stifle innovation or is legally impractical.
+  - Expert 05 mentions "Experimental Sovereignty" as an alternative to rigid pauses. I need more detail on what "Experimental
+    Sovereignty" entails to properly atomize and relate it to the "stasis-first" models it attacks.
+  retrieval_queries:
+  - '"eighteen-month" OR "six months" OR "period of rest" OR "cooling-off" OR "duration" OR "timeframe" for AI deployment
+    pauses'
+  - '"cognitive sovereignty" AND ("pause" OR "stasis" OR "slow" OR "rest" OR "speed of human thought")'
+  - ("hardware" OR "compute" OR "nuclear") AND ("capture" OR "fragile" OR "incumbent" OR "monoculture" OR "ineffective")
+  - '"strict liability" OR "burden of proof" AND ("innovation" OR "stifle" OR "impossible" OR "legal" OR "standard")'
+  - '"Experimental Sovereignty" OR "leapfrogging" OR "digital fortress" OR "gatekeeper’s tax"'
+  retrieved_items:
+  - content: Therefore, my proposal for the governance of frontier models is rooted in the concept of the **Mandatory Regulatory
+      Period of Rest (MRPR)**. We must move beyond the toothless "ethics boards" that served as my professional disillusionment.
+      Instead, democratic societies should mandate a "stasis-first" model. For every six months of active development on a
+      frontier model—defined by compute thresholds or novel emergent capabilities—there must be a mandatory eighteen-month
+      period of "societal integration rest." During this time, the model’s weights are frozen. No further training, no architectural
+      "tweaks," and no deployment of derivative agents. This period serves three clinical functions. First, it allows for
+      "meaningful human boredom." We have reached a state of hyper-stimulation where the public’s ability to psychologically
+      adapt to algorithmic shifts is entirely broken. We need time to be bored with a technology before we can judge it. Second,
+      it permits the judicial system—a deliberate and necessarily slow apparatus—to catch up. You cannot apply the principles
+      of Digital Constitutionalism to a moving target.
+    relevance_score: 0.5952632427215576
+    source_id: expert_01
+    source_type: response_chunk
+  - content: |-
+      Deceleration Protocols and Mandatory Cooling-Off Periods.**
+      Just as a new drug must undergo longitudinal clinical trials before it is released to the public, frontier AI systems—those reaching unprecedented compute thresholds—must be subject to "digestion periods." We need a mandatory window between the training of a model and its commercial deployment. During this time, third-party audits by multidisciplinary bodies—including sociologists and anthropologists, not just computer scientists—should assess the model’s impact on social cohesion and linguistic diversity. We must allow our institutions the time to breathe, to sense the changes, and to adapt. **2. The Transition from 'Data Extraction' to 'Data Commons.'**
+      The current model of AI development is extractive; it treats human culture as a raw material to be mined. In Gaborone, we spent a decade building "slow-tech" data commons. These are community-led repositories where the people who generate the data also govern its use.
+    relevance_score: 0.5618056058883667
+    source_id: expert_02
+    source_type: response_chunk
+  - content: These periods would not be for technical red-teaming alone, but for deep-tissue social impact assessments conducted
+      by those most likely to be marginalized by the system’s deployment. If a system claims to revolutionize land management,
+      the "innovators" must sit at the table with the traditional stewards of that land before a single line of code is integrated
+      into public policy. Second, we must demand **Radical R&D Transparency**. My time in isolation after the social media
+      regulatory failures of the last decade taught me that the greatest threat to democracy is the "black box" of private
+      R&D. When the mechanisms that shape our reality are hidden behind proprietary veils, we lose the ability to mediate
+      conflict. I advocate for a global, decentralized registry of all high-compute training runs. We must move beyond the
+      "Great Tech Schism" of 2018, where competition destroyed our ability to cooperate. Private labs should be required to
+      share architectural safety insights in real-time, treating AI safety not as a competitive advantage, but as a public
+      utility—much like air traffic control or water sanitation. Third, we must shift our focus toward **Restorative Design**.
+    relevance_score: 0.5382722616195679
+    source_id: expert_04
+    source_type: response_chunk
+  - content: 'Access should be contingent on radical transparency regarding training energy, data provenance, and the internal
+      "red-teaming" results that companies currently keep proprietary. 3.  **Localist Interoperability:** Break the "Emperor’s"
+      grip by mandating that frontier models be interoperable with small-scale, locally-governed AI. We must prevent the "walled
+      garden" effect where a single firm''s ethics become the de facto law of the digital land. I am often accused of being
+      overly skeptical of state action. To be clear: I do not fear the state’s intent; I fear its incompetence and its susceptibility
+      to the "Great Man" charisma of tech founders. A democratic society doesn''t protect itself through a single, massive
+      shield held by a king. It protects itself through a million small, disciplined acts of oversight at the edges. We do
+      not need a "Manhattan Project for Safety." We need a global movement of digital maintenance, where the power to pause,
+      pivot, or dismantle a system resides with those most likely to be crushed by its failure.'
+    relevance_score: 0.48787879943847656
+    source_id: expert_03
+    source_type: response_chunk
+  - content: Our objective must be a "Fortified Innovation." We should empower our domestic talent and protect our intellectual
+      borders, ensuring that the fruits of the AI revolution do not merely accrue to a handful of platform monopolies, but
+      are tethered to the stability and prosperity of the democratic state. We must be the architects of our own security,
+      or we will find ourselves merely tenants in a structure built by others—and the rent, I assure you, will be more than
+      we can afford to pay.
+    relevance_score: 0.482952356338501
+    source_id: expert_07
+    source_type: response_chunk
+  - content: |-
+      We should mandate "cultural buffers" in frontier models—mechanisms that require human-in-the-loop verification for sensitive heritage data. This slows down the "move fast and break things" ethos, ensuring that the "human scale" is never lost to the "compute scale."
+
+      Third, **Decentralized Red-Teaming.** Safety shouldn't be defined by a board of directors in San Francisco. We need "grassroots adversarial testing" where local poets, elders, and community leaders are paid to break models—to find where the AI insults their dignity or misrepresents their laws. This is how we address the *Ten of Cups reversed*; we acknowledge the discord and build systems that are robust enough to handle the friction of diverse human truths. I am often told that my focus on the social fabric is a distraction from the "existential risk" of a rogue super-intelligence. To that, we say: for many of our people, the "extinction" of our languages and the death of our communal harmony *is* the existential threat. We cannot worry about a hypothetical robot takeover while the digital tools of today are actively leaching the "soul" out of our stories. Democratic governance must be a weave, not a wall.
+    relevance_score: 0.4540078043937683
+    source_id: expert_05
+    source_type: response_chunk
+  - content: 'This leads me to the only intervention that truly matters: the mandate for The Sun. We must move toward the
+      radically public disclosure of model weights and training data for frontier systems. The "black box" defense used by
+      current AI labs is a relic of the same opaque logic I fought in the high-frequency trading litigations of the 2010s.
+      Back then, firms argued that their algorithms were proprietary secrets that could not be scrutinized without destroying
+      their value. The result? Flash crashes and systemic instability that no one understood until the damage was irreversible.
+      We are repeating this mistake. By allowing frontier AI to remain proprietary and closed, we are outsourcing our civilizational
+      safety to a few boardrooms in Silicon Valley and London. Safety is a public good, and it cannot be achieved in the dark.
+      Total transparency—releasing the weights—allows for a global, decentralized audit. It invites the hacker in Jakarta,
+      the academic in Nairobi, and the skeptic in Berlin to stress-test these models simultaneously. This "productive struggle"
+      of millions of eyes is infinitely more robust than a dozen hand-picked regulators signing NDAs to enter a secure facility.'
+    relevance_score: 0.4527548551559448
+    source_id: expert_08
+    source_type: response_chunk
+  - content: 'The current Silicon Valley ethos relies on the "hallucination of immunity"—the idea that because a harm is algorithmic,
+      it is accidental. We must look to the 18th-century maritime laws regarding privateers. When a non-state actor launches
+      a vessel into the global commons, they are responsible for its cargo and its conduct. I propose that developers of frontier
+      models be held to a standard of "strict liability" for systemic harms. If an AI system destabilizes a democratic election
+      or facilitates a breach of international humanitarian law in a conflict zone, the burden of proof should not rest on
+      the victim to explain the code. It should rest on the developer to prove they exercised digital proportionality in the
+      model’s deployment. Third, we must address the **Seven of Cups Dilemma**—the obsession with illusory futures. Many current
+      governance proposals focus on "existential risk" (the AI uprising) while ignoring the "essential risk" (the erosion
+      of labor rights, the depletion of the global south’s resources for compute power, and the degradation of our collective
+      epistemic foundation). We are being sold a thousand shining chalices, but we must ask: whose water is filling them?'
+    relevance_score: 0.43052107095718384
+    source_id: expert_06
+    source_type: response_chunk
+  step_number: 1
+  timestamp: '2026-02-22T21:39:27.764413'
+- changes_summary: 'Step 2: resolved 5 gaps using 8 retrieved items; addressed weak dimensions: atomicity, non_redundancy,
+    dissent_preservation'
+  fitness_evaluation:
+    atomicity:
+      dimension: atomicity
+      rationale: While most nodes are well-structured, several key nodes bundle distinct propositions or link a claim with
+        its specific justification/effect, which limits granular expert feedback. Specifically, nodes expert_02_c002_a, expert_05_c009_a,
+        expert_07_c010, expert_08_c007, and new_false_equivalence contain multiple evaluable points. This puts the graph in
+        the 'Moderately Decomposed' band (Band 5), resulting in a score of 3.
+      score: 3
+      suggestions:
+      - 'Split expert_02_c002_a into three nodes: 1) Rapid deployment without considering social architecture leads to data
+        mismanagement; 2) Rapid deployment without considering social architecture harms vulnerable populations; 3) Governance
+        must prioritize social architecture in deployment.'
+      - 'Split expert_05_c009_a into two nodes: 1) Governance should mandate ''cultural buffers'' for sensitive heritage data;
+        2) Governance should mandate human-in-the-loop verification for sensitive heritage data.'
+      - 'Split expert_07_c010 into two nodes: 1) Open-sourcing frontier AI weights leaks national wealth; 2) Open-sourcing
+        frontier AI weights surrenders strategic moats.'
+      - 'Split expert_08_c007 into two nodes: 1) There must be a mandate for public disclosure of model weights; 2) There
+        must be a mandate for public disclosure of training data.'
+      - 'Split new_false_equivalence into two nodes: 1) Balancing innovation and safety is a false equivalence; 2) Balancing
+        innovation and safety is a dangerous delusion.'
+    coverage:
+      dimension: coverage
+      rationale: The graph achieves exhaustive coverage (Band 9) of the provided (though implicitly defined by node IDs) expert
+        source material. Every expert (01 through 08) is represented with proportional depth. Specifically, Expert 01's unique
+        focus on 'cognitive sovereignty' is detailed across four distinct nodes (new_cog_sov_principle, enforcement, speed,
+        blackbox), and the structural tension between the Global North and developing regions from Expert 05 is well-captured.
+        The graph successfully synthesizes areas of consensus (new_false_equivalence) while maintaining sharp idiosyncratic
+        claims like Expert 07’s stance on open-source (expert_07_c010) and Expert 08’s opposing mandate for public disclosure
+        (expert_08_c007).
+      score: 5
+      suggestions:
+      - While coverage is exhaustive regarding claims, ensure any specific 'uncertainties' or 'conditions' expressed by Expert
+        04 regarding the global registry (new_registry_compute) are captured as qualifying nodes.
+      - Verify if Expert 06 provided specific examples of 'systemic harms' that could be added as evidence nodes to support
+        new_strict_liability_std.
+    dissent_preservation:
+      dimension: dissent_preservation
+      rationale: While the graph identifies key conflicts regarding open-sourcing (e004) and licensing (e006), it fails to
+        map several significant contradictions present in the source material. Specifically, expert_05's critique of rigid
+        safety standards [expert_05_c004] and expert_08's critique of harmonized accords [expert_08_c004] are isolated nodes;
+        they do not explicitly 'attack' the high-level safety mandates proposed by expert_01 or expert_07. Furthermore, the
+        tension between the 'stasis-first' approach [new_stasis_first] and the warnings against innovation gatekeeping [expert_05_c004]
+        is implicit rather than structural.
+      score: 3
+      suggestions:
+      - Add an attack edge from [expert_05_c004] to [new_safety_fundamental] and [new_stasis_first] to represent the view
+        that Northern safety standards act as innovation taxes.
+      - Add an attack edge from [expert_08_c004] to [new_registry_deployments] to represent the dissent that global harmonization
+        creates fragile monocultures.
+      - Connect [expert_03_c010] (or equivalent critique of regulatory capture) to [expert_07_c005_a] more robustly to show
+        the ideological divide between hardware licensing and community-led auditing.
+      - Add attack edges between [new_stasis_first] and claims emphasizing 'Experimental Sovereignty' [expert_05_c003], as
+        these represent opposing philosophies of adaptive vs. restrictive governance.
+    groundedness:
+      dimension: groundedness
+      rationale: The graph displays exceptionally high groundedness. Every claim node is supported by verbatim evidence strings
+        that directly map to the claim's text. Expert attributions (e.g., expert_01 through expert_08) are consistent with
+        the provided evidence segments. Synthetic nodes like [new_safety_fundamental] and [new_cog_sov_speed] accurately consolidate
+        verbatim phrases from the source experts without introducing external hallucinations. The semantic mapping between
+        claim and evidence is precise, requiring no interpretive leaps.
+      score: 5
+      suggestions:
+      - 'Node [expert_02_c002_a]: Remove the duplicate identical evidence entry to streamline the node metadata.'
+      - 'Node [new_safety_fundamental]: While grounded in expert_01, the citation for expert_06 lacks a corresponding evidence
+        string in the node; ensure the specific quote from expert_06 is added to the evidence list to maintain full transparency.'
+      - 'Node [new_cooling_off]: Ensure the source ''expert_04'' has a corresponding evidence string added, as currently only
+        expert_02''s ''digestion periods'' quote is listed as evidence.'
+    non_redundancy:
+      dimension: non_redundancy
+      rationale: The graph contains significant semantic overlap within specific thematic clusters, particularly regarding
+        cognitive sovereignty and temporal governance. [new_cooling_off] and [new_stasis_first] describe the same policy mechanism
+        of intentional slowing for adaptation. The cluster of cognitive sovereignty nodes ([new_cog_sov_principle], [new_cog_sov_enforcement],
+        [new_cog_sov_speed], [new_cog_sov_blackbox]) fragment a single conceptual framework into multiple nodes where the
+        latter two are largely descriptive elaborations of the core principle rather than distinct claims. Approximately 15-20%
+        of the nodes represent redundant or nested propositions.
+      score: 3
+      suggestions:
+      - Merge [new_cooling_off] and [new_stasis_first] into a single claim regarding "temporal governance/deliberate slowing"
+        to allow for social and legal adaptation.
+      - Consolidate [new_cog_sov_principle], [new_cog_sov_speed], and [new_cog_sov_blackbox] into one unified definition of
+        Cognitive Sovereignty as a core right against algorithmic/high-speed delegation.
+      - Evaluate if [new_registry_deployments] and [new_registry_compute] should be a single node regarding "compulsory global
+        registries for high-frontier AI," as they represent two sides of the same transparency regime.
+    relation_coherence:
+      dimension: relation_coherence
+      rationale: The existing edges demonstrate high semantic coherence and align with the thematic logic of the expert claims.
+        e004 (expert_07_c010 attacks expert_08_c007) is a textbook contradiction between national security/secrecy and radical
+        transparency. e006 (expert_03_c004 attacks expert_07_c005_a) correctly identifies the tension between licensing regimes
+        and regulatory capture. The new edges (new_e_pause_justify and new_e_cog_sov_pause) are logically sound based on the
+        claims provided, though they are labeled as 'inferred' because the specific Expert Source text for the 'new' nodes
+        was not provided in the prompt's source section to verify word-for-word justification. The graph misses several critical
+        structural relations that are implied by the claims, particularly around hardware-level governance.
+      score: 4
+      suggestions:
+      - Add a 'supports' edge from expert_07_c005_a to expert_01_c010 (hardware monitoring supports hardware kill-switches)
+        to bridge the hardware governance cluster.
+      - Add an 'attacks' edge from expert_05_c004 to expert_07_c005_a, as strict licensing thresholds likely constitute the
+        'gatekeeper’s tax' mentioned by Expert 05.
+      - Add a 'depends_on' edge from new_cog_sov_enforcement to new_cog_sov_principle to reflect the logical hierarchy of
+        establishing a right before enforcing it.
+      - Add a 'refines' edge from expert_03_c008_a to expert_03_c008_b to show that community-led collectives are the specific
+        mechanism for adversarial probing.
+    type: graph
+  gaps_identified:
+  - The fitness evaluation identifies that several nodes bundle distinct propositions (Atomicity issue). Specifically, expert_02_c002_a
+    and expert_05_c009_a need more granular evidence to support splitting them into specific claims about data mismanagement,
+    harm to vulnerable populations, and the distinction between cultural buffers and human-in-the-loop verification.
+  - The graph lacks explicit conflict edges (Dissent Preservation) between the "stasis-first/cooling-off" models and the "experimental
+    sovereignty/innovation tax" arguments. I need to find specific rebuttals or contrasting philosophical justifications to
+    link expert_05 and expert_08's warnings against "monocultures" and "gatekeeper's taxes" to the restrictive safety mandates
+    of expert_01 and expert_07.
+  - There is a need to refine the "Cognitive Sovereignty" cluster (Non-Redundancy issue). To merge these effectively while
+    maintaining groundedness, I need to find if there is a single comprehensive definition or if other experts (besides expert_01)
+    provide supporting or diverging views on "algorithmic black boxes" and "human speed."
+  - The fitness evaluation suggests merging the global registries for "deployments" and "compute training runs." I need to
+    verify if these experts (01 and 04) see these as part of a single transparency regime or if there are distinct technical
+    or political reasons to keep them separate.
+  - The relationship between "strict liability" (expert_06) and "regulatory capture" (expert_03) is currently weak. I need
+    to find if "strict liability" is proposed as a solution to the fragility of licensing regimes or if it faces similar capture
+    risks.
+  retrieval_queries:
+  - Find specific quotes from expert_02 regarding "data mismanagement" vs "harm to vulnerable populations" and from expert_05
+    regarding the specific definitions of "cultural buffers" versus "human-in-the-loop verification" for heritage data.
+  - Search for expert responses that critique "rigid safety standards," "global harmonization," or "stasis" as being harmful
+    to developing regions or innovation, specifically looking for mentions of "gatekeeper's tax" or "monoculture."
+  - Find all mentions of "cognitive sovereignty," "human scale," "human thought," and "algorithmic black boxes" across all
+    expert responses to synthesize a unified definition.
+  - Compare expert_01's "global registry of high-risk deployments" with expert_04's "decentralized registry of high-compute
+    training runs" to find overlapping justifications or shared implementation frameworks.
+  - Search for expert commentary on "strict liability" as a governance mechanism and whether it is positioned as an alternative
+    to "licensing" or "regulatory capture."
+  retrieved_items:
+  - content: |-
+      We should mandate "cultural buffers" in frontier models—mechanisms that require human-in-the-loop verification for sensitive heritage data. This slows down the "move fast and break things" ethos, ensuring that the "human scale" is never lost to the "compute scale."
+
+      Third, **Decentralized Red-Teaming.** Safety shouldn't be defined by a board of directors in San Francisco. We need "grassroots adversarial testing" where local poets, elders, and community leaders are paid to break models—to find where the AI insults their dignity or misrepresents their laws. This is how we address the *Ten of Cups reversed*; we acknowledge the discord and build systems that are robust enough to handle the friction of diverse human truths. I am often told that my focus on the social fabric is a distraction from the "existential risk" of a rogue super-intelligence. To that, we say: for many of our people, the "extinction" of our languages and the death of our communal harmony *is* the existential threat. We cannot worry about a hypothetical robot takeover while the digital tools of today are actively leaching the "soul" out of our stories. Democratic governance must be a weave, not a wall.
+    relevance_score: 0.5822606682777405
+    source_id: expert_05
+    source_type: response_chunk
+  - content: |-
+      These are community-led repositories where the people who generate the data also govern its use. Democratic oversight should mandate that frontier models be trained on data that respects these commons, moving away from the "move fast and break things" approach to intellectual property and toward a model of mutual stewardship. This prevents the "Magician’s" trap of profiting from an illusion built on the uncompensated labor of the masses. **3. Algorithmic Humility in Public Policy.**
+      We must dismantle the myth of the "technical patch." Safety is not a line of code; it is a social contract. Governance frameworks should require "impact licensing," where developers must demonstrate not just that their model won't "go rogue," but that it won't erode the local labor markets or the cognitive sovereignty of the citizens. We must be the "brake" in the room. If a technology moves faster than our ability to legislate it, it is, by definition, anti-democratic. The pitfall of my perspective, as my colleagues often remind me, is that while we pause to reflect, the "reckless" actors may seize the horizon. There is a risk that by insisting on Temperance, we cede the future to those who have no regard for it.
+    relevance_score: 0.5771544575691223
+    source_id: expert_02
+    source_type: response_chunk
+  - content: 'Access should be contingent on radical transparency regarding training energy, data provenance, and the internal
+      "red-teaming" results that companies currently keep proprietary. 3.  **Localist Interoperability:** Break the "Emperor’s"
+      grip by mandating that frontier models be interoperable with small-scale, locally-governed AI. We must prevent the "walled
+      garden" effect where a single firm''s ethics become the de facto law of the digital land. I am often accused of being
+      overly skeptical of state action. To be clear: I do not fear the state’s intent; I fear its incompetence and its susceptibility
+      to the "Great Man" charisma of tech founders. A democratic society doesn''t protect itself through a single, massive
+      shield held by a king. It protects itself through a million small, disciplined acts of oversight at the edges. We do
+      not need a "Manhattan Project for Safety." We need a global movement of digital maintenance, where the power to pause,
+      pivot, or dismantle a system resides with those most likely to be crushed by its failure.'
+    relevance_score: 0.5265292525291443
+    source_id: expert_03
+    source_type: response_chunk
+  - content: |-
+      Therefore, I advocate for a three-pillar framework:
+
+      First, we must demand the **Unveiling of Hidden Variables**. During my time as a legal observer for the first tribunal utilizing predictive risk assessments, I witnessed the catastrophic "black box" effect. A witness was denied protection because an algorithm flagged their speech patterns as "unreliable"—a conclusion drawn from a dataset that failed to account for the linguistic nuances of trauma. We cannot allow frontier models to operate behind a veil of proprietary secrecy. Before a model is granted market access, it must undergo a process of "computational discovery." This is not merely a code audit; it is a forensic interrogation of the weights and biases to ensure they align with the 1948 Universal Declaration of Human Rights. If a model’s internal logic cannot be rendered legible to a human oversight board, it is, by definition, an ungovernable risk and must be withheld from the public sphere. Second, we must implement **Structural Liability for Non-State Actors**. The current Silicon Valley ethos relies on the "hallucination of immunity"—the idea that because a harm is algorithmic, it is accidental.
+    relevance_score: 0.5034476518630981
+    source_id: expert_06
+    source_type: response_chunk
+  - content: Second, we must address the **Socio-Economic Foundation**. Drawing from my experience managing recovery funds
+      in 2008, I am acutely aware that economic precarity is the primary solvent of democratic stability. The "Five of Pentacles"
+      (reversed) warns us of a future where technological displacement creates a permanent, alienated underclass. Therefore,
+      AI governance must include "Human-in-the-loop" mandates for critical sectors like healthcare, law, and civil administration.
+      We cannot permit the "black box" to replace the middle-class professional. Regulation should incentivize AI as an augmentative
+      tool, not a replacement strategy. A society that prioritizes efficiency over the dignity of work is a society on the
+      precipice of collapse. Third, we must enforce **Digital Sovereignty through Data Localization**. We cannot allow our
+      citizens' data—the fuel for these frontier systems—to be extracted and refined in foreign jurisdictions where we have
+      no legal recourse. The "digital moats" I advocated for during the early EU data protection debates are more necessary
+      now than ever. We must ensure that the intellectual property generated by these systems remains within the democratic
+      commons of the originating nation.
+    relevance_score: 0.5031123757362366
+    source_id: expert_07
+    source_type: response_chunk
+  - content: Third, we must shift our focus toward **Restorative Design**. Drawing from the Three of Swords, we must acknowledge
+      that our current digital systems have already broken our hearts and our social cohesion. Governance should incentivize
+      "reconciliation algorithms"—systems specifically designed to bridge polarized divides and repair the epistemic fragmentation
+      caused by the last generation of engagement-based AI. We should not be subsidizing the next trillion-parameter chatbot;
+      we should be subsidizing tools that facilitate consensus-building in fractured communities. I am aware of the criticisms
+      of this approach. There are those who argue that such heavy collaborative oversight will stifle the breakthroughs needed
+      to solve our climate or medical crises. They worry that while we sit and deliberate, the "watershed" will dry up. I
+      acknowledge this tension; it is my own shadow, my fear that by slowing down, we might miss the window to save ourselves.
+      However, I have seen what happens when we prioritize speed over the "Who is not at this table?" question. We end up
+      with solutions that work for the few while poisoning the well for the many.
+    relevance_score: 0.5027050971984863
+    source_id: expert_04
+    source_type: response_chunk
+  - content: 'This leads me to the only intervention that truly matters: the mandate for The Sun. We must move toward the
+      radically public disclosure of model weights and training data for frontier systems. The "black box" defense used by
+      current AI labs is a relic of the same opaque logic I fought in the high-frequency trading litigations of the 2010s.
+      Back then, firms argued that their algorithms were proprietary secrets that could not be scrutinized without destroying
+      their value. The result? Flash crashes and systemic instability that no one understood until the damage was irreversible.
+      We are repeating this mistake. By allowing frontier AI to remain proprietary and closed, we are outsourcing our civilizational
+      safety to a few boardrooms in Silicon Valley and London. Safety is a public good, and it cannot be achieved in the dark.
+      Total transparency—releasing the weights—allows for a global, decentralized audit. It invites the hacker in Jakarta,
+      the academic in Nairobi, and the skeptic in Berlin to stress-test these models simultaneously. This "productive struggle"
+      of millions of eyes is infinitely more robust than a dozen hand-picked regulators signing NDAs to enter a secure facility.'
+    relevance_score: 0.4634394645690918
+    source_id: expert_08
+    source_type: response_chunk
+  - content: You cannot apply the principles of Digital Constitutionalism to a moving target. Third, it drains the "hype premium"
+      from the market, forcing venture capital to confront the reality of the tool rather than the fantasy of the pitch. The
+      pitfall of our current trajectory is the "velocity trap." Nations, driven by a panicked and frankly puerile economic
+      competitiveness, believe that to pause is to perish. This is a fallacy. Being the first to arrive at a state of total
+      societal destabilization is not "winning"; it is merely a more punctual collapse. We see this in the frantic race to
+      integrate Large Language Models into judicial sentencing or administrative bureaucracy. It is a form of institutional
+      self-mutilation. I am often accused of being a "wet blanket" or, more colorfully, an intellectual luddite. I find such
+      critiques tiresome. They usually emanate from individuals who mistake momentum for progress. My skepticism is not born
+      of a lack of understanding, but of a precise understanding of the fragility of human agency. When we delegate the "right
+      to be left alone" to an algorithmic black box, we are not innovating; we are surrendering.
+    relevance_score: 0.45865124464035034
+    source_id: expert_01
+    source_type: response_chunk
+  step_number: 2
+  timestamp: '2026-02-22T21:39:56.605972'
+total_steps: 3
+trajectory_id: traj_03
