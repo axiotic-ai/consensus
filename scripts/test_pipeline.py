@@ -49,7 +49,7 @@ from consensus.llm.openrouter import OpenRouterClient
 from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
 from consensus.diffusion.runner import TTDConfig
 from consensus.io.checkpoints import CheckpointManager
-from consensus.diffusion.state_io import inject_evidence_density
+from consensus.diffusion.state_io import serialize_artefact
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -129,16 +129,13 @@ def load_question(path: Path) -> QuestionContext:
 
 
 def save_yaml(data: Any, path: Path) -> None:
-    """Save data to YAML file."""
+    """Save data to YAML file via the canonical artefact serialiser."""
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Convert dataclasses to dicts for serialization
-    if hasattr(data, "__dataclass_fields__"):
-        data = _dataclass_to_dict(data)
-
-    if isinstance(data, dict) and data.get("claims"):
-        for claim in data["claims"]:
-            inject_evidence_density(claim)
+    if isinstance(data, (ArgumentationGraph, Synthesis)):
+        data = serialize_artefact(data)
+        # The "type" discriminator is for checkpoint round-trips, not artefacts
+        data.pop("type", None)
 
     with open(path, "w") as f:
         yaml.dump(
@@ -152,22 +149,21 @@ def save_yaml(data: Any, path: Path) -> None:
     logger.info("Saved: %s", path)
 
 
-def _dataclass_to_dict(obj: Any) -> Any:
-    """Recursively convert dataclass to dict."""
-    if hasattr(obj, "__dataclass_fields__"):
-        result = {}
-        for field_name in obj.__dataclass_fields__:
-            value = getattr(obj, field_name)
-            result[field_name] = _dataclass_to_dict(value)
-        return result
-    elif isinstance(obj, (list, tuple)):
-        return [_dataclass_to_dict(item) for item in obj]
-    elif isinstance(obj, dict):
-        return {k: _dataclass_to_dict(v) for k, v in obj.items()}
-    elif isinstance(obj, datetime):
-        return obj.isoformat()
-    else:
-        return obj
+def _git_code_version() -> str:
+    """Short git commit hash for provenance, or 'unknown' outside a repo."""
+    import subprocess
+
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=Path(__file__).parent,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=5,
+        ).stdout.strip()
+    except Exception:
+        return "unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -196,6 +192,16 @@ async def main_async() -> int:
     parser.add_argument(
         "--output", "-o", type=Path, default=Path("tests/fixtures/outputs/test"),
         help="Output directory for results",
+    )
+
+    parser.add_argument(
+        "--study-id", type=str, default=None,
+        help="Study identifier for provenance (default: output directory name)",
+    )
+
+    parser.add_argument(
+        "--round-id", type=str, default="1",
+        help="Delphi round identifier for provenance (default: 1)",
     )
 
     parser.add_argument(
@@ -318,11 +324,11 @@ async def main_async() -> int:
     )
 
     context = PipelineContext(
-        study_id="test",
-        round_id="1",
+        study_id=args.study_id or args.output.name,
+        round_id=args.round_id,
         question_id=question.question_id,
         question_text=question.question_text,
-        code_version="test_script",
+        code_version=_git_code_version(),
         force_restart=args.force_restart,
     )
 

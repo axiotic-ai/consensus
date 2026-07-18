@@ -172,16 +172,25 @@ class QuoteResolver:
         for claim in synthesis.claims:
             claim_quotes = resolved.get(claim.claim_id, {})
             new_sources: list[SourceReference] = []
+            seen: set[tuple[str, str]] = set()
             for ref in claim.sources:
                 # Look up by original source_id first, then by mapped expert_id
                 quote = claim_quotes.get(ref.source_id)
                 if not quote and ref.source_id in source_to_expert:
                     quote = claim_quotes.get(source_to_expert[ref.source_id])
                 if quote:
-                    new_sources.append(replace(ref, quote=quote))
+                    new_ref = replace(ref, quote=quote)
                 else:
                     # Keep existing quote if not resolved (system sources, etc.)
-                    new_sources.append(ref)
+                    new_ref = ref
+                # Resolution maps one quote per (claim, expert), so refs that
+                # cited the same expert with distinct quotes collapse to the
+                # same resolved quote — keep only the first.
+                key = (new_ref.source_id, new_ref.quote)
+                if key in seen:
+                    continue
+                seen.add(key)
+                new_sources.append(new_ref)
 
             new_claims.append(replace(claim, sources=tuple(new_sources)))
 
