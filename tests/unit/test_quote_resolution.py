@@ -141,6 +141,41 @@ class TestQuoteResolver:
         mock_llm.a_generate.assert_called_once()
 
     @pytest.mark.asyncio
+    async def test_same_expert_refs_collapse_to_single_source(self):
+        """Two refs citing the same expert resolve to one quote — the resolver
+        must emit one deduplicated source, not identical duplicates."""
+        mock_llm = AsyncMock()
+        mock_llm.a_generate.return_value = MagicMock(
+            content="""<quotes>
+<claim id="C1">
+<source id="expert_01"><quote>The intervention showed a 23% improvement in outcomes.</quote></source>
+</claim>
+</quotes>""",
+            model="test",
+        )
+
+        renderer = PromptRenderer(PROMPTS_DIR / "quote_resolve.mustache")
+        resolver = QuoteResolver(llm_client=mock_llm, prompt_renderer=renderer)
+
+        claims = (
+            Claim(
+                claim_id="C1",
+                text="The intervention demonstrates measurable benefits",
+                sources=(
+                    SourceReference(source_id="expert_01", quote="first distinct quote"),
+                    SourceReference(source_id="expert_01", quote="second distinct quote"),
+                ),
+                agreement_level="majority",
+            ),
+        )
+        result = await resolver.resolve(_make_synthesis(claims), _make_responses())
+
+        assert len(result.claims[0].sources) == 1
+        assert result.claims[0].sources[0].quote == (
+            "The intervention showed a 23% improvement in outcomes."
+        )
+
+    @pytest.mark.asyncio
     async def test_unresolvable_quotes_get_no_exact_quote(self):
         mock_llm = AsyncMock()
         mock_llm.a_generate.return_value = MagicMock(
