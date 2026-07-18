@@ -129,6 +129,29 @@ class TestEnrichCitations:
         src = restored.claims[0].sources[0]
         assert src.external_references == ("https://example.com", "[Smith, 2020]")
 
+    def test_serialisation_omits_unset_optional_fields(self):
+        """Unset confidence/matched_text are omitted (silence over absence) and
+        restore to their defaults on deserialisation."""
+        from consensus.diffusion.state_io import serialize_artefact, deserialize_artefact
+
+        claim = Claim(
+            claim_id="C1",
+            text="Some claim",
+            sources=(SourceReference(source_id="expert_1", quote="a quote"),),
+            agreement_level="consensus",
+        )
+        data = serialize_artefact(_make_synthesis((claim,)))
+
+        src_dict = data["claims"][0]["sources"][0]
+        assert "confidence" not in src_dict
+        assert "matched_text" not in src_dict
+        assert "external_references" not in src_dict
+
+        restored = deserialize_artefact(data, "synthesis")
+        src = restored.claims[0].sources[0]
+        assert src.confidence is None
+        assert src.matched_text is None
+
     def test_pre_existing_external_references_not_overwritten(self):
         """Sources with pre-existing external_references are left unchanged."""
         existing_refs = ("https://preserved.example.com", "[Keep, 2023]")

@@ -39,16 +39,20 @@ def _convert_tuples(obj: Any) -> Any:
     return obj
 
 
-def _strip_empty_external_references(obj: Any) -> Any:
-    """Remove external_references keys when empty (silence over absence)."""
+# Keys omitted from serialised output when unset (silence over absence).
+_OPTIONAL_EMPTY_KEYS = ("external_references", "confidence", "matched_text")
+
+
+def _strip_empty_optional_fields(obj: Any) -> Any:
+    """Remove optional keys when empty (silence over absence)."""
     if isinstance(obj, dict):
         return {
-            k: _strip_empty_external_references(v)
+            k: _strip_empty_optional_fields(v)
             for k, v in obj.items()
-            if not (k == "external_references" and (v is None or v == [] or v == ()))
+            if not (k in _OPTIONAL_EMPTY_KEYS and (v is None or v == [] or v == ()))
         }
     if isinstance(obj, list):
-        return [_strip_empty_external_references(item) for item in obj]
+        return [_strip_empty_optional_fields(item) for item in obj]
     return obj
 
 
@@ -133,14 +137,14 @@ def serialize_artefact(artefact: object) -> dict[str, Any]:
 
     if isinstance(artefact, ArgumentationGraph):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
-        d = _strip_empty_external_references(d)
+        d = _strip_empty_optional_fields(d)
         inject_evidence_types(d)
         d["type"] = "graph"
         return d
 
     if isinstance(artefact, Synthesis):
         d = _convert_tuples(dataclasses.asdict(artefact, dict_factory=_asdict_factory))
-        d = _strip_empty_external_references(d)
+        d = _strip_empty_optional_fields(d)
         d["type"] = "synthesis"
         for claim in d.get("claims", []):
             inject_evidence_density(claim)
