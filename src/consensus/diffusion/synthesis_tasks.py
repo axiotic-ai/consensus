@@ -674,11 +674,11 @@ class SynthesisDenoiser:
                         if ca.text and ca.text.strip():
                             counterarguments.append(ca.text.strip())
 
-                all_sources = sources + evidence
+                all_sources = deduplicate_sources(sources + evidence)
                 new_claim = Claim(
                     claim_id=claim_id,
                     text=text,
-                    sources=tuple(all_sources),
+                    sources=all_sources,
                     agreement_level="divided",  # Default for new claims
                     counterarguments=tuple(counterarguments),
                 )

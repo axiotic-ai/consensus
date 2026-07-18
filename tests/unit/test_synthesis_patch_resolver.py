@@ -84,6 +84,20 @@ class TestSynthesisApplyPatchAddClaim:
         assert new_c.sources[0].verification_status == "unverified"
 
 
+    def test_add_claim_dedups_sources_and_evidence(self, denoiser, sample_synthesis):
+        """A quote repeated across <sources> and <evidence> yields one ref."""
+        patch = """<patch><add>
+            <claim id="new_C2">
+                <text>New claim</text>
+                <sources><source id="expert_3"><quote>same quote</quote></source></sources>
+                <evidence><quote source="expert_3">same quote</quote></evidence>
+            </claim>
+        </add></patch>"""
+        result = denoiser._apply_patch(sample_synthesis, patch)
+        new_c = [c for c in result.claims if c.claim_id == "new_C2"][0]
+        assert len(new_c.sources) == 1
+
+
 class TestSynthesisApplyPatchModifyAddEvidence:
     def test_modify_add_evidence(self, denoiser, sample_synthesis):
         patch = """<patch><modify>
