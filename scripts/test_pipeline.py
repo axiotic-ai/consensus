@@ -49,7 +49,7 @@ from consensus.llm.openrouter import OpenRouterClient
 from consensus.summarise.pipeline import SynthesisPipeline, PipelineContext
 from consensus.diffusion.runner import TTDConfig
 from consensus.io.checkpoints import CheckpointManager
-from consensus.diffusion.state_io import inject_evidence_density
+from consensus.diffusion.state_io import serialize_artefact
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -129,16 +129,13 @@ def load_question(path: Path) -> QuestionContext:
 
 
 def save_yaml(data: Any, path: Path) -> None:
-    """Save data to YAML file."""
+    """Save data to YAML file via the canonical artefact serialiser."""
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Convert dataclasses to dicts for serialization
-    if hasattr(data, "__dataclass_fields__"):
-        data = _dataclass_to_dict(data)
-
-    if isinstance(data, dict) and data.get("claims"):
-        for claim in data["claims"]:
-            inject_evidence_density(claim)
+    if isinstance(data, (ArgumentationGraph, Synthesis)):
+        data = serialize_artefact(data)
+        # The "type" discriminator is for checkpoint round-trips, not artefacts
+        data.pop("type", None)
 
     with open(path, "w") as f:
         yaml.dump(
@@ -150,24 +147,6 @@ def save_yaml(data: Any, path: Path) -> None:
             width=100,
         )
     logger.info("Saved: %s", path)
-
-
-def _dataclass_to_dict(obj: Any) -> Any:
-    """Recursively convert dataclass to dict."""
-    if hasattr(obj, "__dataclass_fields__"):
-        result = {}
-        for field_name in obj.__dataclass_fields__:
-            value = getattr(obj, field_name)
-            result[field_name] = _dataclass_to_dict(value)
-        return result
-    elif isinstance(obj, (list, tuple)):
-        return [_dataclass_to_dict(item) for item in obj]
-    elif isinstance(obj, dict):
-        return {k: _dataclass_to_dict(v) for k, v in obj.items()}
-    elif isinstance(obj, datetime):
-        return obj.isoformat()
-    else:
-        return obj
 
 
 # ---------------------------------------------------------------------------
