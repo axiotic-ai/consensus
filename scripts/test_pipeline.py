@@ -149,6 +149,23 @@ def save_yaml(data: Any, path: Path) -> None:
     logger.info("Saved: %s", path)
 
 
+def _git_code_version() -> str:
+    """Short git commit hash for provenance, or 'unknown' outside a repo."""
+    import subprocess
+
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=Path(__file__).parent,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=5,
+        ).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -175,6 +192,16 @@ async def main_async() -> int:
     parser.add_argument(
         "--output", "-o", type=Path, default=Path("tests/fixtures/outputs/test"),
         help="Output directory for results",
+    )
+
+    parser.add_argument(
+        "--study-id", type=str, default=None,
+        help="Study identifier for provenance (default: output directory name)",
+    )
+
+    parser.add_argument(
+        "--round-id", type=str, default="1",
+        help="Delphi round identifier for provenance (default: 1)",
     )
 
     parser.add_argument(
@@ -297,11 +324,11 @@ async def main_async() -> int:
     )
 
     context = PipelineContext(
-        study_id="test",
-        round_id="1",
+        study_id=args.study_id or args.output.name,
+        round_id=args.round_id,
         question_id=question.question_id,
         question_text=question.question_text,
-        code_version="test_script",
+        code_version=_git_code_version(),
         force_restart=args.force_restart,
     )
 
